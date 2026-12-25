@@ -208,7 +208,7 @@ function visFor(kk,extra){
   sheets.forEach((lf,i)=>{lf.style.visibility=((i>=lo&&i<=hi)||(extra&&extra.has(i)))&&!lf._hide?"":"hidden";});
 }
 function blocks(){
-  const T=Math.max(4,pw*.04), last=maxK();
+  const T=Math.max(4,pw*(single&&!document.body.classList.contains("og")?.025:.04)), last=maxK();
   if(single){
     book.style.setProperty("--tr",(T*(last-k)/last+1)+"px");
     blockR.style.opacity=k<last?1:0; boardR.style.opacity=1; boardL.style.opacity=0; blockL.style.opacity=0; ribbon.style.opacity=1;
@@ -230,22 +230,34 @@ function camera(kk,instant){
   if(instant){void book.offsetWidth;book.style.transition="";vp.style.transition="";}
 }
 function layout(){
-  const og=document.body.classList.contains("og"), W=innerWidth,H=innerHeight, top=og?14:60, bot=og?14:74;
-  const avH=H-top-bot-(og?6:18), avW=W-(og?40:24);
+  const og=document.body.classList.contains("og"), W=innerWidth,H=innerHeight, cl=document.body.classList;
+  /* книга — якомога більша. Широкий екран: кнопки стають обабіч книги (body.sides), і вона займає всю висоту; інакше — вузькі смуги згори й знизу */
+  let top=og?14:56, bot=og?14:58, sides=false, icon=false;
+  const avH=H-top-bot-(og?6:4), avW=W-(og?40:24), SIDE=104;
   const was=single, cp=pageOfK(k);
   single = W < H*0.95;
   document.body.classList.toggle("single",single);
-  if(single){ph=Math.min(avH-26,(avW-28)*1.414); pw=ph/1.414;}
-  else{ph=Math.min(avH*.94,(avW/2)*1.414*.96,1100); pw=ph/1.414;}
-  pw=Math.floor(pw);ph=Math.floor(pw*1.414);
+  if(!og&&single){
+    ph=Math.min(avH,(W-10)/1.035*1.414);
+    if(W<=640&&$(".bar a.embl")){ if(H-bot-102>=ph) top=102; else icon=true; }
+  }else if(!og){
+    const a=Math.min(avH,(W-12)/2.08*1.414), b=Math.min(H-26,(W-2*SIDE)/2*1.414);
+    sides=b>a; ph=sides?b:a; if(sides) top=bot=0;
+  }else if(single){ph=Math.min(avH-26,(avW-28)*1.414);}
+  else{ph=Math.min(avH*.94,(avW/2)*1.414*.96,1100);}
+  pw=ph/1.414; pw=Math.floor(pw);ph=Math.floor(pw*1.414);
   document.documentElement.style.setProperty("--u",(pw/100)+"px");
+  const side=(W-2*pw)/2;
+  cl.toggle("sides",sides); cl.toggle("narrow",sides&&side<212); cl.toggle("slim",sides&&side-pw*.05<94); cl.toggle("emb-ico",icon);
+  document.documentElement.style.setProperty("--side",Math.floor(Math.min(side-pw*.05,260))+"px");
+  vp.style.marginLeft=!og&&single?-Math.round(pw*.025)+"px":"";
   book.style.width=(single?pw:2*pw)+"px";book.style.height=ph+"px";
   vp.style.width=(single?pw:2*pw)+"px";vp.style.height=ph+"px";
   vp.style.marginTop=(top-bot)+"px";
   book.style.setProperty("--rib",Math.round(ph*.08)+"px");
   if(!sheets.length||was!==single){ cancelTurns(); build(); k=kOfPage(cp); applyStatic(); loadNear(); if(window.__fxRun) setTimeout(window.__fxRun,0); }
   fitAll(); blocks(); camera(k,true); ui();
-  const nv=$(".nav"); if(nv&&!og){ const gap=nv.getBoundingClientRect().top+14-vp.getBoundingClientRect().bottom; book.style.setProperty("--rib",Math.max(0,Math.min(Math.round(ph*.08),Math.floor(gap)))+"px"); }
+  const nv=$(".nav"); if(nv&&!og){ const gap=(sides?H-4:nv.getBoundingClientRect().top+14)-vp.getBoundingClientRect().bottom; book.style.setProperty("--rib",Math.max(0,Math.min(Math.round(ph*.08),Math.floor(gap)))+"px"); }
 }
 
 /* ---------- вміщення тексту без переносів ---------- */
@@ -454,7 +466,7 @@ function ui(){
   else if(l) label=`${l.given} ${l.surname}`;
   else if(s===1) label=Q.title; else if(s===2) label=Q.s2;
   else label=Q.ode;
-  posEl.innerHTML=`<b>${esc(label)}</b>${single?Q.page(k+1,M):Q.spread(k+1,NL+1)}`;
+  posEl.innerHTML=`<b>${esc(label).split(" ").map(w=>`<i style="font-style:inherit">${w}</i>`).join(" ")}</b>${single?Q.page(k+1,M):Q.spread(k+1,NL+1)}`;
   const nb=posEl.querySelector("b"); if(nb){ let f=16; nb.style.fontSize=f+"px"; while(nb.clientWidth&&nb.scrollWidth>nb.clientWidth&&f>9){ f-=.25; nb.style.fontSize=f+"px"; } }
   bPrev.disabled = k<=0; bNext.disabled = k>=maxK();
   const sb=$("#snd"); if(sb){sb.innerHTML=soundOn?ICON.on:ICON.off; sb.setAttribute("aria-label",soundOn?TX.sndOn:TX.sndOff); sb.setAttribute("aria-pressed",soundOn?"true":"false");}

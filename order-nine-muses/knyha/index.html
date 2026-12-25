@@ -771,6 +771,40 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
 }
 @media print{.starsky,.gdust{display:none!important}}
 </style>
+<style>
+/* ---------- книга на весь екран (розміри рахує layout()) ---------- */
+@media screen{
+.fvp.tilt{transform:translateY(calc(var(--u)*-1.5)) rotateX(22deg) rotateZ(-8deg) scale(.92)}
+.single .fvp.tilt{transform:translateY(calc(var(--u)*1)) rotateX(20deg) rotateZ(-5deg) scale(.88)}
+body:not(.sides) .fnav{padding-top:5px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+:is(.compact,.sides.narrow) .fbar select{flex:none;width:44px;min-width:44px;height:44px;padding:0;color:transparent;-webkit-appearance:none;appearance:none;background:#0f1a52 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1dca0' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E") center/20px no-repeat;cursor:pointer}
+.fbar select option{color:#f3e9da;background:#0f1a52}
+:is(.compact,.sides.narrow) .fbar a.tosite{padding:4px;min-width:44px;justify-content:center}
+:is(.compact,.sides.narrow) .fbar a.tosite span,:is(.compact,.sides.narrow) .fbar a.embl>span{display:none}
+:is(.compact,.sides.narrow) .fbar a.embl{width:44px;padding:0;justify-content:center}
+:is(.compact,.sides) .fbar b{display:none}
+@media(max-width:1200px){.fbar b{display:none}}
+.compact .fbar{flex-wrap:nowrap;gap:3px;justify-content:space-between}
+.compact .alang button{padding:0;width:33px;font-size:11.5px;letter-spacing:.02em}
+body.sides .fbar{bottom:0;display:grid;grid-template-columns:var(--side) 1fr var(--side);grid-auto-rows:min-content;align-content:start;justify-items:center;gap:8px 0;padding:10px env(safe-area-inset-right) 10px env(safe-area-inset-left);background:none;pointer-events:none}
+body.sides .fbar>*{pointer-events:auto;grid-column:3;margin:0}
+body.sides .fbar .sp{display:none}
+body.sides .fbar a.tosite{grid-column:1;grid-row:1}
+body.sides .fbar a.embl{grid-column:1;grid-row:2}
+body.sides .fbar .alang{grid-row:1}
+body.sides.slim .fbar .alang{flex-direction:column;border-radius:22px}
+body.sides.slim .fbar .alang button{min-height:34px}
+body.sides:not(.narrow) .fbar select{max-width:calc(var(--side) - 14px)}
+body.sides .fnav{top:0;padding:0;background:none;pointer-events:none;display:block}
+body.sides .farrow{position:absolute;top:max(calc(50% - 26px),222px);height:52px;pointer-events:auto}
+body.sides.slim .farrow{top:max(calc(50% - 26px),276px)}
+body.sides .fnav .farrow:first-child{left:calc(env(safe-area-inset-left) + var(--side)/2 - 26px)}
+body.sides .fnav .farrow:last-child{right:calc(env(safe-area-inset-right) + var(--side)/2 - 26px)}
+body.sides .fpos{position:absolute;left:env(safe-area-inset-left);bottom:14px;width:var(--side);min-width:0;max-width:none;padding:0 8px;white-space:normal}
+body.sides .fpos b{white-space:normal;line-height:1.15;margin-bottom:4px}
+body.sides.narrow .fpos b{display:none}
+}
+</style>
 <div class="fb" id="fb" aria-label="Альманах, книга для гортання">
   <header class="fbar"><a class="tosite" href="../" data-site><img src="../order-square.jpg" alt=""><span>На сайт Ордена</span></a><b>Альманах</b><span class="sp"></span>
     <label for="fb-jump" style="position:absolute;left:-9999px">Перейти до розділу</label>
@@ -976,11 +1010,25 @@ function vis(extra){const lo=mode==='single'?s:s-1;leaves.forEach((lf,i)=>{lf.st
 function apply(){leaves.forEach((lf,i)=>{const f=i<s;lf.classList.toggle('flipped',f);lf.style.zIndex=f?i+1:NL-i});vis()}
 
 function layout(){
-  const vw=innerWidth,vh=innerHeight,top=62,bot=72;
+  const vw=innerWidth,vh=innerHeight,cl=document.body.classList;
   const nm=vw<vh*0.95?'single':'spread';
-  const avH=vh-top-bot-12,avW=vw-20;
-  k=nm==='single'?Math.min(avH/H,avW/W):Math.min(avH/H,avW/(2*W));
+  /* книга — якомога більша. Широкий екран: кнопки обабіч книги (body.sides), вона займає всю висоту; інакше — вузькі смуги згори й знизу */
+  cl.remove('sides','narrow','slim','compact');
+  const fbar=document.querySelector('.fbar'),barH=()=>fbar?Math.max(56,Math.ceil(fbar.getBoundingClientRect().height)-4):56;
+  let top=barH(),bot=58,sides=false;
+  if(nm==='single'){
+    const kw=(vw-10)/(W+22);
+    if((vh-top-bot-4)/H<kw&&top>60){cl.add('compact');top=barH()}
+    k=Math.min((vh-top-bot-4)/H,kw);
+  }else{
+    const a=Math.min((vh-top-bot-4)/H,(vw-12)/(2*W+44)),b=Math.min((vh-26)/H,(vw-208)/(2*W));
+    sides=b>a;k=sides?b:a;if(sides)top=bot=0;
+  }
   k=Math.max(.3,k);
+  const side=(vw-2*W*k)/2,sw=Math.floor(Math.min(side-24*k,260));
+  cl.toggle('sides',sides);cl.toggle('narrow',sides&&sw<196);cl.toggle('slim',sides&&sw<132);
+  document.documentElement.style.setProperty('--side',sw+'px');
+  fvp.style.marginLeft=nm==='single'?-Math.round(11*k)+'px':'';
   if(nm!==mode){
     const page=mode?curPage():startPage;
     cancelTurns();
