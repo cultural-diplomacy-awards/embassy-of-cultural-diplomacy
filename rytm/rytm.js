@@ -2,8 +2,8 @@
 "use strict";{
 const $=s=>document.querySelector(s),P=PAGES,M=P.length,root=document.documentElement,book=$("#book"),stage=$("#stage");
 let L=0,single=true,pw=0,ph=0,cur=0,busy=false,drag=null,pd=null,queue=0,hinted=false;   // cur — номер сторінки (на розвороті — правої; M — задня обкладинка)
-try{if(localStorage.getItem("rytm-lang")==="en")L=1}catch(e){} if(/[?&]lang=en/.test(location.search))L=1;if(/[?&]lang=uk/.test(location.search))L=0;
-const t=a=>a?a[L].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/[\p{L}]+(?:-[\p{L}]+)+/gu,m=>`<span class="nw">${m}</span>`):"";
+const LG=["uk","en","fr"];try{L=Math.max(0,LG.indexOf(localStorage.getItem("rytm-lang")))}catch(e){}{const q=/[?&]lang=(uk|en|fr)/.exec(location.search);if(q)L=LG.indexOf(q[1])}
+const t=a=>a?(a[L]||a[1]).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/[\p{L}]+(?:-[\p{L}]+)+/gu,m=>`<span class="nw">${m}</span>`):"";
 /* логотип: літери намальовані для журналу */
 const R=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}z`,bowl="M28 0H40C62 0 72 12 72 28S62 57 40 57H28V53.5H36C46 53.5 48 44 48 28S46 3.5 36 3.5H28Z";
 const G={"Р":[74,R(-2,0,40,3)+R(-2,97,38,3)+R(4,0,24,100)+bowl],"И":[96,R(0,0,36,3)+R(0,97,36,3)+R(60,0,36,3)+R(60,97,36,3)+R(6,0,24,100)+R(66,0,24,100)+"M30 82L66 8V17L30 91Z"],
@@ -20,9 +20,9 @@ return`<svg class="hall" viewBox="0 0 100 150" preserveAspectRatio="xMidYMax sli
 <path d="M0 64H100V150H0Z" fill="#1d0610"/><path d="M44 62H56L88 150H12Z" fill="url(#wk${id})"/><path d="M44 62L12 150M56 62L88 150" stroke="#fff3d0" stroke-width=".7"/><path d="M50 62V150" stroke="#fff" stroke-width="5" opacity=".16"/>
 <g class="fls" fill="#fff">${fl.map(([x,y],i)=>`<path style="animation-delay:${(-i*.83).toFixed(2)}s" d="M${x} ${y-2.6}L${x+.45} ${y-.45}L${x+2.6} ${y}L${x+.45} ${y+.45}L${x} ${y+2.6}L${x-.45} ${y+.45}L${x-2.6} ${y}L${x-.45} ${y-.45}Z"/>`).join("")}</g></svg>`};
 const V={
-cover:p=>["cv",`<img class="wo" src="img/${p.img}" alt="${L?"Elegant woman in an emerald silk gown":"Елегантна жінка в смарагдовій шовковій сукні"}" draggable="false">${mast()}<img class="wo" src="img/${p.top}" alt="" draggable="false"><div class="iss">${p.themes.map(x=>`<span>${t(x)}</span>`).join("")}</div><div class="cap bottom">${p.hot?`<span class="tag hot">${t(p.hot)}</span>`:""}<h1>${t(p.main)}</h1><ul>${p.lines.map(x=>`<li>${t(x)}</li>`).join("")}</ul><div class="num">${t(p.issue)}</div></div><div class="gl"></div>`],
+cover:p=>["cv",`<img class="wo" src="img/${p.img}" alt="${["Елегантна жінка в смарагдовій шовковій сукні","Elegant woman in an emerald silk gown","Femme élégante en robe de soie émeraude"][L]}" draggable="false">${mast()}<img class="wo" src="img/${p.top}" alt="" draggable="false"><div class="iss">${p.themes.map(x=>`<span>${t(x)}</span>`).join("")}</div><div class="cap bottom">${p.hot?`<span class="tag hot">${t(p.hot)}</span>`:""}<h1>${t(p.main)}</h1><ul>${p.lines.map(x=>`<li>${t(x)}</li>`).join("")}</ul><div class="num">${t(p.issue)}</div></div><div class="gl"></div>`],
 art:(p,i)=>["",im(p)+`<div class="gl"></div><div class="cap ${p.at}${p.dark?" dark":""}">${p.quote?`<p class="q">${t(p.quote)}</p>`:`${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p>`}</div>`+fo(i,p.dark)],
-runway:(p,i)=>["rw",hall()+`<div class="big"><span class="tag hot">${L?"New section":"Нова рубрика"}</span><h2>${t(p.h)}</h2></div><div class="rl">${t(p.lead)}</div>`+fo(i,1)],
+runway:(p,i)=>["rw",hall()+`<div class="big"><span class="tag hot">${["Нова рубрика","New section","Nouvelle rubrique"][L]}</span><h2>${t(p.h)}</h2></div><div class="rl">${t(p.lead)}</div>`+fo(i,1)],
 portrait:(p,i)=>["pt",(p.img?im(p)+'<div class="gl"></div>':hall(1)+'<div class="fr"><i></i></div>')+`<div class="cap bottom dark">${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p></div>`+fo(i,1)],
 text:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><div class="${p.drop?"drop":""}">${p.p.map(x=>`<p>${t(x)}</p>`).join("")}</div>${p.pull?`<div class="pull">${t(p.pull)}</div>`:""}${p.sign?`<div class="sign">${t(p.sign)}</div>`:""}</div>`+fo(i)],
 list:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><ol>${p.items.map(q=>`<li><b>${t(q[0])}</b>${t(q[1])}</li>`).join("")}</ol>${p.note?`<div class="note">${t(p.note)}</div>`:""}</div>`+fo(i)],
@@ -96,14 +96,14 @@ async function go(f){if(busy){queue=f?1:-1;return}if(!can(f))return;busy=true;hi
 function jump(i){if(busy)return;const c=norm(i);if(c===cur)return;const f=c>cur;if(Math.abs(c-cur)>inc()){cur=c-(f?inc():-inc());show()}go(f)}
 /* ---- панель ---- */
 const S={on:'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>'};
-function ui(){const w=(a,b)=>L?b:a;$("#toc").innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h11"/></svg>';$("#toc").ariaLabel=w("Зміст","Contents");$("#snd").innerHTML=sound?S.on:S.off;$("#snd").ariaLabel=sound?w("Вимкнути звук","Turn sound off"):w("Увімкнути звук","Turn sound on");
- $("#pos").textContent=!hinted?w("Гортайте пальцем","Swipe the page"):single?`${cur+1} / ${M}`:cur===0||cur>=M?`${cur?M:1} / ${M}`:`${cur}–${cur+1} / ${M}`;$("#prev").disabled=!can(false);$("#next").disabled=!can(true);$("#prev").ariaLabel=w("Назад","Back");$("#next").ariaLabel=w("Далі","Next");
- document.querySelectorAll(".lng button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.l==="en")===!!L));root.lang=w("uk","en");document.title=w("РИТМ","RYTM");
+function ui(){const w=(...a)=>a[L];$("#toc").innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h11"/></svg>';$("#toc").ariaLabel=w("Зміст","Contents","Sommaire");$("#snd").innerHTML=sound?S.on:S.off;$("#snd").ariaLabel=sound?w("Вимкнути звук","Turn sound off","Couper le son"):w("Увімкнути звук","Turn sound on","Activer le son");
+ $("#pos").textContent=!hinted?w("Гортайте пальцем","Swipe the page","Tournez la page"):single?`${cur+1} / ${M}`:cur===0||cur>=M?`${cur?M:1} / ${M}`:`${cur}–${cur+1} / ${M}`;$("#prev").disabled=!can(false);$("#next").disabled=!can(true);$("#prev").ariaLabel=w("Назад","Back","Précédent");$("#next").ariaLabel=w("Далі","Next","Suivant");
+ document.querySelectorAll(".lng button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LG[L]));root.lang=LG[L];document.title=L?"RYTM":"РИТМ";
  try{history.replaceState(null,"",cur?"#p"+(Math.min(cur,M-1)+1):location.pathname+location.search)}catch(e){}}
 function hide(){if(!hinted){hinted=true;ui()}}
 $("#toc").onclick=()=>jump(P.findIndex(p=>p.type==="toc"));$("#prev").onclick=()=>go(false);$("#next").onclick=()=>go(true);
 $("#snd").onclick=()=>{sound=!sound;try{localStorage.setItem("almanakh-sound",sound?"on":"off")}catch(e){}rustle();ui()};
-$(".lng").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;const n=b.dataset.l==="en"?1:0;if(n===L)return;L=n;try{localStorage.setItem("rytm-lang",n?"en":"uk")}catch(e){}back(sl);back(sr);make();show()};
+$(".lng").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;const n=LG.indexOf(b.dataset.l);if(n===L)return;L=n;try{localStorage.setItem("rytm-lang",LG[n])}catch(e){}back(sl);back(sr);make();show()};
 addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")go(true);else if(e.key==="ArrowLeft"||e.key==="PageUp")go(false);else if(e.key==="Home")jump(0);else if(e.key==="End")jump(M)});
 /* ---- палець ---- */
 stage.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".arr"))return;pd={x:e.clientX,y:e.clientY,id:e.pointerId,h:[[e.clientX,performance.now()]],el:e.target}});
