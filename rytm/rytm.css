@@ -72,9 +72,9 @@ h1,h2{font-family:var(--serif);font-weight:800;line-height:1.02;text-wrap:balanc
 @keyframes br{0%,100%{transform:scale(.6)}40%{transform:scale(1)}}@keyframes in{0%,37%{opacity:1}41%,97%{opacity:0}100%{opacity:1}}@keyframes out{0%,39%{opacity:0}43%,96%{opacity:1}100%{opacity:0}}
 /* обкладинка */
 .cv{background:radial-gradient(circle at 42% 34%,#f5325c,#d0103c 48%,#8f0427);color:#fff}
-.cv .mast{position:absolute;left:4%;width:92%;top:calc(var(--u)*5.6);fill:#fff}
+.cv .mast{position:absolute;left:4%;width:92%;top:calc(var(--u)*8);fill:#fff}
 .cv .iss{position:absolute;top:calc(var(--u)*1.7);left:4.6%;right:4.6%;font-size:calc(var(--u)*2.9);font-weight:600;line-height:1}
-.cv .wo{position:absolute;left:0;width:100%;top:calc(var(--u)*19);height:calc(100% - var(--u)*19);object-fit:cover;object-position:50% 0;-webkit-user-drag:none}
+.cv .wo{position:absolute;left:0;width:100%;top:calc(var(--u)*21.4);height:calc(100% - var(--u)*21.4);object-fit:cover;object-position:50% 0;-webkit-user-drag:none}
 .cv .cap{padding:calc(var(--u)*30) calc(var(--u)*6) calc(var(--u)*6);background:linear-gradient(0deg,rgba(40,0,12,.95),rgba(40,0,12,.62) 50%,transparent)}
 .cv h1{font-size:calc(var(--u)*11.6)}.cv ul{list-style:none;padding:0;margin-top:calc(var(--u)*3.4);font-size:calc(var(--u)*4.5);font-weight:600;line-height:1.5}
 .cv ul li{padding-left:calc(var(--u)*5);position:relative}.cv ul li::before{content:"";position:absolute;left:0;top:.62em;width:calc(var(--u)*3);height:calc(var(--u)*.6);background:#ffd45e}
@@ -87,3 +87,6 @@ h1,h2{font-family:var(--serif);font-weight:800;line-height:1.02;text-wrap:balanc
 .wide .cap h2{font-size:calc(var(--u)*8.6)}.wide .cap p{font-size:calc(var(--u)*3.5);margin-top:calc(var(--u)*1.6)}.wide .cap .q{font-size:calc(var(--u)*6)}.wide .cap.bottom{padding:calc(var(--u)*16) calc(var(--u)*7) calc(var(--u)*9)}
 .wide .cv .cap{padding:calc(var(--u)*14) calc(var(--u)*6) calc(var(--u)*4)}.wide .cv h1{font-size:calc(var(--u)*6.6)}.wide .cv ul{display:flex;gap:calc(var(--u)*3);font-size:calc(var(--u)*2.7);margin-top:calc(var(--u)*1.8)}.wide .cv ul li{padding-left:0;white-space:nowrap}.wide .cv ul li::before{display:none}
 .wide .cv ul li+li::before{display:block;left:calc(var(--u)*-1.9);top:.6em;width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:50%}
+/* теми над логотипом */
+.cv .iss{display:flex;justify-content:space-between;font-size:calc(var(--u)*3.45);font-weight:700;top:calc(var(--u)*2.4)}.cv .iss span{white-space:nowrap}
+.cv .num{font-size:calc(var(--u)*3.2);font-weight:600;margin-top:calc(var(--u)*3);opacity:.9}.wide .cv .num{font-size:calc(var(--u)*2.4);margin-top:calc(var(--u)*1.2)}

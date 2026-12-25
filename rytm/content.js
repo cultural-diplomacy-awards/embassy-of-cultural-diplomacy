@@ -3,7 +3,7 @@
 const T=(uk,en)=>[uk,en];
 window.RUBRICS={hero:T("Героїня","Heroine"),style:T("Стиль","Style"),soul:T("Душа","Soul"),heart:T("Серце","Heart"),success:T("Успіх","Success"),beauty:T("Краса","Beauty"),culture:T("Культура","Culture")};
 window.PAGES=[
-{type:"cover",img:"cover.webp",issue:T("Перший номер · зима 2027","Issue one · winter 2027"),
+{type:"cover",img:"cover.webp",themes:[T("Мода","Fashion"),T("Стиль","Style"),T("Психологія","Psychology"),T("Медицина","Medicine"),T("Дизайн","Design")],issue:T("Перший номер · зима 2027","Issue one · winter 2027"),
  main:T("Голос, що врятував оперу","The voice that saved an opera"),
  lines:[T("Капсула із семи речей","A capsule of seven pieces"),T("Право на паузу","The right to pause"),T("Розмова, що зближує","Talking your way closer")]},
 {type:"art",img:"lips.jpg",pos:"40% 20%",at:"bottom",dark:1,quote:T("У кожної жінки є власна музика. Цей журнал про те, як її почути.","Every woman has a music of her own. This magazine is about hearing it.")},
