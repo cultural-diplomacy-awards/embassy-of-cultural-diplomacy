@@ -82,7 +82,7 @@ p{margin:0 0 14px}a{color:inherit}
   <div class="wrap">
     <a class="brand" href="#top"><span class="lg"><img src="medal.jpg" alt=""><span class="twk" style="left:49.7%;top:27.2%;--tw:90%"><i></i></span></span>Велич Жінки України</a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#about">Про премію</a><a href="#award">Відзнака</a><a href="#laureates">Лауреатки</a><a href="#nominations">Номінації</a><a href="#special">Спеціальні</a><a href="#goals">Цілі</a><a href="#ode">Гімн-Ода</a><a href="#apply">Подати кандидатуру</a>
+      <a href="#about">Про премію</a><a href="#award">Відзнака</a><a href="#laureates">Лауреатки</a><a href="#rytm">Журнал</a><a href="#nominations">Номінації</a><a href="#special">Спеціальні</a><a href="#goals">Цілі</a><a href="#ode">Гімн-Ода</a><a href="#apply">Подати кандидатуру</a>
     </nav>
     <div class="slang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" aria-pressed="true">УКР</button><button type="button" data-l="en" aria-pressed="false">ENG</button></div>
   </div>
@@ -216,6 +216,31 @@ p{margin:0 0 14px}a{color:inherit}
         <b>Альманах лауреаток Міжнародної премії «Велич Жінки України»</b>
         <small>29 лауреаток і кавалерок ордена · грамоти, ордени, підстави нагородження</small>
         <span class="alm-btn">Відкрити альманах →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+/* журнал «РИТМ» */
+.rytm-c{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);margin-top:26px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 25% 40%,#a3213c,#5a0e1f 55%,#2d0610);color:#fff;text-decoration:none;box-shadow:0 26px 60px rgba(90,14,31,.32);transition:transform .2s}
+.rytm-c:hover{transform:translateY(-4px)}.rytm-c:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.rytm-i{display:grid;place-items:center;padding:34px 20px 34px 34px;perspective:1400px}
+.rytm-i img{display:block;width:min(250px,100%);height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 22px 44px rgba(0,0,0,.5);transform:rotateY(-10deg)}
+.rytm-t{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:12px;hyphens:none}
+.rytm-t b{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,4vw,44px);line-height:1.08;text-wrap:balance}
+.rytm-t span.d{font-size:17px;line-height:1.55;color:#ffe9ec}
+@media(max-width:760px){.rytm-c{grid-template-columns:1fr}.rytm-i{padding:30px 20px 0}.rytm-i img{width:210px}}
+</style>
+<section class="band" id="rytm">
+  <div class="wrap">
+    <h2>Журнал «РИТМ»</h2>
+    <a class="rytm-c" href="../rytm/" onclick="this.href='../rytm/?lang='+(document.documentElement.lang==='en'?'en':'uk')">
+      <div class="rytm-i"><img src="rytm-cover.jpg" width="560" height="838" alt="" loading="lazy"></div>
+      <div class="rytm-t">
+        <b>Глянцевий журнал про красу, силу й велич жінки</b>
+        <span class="d">Мода, стиль, моделінг, психологія, медицина, дизайн. Гортайте сторінки, слухайте їхній шелест і надихайтеся.</span>
+        <span class="alm-btn">Гортати журнал →</span>
       </div>
     </a>
   </div>
@@ -587,7 +612,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
-const V='202612180030';let L='uk',DICT=null,loading=null;
+const V='202612252230';let L='uk',DICT=null,loading=null;
 try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
 const TITLE_UK=document.title;
 const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
