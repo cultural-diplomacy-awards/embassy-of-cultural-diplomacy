@@ -3,7 +3,7 @@
 const T=(uk,en)=>[uk,en];
 window.RUBRICS={hero:T("Героїня","Heroine"),style:T("Стиль","Style"),soul:T("Душа","Soul"),heart:T("Серце","Heart"),success:T("Успіх","Success"),beauty:T("Краса","Beauty"),culture:T("Культура","Culture")};
 window.PAGES=[
-{type:"cover",img:"cover.webp",themes:[T("Мода","Fashion"),T("Стиль","Style"),T("Психологія","Psychology"),T("Медицина","Medicine"),T("Дизайн","Design")],issue:T("Перший номер · зима 2027","Issue one · winter 2027"),
+{type:"cover",img:"cover.webp",themes:[T("Мода","Fashion"),T("Стиль","Style"),T("Психологія","Psychology"),T("Медицина","Medicine"),T("Дизайн","Design")],issue:T("Зима 2027","Winter 2027"),
  main:T("Голос, що врятував оперу","The voice that saved an opera"),
  lines:[T("Капсула із семи речей","A capsule of seven pieces"),T("Право на паузу","The right to pause"),T("Розмова, що зближує","Talking your way closer")]},
 {type:"art",img:"lips.jpg",pos:"40% 20%",at:"bottom",dark:1,quote:T("У кожної жінки є власна музика. Цей журнал про те, як її почути.","Every woman has a music of her own. This magazine is about hearing it.")},
@@ -81,5 +81,5 @@ window.PAGES=[
  T("Ми запрошуємо дизайнерок, стилісток, психологинь, лікарок, мисткинь і підприємиць. Розкажіть свою історію, поділіться знанням, покажіть роботи.","We invite designers, stylists, psychologists, doctors, artists and entrepreneurs. Tell your story, share what you know, show your work."),
  T("Для Вас ми відведемо цілий розворот: великий портрет, стаття українською та англійською, кілька слів про Вас.","We will give you a full spread: a large portrait, an article in Ukrainian and English, and a few words about you.")],
  pull:T("Ваш голос. Ваш розворот. Ваш ритм.","Your voice. Your spread. Your rhythm.")},
-{type:"back",img:"style.jpg",line:T("Живіть у своєму ритмі","Live to your own rhythm"),small:T("Перший номер · зима 2027. Тексти та ілюстрації підготувала редакція.","Issue one · winter 2027. Texts and illustrations by the editors.")}
+{type:"back",img:"style.jpg",line:T("Живіть у своєму ритмі","Live to your own rhythm"),small:T("Зима 2027. Тексти та ілюстрації підготувала редакція.","Winter 2027. Texts and illustrations by the editors.")}
 ];
