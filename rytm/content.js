@@ -90,11 +90,11 @@ window.PAGES=[
  pull:T("Талант не чекає дозволу.","Talent does not wait for permission.")},
 {type:"list",tone:"red",name:T("Для себе","For yourself"),h:T("Сім запитань до себе","Seven questions for yourself"),
  items:[[T("Що дало мені сили цього тижня?","What gave me strength this week?")],[T("Де я поспішала без потреби?","Where did I hurry for no reason?")],[T("Кому я давно хочу подякувати?","Whom have I long wanted to thank?")],[T("Яку справу час відпустити?","What is it time to let go of?")],[T("Що я одягаю, коли почуваюся собою?","What do I wear when I feel like myself?")],[T("Про що я мріяла в дванадцять?","What did I dream of at twelve?")],[T("Який мій перший крок завтра?","What is my first step tomorrow?")]]},
-{type:"art",img:"guest.jpg",pos:"50% 16%",at:"bottom",dark:1,quote:T("Обкладинка наступного номера ще вільна.","The next cover is still free.")},
+{type:"art",img:"invite.jpg",pos:"50% 40%",at:"bottom",dark:1,quote:T("Обкладинка наступного номера ще вільна.","The next cover is still free.")},
 {type:"text",tone:"wine",name:T("Авторкам","To our authors"),h:T("Ця сторінка чекає на Вас","This page is waiting for you"),
  p:[T("Наступна героїня «РИТМУ» може читати цей рядок просто зараз.","The next heroine of RYTM may be reading this line right now."),
  T("Ми запрошуємо дизайнерок, стилісток, психологинь, лікарок, мисткинь і підприємиць. Розкажіть свою історію, поділіться знанням, покажіть роботи.","We invite designers, stylists, psychologists, doctors, artists and entrepreneurs. Tell your story, share what you know, show your work."),
  T("Для Вас ми відведемо цілий розворот: великий портрет, стаття українською та англійською, кілька слів про Вас.","We will give you a full spread: a large portrait, an article in Ukrainian and English, and a few words about you.")],
  pull:T("Ваш голос. Ваш розворот. Ваш ритм.","Your voice. Your spread. Your rhythm.")},
-{type:"back",img:"style.jpg",line:T("Живіть у своєму ритмі","Live to your own rhythm"),small:T("Зима 2027. Тексти та ілюстрації підготувала редакція. Фото на обкладинці створено за допомогою штучного інтелекту.","Winter 2027. Texts and illustrations by the editors. Cover photo created with artificial intelligence.")}
+{type:"back",img:"style.jpg",line:T("Живіть у своєму ритмі","Live to your own rhythm"),small:T("Зима 2027. Тексти та ілюстрації підготувала редакція. Фото на обкладинці та на сторінці 28 створено за допомогою штучного інтелекту.","Winter 2027. Texts and illustrations by the editors. The photos on the cover and on page 28 were created with artificial intelligence.")}
 ];
