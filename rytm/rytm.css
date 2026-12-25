@@ -71,7 +71,7 @@ h1,h2{font-family:var(--serif);font-weight:800;line-height:1.02;text-wrap:balanc
 .br p{font-size:calc(var(--u)*4.3);line-height:1.45}.br .note{font-size:max(12px,calc(var(--u)*3.2))}
 @keyframes br{0%,100%{transform:scale(.6)}40%{transform:scale(1)}}@keyframes in{0%,37%{opacity:1}41%,97%{opacity:0}100%{opacity:1}}@keyframes out{0%,39%{opacity:0}43%,96%{opacity:1}100%{opacity:0}}
 /* обкладинка */
-.cv{background:radial-gradient(circle at 42% 34%,#f5325c,#d0103c 48%,#8f0427);color:#fff}
+.cv{background:#4a0d18;color:#fff}
 .cv .mast{position:absolute;left:4%;width:92%;top:calc(var(--u)*8);fill:#fff}
 .cv .iss{position:absolute;top:calc(var(--u)*1.7);left:4.6%;right:4.6%;font-size:calc(var(--u)*2.9);font-weight:600;line-height:1}
 .cv .wo{position:absolute;left:0;width:100%;top:calc(var(--u)*21.4);height:calc(100% - var(--u)*21.4);object-fit:cover;object-position:50% 0;-webkit-user-drag:none}
@@ -90,3 +90,8 @@ h1,h2{font-family:var(--serif);font-weight:800;line-height:1.02;text-wrap:balanc
 /* теми над логотипом */
 .cv .iss{display:flex;justify-content:space-between;font-size:calc(var(--u)*3.45);font-weight:700;top:calc(var(--u)*2.4)}.cv .iss span{white-space:nowrap}
 .cv .num{font-size:calc(var(--u)*3.2);font-weight:600;margin-top:calc(var(--u)*3);opacity:.9}.wide .cv .num{font-size:calc(var(--u)*2.4);margin-top:calc(var(--u)*1.2)}
+/* фото на обкладинці: нижній шар — знімок, верхній — волосся поверх логотипа */
+.cv .wo{top:0;height:100%}
+.cv .cap{background:linear-gradient(0deg,rgba(24,2,8,.9),rgba(24,2,8,.5) 50%,transparent)}
+.cv h1{font-size:calc(var(--u)*9.4);text-shadow:0 1px calc(var(--u)*3) rgba(20,0,6,.6)}.cv ul{text-shadow:0 1px 6px rgba(20,0,6,.7)}
+.wide .cv h1{font-size:calc(var(--u)*6.6)}.wide .cv ul{gap:calc(var(--u)*4.4);font-size:calc(var(--u)*2.6)}.wide .cv ul li+li::before{left:calc(var(--u)*-2.5)}

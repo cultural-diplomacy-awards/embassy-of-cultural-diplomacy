@@ -3,10 +3,10 @@
 const T=(uk,en)=>[uk,en];
 window.RUBRICS={hero:T("Героїня","Heroine"),style:T("Стиль","Style"),soul:T("Душа","Soul"),heart:T("Серце","Heart"),success:T("Успіх","Success"),beauty:T("Краса","Beauty"),culture:T("Культура","Culture")};
 window.PAGES=[
-{type:"cover",img:"cover.webp",themes:[T("Мода","Fashion"),T("Стиль","Style"),T("Психологія","Psychology"),T("Медицина","Medicine"),T("Дизайн","Design")],issue:T("Зима 2027","Winter 2027"),
+{type:"cover",img:"cover.jpg",top:"cover-top.webp",themes:[T("Мода","Fashion"),T("Стиль","Style"),T("Психологія","Psychology"),T("Медицина","Medicine"),T("Дизайн","Design")],issue:T("Зима 2027","Winter 2027"),
  main:T("Голос, що врятував оперу","The voice that saved an opera"),
  lines:[T("Капсула із семи речей","A capsule of seven pieces"),T("Право на паузу","The right to pause"),T("Розмова, що зближує","Talking your way closer")]},
-{type:"art",img:"lips.jpg",pos:"40% 20%",at:"bottom",dark:1,quote:T("У кожної жінки є власна музика. Цей журнал про те, як її почути.","Every woman has a music of her own. This magazine is about hearing it.")},
+{type:"art",img:"lips.jpg",pos:"45% 12%",at:"bottom",dark:1,quote:T("У кожної жінки є власна музика. Цей журнал про те, як її почути.","Every woman has a music of her own. This magazine is about hearing it.")},
 {type:"text",tone:"red",name:T("Слово редакції","From the editors"),h:T("Доброго дня, прекрасна!","Hello, beautiful!"),
  p:[T("Ви тримаєте перший номер «РИТМУ». Ми мріяли про журнал, який відкривають із тим самим відчуттям, із яким розгортають коробку з новою сукнею: шелест паперу, мить чекання, радість.","You are holding the first issue of RYTM. We dreamed of a magazine you open the way you open a box with a new dress: the rustle of paper, a moment of waiting, joy."),
  T("Тут мода сусідить із психологією, а рецепт гарного ранку з оперною історією. Бо жінка вміщує все це в один день.","Here fashion lives next door to psychology, and a recipe for a good morning sits beside a story from the opera. A woman fits all of it into a single day."),
@@ -81,5 +81,5 @@ window.PAGES=[
  T("Ми запрошуємо дизайнерок, стилісток, психологинь, лікарок, мисткинь і підприємиць. Розкажіть свою історію, поділіться знанням, покажіть роботи.","We invite designers, stylists, psychologists, doctors, artists and entrepreneurs. Tell your story, share what you know, show your work."),
  T("Для Вас ми відведемо цілий розворот: великий портрет, стаття українською та англійською, кілька слів про Вас.","We will give you a full spread: a large portrait, an article in Ukrainian and English, and a few words about you.")],
  pull:T("Ваш голос. Ваш розворот. Ваш ритм.","Your voice. Your spread. Your rhythm.")},
-{type:"back",img:"style.jpg",line:T("Живіть у своєму ритмі","Live to your own rhythm"),small:T("Зима 2027. Тексти та ілюстрації підготувала редакція.","Winter 2027. Texts and illustrations by the editors.")}
+{type:"back",img:"style.jpg",line:T("Живіть у своєму ритмі","Live to your own rhythm"),small:T("Зима 2027. Тексти та ілюстрації підготувала редакція. Фото на обкладинці створено за допомогою штучного інтелекту.","Winter 2027. Texts and illustrations by the editors. Cover photo created with artificial intelligence.")}
 ];
