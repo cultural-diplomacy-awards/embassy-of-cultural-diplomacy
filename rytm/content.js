@@ -1,9 +1,9 @@
 /* «РИТМ» — тексти номера. Кожен текст: [українською, English]. Нова стаття = новий рядок у PAGES.
    Сторінок має бути парна кількість: 0 — обкладинка, далі розвороти (1–2), (3–4)…, остання — задня обкладинка. */
 const T=(uk,en)=>[uk,en];
-window.RUBRICS={hero:T("Героїня","Heroine"),style:T("Стиль","Style"),soul:T("Душа","Soul"),heart:T("Серце","Heart"),success:T("Успіх","Success"),beauty:T("Краса","Beauty"),culture:T("Культура","Culture")};
+window.RUBRICS={podium:T("Подіум","The Runway"),hero:T("Героїня","Heroine"),style:T("Стиль","Style"),soul:T("Душа","Soul"),heart:T("Серце","Heart"),success:T("Успіх","Success"),beauty:T("Краса","Beauty"),culture:T("Культура","Culture")};
 window.PAGES=[
-{type:"cover",img:"cover.jpg",top:"cover-top.webp",themes:[T("Мода","Fashion"),T("Моделінг","Modelling"),T("Стиль","Style"),T("Психологія","Psychology"),T("Медицина","Medicine"),T("Дизайн","Design")],issue:T("Зима 2027","Winter 2027"),
+{type:"cover",hot:T("Нова рубрика «Подіум»","New: The Runway"),img:"cover.jpg",top:"cover-top.webp",themes:[T("Мода","Fashion"),T("Моделінг","Modelling"),T("Стиль","Style"),T("Психологія","Psychology"),T("Медицина","Medicine"),T("Дизайн","Design")],issue:T("Зима 2027","Winter 2027"),
  main:T("Голос, що врятував оперу","The voice that saved an opera"),
  lines:[T("Капсула із семи речей","A capsule of seven pieces"),T("Право на паузу","The right to pause"),T("Розмова, що зближує","Talking your way closer")]},
 {type:"art",img:"lips.jpg",pos:"45% 12%",at:"bottom",dark:1,quote:T("У кожної жінки є власна музика. Цей журнал про те, як її почути.","Every woman has a music of her own. This magazine is about hearing it.")},
@@ -12,6 +12,21 @@ window.PAGES=[
  T("Тут мода сусідить із психологією, а рецепт гарного ранку з оперною історією. Бо жінка вміщує все це в один день.","Here fashion lives next door to psychology, and a recipe for a good morning sits beside a story from the opera. A woman fits all of it into a single day."),
  T("Гортайте повільно. Повертайтеся до улюблених сторінок. І слухайте себе: Ваш ритм найкращий із можливих.","Turn the pages slowly. Come back to the ones you love. And listen to yourself: your rhythm is the finest there is.")],
  sign:T("Редакція «РИТМУ»","The editors of RYTM")},
+/* ---- «ПОДІУМ» ---- Щоб поставити модель: у сторінці type:"portrait" додати img:"файл.jpg" (вертикальне фото з папки img), h — її ім'я, lead — хто вона;
+   у двох наступних сторінках замінити тексти її історією. Рамка зі світлом зникає сама, щойно є img. */
+{type:"runway",sec:"podium",toc:T("Виходить вона","She steps out"),h:T("Подіум","The Runway"),lead:T("Спалахує світло. Завмирає зала. Виходить вона.","The lights blaze. The hall falls silent. She steps out.")},
+{type:"portrait",sec:"podium",pos:"50% 20%",h:T("Тут засяє вона","Here she will shine"),lead:T("Ця сцена чекає на свою першу героїню","This stage awaits its first heroine")},
+{type:"text",sec:"podium",tone:"noir",drop:1,h:T("Та, за якою йде світло","The one the light follows"),
+ p:[T("Вона робить перший крок, і світло впізнає її. Сотні поглядів зливаються в один, а вона несе їх легко, мов шлейф вечірньої сукні.","She takes her first step, and the light knows her. Hundreds of gazes become one, and she carries them lightly, like the train of an evening gown."),
+ T("За цією легкістю стоять світанки на знімальному майданчику, довгі дороги, терпіння і сталева воля. Красу їй подарувало небо. Велич вона створила сама.","Behind that lightness stand dawns on set, long roads, patience and a will of steel. Heaven gave her beauty. Her greatness she made herself."),
+ T("«Подіум» народився, щоб оспівати моделей: їхню грацію, їхню працю, їхню долю. Кожна героїня матиме тут власну сцену, і весь журнал звучатиме в ритмі її кроків.","The Runway was born to sing of models: their grace, their labour, their destiny. Every heroine will have a stage of her own here, and the whole magazine will move to the rhythm of her steps.")],
+ pull:T("Вона виходить, і зала забуває дихати.","She steps out, and the hall forgets to breathe.")},
+{type:"list",sec:"podium",tone:"gild",h:T("Її вихід","Her entrance"),
+ items:[[T("Портрет","The portrait"),T("На всю сторінку. Погляд, який неможливо забути.","A full page. A gaze no one can forget.")],
+ [T("Історія","The story"),T("Перший кастинг, перший показ і мрія, що стала дорогою.","The first casting, the first show, and a dream that became a road.")],
+ [T("Образи","The looks"),T("Сукні, світло і характер у кадрах, гідних галереї.","Gowns, light and character in frames worthy of a gallery.")],
+ [T("Її слово","Her word"),T("Про красу, силу і жінку, якою вона стала.","On beauty, strength and the woman she has become.")]],
+ note:T("Перша сторінка «Подіуму» вже чекає на її ім’я.","The first page of The Runway is already waiting for her name.")},
 {type:"toc",name:T("Зміст","Contents")},
 {type:"art",sec:"hero",img:"hero.jpg",pos:"50% 60%",at:"bottom",dark:1,h:T("Голос, що врятував оперу","The voice that saved an opera"),lead:T("Соломія Крушельницька і вечір, який змінив долю «Мадам Баттерфляй»","Solomiya Krushelnytska and the night that changed the fate of Madama Butterfly")},
 {type:"text",sec:"hero",tone:"red",h:T("Свист у Ла Скала","Whistles at La Scala"),
