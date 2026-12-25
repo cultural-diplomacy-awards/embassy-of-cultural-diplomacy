@@ -1,0 +1,103 @@
+/* «РИТМ» — механіка журналу. Тексти лежать у content.js. */
+"use strict";{
+const $=s=>document.querySelector(s),P=PAGES,M=P.length,root=document.documentElement,book=$("#book"),stage=$("#stage");
+let L=0,single=true,pw=0,ph=0,cur=0,busy=false,drag=null,pd=null,queue=0,hinted=false;   // cur — номер сторінки (на розвороті — правої; M — задня обкладинка)
+try{if(localStorage.getItem("rytm-lang")==="en")L=1}catch(e){} if(/[?&]lang=en/.test(location.search))L=1;if(/[?&]lang=uk/.test(location.search))L=0;
+const t=a=>a?a[L].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/[\p{L}]+(?:-[\p{L}]+)+/gu,m=>`<span class="nw">${m}</span>`):"";
+/* логотип: літери намальовані для журналу */
+const R=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}z`,bowl="M28 0H40C62 0 72 12 72 28S62 57 40 57H28V53.5H36C46 53.5 48 44 48 28S46 3.5 36 3.5H28Z";
+const G={"Р":[74,R(-2,0,40,3)+R(-2,97,38,3)+R(4,0,24,100)+bowl],"И":[96,R(0,0,36,3)+R(0,97,36,3)+R(60,0,36,3)+R(60,97,36,3)+R(6,0,24,100)+R(66,0,24,100)+"M30 82L66 8V17L30 91Z"],
+"Т":[84,"M0 0H84V30H81.5C80 14 72 5 54 3.5V97H64V100H20V97H30V3.5C12 5 4 14 2.5 30H0Z"],"М":[116,"M0 0H34L62 70L88 0H116V3H110V97H116V100H80V97H86V14L56 92H53L14 8V97H24V100H0V97H10V3H0Z"],
+"R":[84,R(-2,0,40,3)+R(-2,97,38,3)+R(4,0,24,100)+bowl+"M34 56H46C62 60 58 97 78 97H84V100H72C44 100 54 62 34 58Z"],"Y":[94,"M0 0H40V3H33L57 50L76 3H66V0H94V3H80L58 58V97H68V100H24V97H34V60L6 3H0Z"]};G.T=G["Т"];G.M=G["М"];
+const mast=()=>{let x=2,s="";for(const c of L?"RYTM":"РИТМ"){s+=`<path transform="translate(${x} 0)" d="${G[c][1]}"/>`;x+=G[c][0]+9}return`<svg class="mast" viewBox="0 0 ${x-7} 100" role="img" aria-label="${L?"RYTM":"РИТМ"}">${s}</svg>`};
+const secName=p=>p.sec?t(RUBRICS[p.sec]):t(p.name),tag=p=>secName(p)?`<span class="tag">${secName(p)}</span>`:"";
+const fo=(i,on)=>`<div class="fo${on?" on":""}"><span>${L?"RYTM":"РИТМ"}</span><span>${i+1}</span></div>`,im=(p)=>`<img class="im" src="img/${p.img}" alt="" draggable="false" style="object-position:${p.pos||"50% 50%"}">`;
+const V={
+cover:p=>["cv",`<div class="iss">${t(p.issue)}</div>${mast()}<img class="wo" src="img/${p.img}" alt="${L?"Woman in a black hat":"Жінка в чорному капелюсі"}" draggable="false"><div class="cap bottom"><h1>${t(p.main)}</h1><ul>${p.lines.map(x=>`<li>${t(x)}</li>`).join("")}</ul></div><div class="gl"></div>`],
+art:(p,i)=>["",im(p)+`<div class="gl"></div><div class="cap ${p.at}${p.dark?" dark":""}">${p.quote?`<p class="q">${t(p.quote)}</p>`:`${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p>`}</div>`+fo(i,p.dark)],
+text:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><div class="${p.drop?"drop":""}">${p.p.map(x=>`<p>${t(x)}</p>`).join("")}</div>${p.pull?`<div class="pull">${t(p.pull)}</div>`:""}${p.sign?`<div class="sign">${t(p.sign)}</div>`:""}</div>`+fo(i)],
+list:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><ol>${p.items.map(q=>`<li><b>${t(q[0])}</b>${t(q[1])}</li>`).join("")}</ol>${p.note?`<div class="note">${t(p.note)}</div>`:""}</div>`+fo(i)],
+toc:(p,i)=>["tx toc wine",`<h2>${t(p.name)}</h2><div class="bd">${P.map((q,j)=>q.type==="art"&&q.sec?`<a href="#p${j+1}" data-go="${j}"><b>${j+1}</b><span><strong>${secName(q)}</strong>${t(q.h)}</span></a>`:"").join("")}</div>`+fo(i)],
+palette:(p,i)=>["pal",`<div class="top">${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p></div>${p.rows.map(r=>`<div class="row"><div style="background:${r[0]};color:${r[1]}">${t(r[2])}</div><div style="background:${r[1]};color:${r[0]}">${t(r[3])}</div></div>`).join("")}`+fo(i)],
+breath:(p,i)=>["tx br",`${tag(p)}<h2>${t(p.h)}</h2><div class="orb"><i></i><span>${t(p.inn)}</span><span>${t(p.out)}</span></div><p>${t(p.p)}</p><div class="note">${t(p.note)}</div>`+fo(i,1)],
+back:p=>["bk",`${mast()}<div class="q">${t(p.line)}</div><svg class="rh" viewBox="0 0 400 200" preserveAspectRatio="none"><g fill="none" stroke="#fff">${Array.from({length:9},(_,i)=>`<path vector-effect="non-scaling-stroke" stroke-width="${i===4?5:1.6}" opacity="${i===4?1:.5}" d="M0 100C50 100 60 ${100-(i-4)*24} 100 ${100-(i-4)*24}S150 100 200 100S250 ${100+(i-4)*24} 300 ${100+(i-4)*24}S350 100 400 100"/>`).join("")}</g></svg><div class="sm">${t(p.small)}</div><div class="gl"></div>`]};
+let els=[];
+const meas=document.createElement("div");meas.id="meas";document.body.append(meas);
+function make(){meas.innerHTML="";els=P.map((p,i)=>{const e=document.createElement("section"),[c,h]=V[p.type](p,i);e.className=`pg ${c} ${i%2?"even":"odd"}`;e.innerHTML=h;meas.append(e);return e});fit()}
+/* текст заповнює сторінку; слова ніколи не розриваються */
+function fit(){for(const e of els){const home=e.parentNode;if(home!==meas)meas.append(e);
+ for(const h of e.querySelectorAll("h1,h2")){h.style.fontSize="";let f=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&n++<30)h.style.fontSize=(f*=.96)+"px"}
+ const b=e.querySelector(".bd");if(b){let lo=.4,hi=e.classList.contains("toc")?1.05:1.12;const ok=f=>{b.style.setProperty("--fs",f);return b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1};if(!ok(hi)){for(let i=0;i<8;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}ok(lo)}}
+ if(home!==meas&&home)home.append(e)}}
+/* ---- розкладка ---- */
+const norm=c=>single?Math.max(0,Math.min(M-1,c)):Math.max(0,Math.min(M,c+(c%2)));
+function layout(){const W=stage.clientWidth,H=stage.clientHeight,was=single;single=W<H*1.02;
+ ph=H-(single?5:12);pw=Math.floor(single?Math.min(W-8,ph*.82):Math.min((W-20)/2,ph*.8));
+ if(was!==single)cur=single?Math.min(M-1,cur?cur-1:0):cur;cur=norm(cur);
+ document.body.classList.toggle("single",single);document.body.classList.toggle("wide",ph/pw<1.45);
+ for(const[k,v]of[["--pw",pw],["--ph",ph],["--u",pw/100],["--rx",single?0:pw]])root.style.setProperty(k,v+"px");
+ book.style.width=(single?pw:2*pw)+"px";book.style.height=ph+"px";book.style.marginLeft=-(single?pw/2:pw)+"px";fit();show()}
+let sl,sr;
+function put(s,i){if(i>=0&&i<M){if(els[i].parentNode!==s){back(s);s.append(els[i])}}else back(s)}
+function back(s){while(s.firstChild)meas.append(s.firstChild)}
+function show(){if(!sl){sl=document.createElement("div");sl.className="slot l";sr=document.createElement("div");sr.className="slot r";book.append(sl,sr)}
+ put(sl,single?-1:cur-1);put(sr,cur);cam(cur);ui()}
+const cam=c=>book.style.transform=`translateX(${single?0:c===0?-pw/2:c>=M?pw/2:0}px)`;
+/* ---- шелест: той самий, що в альманахах ---- */
+let ac=null,sound=true;try{sound=localStorage.getItem("almanakh-sound")!=="off"}catch(e){}
+function ctx(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==="suspended")ac.resume();return ac}
+function noiseBuf(a,dur,shape){const sr=a.sampleRate,n=Math.floor(sr*dur),buf=a.createBuffer(1,n,sr),d=buf.getChannelData(0);let c=0;for(let i=0;i<n;i++){c=c*.6+(Math.random()*2-1)*.4;d[i]=((Math.random()*2-1)*.55+c*.6)*shape(i/n)}return buf}
+function rustle(){if(!sound)return;const a=ctx();if(!a)return;const t0=a.currentTime+.01,dur=.5+Math.random()*.18,pos=[];for(let j=0;j<7+Math.floor(Math.random()*5);j++)pos.push(Math.random()*.85);
+ const src=a.createBufferSource();src.buffer=noiseBuf(a,dur,t=>{let e=t<.12?t/.12:Math.pow(1-(t-.12)/.88,1.5);e*=.5+.5*Math.sin(Math.PI*Math.min(1,t*1.1));let b=0;for(const p of pos){const q=(t-p)*55;if(q>0&&q<6)b+=Math.exp(-q)*.9}return e*(.5+b)});
+ const hp=a.createBiquadFilter();hp.type="highpass";hp.frequency.value=520;const lp=a.createBiquadFilter();lp.type="lowpass";lp.Q.value=.7;lp.frequency.setValueAtTime(5600+Math.random()*1500,t0);lp.frequency.exponentialRampToValueAtTime(1800,t0+dur);
+ const g=a.createGain();g.gain.value=.17;src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(a.destination);src.start(t0);
+ const th=a.createOscillator(),tg=a.createGain();th.type="sine";th.frequency.setValueAtTime(150,t0+dur*.8);th.frequency.exponentialRampToValueAtTime(60,t0+dur);tg.gain.setValueAtTime(0,t0);tg.gain.setValueAtTime(0,t0+dur*.8);tg.gain.linearRampToValueAtTime(.05,t0+dur*.82);tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);th.connect(tg);tg.connect(a.destination);th.start(t0);th.stop(t0+dur+.15)}
+for(const e of["pointerdown","keydown"])addEventListener(e,()=>sound&&ctx(),true);
+/* ---- аркуш із трьох сегментів, що вигинається ---- */
+const inc=()=>single?1:2,can=f=>f?cur+inc()<=(single?M-1:M):cur-inc()>=0;
+const clone=i=>{if(i<0||i>=M){const b=document.createElement("div");b.className="pg blank";return b}return els[i].cloneNode(true)};
+function begin(f){const to=cur+(f?inc():-inc()),F=single?(f?cur:to):(f?cur:to),B=single?-1:F+1,T=document.createElement("div");T.className="turn";
+ const cuts=[0,.5,.8,1],segs=[];let par=T,pv=0;
+ for(let j=0;j<3;j++){const a=cuts[j],b=cuts[j+1],w=(b-a)*pw,cw=w+(j<2?1:0),s=document.createElement("div");s.className="seg";s.style.cssText=`width:${w}px;left:${j?pv:0}px`;const sh=[];
+  for(const[k,n,off]of[["f",F,-a*pw],["b",B,-(1-b)*pw-(w-cw)*-1]]){const c=document.createElement("div");c.className="sf "+k;c.style.width=cw+"px";const g=clone(n);g.style.left=off+"px";const i=document.createElement("i");c.append(g,i);s.append(c);sh.push(i)}
+  par.append(s);segs.push([s,sh]);par=s;pv=w}
+ const u=document.createElement("div");u.className="under";book.append(u,T);const d={f,to,T,u,segs,th:f?0:180};pose(d,d.th);
+ if(single)put(sr,f?to:cur);else if(f)put(sr,to);else put(sl,to-1);
+ cam(to);return d}
+function pose(d,th){d.th=th;const p=d.f?th/180:1-th/180,b=Math.sin(Math.PI*p)*(.85-p)*(d.f?1:-1);let ac=0;
+ d.segs.forEach(([s,sh],j)=>{const r=j?b*(j===1?30:26):th;s.style.transform=`rotateY(${-r}deg)`;ac+=r;const q=Math.sin(Math.max(0,Math.min(180,ac))*Math.PI/180);sh[0].style.opacity=q*.6;sh[1].style.opacity=q*.6});
+ const c=Math.cos(th*Math.PI/180),sn=Math.sin(th*Math.PI/180),rx=single?0:pw;d.u.style.opacity=sn*.75;
+ if(c>=0||single){d.u.style.left=rx+"px";d.u.style.transform=`translateX(${Math.max(0,c)*pw}px)`;d.u.style.clipPath=`inset(0 ${Math.max(0,c)*pw}px 0 0)`}
+ else{d.u.style.left="0px";d.u.style.transform=`scaleX(-1) translateX(${-c*pw}px)`;d.u.style.clipPath=`inset(0 ${-c*pw}px 0 0)`}}
+const run=(d,to,ms,ez)=>new Promise(r=>{const a=d.th,t0=performance.now();(function fr(n){const p=Math.max(0,Math.min(1,(n-t0)/ms));pose(d,a+(to-a)*ez(p));p<1?requestAnimationFrame(fr):r()})(t0)});
+const io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,out=p=>1-Math.pow(1-p,3);
+function end(d,ok){if(ok)cur=d.to;show();d.T.remove();d.u.remove();busy=false;relay&&(relay=false,layout())}
+let relay=false;
+async function go(f){if(busy){queue=f?1:-1;return}if(!can(f))return;busy=true;hide();rustle();const d=begin(f);await run(d,f?180:0,950,io);end(d,true);if(queue){const q=queue;queue=0;go(q>0)}}
+function jump(i){if(busy)return;const c=norm(i);if(c===cur)return;const f=c>cur;if(Math.abs(c-cur)>inc()){cur=c-(f?inc():-inc());show()}go(f)}
+/* ---- панель ---- */
+const S={on:'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>'};
+function ui(){const w=(a,b)=>L?b:a;$("#toc").innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h11"/></svg>';$("#toc").ariaLabel=w("Зміст","Contents");$("#snd").innerHTML=sound?S.on:S.off;$("#snd").ariaLabel=sound?w("Вимкнути звук","Turn sound off"):w("Увімкнути звук","Turn sound on");
+ $("#pos").textContent=!hinted?w("Гортайте пальцем","Swipe the page"):single?`${cur+1} / ${M}`:cur===0||cur>=M?`${cur?M:1} / ${M}`:`${cur}–${cur+1} / ${M}`;$("#prev").disabled=!can(false);$("#next").disabled=!can(true);$("#prev").ariaLabel=w("Назад","Back");$("#next").ariaLabel=w("Далі","Next");
+ document.querySelectorAll(".lng button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.l==="en")===!!L));root.lang=w("uk","en");document.title=w("РИТМ","RYTM");
+ try{history.replaceState(null,"",cur?"#p"+(Math.min(cur,M-1)+1):location.pathname+location.search)}catch(e){}}
+function hide(){if(!hinted){hinted=true;ui()}}
+$("#toc").onclick=()=>jump(P.findIndex(p=>p.type==="toc"));$("#prev").onclick=()=>go(false);$("#next").onclick=()=>go(true);
+$("#snd").onclick=()=>{sound=!sound;try{localStorage.setItem("almanakh-sound",sound?"on":"off")}catch(e){}rustle();ui()};
+$(".lng").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;const n=b.dataset.l==="en"?1:0;if(n===L)return;L=n;try{localStorage.setItem("rytm-lang",n?"en":"uk")}catch(e){}back(sl);back(sr);make();show()};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")go(true);else if(e.key==="ArrowLeft"||e.key==="PageUp")go(false);else if(e.key==="Home")jump(0);else if(e.key==="End")jump(M)});
+/* ---- палець ---- */
+stage.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".arr"))return;pd={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now(),lx:e.clientX,lt:performance.now(),v:0,el:e.target}});
+stage.addEventListener("pointermove",e=>{if(!pd||e.pointerId!==pd.id)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y,n=performance.now();if(n>pd.lt){pd.v=(e.clientX-pd.lx)/(n-pd.lt);pd.lx=e.clientX;pd.lt=n}
+ if(!drag){if(busy||Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2)return;const f=dx<0;if(!can(f)){pd=null;return}busy=true;hide();drag=begin(f);try{stage.setPointerCapture(e.pointerId)}catch(_){}}
+ const p=Math.max(0,Math.min(1,(drag.f?-dx:dx)/(pw*(single?.95:1.9))));pose(drag,drag.f?180*p:180-180*p)});
+async function up(e,cancel){if(!pd||e.pointerId!==pd.id)return;const q=pd,d=drag;pd=drag=null;
+ if(!d){if(cancel||Math.abs(e.clientX-q.x)>9||Math.abs(e.clientY-q.y)>9)return;const a=q.el.closest&&q.el.closest("[data-go]");if(a){jump(+a.dataset.go);return}const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;go(single?x>.33:cur===0?true:cur>=M?false:x>.5);return}
+ const p=d.f?d.th/180:1-d.th/180,v=d.f?-q.v:q.v,ok=!cancel&&(p>.45||v>.3&&p>.03);if(ok)rustle();else cam(cur);const to=ok===d.f?180:0;
+ await run(d,to,Math.max(240,850*Math.abs(to-d.th)/180),out);end(d,ok)}
+stage.addEventListener("pointerup",e=>up(e,false));stage.addEventListener("pointercancel",e=>up(e,true));
+book.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(a){e.preventDefault();if(!e.detail)jump(+a.dataset.go)}});
+/* ---- старт ---- */
+const m=/^#p(\d+)$/.exec(location.hash);make();single=stage.clientWidth<stage.clientHeight*1.02;cur=norm(m?Math.min(M-1,m[1]-1):0);layout();setTimeout(hide,6000);
+addEventListener("resize",()=>busy?relay=true:layout());document.fonts&&document.fonts.ready.then(()=>busy?relay=true:layout());
+}
