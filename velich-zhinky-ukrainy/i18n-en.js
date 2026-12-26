@@ -47,6 +47,7 @@ window.VZU_EN={
 "Золота медаль із синьою емаллю: постать жінки, тризуб, пшеничні колоски та сяйво над ними.": "A golden medal with blue enamel: the figure of a woman, the trident, ears of wheat and a radiance above them.",
 "Почесна Грамота": "The Certificate of Honour",
 "Кожній лауреатці вручається почесна Грамота Міжнародної премії": "Every laureate is presented with the Certificate of Honour of the International Award",
+"Золоте мереживо орнаменту, сяйво медалі та урочисте слово пошани: на цій Грамоті назавжди постає ім’я кожної лауреатки.": "Golden lacework of ornament, the radiance of the medal and a solemn word of honour: on this Certificate the name of every laureate shines forever.",
 "Сторінки в Альманаху": "Pages in the Almanac",
 "Презентацію життєвого шляху та досягнень урочисто розміщують на двох сторінках ексклюзивного Альманаху": "The story of her life and achievements is solemnly presented on two pages of the exclusive Almanac",
 "Лауреатки премії": "Laureates of the Award",
