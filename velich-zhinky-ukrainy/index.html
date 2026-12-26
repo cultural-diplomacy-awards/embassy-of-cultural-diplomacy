@@ -589,11 +589,27 @@ function draw(t){
     let v=.2+.22*l+.2*w+.26*(1-f[6])-.1;v+=Math.pow(Math.max(0,l*w),7)*.55;
     x.fillStyle=x.strokeStyle=col(v);x.lineWidth=.7;x.beginPath();x.moveTo(...f[0]);x.lineTo(...f[1]);x.lineTo(...f[2]);x.closePath();x.fill();x.stroke()}
   x.globalCompositeOperation='lighter';
+  rays(t);
   x.strokeStyle='rgba(240,205,255,.13)';x.lineWidth=1;x.beginPath();for(const f of T){x.moveTo(...f[0]);x.lineTo(...f[1]);x.lineTo(...f[2])}x.stroke();
   for(const s of S){const p=(t*.4+s[2])%9;if(p>1)continue;const b=Math.sin(p*Math.PI),r=s[3]*b;
     x.fillStyle='rgba(255,246,225,'+b+')';x.beginPath();
     for(let i=0;i<8;i++){const a=i*Math.PI/4+p*.5,q=i%2?r*.09:r;x.lineTo(s[0]+q*Math.cos(a),s[1]+q*Math.sin(a))}x.fill()}
   x.globalCompositeOperation='source-over';
+}
+/* золоті промені розходяться від медалі: віяло повільно обертається, хвилі світла біжать від центру до країв */
+const RAYS=24,GR=4;
+function rays(t){
+  const r0=med.offsetWidth*.36,far=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy)),L=Math.min(far,Math.max(W,med.offsetWidth*2.1));
+  x.globalCompositeOperation='source-over';
+  for(let g=0;g<GR;g++){
+    const G=x.createRadialGradient(cx,cy,r0,cx,cy,L),ph=(t*.24+g/GR)%1;
+    for(let i=0;i<=16;i++){const q=i/16,dd=Math.abs(q-(ph*1.5-.25)),w=Math.exp(-dd*dd*45),a=(.34+.5*w)*Math.pow(1-q,1.15);
+      G.addColorStop(q,'rgba(255,'+(206+34*w|0)+','+(104+80*w|0)+','+a.toFixed(3)+')')}
+    x.fillStyle=G;x.beginPath();
+    for(let i=g;i<RAYS;i+=GR){const a=i/RAYS*Math.PI*2+t*.05,h=(i%2?.032:.062)*(1+.22*Math.sin(t*.9+i*1.7));
+      x.moveTo(cx,cy);x.lineTo(cx+L*Math.cos(a-h),cy+L*Math.sin(a-h));x.lineTo(cx+L*Math.cos(a+h),cy+L*Math.sin(a+h));x.closePath()}
+    x.fill()}
+  x.globalCompositeOperation='lighter';
 }
 function loop(t){if(!on)return;if(t-last>40){last=t;draw(t)}requestAnimationFrame(loop)}
 new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop)}on=v}).observe(hero);
