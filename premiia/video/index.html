@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Надіслати анімацію</title>
+<link rel="icon" href="../../logo.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px 16px;background:radial-gradient(ellipse at 50% 30%,#22408f 0,#101c50 48%,#080d2c 100%) fixed;color:#fff;text-align:center;font:600 17px/1.45 Montserrat,"Segoe UI",Arial,sans-serif;hyphens:none}
+video{width:100%;max-width:720px;border-radius:14px;box-shadow:0 0 0 2px #d4af5f,0 18px 50px rgba(0,0,0,.5)}
+button,a{display:block;width:100%;max-width:440px;padding:19px 16px;border-radius:99px;border:2px solid #d4af5f;font:700 18px/1.25 inherit;font-family:inherit;color:#f3d995;background:transparent;text-decoration:none;cursor:pointer}
+#go{background:linear-gradient(135deg,#f3d995,#c99a3e);color:#0b2150;font-size:21px}
+#go:disabled{opacity:.6}
+p{max-width:440px;color:#ffe3a3;min-height:1.45em}
+</style>
+</head>
+<body>
+<video src="kulturna-dyplomatiia.mp4" autoplay muted loop playsinline></video>
+<button id="go" disabled>Готуємо анімацію…</button>
+<button id="ln">Надіслати посилання</button>
+<a id="dl" href="kulturna-dyplomatiia.mp4" download="kulturna-dyplomatiia.mp4">Зберегти анімацію в телефон</a>
+<p id="m" role="status"></p>
+<script>
+/* Надсилає саме відео через меню «Поділитися» телефона: у картці посилання месенджери руху не показують */
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, go = $("go"), m = $("m"), file = null;
+  var URL_ = "https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/premiia/";
+  function no() { go.hidden = true; go.style.display = "none"; m.textContent = "Цей браузер не вміє надсилати відео напряму. Збережіть анімацію та оберіть її в месенджері."; }
+  fetch("kulturna-dyplomatiia.mp4").then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+    file = new File([b], "kulturna-dyplomatiia.mp4", { type: "video/mp4" });
+    if (!navigator.canShare || !navigator.canShare({ files: [file] })) return no();
+    go.disabled = false; go.textContent = "Надіслати анімацію";
+  }).catch(no);
+  go.onclick = function () {
+    m.textContent = "";
+    navigator.share({ files: [file] }).catch(function (e) { if (e && e.name !== "AbortError") no(); });
+  };
+  $("ln").onclick = function () {
+    if (navigator.share) navigator.share({ url: URL_ }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(URL_).then(function () { m.textContent = "Посилання скопійовано"; });
+  };
+})();
+</script>
+</body>
+</html>
