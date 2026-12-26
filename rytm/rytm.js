@@ -24,7 +24,7 @@ cover:p=>["cv",`<img class="wo" src="img/${p.img}" alt="${["Елегантна �
 art:(p,i)=>["",im(p)+`<div class="gl"></div><div class="cap ${p.at}${p.dark?" dark":""}">${p.quote?`<p class="q">${t(p.quote)}</p>`:`${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p>`}</div>`+fo(i,p.dark)],
 runway:(p,i)=>["rw",hall()+`<div class="big"><span class="tag hot">${["Нова рубрика","New section","Nouvelle rubrique"][L]}</span><h2>${t(p.h)}</h2></div><div class="rl">${t(p.lead)}</div>`+fo(i,1)],
 portrait:(p,i)=>["pt",(p.img?im(p)+'<div class="gl"></div>':hall(1)+'<div class="fr"><i></i></div>')+`<div class="cap bottom dark">${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p></div>`+fo(i,1)],
-text:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><div class="${p.drop?"drop":""}">${p.p.map(x=>`<p>${t(x)}</p>`).join("")}</div>${p.pull?`<div class="pull">${t(p.pull)}</div>`:""}${p.sign?`<div class="sign">${t(p.sign)}</div>`:""}</div>`+fo(i)],
+text:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><div class="${p.drop?"drop":""}">${p.p.map(x=>`<p>${t(x)}</p>`).join("")}</div>${p.pull?`<div class="pull">${t(p.pull)}</div>`:""}${p.sign?`<div class="sign">${t(p.sign)}</div>`:""}${p.link?`<div><a class="lk" draggable="false" href="${p.link[0]}?lang=${LG[L]}#zaiavka">${t(p.link[1])}</a></div>`:""}</div>`+fo(i)],
 list:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><ol>${p.items.map(q=>`<li><b>${t(q[0])}</b>${t(q[1])}</li>`).join("")}</ol>${p.note?`<div class="note">${t(p.note)}</div>`:""}</div>`+fo(i)],
 toc:(p,i)=>["tx toc wine",`<h2>${t(p.name)}</h2><div class="bd">${P.map((q,j)=>(q.type==="art"||q.type==="runway")&&q.sec?`<a href="#p${j+1}" data-go="${j}"><b>${j+1}</b><span><strong>${secName(q)}</strong>${t(q.toc||q.h)}</span></a>`:"").join("")}</div>`+fo(i)],
 palette:(p,i)=>["pal",`<div class="top">${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p></div>${p.rows.map(r=>`<div class="row"><div style="background:${r[0]};color:${r[1]}">${t(r[2])}</div><div style="background:${r[1]};color:${r[0]}">${t(r[3])}</div></div>`).join("")}`+fo(i)],
@@ -113,7 +113,7 @@ stage.addEventListener("pointermove",e=>{if(!pd||e.pointerId!==pd.id)return;cons
  const p=Math.max(0,Math.min(1,(drag.f?-dx:dx)/(pw*(single?.95:1.9)))),v=speed(pd.h),k=Math.max(-.5,Math.min(.8,(drag.f?-v:v)*.5))*Math.sin(Math.PI*p)+.35*Math.sin(Math.PI*p);
  pose(drag,drag.f?180*p:180-180*p,k*(drag.f?1:-1))});
 async function up(e,cancel){if(!pd||e.pointerId!==pd.id)return;const q=pd,d=drag;pd=drag=null;
- if(!d){if(cancel||Math.abs(e.clientX-q.x)>9||Math.abs(e.clientY-q.y)>9)return;const a=q.el.closest&&q.el.closest("[data-go]");if(a){jump(+a.dataset.go);return}const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;go(single?x>.35:cur===0?true:cur>=M?false:x>.5);return}
+ if(!d){if(cancel||Math.abs(e.clientX-q.x)>9||Math.abs(e.clientY-q.y)>9)return;if(q.el.closest&&q.el.closest(".lk"))return;const a=q.el.closest&&q.el.closest("[data-go]");if(a){jump(+a.dataset.go);return}const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;go(single?x>.35:cur===0?true:cur>=M?false:x>.5);return}
  const now=performance.now(),l=q.h[q.h.length-1][1];q.h=now-l>90?[[e.clientX,now-1],[e.clientX,now]]:[...q.h,[e.clientX,now]];
  const v=speed(q.h),vin=d.f?-v:v,p=d.f?d.th/180:1-d.th/180,ok=!cancel&&(p>.5||vin>.35&&p>.04),to=ok===d.f?180:0;if(ok)rustle();else cam(cur);
  await run(d,to,Math.max(260,1000*Math.abs(to-d.th)/180*(vin>.8?.6:.9)),out,ok?d.f:!d.f,Math.abs(d.b)*(ok?1:-1));end(d,ok)}
