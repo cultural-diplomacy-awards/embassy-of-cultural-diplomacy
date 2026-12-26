@@ -1,4 +1,4 @@
-"""Рельєф знака премії «Велич Жінки України» (НЕ ордена). З кореня: python3 tools/3d/velich.py"""
+"""Рельєф знака премії «Велич Жінки України» (НЕ Ордена). З кореня: python3 tools/3d/velich.py"""
 import cv2,numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *

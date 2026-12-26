@@ -1,4 +1,4 @@
-/* Альманах кавалерок Всесвітнього ордена «Велич Жінки України»: ОДНА книга — дві мови, 3D-гортання,
+/* Альманах кавалерок Всесвітнього Ордена «Велич Жінки України»: ОДНА книга — дві мови, 3D-гортання,
    золотий обріз, звук, адреса кожного розвороту.
    Перша частина — сторінки, тексти, ода (FIRST_L=5): українською (PART.uk) і англійською (PART.en), перенесено дослівно
    з колишніх book.js і book-en.js. Від «3D-ГОРТАННЯ» — механіка з альманаху премії (velich-zhinky-ukrainy/knyha/book.js).
@@ -19,13 +19,13 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nw=t=>esc(t).replace(/«[^«»]{1,42}»/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
 const medal=`<span class="medal star"><img src="img/order-star.webp" alt=""></span>`;
-const AWARD=`<span class="ln">Всесвітнього ордена</span><span class="ln">«Велич Жінки України»</span>`;
-const ORDER=`<span class="ln">Всесвітній орден</span><span class="ln">«Велич Жінки України»</span>`;
+const AWARD=`<span class="ln">Всесвітнього Ордена</span><span class="ln">«Велич Жінки України»</span>`;
+const ORDER=`<span class="ln">Всесвітній Орден</span><span class="ln">«Велич Жінки України»</span>`;
 const FIRST_L=5; // перша ліва сторінка кавалерки
 const lauLeft=i=>FIRST_L+2*i;
-const metaLine=l=> l.line!=null ? (l.line? esc(l.line) : "") : `Рішення про вручення ордена <b>№ ${esc(l.no)}</b> · ${esc(l.date)} · м. ${esc(l.city)}`;
+const metaLine=l=> l.line!=null ? (l.line? esc(l.line) : "") : `Рішення про вручення Ордена <b>№ ${esc(l.no)}</b> · ${esc(l.date)} · м. ${esc(l.city)}`;
 const capLine=l=> l.date? `${esc(l.date)} · м. ${esc(l.city)}` : (l.line? esc(l.line) : "");
-const EB={h:l=>`Посвідчення ордена · № ${esc(l.no)}`, v:l=>"Грамота лауреатки премії", box:l=>"Знак ордена", set:l=>"Нагороди кавалерки"};
+const EB={h:l=>`Посвідчення Ордена · № ${esc(l.no)}`, v:l=>"Грамота лауреатки премії", box:l=>"Знак Ордена", set:l=>"Нагороди кавалерки"};
 
 /* ---------- сторінки ---------- */
 const P=[];
@@ -39,7 +39,7 @@ P.push({cls:"paper front",html:`<div class="pg title"><i class="frame"></i>${med
  <h2 class="serif"><span class="ln">Альманах</span><span class="ln">кавалерок</span></h2><div class="aw">${AWARD}</div>
  <div class="tm"><span class="ln">Том перший</span><span class="ln">Київ · 2026</span></div></div>`});
 P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i><h3>Слово до альманаху</h3><i class="orn"></i>
- <p class="first">Ця книга — золота скрижаль честі. На її сторінках закарбовано імена жінок, яких громадська організація <span class="nw">«Посольство культурної дипломатії»</span> удостоїла найвищої відзнаки — Всесвітнього ордена <span class="nw">«Велич Жінки України»</span>.</p>
+ <p class="first">Ця книга — золота скрижаль честі. На її сторінках закарбовано імена жінок, яких громадська організація <span class="nw">«Посольство культурної дипломатії»</span> удостоїла найвищої відзнаки — Всесвітнього Ордена <span class="nw">«Велич Жінки України»</span>.</p>
  <p>Орденська зірка сяє на грудях тих, чиє життя стало служінням: у слові й пісні, у науці й лікарському покликанні, у мистецтві, праці та громадському подвижництві. Кожна з них несе у світ світло рідної землі та гідність українського імені.</p>
  <p>Гортаючи ці сторінки, схиляймо голову перед мудрістю, красою і незламною силою українських жінок — берегинь роду, творчинь майбутнього, посланниць нашої культури в усьому світі.</p>
  <p>Нехай їхні імена сяють, мов зорі над рідною землею, і надихають нові покоління на звитягу, творчість і любов до України.</p>
@@ -54,14 +54,14 @@ L.forEach((l,i)=>{
     ? `<div class="pic hz">${pic}</div><div class="sig">${medal}<div class="on">${ORDER}</div></div>`
     : `<div class="pic vt ${l.kind}">${pic}</div>`;
   const gal=window.KGAL?KGAL.strip(l):"";
-  if(l.photo) P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ph"><i class="frame"></i><div class="eb">Кавалерка ордена${l.no?` · № ${esc(l.no)}`:""}</div>
+  if(l.photo) P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ph"><i class="frame"></i><div class="eb">Кавалерка Ордена${l.no?` · № ${esc(l.no)}`:""}</div>
    <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="Збільшити зображення" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(l.given)} ${esc(l.surname)}"><span class="zoom">⤢</span></button></div>${gal}
    ${cap?`<div class="cap">${cap}</div>`:""}<div class="folio">${n}</div></div>`});
   else P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ${l.kind}"><i class="frame"></i><div class="eb">${EB[l.kind](l)}</div>
    ${body}${cap?`<div class="cap">${cap}</div>`:""}<div class="folio">${n}</div></div>`});
   const ml=metaLine(l);
   P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau"><i class="frame"></i>${medal}
-   <div class="eb"><span class="ln">Кавалерка ордена</span><span class="ln">«Велич Жінки України»</span></div>
+   <div class="eb"><span class="ln">Кавалерка Ордена</span><span class="ln">«Велич Жінки України»</span></div>
    <h2><span class="ln fit">${esc(l.given)}</span><span class="ln fit">${esc(l.surname)}</span></h2><div class="ctry"><span class="ln">${esc(l.country)}</span></div><i class="orn"></i><div class="og-meta">Альманах кавалерок · сторінка ${n+1}</div>
    <div class="body"><ul class="roles">${l.roles.map(r=>`<li>${nw(r)}</li>`).join("")}</ul>
    <h4>За що нагороджено</h4><ol class="reasons">${l.reasons.map(r=>`<li>${nw(r)}</li>`).join("")}</ol>
@@ -71,7 +71,7 @@ L.forEach((l,i)=>{
 });
 P.push({cls:"paper back",html:`<div class="pg fin ode"><i class="frame"></i>${medal}<h3><span class="ln">Ода</span><span class="ln">Українській Жінці</span></h3><i class="orn"></i>
  <div class="poem"><div class="st"><span class="ln">Над Україною зоря сіяє —</span><span class="ln">То велич жінки в золотім вінці;</span><span class="ln">Вона і рід, і правду зберігає,</span><span class="ln">І віри світоч у своїй руці.</span></div><div class="st"><span class="ln">У слові, пісні, праці і науці</span><span class="ln">Її талант, як колос, золотий;</span><span class="ln">Вона гойдає вічність на долоні</span><span class="ln">І дарить світу подих свій святий.</span></div><div class="st"><span class="ln">Через моря, кордони і століття</span><span class="ln">Несе вона Вкраїни честь і стяг,</span><span class="ln">І пломеніє, мов зоря орденська,</span><span class="ln">Її служіння на усіх шляхах.</span></div><div class="st"><span class="ln">Тож лийся, гімне, понад небесами,</span><span class="ln">Хай кожне серце вторить, мов струна:</span><span class="ln">Шана Тобі, Українська Жінко, —</span><span class="ln">Велична, вірна, вільна і ясна!</span></div></div><div class="folio">${P.length}</div></div>`});
-P.push({cls:"endp front",html:`<div class="ex">${medal}<b><span class="ln">«Велич Жінки України»</span></b><small><span class="ln">Всесвітній орден</span></small></div>`});
+P.push({cls:"endp front",html:`<div class="ex">${medal}<b><span class="ln">«Велич Жінки України»</span></b><small><span class="ln">Всесвітній Орден</span></small></div>`});
 P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${ORDER}</b><small><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></small></div>`});
 if(P.length%2) throw new Error("непарна кількість сторінок");
 return {B,L,SITE,P,lauLeft};
@@ -143,10 +143,10 @@ return {B,L,SITE,P,lauLeft};
 const {B,L,SITE,P,lauLeft}=PART;
 const TX={
 uk:{
- docT:l=>l?`${l.given} ${l.surname} — Альманах кавалерок ордена «Велич Жінки України»`:"Альманах кавалерок Всесвітнього ордена «Велич Жінки України»",
+ docT:l=>l?`${l.given} ${l.surname} — Альманах кавалерок Ордена «Велич Жінки України»`:"Альманах кавалерок Всесвітнього Ордена «Велич Жінки України»",
  pos:{cover:"Обкладинка",backc:"Задня обкладинка",title:"Титул",s2:"Слово · Зміст",ode:"Ода Українській Жінці",page:(a,b)=>`Сторінка ${a} з ${b}`,spread:(a,b)=>`Розворот ${a} з ${b}`},
  sndOn:"Вимкнути звук", sndOff:"Увімкнути звук",
- shareT:l=>l?`${l.given} ${l.surname} — кавалерка Всесвітнього ордена «Велич Жінки України»`:"Альманах кавалерок Всесвітнього ордена «Велич Жінки України»",
+ shareT:l=>l?`${l.given} ${l.surname} — кавалерка Всесвітнього Ордена «Велич Жінки України»`:"Альманах кавалерок Всесвітнього Ордена «Велич Жінки України»",
  copied:"Посилання на цей розворот скопійовано", linkP:"Посилання:", lb:"Нагорода"
 },
 en:{

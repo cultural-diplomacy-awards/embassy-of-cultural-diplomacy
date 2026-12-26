@@ -1,4 +1,4 @@
-"""Рельєф ордена Зірки «Велич Жінки України» (ордена, НЕ премії). З кореня: python3 tools/3d/velich_order.py"""
+"""Рельєф Ордена Зірки «Велич Жінки України» (Ордена, НЕ премії). З кореня: python3 tools/3d/velich_order.py"""
 import cv2,numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *

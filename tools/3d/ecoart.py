@@ -1,4 +1,4 @@
-"""Рельєф ордена EcoArt. З кореня: python3 tools/3d/ecoart.py"""
+"""Рельєф Ордена EcoArt. З кореня: python3 tools/3d/ecoart.py"""
 import cv2,numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *

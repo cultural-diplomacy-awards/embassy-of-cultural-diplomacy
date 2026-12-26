@@ -2,7 +2,7 @@
 # Запуск з кореня репозиторію (потрібен локальний сервер: python3 -m http.server 8765):
 #   python3 tools/almanac_cards.py [covers] [cards] [meta] [only=<тека альманаху>/]
 # Альманах премії «Культурна дипломатія» (knyha/): мета-теги пише tools/cd_book.py, тут лише картинки (covers cards only=knyha/)
-# Обкладинки рендеряться самими книгами (?og); обкладинка ордена Золотої Зірки — у синій шкірі
+# Обкладинки рендеряться самими книгами (?og); обкладинка Ордена Золотої Зірки — у синій шкірі
 # (стилі книги «Кредо»). Картки розворотів: світлина кавалера/лауреатки + «АЛЬМАНАХ …» + ім’я.
 import asyncio, json, os, re, shutil, sys, html
 
@@ -36,13 +36,13 @@ def doc_gold(l):
 def doc_vel(l):
     return ex(f'velich-zhinky-ukrainy/knyha/img/{l["slug"]}.jpg')
 def photo_vel_premium(l):
-    # альманах премії: лише грамоти; світлина — тільки якщо вона є в data.js (без ордена)
+    # альманах премії: лише грамоти; світлина — тільки якщо вона є в data.js (без Ордена)
     return ex('velich-zhinky-ukrainy/knyha/' + l['photo']) if l.get('photo') else None
 def photo_vel(l):
     v = VEL[l['slug']]
     if v.get('photo'): return ex('velich-zhinky-ukrainy/knyha/' + v['photo'])
     for p in v.get('photos', []):
-        if not re.search(r'грамот|диплом|орден[^а]', p.get('cap', '').lower()): return ex('velich-zhinky-ukrainy/knyha/' + p['src'])
+        if not re.search(r'грамот|диплом|Орден[^а]', p.get('cap', '').lower()): return ex('velich-zhinky-ukrainy/knyha/' + p['src'])
     return lau_photo(l['slug'])
 
 ALM = [
@@ -56,14 +56,14 @@ ALM = [
  dict(d='order-credo/knyha/', photo=photo_credo, doc=doc_credo, medal='order-credo/knyha/img/order-star.webp', fallback='order-credo/star.jpg',
       kind={'uk': 'кавалерів', 'en': 'of the Holders'},
       award={'uk': ['Всесвітнього Ордена', 'Золотої Зірки «Кредо»'], 'en': ['of the World Order', 'of the Golden Star “Credo”']},
-      spread={'uk': 'Альманах кавалерів ордена «Кредо» · {n}', 'en': 'Almanac of the Holders of the Order “Credo” · {n}'},
+      spread={'uk': 'Альманах кавалерів Ордена «Кредо» · {n}', 'en': 'Almanac of the Holders of the Order “Credo” · {n}'},
       title={'uk': 'Альманах кавалерів Всесвітнього Ордена Золотої Зірки «Кредо»', 'en': 'Almanac of the Holders of the World Order of the Golden Star “Credo”'},
       desc={'uk': 'Золота книга шани кавалерів Всесвітнього Ордена Золотої Зірки «Кредо» — великих митців, учених і подвижників, чиє життя стало світлом для людей. Гортайте сторінки й відкрийте сузір’я видатних доль.',
             'en': 'The golden book of honour of the holders of the World Order of the Golden Star “Credo” — great artists, scholars and devotees whose lives have become a light for people. Turn the pages and discover a constellation of outstanding destinies.'}),
  dict(d='order-golden-star/knyha/', photo=photo_gold, doc=doc_gold, medal='order-golden-star/knyha/img/order-star.webp', fallback='order-golden-star/knyha/img/order-star.webp',
       kind={'uk': 'кавалерів', 'en': 'of the Holders'},
       award={'uk': ['Всесвітнього Ордена Золотої Зірки', 'культурної дипломатії'], 'en': ['of the World Order of the Golden Star', 'of Cultural Diplomacy']},
-      spread={'uk': 'Альманах кавалерів ордена Золотої Зірки · {n}', 'en': 'Almanac of the Holders of the Order of the Golden Star · {n}'},
+      spread={'uk': 'Альманах кавалерів Ордена Золотої Зірки · {n}', 'en': 'Almanac of the Holders of the Order of the Golden Star · {n}'},
       title={'uk': 'Альманах кавалерів Всесвітнього Ордена Золотої Зірки культурної дипломатії', 'en': 'Almanac of the Holders of the World Order of the Golden Star of Cultural Diplomacy'},
       desc={'uk': 'Золота книга шани кавалерів Всесвітнього Ордена Золотої Зірки культурної дипломатії — посланців, що несуть світові велич української культури й гідність України. Урочисті розвороти, нагороди та світлини кавалерів.',
             'en': 'The golden book of honour of the holders of the World Order of the Golden Star of Cultural Diplomacy — envoys who carry the greatness of Ukrainian culture and the dignity of Ukraine to the world. Solemn spreads, awards and photographs of the holders.'}),
@@ -76,10 +76,10 @@ ALM = [
             'en': 'A book of honour for Ukrainian women — laureates of the International Award “Greatness of the Woman of Ukraine”: guardians of the family line, creators of the future, envoys of our culture to the world. Their names shine like stars above their native land.'}),
  dict(d='velich-zhinky-ukrainy/orden-knyha/', photo=photo_vel, doc=lambda l: ex(f'velich-zhinky-ukrainy/orden-knyha/img/{l["slug"]}.jpg'), medal='velich-zhinky-ukrainy/orden-knyha/img/order-star.webp', fallback='velich-zhinky-ukrainy/orden-knyha/img/order-star.webp',
       kind={'uk': 'кавалерок', 'en': 'of the Holders'},
-      award={'uk': ['Всесвітнього ордена', '«Велич Жінки України»'], 'en': ['of the World Order', '“Greatness of the Woman of Ukraine”']},
-      spread={'uk': 'Альманах кавалерок ордена «Велич Жінки України» · {n}', 'en': 'Almanac of the Holders of the Order “Greatness of the Woman of Ukraine” · {n}'},
-      title={'uk': 'Альманах кавалерок Всесвітнього ордена «Велич Жінки України»', 'en': 'Almanac of the Holders of the World Order “Greatness of the Woman of Ukraine”'},
-      desc={'uk': 'Золота скрижаль честі: кавалерки Всесвітнього ордена «Велич Жінки України», чиє життя стало служінням — у слові й пісні, у науці, мистецтві та громадському подвижництві. Орденська зірка сяє на грудях найгідніших.',
+      award={'uk': ['Всесвітнього Ордена', '«Велич Жінки України»'], 'en': ['of the World Order', '“Greatness of the Woman of Ukraine”']},
+      spread={'uk': 'Альманах кавалерок Ордена «Велич Жінки України» · {n}', 'en': 'Almanac of the Holders of the Order “Greatness of the Woman of Ukraine” · {n}'},
+      title={'uk': 'Альманах кавалерок Всесвітнього Ордена «Велич Жінки України»', 'en': 'Almanac of the Holders of the World Order “Greatness of the Woman of Ukraine”'},
+      desc={'uk': 'Золота скрижаль честі: кавалерки Всесвітнього Ордена «Велич Жінки України», чиє життя стало служінням — у слові й пісні, у науці, мистецтві та громадському подвижництві. Орденська зірка сяє на грудях найгідніших.',
             'en': 'A golden tablet of honour: the holders of the World Order “Greatness of the Woman of Ukraine”, whose lives have become a calling — in word and song, in science, art and selfless public service. The star of the Order shines upon the most worthy.'}),
 ]
 for a in ALM:

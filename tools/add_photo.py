@@ -15,7 +15,7 @@ sec=f'''<section id="photo" style="background:#0d1b2e;color:#fff">
 
 '''
 s=s.replace('<footer>',sec+'<footer>',1)
-PH={'uk':('📸 Вручення','Вручення ордена «Кредо»'),'de':('📸 Verleihung','Verleihung des Ordens „Credo“'),'en':('📸 Ceremony','Presentation of the Order “Credo”'),'fr':('📸 Cérémonie','Remise de l’Ordre « Credo »')}
+PH={'uk':('📸 Вручення','Вручення Ордена «Кредо»'),'de':('📸 Verleihung','Verleihung des Ordens „Credo“'),'en':('📸 Ceremony','Presentation of the Order “Credo”'),'fr':('📸 Cérémonie','Remise de l’Ordre « Credo »')}
 for lg,(a,b) in PH.items():
     s=s.replace(f'  {lg}: {{\n',f'  {lg}: {{\n    phEb: {json.dumps(a,ensure_ascii=False)}, phH: {json.dumps(b,ensure_ascii=False)},\n',1)
 open(f,'w',encoding='utf-8').write(s); print('ok')

@@ -7,7 +7,7 @@ ORDP={'uk':'`${bl("Орден вручено від імені")}${ln("гром�
 'de':'`${bl("Der Orden wurde verliehen im Namen der")}${ln("gemeinnützigen Organisation")}${ln("„Botschaft der Kulturdiplomatie“")}`',
 'en':'`${bl("The Order was presented on behalf of the")}${ln("public organization")}${ln("“Embassy of Cultural Diplomacy”")}`',
 'fr':'`${bl("L’Ordre a été remis au nom de")}${ln("l’organisation publique")}${ln("« Ambassade de la diplomatie culturelle »")}`'}
-CR={'uk':('Офіційний сайт ордена','Орден «Кредо»','← Орден «Кредо»','← На головну'),
+CR={'uk':('Офіційний сайт Ордена','Орден «Кредо»','← Орден «Кредо»','← На головну'),
 'de':('Offizielle Website des Ordens','Orden „Credo“','← Orden „Credo“','← Startseite'),
 'en':('Official website of the Order','Order “Credo”','← Order “Credo”','← Home'),
 'fr':('Site officiel de l’Ordre','Ordre « Credo »','← Ordre « Credo »','← Accueil')}

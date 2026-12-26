@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/scripts')
 import build_hip_base as B
 ln=lambda x:'<span class="ln">'+x+'</span>'; bl=lambda x:'<span class="bl">'+x+'</span>'
 p=dict(flag='🇺🇦', latin='Nazarii Melnyk', icon='⚕️', hero='order.jpg', extra=[],
- roleIcons=['⚕️','🧠','🦵','🍁'], ogRole='Лікар-реабілітолог · Україна – Канада', ogLine='x', ogDesc='Лікар-реабілітолог, фахівець у сфері неврології та нейрореабілітації (Україна – Канада). Всесвітній орден Золотої Зірки Гіппократа «Гранд Доктор», рішення № 006 від 07.07.2026.',
+ roleIcons=['⚕️','🧠','🦵','🍁'], ogRole='Лікар-реабілітолог · Україна – Канада', ogLine='x', ogDesc='Лікар-реабілітолог, фахівець у сфері неврології та нейрореабілітації (Україна – Канада). Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор», рішення № 006 від 07.07.2026.',
  tags=['НазарійМельник','ОрденГіппократа','ГрандДоктор','Нейрореабілітація','Неврологія','ПосольствоКультурноїДипломатії','NazariiMelnyk','MagnusDoctor','PrimumNonNocere'],
  S={},
  name=dict(uk='Назарій Мельник',de='Nasarij Melnyk',en='Nazarii Melnyk',fr='Nazarii Melnyk'),
@@ -29,12 +29,12 @@ p=dict(flag='🇺🇦', latin='Nazarii Melnyk', icon='⚕️', hero='order.jpg',
 B.build('nazarii-melnyk',p)
 f=B.ROOT+'nazarii-melnyk/index.html'; s=open(f,encoding='utf-8').read()
 OV={
-'uk':dict(title='Назарій Мельник — кавалер Всесвітнього ордена Золотої Зірки Гіппократа «Гранд Доктор»',brand='Орден Гіппократа',brandSub='«Гранд Доктор»',back='← Орден Гіппократа',
- eyebrow='`'+ln('⚕️ Кавалер')+ln('Всесвітнього ордена Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',
+'uk':dict(title='Назарій Мельник — кавалер Всесвітнього Ордена Золотої Зірки Гіппократа «Гранд Доктор»',brand='Орден Гіппократа',brandSub='«Гранд Доктор»',back='← Орден Гіппократа',
+ eyebrow='`'+ln('⚕️ Кавалер')+ln('Всесвітнього Ордена Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',
  intro='`'+bl('Золотим Орденом Гіппократа нагороджується')+ln('<b>Мельник Назарій Іванович</b> ⚕️✨')+bl('лікар-реабілітолог, висококваліфікований фахівець у сфері неврології, нейрореабілітації, відновлення здоров’я, функціонального руху та покращення якості життя людей.')+'`',
- ordEb='⚕️ Орден',ordH='`'+ln('Всесвітній орден Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',ordName='Всесвітній орден Золотої Зірки Гіппократа «Гранд Доктор»',
- ordP='`'+bl('Рішення про нагородження Всесвітнім орденом')+ln('Золотої Зірки Гіппократа «Гранд Доктор»')+bl('№ 006 від 07.07.2026 року, місто Київ.')+'`',
- toHome='⚕️ Про орден',back2='Всесвітній орден Гіппократа «Гранд Доктор» →',profileEb='💼 Професійний профіль',profileH='Діяльність',reasonsH='За що вручається орден'),
+ ordEb='⚕️ Орден',ordH='`'+ln('Всесвітній Орден Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',ordName='Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор»',
+ ordP='`'+bl('Рішення про нагородження Всесвітнім Орденом')+ln('Золотої Зірки Гіппократа «Гранд Доктор»')+bl('№ 006 від 07.07.2026 року, місто Київ.')+'`',
+ toHome='⚕️ Про Орден',back2='Всесвітній Орден Гіппократа «Гранд Доктор» →',profileEb='💼 Професійний профіль',profileH='Діяльність',reasonsH='За що вручається Орден'),
 'en':dict(title='Nazarii Melnyk — holder of the World Order of the Golden Star of Hippocrates “Grand Doctor”',brand='Order of Hippocrates',brandSub='“Grand Doctor”',back='← Order of Hippocrates',
  eyebrow='`'+ln('⚕️ Holder of the')+ln('World Order of the Golden Star')+ln('of Hippocrates “Grand Doctor”')+'`',
  intro='`'+bl('The Golden Order of Hippocrates is presented to')+ln('<b>Nazarii Melnyk</b> ⚕️✨')+bl('rehabilitologist, highly qualified specialist in neurology, neurorehabilitation, health restoration, functional movement and improving people’s quality of life.')+'`',

@@ -18,28 +18,28 @@
       uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
       de: ["Internationaler Preis", "„Kulturdiplomatie“"], fr: ["Prix international", "« Diplomatie culturelle »"], ja: ["国際賞", "「文化外交」"] } },
     { p: "order-golden-star/", img: "assets/nav/gs.webp", d3: "order-golden-star/3d/", n: {
-      uk: ["Всесвітній орден Золотої Зірки", "культурної дипломатії"], en: ["World Order of the Golden Star", "of Cultural Diplomacy"],
+      uk: ["Всесвітній Орден Золотої Зірки", "культурної дипломатії"], en: ["World Order of the Golden Star", "of Cultural Diplomacy"],
       de: ["Weltorden des Goldenen Sterns", "der kulturellen Diplomatie"], fr: ["Ordre mondial de l’Étoile d’or", "de la diplomatie culturelle"], ja: ["文化外交", "黄金の星世界勲章"] } },
     { p: "order-credo/", img: "assets/nav/credo.webp", d3: "order-credo/3d/", n: {
-      uk: ["Всесвітній орден Золотої Зірки", "«Кредо»"], en: ["World Order of the Golden Star", "“Credo”"],
+      uk: ["Всесвітній Орден Золотої Зірки", "«Кредо»"], en: ["World Order of the Golden Star", "“Credo”"],
       de: ["Weltorden des Goldenen Sterns", "„Credo“"], fr: ["Ordre mondial de l’Étoile d’or", "« Credo »"], ja: ["黄金の星世界勲章", "「クレド」"] } },
     { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich.webp", d3: "velich-zhinky-ukrainy/3d/", bg: "n", n: {
       uk: ["Міжнародна премія", "«Велич Жінки України»"], en: ["International Award", "“Greatness of the Woman of Ukraine”"],
       de: ["Internationaler Preis", "„Größe der Frau der Ukraine“"], fr: ["Prix international", "« Grandeur de la femme d’Ukraine »"], ja: ["国際賞", "「ウクライナ女性の偉大さ」"] } },
     { p: "order-velich/", img: "assets/nav/velich-order.webp", d3: "velich-zhinky-ukrainy/orden-3d/", n: {
-      uk: ["Всесвітній орден Зірки", "«Велич Жінки України»"], en: ["World Order of the Star", "“Greatness of the Woman of Ukraine”"],
+      uk: ["Всесвітній Орден Зірки", "«Велич Жінки України»"], en: ["World Order of the Star", "“Greatness of the Woman of Ukraine”"],
       de: ["Weltorden des Sterns", "„Größe der Frau der Ukraine“"], fr: ["Ordre mondial de l’Étoile", "« Grandeur de la femme d’Ukraine »"], ja: ["星の世界勲章", "「ウクライナ女性の偉大さ」"] } },
     { p: "order-hippocrates/", img: "assets/nav/hip.webp", d3: "order-hippocrates/3d/", n: {
-      uk: ["Всесвітній орден Гіппократа", "«Гранд Доктор»"], en: ["World Order of Hippocrates", "“Grand Doctor”"],
+      uk: ["Всесвітній Орден Гіппократа", "«Гранд Доктор»"], en: ["World Order of Hippocrates", "“Grand Doctor”"],
       de: ["Weltorden des Hippokrates", "„Grand Doctor“"], fr: ["Ordre mondial d’Hippocrate", "« Grand Doctor »"], ja: ["ヒポクラテス世界勲章", "「グランドドクター」"] } },
     { p: "grandy-odesy/", img: "assets/nav/go.webp", d3: "grandy-odesy/3d/", n: {
-      uk: ["Всесвітній орден", "«Гранди Одеси»"], en: ["World Order", "“Grandees of Odessa”"],
+      uk: ["Всесвітній Орден", "«Гранди Одеси»"], en: ["World Order", "“Grandees of Odessa”"],
       de: ["Weltorden", "„Grandees of Odessa“"], fr: ["Ordre mondial", "« Grandees of Odessa »"], ja: ["世界勲章", "「オデッサのグランディ」"] } },
     { p: "order-ecoart/", img: "assets/nav/eco.webp", d3: "order-ecoart/3d/", bg: "e", n: {
-      uk: ["Всесвітній орден", "EcoArt"], en: ["World Order", "of EcoArt"],
+      uk: ["Всесвітній Орден", "EcoArt"], en: ["World Order", "of EcoArt"],
       de: ["Weltorden", "EcoArt"], fr: ["Ordre mondial", "EcoArt"], ja: ["世界勲章", "EcoArt"] } },
     { p: "order-nine-muses/", img: "assets/nav/muses.webp", d3: "order-nine-muses/3d/", bg: "s", n: {
-      uk: ["Геральдичний орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
+      uk: ["Геральдичний Орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
       de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },
     { p: "cultural-diplomat/", img: "assets/nav/sign.webp", d3: "cultural-diplomat/3d/", bg: "n", n: {
       uk: ["Почесний знак", "«Культурний дипломат»"], en: ["Badge of Honour", "“Cultural Diplomat”"],
@@ -101,7 +101,7 @@
     ".snv-chip.cur{border-color:#d4af5f;background:rgba(212,175,95,.18)}" +
     ".snv-chip img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #d4af5f}" +
     ".snv-chip .nm{min-width:0;flex:1}.snv-chip .snv-l{font-size:12.5px}.snv-chip .snv-l.s{font-size:13px;font-weight:700;color:#f0d696}" +
-    /* «виліт»: кнопка стоїть, а сам орден вилітає з неї, збільшується і стає на місце (scale/translate, бо transform на 3D-знаку вимкнено) */
+    /* «виліт»: кнопка стоїть, а сам Орден вилітає з неї, збільшується і стає на місце (scale/translate, бо transform на 3D-знаку вимкнено) */
     ".snv-chip{position:relative}.snv-chip.pop{z-index:3}" +
     ".snv-chip.pop>.snv-m:not(.j3d-on),.snv-chip.pop>img,.snv-chip.pop>.snv-m.j3d-on>canvas.j3d{position:relative;z-index:2;animation:snvFly 3.2s cubic-bezier(.45,.05,.25,1) both!important}" +
     ".snv-chip.pop>.snv-m.j3d-on>canvas.j3d{position:absolute}" +
@@ -204,11 +204,11 @@
       if (!full.length) { next(1500); return; }
       var c = full[(full.indexOf(last) + 1) % full.length], m = c.querySelector(".snv-m,:scope>img");
       var b = c.getBoundingClientRect(), k = m.getBoundingClientRect(), half = k.width * 1.5;
-      /* орден летить до середини своєї кнопки, але не за край стрічки */
+      /* Орден летить до середини своєї кнопки, але не за край стрічки */
       var x = Math.max(R.left + half, Math.min(R.right - half, b.left + b.width / 2));
       c.style.setProperty("--fx", x - (k.left + k.width / 2) + "px");
       last = c;
-      m.__j3dZoom = 3; /* 3D-орден чіткий і у збільшенні */
+      m.__j3dZoom = 3; /* 3D-Орден чіткий і у збільшенні */
       c.classList.add("pop");
       setTimeout(function () { c.classList.remove("pop"); m.__j3dZoom = 1; }, 3250);
       next(full.length > 1 ? 3500 : 5200);

@@ -1,4 +1,4 @@
-/* Номінації сайту ордена «Велич Жінки України» беруться з сайту премії (одне джерело).
+/* Номінації сайту Ордена «Велич Жінки України» беруться з сайту премії (одне джерело).
    Після зміни номінацій на сайті премії: node tools/velich_nominations.js (з кореня). */
 const fs=require('fs'),vm=require('vm');const P='velich-zhinky-ukrainy/';
 const h=fs.readFileSync(P+'index.html','utf8');

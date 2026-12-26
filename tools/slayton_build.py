@@ -7,7 +7,7 @@ CO=['Silicon Valley Capital Partners','Slayton Capital','Slayton Ventures','Slay
 p=dict(flag='🇺🇸',latin=EN,icon='🇺🇸',hero='../oleh-pinchuk/order.jpg',extra=['order'],video=True,
  roleIcons=['🏛️','💼','🌐','🤝'],
  ogRole='Надзвичайний і Повноважний Посол США · венчурний капіталіст',ogLine='Рішення № 424 · 03.06.2025 · Київ',
- ogDesc='Надзвичайний і Повноважний Посол Сполучених Штатів Америки, венчурний капіталіст, генеральний директор чотирьох компаній у Кремнієвій долині, експерт АСЕАН. Премія та Почесна відзнака «Культурна дипломатія» № 424, Всесвітній орден Золотої Зірки культурної дипломатії.',
+ ogDesc='Надзвичайний і Повноважний Посол Сполучених Штатів Америки, венчурний капіталіст, генеральний директор чотирьох компаній у Кремнієвій долині, експерт АСЕАН. Премія та Почесна відзнака «Культурна дипломатія» № 424, Всесвітній Орден Золотої Зірки культурної дипломатії.',
  tags=['ГрегоріСлейтон','КультурнаДипломатія','ОрденКультурноїДипломатії','ПосольствоКультурноїДипломатії','МіжнароднаПремія','США','КремнієваДолина','GregorySlayton','CulturalDiplomacy','Diplomacy','ASEAN'],
  S={},
  name=dict(uk='Грегорі В. Слейтон',de=EN,en=EN,fr=EN),
@@ -47,8 +47,8 @@ s=s.replace('<source src="ceremony.mp4" type="video/mp4">\n    </video>','<sourc
 ln=lambda *a:''.join(f'<span class="ln">{x}</span>' for x in a)
 bl=lambda x:f'<span class="bl">{x}</span>'
 K={'uk':dict(ordP=bl('Рішення про присвоєння')+ln('міжнародної премії','та почесної відзнаки','«Культурна дипломатія»')+bl('№ 424 від 03.06.2025 року, місто Київ.'),
-  o2P=bl('Лауреату премії вручено')+ln('Всесвітній орден Золотої Зірки','культурної дипломатії'),
-  vidH='Вручення Всесвітнього ордена',vidP='Нагородження Всесвітнім орденом Золотої Зірки культурної дипломатії.',src=''),
+  o2P=bl('Лауреату премії вручено')+ln('Всесвітній Орден Золотої Зірки','культурної дипломатії'),
+  vidH='Вручення Всесвітнього Ордена',vidP='Нагородження Всесвітнім Орденом Золотої Зірки культурної дипломатії.',src=''),
  'en':dict(ordP=bl('Decision on conferring')+ln('the international award','and the Honorary Award','“Cultural Diplomacy”')+bl('No. 424 of 03.06.2025, Kyiv.'),
   o2P=bl('Presented to the Laureate:')+ln('World Order of the Golden Star','of Cultural Diplomacy'),
   vidH='Presentation of the World Order',vidP='Presentation of the World Order of the Golden Star of Cultural Diplomacy.',src=''),

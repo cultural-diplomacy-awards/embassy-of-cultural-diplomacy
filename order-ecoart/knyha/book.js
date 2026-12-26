@@ -1,4 +1,4 @@
-/* Книга-альманах Всесвітнього ордена EcoArt: сторінки (до «3D-ГОРТАННЯ») і механіка, спільна з альманахом «Гранди Одеси». Тексти — teksty.js */
+/* Книга-альманах Всесвітнього Ордена EcoArt: сторінки (до «3D-ГОРТАННЯ») і механіка, спільна з альманахом «Гранди Одеси». Тексти — teksty.js */
 window.__almBoot=function(){
 const __S=new AbortController(), __ael=EventTarget.prototype.addEventListener;
 EventTarget.prototype.addEventListener=function(t,f,o){o=(o==null||typeof o==="boolean")?{capture:!!o}:Object.assign({},o);if(!o.signal)o.signal=__S.signal;return __ael.call(this,t,f,o);};
@@ -15,7 +15,7 @@ const nw=t=>esc(t).replace(/«[^«»]{1,42}»|“[^“”]{1,42}”/g,m=>`<span 
 const N=EN?1:0,E=window.ET,A=(uk,en)=>EN?en:uk;
 const medal=`<span class="medal star"><img src="order.webp" alt=""></span>`;
 const ORG=A(`<span class="ln">ГО «Посольство</span><span class="ln">культурної дипломатії»</span>`,`<span class="ln">NGO “Embassy</span><span class="ln">of Cultural Diplomacy”</span>`);
-const ORDER=A(`<span class="ln">Всесвітній орден</span><span class="ln">EcoArt</span>`,`<span class="ln">World Order</span><span class="ln">of EcoArt</span>`);
+const ORDER=A(`<span class="ln">Всесвітній Орден</span><span class="ln">EcoArt</span>`,`<span class="ln">World Order</span><span class="ln">of EcoArt</span>`);
 const NAME=A("Альманах EcoArt","The EcoArt Almanac");
 const TX={AWARD:ORDER,ORDER,
  docT:l=>NAME+(l?" · "+l.name:""),

@@ -1,4 +1,4 @@
-/* Світлини деталей ордена EcoArt: підписи двома мовами, м'яке оживлення світлом і водою (WebGL поверх
+/* Світлини деталей Ордена EcoArt: підписи двома мовами, м'яке оживлення світлом і водою (WebGL поверх
    незміненої картини) та перегляд на весь екран зі збільшенням. Нова картина: файл ≤1600 px + запис у KART. */
 (function(){
 "use strict";
@@ -6,8 +6,8 @@
 window.KART={
 promin:{src:"promin.jpg",ar:.85,uk:["Золотисті промені","Рельєф, що грає зі світлом"],en:["The golden rays","A relief that plays with light"],fx:{f:[.4,.45],b:.22}},
 krystal:{src:"krystal.jpg",ar:.85,uk:["Кристал води","Шестигранне осердя з прозорим каменем"],en:["The crystal of water","A hexagonal core with a clear stone"],fx:{f:[.45,.4],b:.24}},
-kiltse:{src:"kiltse.jpg",ar:1.5,uk:["Смарагдова емаль","Урочистий напис навколо серця ордена"],en:["The emerald enamel","The solemn legend around the heart of the Order"],fx:{f:[.5,.4],b:.2}},
-strichka:{src:"strichka.jpg",ar:1.5,uk:["Пурпурова емаль","Ім'я ордена у світлих літерах"],en:["The crimson enamel","The name of the Order in bright letters"],fx:{f:[.5,.5],b:.2}}
+kiltse:{src:"kiltse.jpg",ar:1.5,uk:["Смарагдова емаль","Урочистий напис навколо серця Ордена"],en:["The emerald enamel","The solemn legend around the heart of the Order"],fx:{f:[.5,.4],b:.2}},
+strichka:{src:"strichka.jpg",ar:1.5,uk:["Пурпурова емаль","Ім'я Ордена у світлих літерах"],en:["The crimson enamel","The name of the Order in bright letters"],fx:{f:[.5,.5],b:.2}}
 };
 
 /* ---------- оживлення: одне полотно на сторінку, малює лише відкриту картину ---------- */

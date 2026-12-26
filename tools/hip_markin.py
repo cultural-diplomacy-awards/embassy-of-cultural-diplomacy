@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/scripts')
 import build_hip_base as B
 ln=lambda x:'<span class="ln">'+x+'</span>'; bl=lambda x:'<span class="bl">'+x+'</span>'
 p=dict(flag='🇺🇦', latin='Yevhen Markin', icon='⚕️', hero='portrait.jpg', extra=[],
- roleIcons=['🧠','👶','⚡','🩺'], ogRole='Невролог, дитячий невролог, епілептолог · Україна', ogLine='x', ogDesc='Невролог, дитячий невролог, епілептолог; 10 років медичної практики, ЕЕГ-діагностика. Всесвітній орден Золотої Зірки Гіппократа «Гранд Доктор», рішення № 009 від 22.09.2026.',
+ roleIcons=['🧠','👶','⚡','🩺'], ogRole='Невролог, дитячий невролог, епілептолог · Україна', ogLine='x', ogDesc='Невролог, дитячий невролог, епілептолог; 10 років медичної практики, ЕЕГ-діагностика. Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор», рішення № 009 від 22.09.2026.',
  tags=['ЄвгенМаркін','ОрденГіппократа','ГрандДоктор','Невролог','Епілептолог','ДитячийНевролог','ЕЕГ','Неврологія','ПосольствоКультурноїДипломатії','YevhenMarkin','MagnusDoctor','PrimumNonNocere'],
  S={},
  name=dict(uk='Євген Маркін',de='Jewhen Markin',en='Yevhen Markin',fr='Yevhen Markin'),
@@ -29,12 +29,12 @@ p=dict(flag='🇺🇦', latin='Yevhen Markin', icon='⚕️', hero='portrait.jpg
 B.build('yevhen-markin',p)
 f=B.ROOT+'yevhen-markin/index.html'; s=open(f,encoding='utf-8').read()
 OV={
-'uk':dict(title='Євген Маркін — кавалер Всесвітнього ордена Золотої Зірки Гіппократа «Гранд Доктор»',brand='Орден Гіппократа',brandSub='«Гранд Доктор»',back='← Орден Гіппократа',
- eyebrow='`'+ln('⚕️ Кавалер')+ln('Всесвітнього ордена Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',
+'uk':dict(title='Євген Маркін — кавалер Всесвітнього Ордена Золотої Зірки Гіппократа «Гранд Доктор»',brand='Орден Гіппократа',brandSub='«Гранд Доктор»',back='← Орден Гіппократа',
+ eyebrow='`'+ln('⚕️ Кавалер')+ln('Всесвітнього Ордена Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',
  intro='`'+bl('Золотим Орденом Гіппократа нагороджується')+ln('<b>Маркін Євген Вікторович</b> ⚕️✨')+bl('невролог, дитячий невролог, епілептолог; основний напрямок — епілептологія та високоточна діагностика (ЕЕГ).')+'`',
- ordEb='⚕️ Орден',ordH='`'+ln('Всесвітній орден Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',ordName='Всесвітній орден Золотої Зірки Гіппократа «Гранд Доктор»',
- ordP='`'+bl('Рішення про нагородження Всесвітнім орденом')+ln('Золотої Зірки Гіппократа «Гранд Доктор»')+bl('№ 009 від 22.09.2026 року, місто Київ.')+'`',
- toHome='⚕️ Про орден',back2='Всесвітній орден Гіппократа «Гранд Доктор» →',profileEb='💼 Професійний профіль',profileH='Діяльність',reasonsH='За що вручається орден'),
+ ordEb='⚕️ Орден',ordH='`'+ln('Всесвітній Орден Золотої Зірки')+ln('Гіппократа «Гранд Доктор»')+'`',ordName='Всесвітній Орден Золотої Зірки Гіппократа «Гранд Доктор»',
+ ordP='`'+bl('Рішення про нагородження Всесвітнім Орденом')+ln('Золотої Зірки Гіппократа «Гранд Доктор»')+bl('№ 009 від 22.09.2026 року, місто Київ.')+'`',
+ toHome='⚕️ Про Орден',back2='Всесвітній Орден Гіппократа «Гранд Доктор» →',profileEb='💼 Професійний профіль',profileH='Діяльність',reasonsH='За що вручається Орден'),
 'en':dict(title='Yevhen Markin — holder of the World Order of the Golden Star of Hippocrates “Grand Doctor”',brand='Order of Hippocrates',brandSub='“Grand Doctor”',back='← Order of Hippocrates',
  eyebrow='`'+ln('⚕️ Holder of the')+ln('World Order of the Golden Star')+ln('of Hippocrates “Grand Doctor”')+'`',
  intro='`'+bl('The Golden Order of Hippocrates is presented to')+ln('<b>Yevhen Markin</b> ⚕️✨')+bl('neurologist, paediatric neurologist, epileptologist; main field — epileptology and high-precision diagnostics (EEG).')+'`',

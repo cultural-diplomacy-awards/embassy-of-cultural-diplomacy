@@ -1,4 +1,4 @@
-"""Рельєф ордена Золотої Зірки культурної дипломатії. З кореня: python3 tools/3d/golden_star.py"""
+"""Рельєф Ордена Золотої Зірки культурної дипломатії. З кореня: python3 tools/3d/golden_star.py"""
 import cv2,numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *

@@ -1,4 +1,4 @@
-"""Рельєф ордена Гіппократа. З кореня: python3 tools/3d/hippocrates.py
+"""Рельєф Ордена Гіппократа. З кореня: python3 tools/3d/hippocrates.py
 Знімок зроблено під кутом: за вістрями восьми променів його випрямлено анфас, диск повернуто в центр."""
 import cv2,numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))

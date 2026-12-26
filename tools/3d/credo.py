@@ -1,4 +1,4 @@
-"""Рельєф ордена «Кредо». Запуск з кореня репозиторію: python3 tools/3d/credo.py
+"""Рельєф Ордена «Кредо». Запуск з кореня репозиторію: python3 tools/3d/credo.py
 Контур узято з knyha/img/order-star.webp, чіткіший колір — з того самого знімка star.jpg."""
 import cv2,numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))

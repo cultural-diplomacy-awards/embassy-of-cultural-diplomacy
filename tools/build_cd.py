@@ -1,4 +1,4 @@
-# Сторінки лауреатів премії «Культурна дипломатія» (шаблон ivan-marchuk) + орден/знак + відео
+# Сторінки лауреатів премії «Культурна дипломатія» (шаблон ivan-marchuk) + Орден/знак + відео
 import re, json, os, sys
 sys.path.insert(0, '/home/claude/scripts')
 from PIL import Image, ImageDraw, ImageFont
@@ -13,7 +13,7 @@ ORG = {'uk': '«Посольство культурної дипломатії»
 PR = {'uk': ('Міжнародна премія', '«Культурна дипломатія»'), 'de': ('Internationaler Preis', '„Kulturdiplomatie“'), 'en': ('International Award', '“Cultural Diplomacy”'), 'fr': ('Prix international', '« Diplomatie culturelle »')}
 EXTRA = {
  'order': {'img': '../oleh-pinchuk/order.jpg', 'icon': '🌟',
-   'uk': ('🌟 Всесвітній орден', ['Всесвітній орден Золотої Зірки', 'культурної дипломатії'], 'Всесвітній орден Золотої Зірки культурної дипломатії на червоному оксамиті', ['Разом з премією вручено', 'Всесвітній орден Золотої Зірки', 'культурної дипломатії']),
+   'uk': ('🌟 Всесвітній Орден', ['Всесвітній Орден Золотої Зірки', 'культурної дипломатії'], 'Всесвітній Орден Золотої Зірки культурної дипломатії на червоному оксамиті', ['Разом з премією вручено', 'Всесвітній Орден Золотої Зірки', 'культурної дипломатії']),
    'de': ('🌟 Weltorden', ['Weltorden des Goldenen Sterns', 'der Kulturdiplomatie'], 'Weltorden des Goldenen Sterns der Kulturdiplomatie auf rotem Samt', ['Zusammen mit dem Preis verliehen:', 'Weltorden des Goldenen Sterns', 'der Kulturdiplomatie']),
    'en': ('🌟 World Order', ['World Order of the Golden Star', 'of Cultural Diplomacy'], 'World Order of the Golden Star of Cultural Diplomacy on red velvet', ['Presented together with the Award:', 'World Order of the Golden Star', 'of Cultural Diplomacy']),
    'fr': ('🌟 Ordre mondial', ['Ordre mondial de l’Étoile d’or', 'de la diplomatie culturelle'], 'Ordre mondial de l’Étoile d’or de la diplomatie culturelle sur velours rouge', ['Remis avec le Prix :', 'Ordre mondial de l’Étoile d’or', 'de la diplomatie culturelle'])},
@@ -23,7 +23,7 @@ EXTRA = {
    'en': ('🎖️ Badge of Honour', ['Badge of Honour', '“Cultural Diplomat”'], 'Badge of Honour “Cultural Diplomat” in its case', ['Presented together with the Award:', 'Badge of Honour “Cultural Diplomat”', 'part of the “Cultural Diplomacy” Award.']),
    'fr': ('🎖️ Insigne d’honneur', ['Insigne d’honneur', '« Diplomate culturel »'], 'Insigne d’honneur « Diplomate culturel » dans son écrin', ['Remis avec le Prix :', 'Insigne d’honneur « Diplomate culturel »', 'composante du Prix « Diplomatie culturelle ».'])},
 }
-VID = {'uk': ('🎬 Вручення', 'Відео церемонії', 'Вручення премії та ордена, Київ.'),
+VID = {'uk': ('🎬 Вручення', 'Відео церемонії', 'Вручення премії та Ордена, Київ.'),
        'de': ('🎬 Verleihung', 'Video der Zeremonie', 'Verleihung von Preis und Orden, Kyjiw.'),
        'en': ('🎬 Ceremony', 'Video of the ceremony', 'Presentation of the Award and the Order, Kyiv.'),
        'fr': ('🎬 Cérémonie', 'Vidéo de la cérémonie', 'Remise du Prix et de l’Ordre, Kyiv.')}

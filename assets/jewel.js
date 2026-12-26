@@ -1,4 +1,4 @@
-/* «Жива коштовність»: орден у світлі софита.
+/* «Жива коштовність»: Орден у світлі софита.
    Розмітка: <div class="star" data-jewel> <img …> </div>
    data-jewel="sweep rays tilt view" — які ефекти ввімкнути (за замовчуванням усі).
    data-jewel-shape="circle" — форма відблиску (circle | none).
@@ -8,7 +8,7 @@
   "use strict";
 
   var T = {
-    uk: { order: "Роздивитися орден", sign: "Роздивитися знак", emblem: "Роздивитися герб", medal: "Роздивитися відзнаку", hint: "Ведіть пальцем, щоб повернути нагороду до світла · двічі торкніться, щоб наблизити", close: "Закрити" },
+    uk: { order: "Роздивитися Орден", sign: "Роздивитися знак", emblem: "Роздивитися герб", medal: "Роздивитися відзнаку", hint: "Ведіть пальцем, щоб повернути нагороду до світла · двічі торкніться, щоб наблизити", close: "Закрити" },
     en: { order: "Examine the Order", sign: "Examine the Badge", emblem: "Examine the Emblem", medal: "Examine the Award", hint: "Drag to turn the award towards the light · double-tap to zoom", close: "Close" },
     de: { order: "Orden betrachten", sign: "Ehrenzeichen betrachten", emblem: "Emblem betrachten", medal: "Auszeichnung betrachten", hint: "Ziehen, um die Auszeichnung ins Licht zu drehen · Doppeltippen zum Vergrößern", close: "Schließen" },
     fr: { order: "Contempler l’Ordre", sign: "Contempler l’insigne", emblem: "Contempler l’emblème", medal: "Contempler la distinction", hint: "Faites glisser pour tourner la distinction vers la lumière · touchez deux fois pour agrandir", close: "Fermer" }
@@ -120,7 +120,7 @@
     function frame(t) {
       raf = 0;
       if (!run || !visible) return;
-      if (t - last > 2600) { tx = 0; ty = 0; } // рука відпустила — орден повертається
+      if (t - last > 2600) { tx = 0; ty = 0; } // рука відпустила — Орден повертається
       cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
       if (!tx && !ty && Math.abs(cx) < 0.06 && Math.abs(cy) < 0.06) { // далі тихе «дихання» віддає браузеру (без JS)
         cx = cy = 0; stage.style.transform = ""; if (spec) spec.style.transform = "";
@@ -133,7 +133,7 @@
     function kick() { if (!raf && run && visible) raf = requestAnimationFrame(frame); }
     var api = {
       host: host, stage: stage, img: img,
-      aim: function (x, y) { if (stage.classList.contains("j3d-on")) return; /* 3D-орден рухає assets/jewel3d.js */ host.classList.remove("jw-idle"); tx = Math.max(-16, Math.min(16, x)); ty = Math.max(-16, Math.min(16, y)); last = performance.now(); kick(); },
+      aim: function (x, y) { if (stage.classList.contains("j3d-on")) return; /* 3D-Орден рухає assets/jewel3d.js */ host.classList.remove("jw-idle"); tx = Math.max(-16, Math.min(16, x)); ty = Math.max(-16, Math.min(16, y)); last = performance.now(); kick(); },
       start: function () { run = !!opts.tilt; if (run) host.classList.add("jw-idle"); },
       setVisible: function (v) { visible = v; host.classList.toggle("jw-off", !v); kick(); }
     };
@@ -166,7 +166,7 @@
   }
   function askGyro() {
     if (gyroOn || !window.DeviceOrientationEvent) return;
-    if (!document.querySelector(".jw-view") && jewels.length && jewels.every(function (j) { return j.stage.classList.contains("j3d-on"); })) return; // лише 3D-ордени — гіроскоп не потрібен
+    if (!document.querySelector(".jw-view") && jewels.length && jewels.every(function (j) { return j.stage.classList.contains("j3d-on"); })) return; // лише 3D-Ордени — гіроскоп не потрібен
     var D = window.DeviceOrientationEvent;
     if (typeof D.requestPermission === "function") {
       D.requestPermission().then(function (s) { if (s === "granted") { gyroOn = true; window.addEventListener("deviceorientation", onOrient); } }).catch(function () {});
@@ -204,7 +204,7 @@
     function zoomTo(nz) { z = Math.max(1, Math.min(4, nz)); if (z === 1) { px = py = 0; } apply(); }
     requestAnimationFrame(function () { v.classList.add("on"); });
 
-    // перетягування: при z=1 — повертає орден, при наближенні — зсуває
+    // перетягування: при z=1 — повертає Орден, при наближенні — зсуває
     var pts = {}, start = null;
     v.addEventListener("pointerdown", function (e) {
       if (e.target.closest(".jw-x")) return;

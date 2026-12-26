@@ -43,7 +43,7 @@ def save(book, B):
 
 ORDER_UK = 'Всесвітній Орден Золотої Зірки культурної дипломатії'
 ORDER_EN = 'World Order of the Golden Star of Cultural Diplomacy'
-CER_UK, CER_EN = 'Урочисте вручення премії та ордена', 'Solemn presentation of the Award and the Order'
+CER_UK, CER_EN = 'Урочисте вручення премії та Ордена', 'Solemn presentation of the Award and the Order'
 
 # ---------- Орден Золотої Зірки ----------
 G = 'order-golden-star'; B = load(G); L = {l['slug']: l for l in B['laureates']}
@@ -57,15 +57,15 @@ M = {
     P(G, 'laureates/larysa-bajus/order.jpg', 'larysa-bajus-order', ORDER_UK, ORDER_EN)]),
  'stanislav-vasylyshyn': dict(photos=[
     P(G, 'img/stanislav-vasylyshyn.jpg', '', 'Орден і посвідчення № 496', 'The Order and certificate No. 496'),
-    P(G, 'laureates/stanislav-vasylyshyn/certificate.jpg', 'stanislav-vasylyshyn-certificate', 'Посвідчення кавалера ордена', 'The holder’s certificate of the Order')]),
+    P(G, 'laureates/stanislav-vasylyshyn/certificate.jpg', 'stanislav-vasylyshyn-certificate', 'Посвідчення кавалера Ордена', 'The holder’s certificate of the Order')]),
  'vasyl-vovkun': dict(videos=[
     FB('https://www.facebook.com/share/v/1EEuGSBnxA/', 'Вручення премії «Культурна дипломатія» та Всесвітнього Ордена Золотої Зірки', 'Presentation of the “Cultural Diplomacy” Award and the World Order of the Golden Star')]),
  'yevheniia-holovachova': dict(photos=[
-    P(G, 'img/yevheniia-holovachova.jpg', '', 'Посвідчення кавалерки ордена № 502', 'The holder’s certificate of the Order No. 502'),
+    P(G, 'img/yevheniia-holovachova.jpg', '', 'Посвідчення кавалерки Ордена № 502', 'The holder’s certificate of the Order No. 502'),
     P(G, 'laureates/yevheniia-holovachova/award-set.jpg', 'yevheniia-holovachova-set', 'Нагороди «Посольства культурної дипломатії»', 'Honours of the “Embassy of Cultural Diplomacy”')]),
  'pavlo-zibrov': dict(photos=[
     P(G, 'img/pavlo-zibrov.jpg', '', CER_UK, CER_EN)],
-   videos=[V(G, 'laureates/pavlo-zibrov/ceremony.mp4', 'laureates/pavlo-zibrov/video-poster.jpg', 'pavlo-zibrov', 'Відео урочистого вручення премії та ордена', 'Video of the solemn presentation of the Award and the Order')]),
+   videos=[V(G, 'laureates/pavlo-zibrov/ceremony.mp4', 'laureates/pavlo-zibrov/video-poster.jpg', 'pavlo-zibrov', 'Відео урочистого вручення премії та Ордена', 'Video of the solemn presentation of the Award and the Order')]),
  'kamaliia': dict(photos=[
     P(G, 'laureates/kamaliia/photo.jpg', 'kamaliia', 'Камалія на урочистій церемонії', 'Kamaliya at a solemn ceremony')]),
  'ihor-sokolyk': dict(photos=[
@@ -73,11 +73,11 @@ M = {
     P(G, 'laureates/ihor-sokolyk/badge-certificate.jpg', 'ihor-sokolyk-badge', 'Почесна відзнака «Культурна дипломатія. Україна – Канада» і посвідчення', 'The Honorary Badge “Cultural Diplomacy. Ukraine – Canada” and its certificate'),
     P(G, 'laureates/ihor-sokolyk/credence-uk.jpg', 'ihor-sokolyk-credence', 'Вірча грамота', 'Letter of Credence')]),
  'oleh-pinchuk': dict(photos=[
-    P(G, 'img/oleh-pinchuk.jpg', '', 'Посвідчення кавалера ордена № 02', 'The holder’s certificate of the Order No. 02'),
+    P(G, 'img/oleh-pinchuk.jpg', '', 'Посвідчення кавалера Ордена № 02', 'The holder’s certificate of the Order No. 02'),
     P(G, 'laureates/oleh-pinchuk/order-full.jpg', 'oleh-pinchuk-order', ORDER_UK, ORDER_EN),
-    P(G, 'laureates/oleh-pinchuk/cover.jpg', 'oleh-pinchuk-cover', 'Посвідчення ордена в багряній обкладинці', 'The certificate of the Order in its crimson cover')]),
+    P(G, 'laureates/oleh-pinchuk/cover.jpg', 'oleh-pinchuk-cover', 'Посвідчення Ордена в багряній обкладинці', 'The certificate of the Order in its crimson cover')]),
  'gregory-slayton': dict(photos=[
-    P(G, 'img/gregory-slayton.jpg', '', 'Урочисте вручення Всесвітнього ордена', 'Solemn presentation of the World Order')],
+    P(G, 'img/gregory-slayton.jpg', '', 'Урочисте вручення Всесвітнього Ордена', 'Solemn presentation of the World Order')],
    videos=[V(G, 'laureates/gregory-slayton/ceremony.mp4', 'laureates/gregory-slayton/video-poster.jpg', 'gregory-slayton', 'Вручення Всесвітнього Ордена Золотої Зірки культурної дипломатії', 'Presentation of the World Order of the Golden Star of Cultural Diplomacy')]),
  'nataliia-shelepnytska': dict(photos=[
     P(G, 'img/nataliia-shelepnytska.jpg', '', 'На урочистій церемонії нагородження', 'At the solemn award ceremony')],
@@ -85,10 +85,10 @@ M = {
 }
 for s, d in M.items():
     l = L[s]; l.pop('photos', None); l.pop('videos', None); l.update(d)
-# Камалія: замість знака ордена — світлина з урочистої церемонії
+# Камалія: замість знака Ордена — світлина з урочистої церемонії
 k = L['kamaliia']; ph = M['kamaliia']['photos'][0]
 k.update(kind='photo', img=ph['src'], w=ph['w'], h=ph['h'], ebt={'uk': 'Урочиста церемонія', 'en': 'Solemn ceremony'})
-# Андранік Оганісян: світлина з урочистої церемонії замість знака ордена
+# Андранік Оганісян: світлина з урочистої церемонії замість знака Ордена
 OGAN = ('laureates/andranik-oganisyan/ceremony.jpg', 'Андранік Оганісян серед почесних гостей урочистої церемонії', 'Andranik Oganisyan among the guests of honour at a solemn ceremony')
 def ogan(book, l, order_uk, order_en):
     ph = P(book, OGAN[0], 'andranik-oganisyan', OGAN[1], OGAN[2])
@@ -111,7 +111,7 @@ VCER_UK, VCER_EN = 'Урочисте вручення премії «Велич 
 def main_photo(l, ph):
     l.update(photo=ph['src'], pw=ph['w'], ph=ph['h'])
 VM = {
- # Альманах премії — лише грамоти: світлини й відео з орденом сюди не додавати (вони на сторінках лауреаток)
+ # Альманах премії — лише грамоти: світлини й відео з Орденом сюди не додавати (вони на сторінках лауреаток)
  'valeriia-shynkarova': dict(photos=[
     P(W_, 'laureates/valeriia-shynkarova/photo.jpg', 'valeriia-shynkarova-photo', 'З грамотою премії «Велич Жінки України»', 'With the Certificate of the “Greatness of the Woman of Ukraine” Award')]),
  'oksana-balaieskul': dict(videos=[
