@@ -36,28 +36,36 @@ main{position:relative;z-index:2;height:100%;height:100svh;display:flex;flex-dir
 #em{position:absolute;inset:0;transform-origin:50% 42.5%;transform:scale(.5)}
 #em img{width:100%;height:100%;display:block}
 .a,.c{white-space:nowrap;color:#ffe3a3;font-size:clamp(13px,3.6vw,22px)}
-h1{white-space:nowrap;font:700 clamp(24px,8.4vw,66px)/1.1 "Cormorant Garamond",Georgia,serif;text-shadow:0 4px 18px rgba(0,0,0,.45);margin:-1.2vh 0}
+h1{white-space:nowrap;font:700 clamp(24px,8.4vw,104px)/1.1 "Cormorant Garamond",Georgia,serif;text-shadow:0 4px 18px rgba(0,0,0,.45);margin:0}
 a{white-space:nowrap;padding:14px 32px;border-radius:99px;background:linear-gradient(135deg,#f3d995,#c99a3e);color:#0b2f73;text-decoration:none;font-size:16px}
+#nm{position:relative;z-index:3;transform:scale(.62);margin:-2vh 0}
+#nm .a{font-size:clamp(20px,5.4vw,30px)}h1 span{white-space:nowrap}
+@media(max-aspect-ratio:1/1){h1{font-size:min(16vw,11vh);line-height:1}h1 span{display:block}#nm{margin:-4vh 0}}
 </style>
 </head>
 <body>
 <main>
   <div class="stage"><div class="rays"></div><div class="seat"></div><div id="em"><div data-jewel3d="../assets/3d-embassy/" data-jewel3d-touch="off" style="height:100%"><img src="../logo.png" alt=""></div></div></div>
-  <div class="a">Міжнародна премія</div>
-  <h1>«Культурна дипломатія»</h1>
+  <div id="nm"><div class="a">Міжнародна премія</div>
+  <h1><span>«Культурна</span> <span>дипломатія»</span></h1></div>
   <div class="c">ГО «Посольство культурної дипломатії»</div>
   <a href="../">Увійти на сайт</a>
 </main>
 <script src="../assets/starsky.js?v=202612160800" data-mode="page"></script>
 <script src="../assets/jewel3d.js?v=202612212230"></script>
 <script>
-/* Знак вилітає, мерехтить, повертається на місце — і відкривається сайт премії */
+/* По черзі вилітають і повертаються на місце знак, потім назва — і відкривається сайт премії */
 (function () {
-  var em = document.getElementById("em"), t0 = Date.now(), go = false;
+  var em = document.getElementById("em"), nm = document.getElementById("nm"), t0 = Date.now(), go = false;
   function fly() {
     if (go) return; go = true;
-    em.animate([{ transform: "scale(.5)", offset: 0 }, { transform: "scale(1)", offset: .32 }, { transform: "scale(1)", offset: .7 }, { transform: "scale(.5)", offset: 1 }],
-      { duration: 5600, easing: "cubic-bezier(.45,.05,.25,1)" }).onfinish = function () { location.replace("../"); };
+    var E = "cubic-bezier(.45,.05,.25,1)", D = 3800, S = em.parentNode.getBoundingClientRect(), N = nm.getBoundingClientRect();
+    var up = S.top + S.height * .425 - (N.top + N.height / 2);
+    function pop(el, a, b, delay) { return el.animate([a, Object.assign({ offset: .32 }, b), Object.assign({ offset: .68 }, b), a], { duration: D, delay: delay, easing: E }); }
+    pop(em, { transform: "scale(.5)" }, { transform: "scale(1)" }, 0);
+    /* поки летить назва, знак тихо відступає */
+    pop(em.parentNode, { opacity: 1 }, { opacity: .22 }, D);
+    pop(nm, { transform: "translateY(0) scale(.62)" }, { transform: "translateY(" + up + "px) scale(1)" }, D).onfinish = function () { location.replace("../"); };
   }
   var w = setInterval(function () { if (document.hidden) return; if (em.querySelector(".j3d-on") || Date.now() - t0 > 4000) { clearInterval(w); setTimeout(fly, 500); } }, 100);
   addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
