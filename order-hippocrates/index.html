@@ -164,6 +164,12 @@ footer b{display:block;color:#fff;font:600 1.3rem var(--serif)}
 footer a{color:var(--gold2)}
 .tags{color:var(--gold2);word-spacing:6px}
 
+/* журнал «ГІППОКРАТ» */
+.mag{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);margin-top:30px;overflow:hidden;border-radius:22px;color:#fff;background:radial-gradient(circle at 24% 42%,#0c6480,#04273a 58%,#021520);box-shadow:0 26px 60px rgba(2,30,45,.35),0 0 0 1px var(--gold2)}
+.mag-i{display:grid;place-items:center;padding:36px 20px 36px 36px}.mag-i img{display:block;width:min(270px,100%);height:auto;border-radius:3px;box-shadow:0 26px 50px rgba(0,0,0,.55)}
+.mag-t{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}.mag-t b{font:600 clamp(2rem,4vw,3rem)/1.08 var(--serif);text-wrap:balance}.mag-t p{color:#dcebf0}.mag-t .cta{margin-top:8px}.mag-s{color:#fff;border-color:var(--gold2)}
+@media(max-width:760px){.mag{grid-template-columns:minmax(0,1fr)}.mag-i{padding:34px 20px 0}.mag-i img{width:220px}.mag .btn{width:100%}}
+
 /* жива коштовність */
 .medal .jw-btn{color:#fff8e6;background:linear-gradient(180deg,rgba(90,11,25,.85),rgba(50,6,14,.9));border-color:rgba(176,132,47,.75)}
 </style>
@@ -173,7 +179,7 @@ footer a{color:var(--gold2)}
 <header>
   <div class="container bar">
     <a class="brand" href="#top"><img src="order-square.jpg" alt=""><b data-t="brand"></b></a>
-    <nav class="nav"><a href="#idea" data-t="nIdea"></a><a href="#symbol" data-t="nSym"></a><a href="#goals" data-t="nGoals"></a><a href="#structure" data-t="nStr"></a><a href="#apply" data-t="nApply"></a></nav>
+    <nav class="nav"><a href="#idea" data-t="nIdea"></a><a href="#symbol" data-t="nSym"></a><a href="#goals" data-t="nGoals"></a><a href="#structure" data-t="nStr"></a><a href="#zhurnal" data-t="nMag"></a><a href="#apply" data-t="nApply"></a></nav>
     <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
   </div>
 </header>
@@ -189,6 +195,7 @@ footer a{color:var(--gold2)}
       <div class="cta">
         <a class="btn btn-crimson" href="#apply" data-t="ctaApply"></a>
         <a class="btn btn-ghost" href="#idea" data-t="ctaMore"></a>
+        <a class="btn btn-gold" href="#zhurnal" data-t="ctaMag"></a>
       </div>
     </div>
     <div class="medal" data-jewel3d="3d/" data-jewel="sweep rays tilt view" data-jewel-tone="light" data-jewel-foil=".hero h1 .gd"><img src="order.jpg" width="900" height="800" data-t-alt="medalAlt" alt=""></div>
@@ -329,6 +336,21 @@ footer a{color:var(--gold2)}
   </div>
 </section>
 
+<section id="zhurnal">
+  <div class="container">
+    <div class="eyebrow" data-t="mgEb"></div>
+    <h2 style="margin-top:10px"><span class="ln" data-t="mgH"></span></h2>
+    <div class="mag">
+      <a class="mag-i" data-mag="../hippokrat/" href="../hippokrat/" tabindex="-1" aria-hidden="true"><img src="hippokrat-cover.jpg?v=1" width="560" height="954" alt="" loading="lazy"></a>
+      <div class="mag-t">
+        <b data-t="mgT"></b>
+        <p data-t="mgP"></p>
+        <div class="cta"><a class="btn btn-gold" data-mag="../hippokrat/" href="../hippokrat/" data-t="mgB"></a><a class="btn mag-s" data-mag="../zhurnal-hippokrat/" href="../zhurnal-hippokrat/" data-t="mgS"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="yt" style="padding:clamp(48px,7vw,88px) 0;text-align:center"><div class="container"><h2 data-t="ytH"></h2><div style="position:relative;width:100%;max-width:900px;aspect-ratio:16/9;margin:18px auto 0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)"><iframe data-yt="lG9qgDQQCh0" title="YouTube video" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></section>
 
 <section id="founder" style="padding:clamp(48px,7vw,88px) 0;text-align:center">
@@ -374,6 +396,7 @@ footer a{color:var(--gold2)}
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
   uk: {
+    nMag: "Журнал", ctaMag: "Журнал «ГІППОКРАТ»", mgEb: "📖 Журнал", mgH: "Журнал «ГІППОКРАТ»", mgT: "Величний глянцевий журнал про лікарів і мистецтво зцілення", mgP: "Кавалери Ордена, мудрість острова Кос, подвиги першовідкривачів і поради сучасної медицини. Гортайте сторінки й слухайте їхній шелест.", mgB: "Гортати журнал", mgS: "Сайт журналу",
     nmVid: "Назарій Мельник: відео вручення — у Facebook",
     ytH: "🎬 Відео «Посольства культурної дипломатії»",
     mkMore: "Сторінка кавалера →",
@@ -442,6 +465,7 @@ const T = {
     footCredo: "Всесвітній Орден Золотої Зірки «Кредо» →", footHome: "← На головну сайту"
   },
   de: {
+    nMag: "Magazin", ctaMag: "Magazin HIPPOCRATES", mgEb: "📖 Magazin", mgH: "Magazin HIPPOCRATES", mgT: "Ein erhabenes Hochglanzmagazin über Ärzte und die Kunst des Heilens", mgP: "Die Träger des Ordens, die Weisheit der Insel Kos, die Taten der Wegbereiter und Rat der modernen Medizin. Blättern Sie und lauschen Sie dem Rascheln der Seiten (Magazin auf Ukrainisch, Englisch und Französisch).", mgB: "Magazin öffnen", mgS: "Website des Magazins",
     nmVid: "Nazarii Melnyk: Video der Verleihung auf Facebook",
     ytH: "🎬 Video der „Botschaft der Kulturdiplomatie“",
     mkMore: "Seite des Ordensträgers →",
@@ -510,6 +534,7 @@ const T = {
     footCredo: "Weltorden des Goldenen Sterns „Credo“ →", footHome: "← Zur Startseite"
   },
   en: {
+    nMag: "Magazine", ctaMag: "HIPPOCRATES magazine", mgEb: "📖 Magazine", mgH: "HIPPOCRATES magazine", mgT: "A stately glossy magazine about physicians and the art of healing", mgP: "Holders of the Order, the wisdom of the island of Kos, the feats of the pioneers and the advice of modern medicine. Turn the pages and hear them rustle.", mgB: "Open the magazine", mgS: "Magazine website",
     nmVid: "Nazarii Melnyk: presentation video on Facebook",
     ytH: "🎬 Video of the “Embassy of Cultural Diplomacy”",
     mkMore: "Holder’s page →",
@@ -578,6 +603,7 @@ const T = {
     footCredo: "World Order of the Golden Star “Credo” →", footHome: "← Main site"
   },
   fr: {
+    nMag: "Magazine", ctaMag: "Magazine HIPPOCRATES", mgEb: "📖 Magazine", mgH: "Magazine HIPPOCRATES", mgT: "Un majestueux magazine sur les médecins et l’art de guérir", mgP: "Les chevaliers de l’Ordre, la sagesse de l’île de Cos, les exploits des pionniers et les conseils de la médecine moderne. Tournez les pages et écoutez leur froissement.", mgB: "Feuilleter le magazine", mgS: "Site du magazine",
     nmVid: "Nazarii Melnyk : vidéo de la remise sur Facebook",
     ytH: "🎬 Vidéo de l’« Ambassade de la diplomatie culturelle »",
     mkMore: "Page du titulaire →",
@@ -655,6 +681,7 @@ function setLang(code){
   document.documentElement.lang = code;
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll("[data-mag]").forEach(a => a.href = a.dataset.mag + "?lang=" + (code === "de" && a.dataset.mag.includes("/hippokrat/") ? "en" : code));
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
   $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#goalList").innerHTML = L.goals.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");
@@ -707,7 +734,7 @@ function pickLang(){
   const n = (navigator.language || "uk").slice(0,2); return T[n] ? n : "uk";
 }
 setLang(pickLang());
-starTap({ mark: "#top .medal", key: "hippoSky", file: "ad-astra.js?v=202612220900", langs: "#langs", get: () => document.documentElement.lang, set: setLang, fit: () => fitAll() });
+starTap({ mark: "#top .medal", key: "hippoSky", file: "ad-astra.js?v=202612261330", langs: "#langs", get: () => document.documentElement.lang, set: setLang, fit: () => fitAll() });
 
 /* форма */
 const form = $("#form"), err = $("#f-err"), ok = $("#ok"), send = $("#send"), out = $("#out"), ot = $("#out-text"), cp = $("#copied");
