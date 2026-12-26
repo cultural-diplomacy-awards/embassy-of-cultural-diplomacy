@@ -111,7 +111,7 @@ p{margin:0 0 14px}a{color:inherit}
 @media(max-width:860px){.gifts{grid-template-columns:1fr}}
 
 /* великі картки */
-.alm,.ordc,.rytm-c{display:grid;overflow:hidden;color:#fff;text-decoration:none;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px)}
+.alm,.rytm-c{display:grid;overflow:hidden;color:#fff;text-decoration:none;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px)}
 .alm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:34px;background:radial-gradient(circle at 80% 20%,#9b35d6,#4a148c 55%,#2f0a5c)}
 .alm-coll{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#e3b357;min-height:260px}
 .alm-coll span{overflow:hidden;background:#fff}.alm-coll img{width:100%;height:100%;object-fit:cover;display:block}
@@ -120,14 +120,12 @@ p{margin:0 0 14px}a{color:inherit}
 .alm-t b,.rytm-t b{font-family:var(--serif);font-weight:600;font-size:clamp(31px,4vw,46px);line-height:1.06;text-wrap:balance}
 .alm-t small,.rytm-t span.d{color:#fff;opacity:.9;font-size:16px;line-height:1.55}
 .alm-btn{align-self:flex-start;margin-top:8px}
-.ordc{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;margin-top:24px;background:radial-gradient(circle at 24% 45%,#b01c49,#6a0826 50%,#33040f)}
-.ordc>img,.ordc .ss-ov{margin:0}.ordc>img{display:block;width:min(320px,86%);height:auto;justify-self:center;padding:22px 0;filter:drop-shadow(0 16px 20px rgba(20,0,6,.6))}
 #rytm{padding-top:44px;background:linear-gradient(#fdf9ff,#ead3fb)}
 #laureates{background:linear-gradient(#fdf9ff00 70%,#fdf9ff),var(--satin)}
 .rytm-c{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);margin-top:26px;background:radial-gradient(circle at 25% 40%,#4a1420,#120608 62%)}
 .rytm-i{display:grid;place-items:center;padding:34px 20px 34px 34px;perspective:1400px}
 .rytm-i img{display:block;width:min(250px,100%);height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 22px 44px rgba(0,0,0,.5);transform:rotateY(-10deg)}
-@media(max-width:760px){.alm,.ordc,.rytm-c{grid-template-columns:1fr}.alm-coll{min-height:220px}.ordc>img{width:min(260px,76%);padding:26px 0 0}.rytm-i{padding:34px 20px 0}.rytm-i img{width:210px}.alm-btn{align-self:stretch}}
+@media(max-width:760px){.alm,.rytm-c{grid-template-columns:1fr}.alm-coll{min-height:220px}.rytm-i{padding:34px 20px 0}.rytm-i img{width:210px}.alm-btn{align-self:stretch}}
 
 /* номінації */
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:30px 0 18px;scrollbar-width:none}
@@ -290,21 +288,15 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
 <section class="band laur" id="laureates">
   <div class="wrap">
     <h2>Лауреатки премії</h2>
-    <p class="lead">Усі сторінки лауреаток зібрано в окремому альманасі — відкрийте його, щоб переглянути грамоти, Ордени та підстави нагородження.</p>
+    <p class="lead">Усі сторінки лауреаток зібрано в окремому альманасі — відкрийте його, щоб переглянути грамоти та підстави нагородження.</p>
     <a class="alm" href="knyha/">
       <div class="alm-coll"><span><img src="../laureates/olena-razumna/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/olha-viunyk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/vladyslava-melnykova/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/olena-ptashchenko/diploma-web.jpg?v=202612211135" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/liubov-hontaruk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/yevheniia-holovachova/velich-gramota.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/yevheniia-kharsiuk/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/iryna-holovatiuk-yuzefpolska/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/lidiia-yarych/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/liubov-dzhuryk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span></div>
       <div class="alm-t">
         <div class="alm-k">📖 Альманах</div>
         <b>Альманах лауреаток Міжнародної премії «Велич Жінки України»</b>
-        <small>29 лауреаток і кавалерок Ордена · грамоти, Ордени, підстави нагородження</small>
+        <small>29 лауреаток · грамоти, підстави нагородження</small>
         <span class="alm-btn">Відкрити альманах →</span>
       </div>
-    </a>
-    <a class="ordc" href="../order-velich/" onclick="this.href='../order-velich/?lang='+(document.documentElement.lang==='en'?'en':'uk')">
-      <img src="orden-knyha/img/order-star.webp" width="851" height="772" alt="" loading="lazy">
-      <div class="alm-t"><b>Всесвітній Орден Зірки «Велич Жінки України»</b>
-        <small>Вершина шляху лауреатки: символіка, кавалерки та сяйво найвищої відзнаки</small>
-        <span class="alm-btn">Відкрити сайт Ордена →</span></div>
     </a>
   </div>
 </section>
@@ -660,7 +652,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
-const V='202612260800';let L='uk',DICT=null,loading=null;
+const V='202612260945';let L='uk',DICT=null,loading=null;
 try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
 const TITLE_UK=document.title;
 const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
@@ -680,7 +672,7 @@ const set=l=>{L=l;if(!(window.Sky&&Sky.live))try{localStorage.setItem('vzu-lang'
 document.querySelectorAll('.slang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
 new MutationObserver(ms=>{if(L==='en')ms.forEach(m=>m.addedNodes.forEach(tr))}).observe(document.body,{childList:true,subtree:true});
 if(L==='en')load().then(apply);
-starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612260800',langs:'.slang',get:()=>L,set});
+starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612260945',langs:'.slang',get:()=>L,set});
 })();
 </script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
