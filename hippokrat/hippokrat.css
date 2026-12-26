@@ -132,3 +132,5 @@ html[lang] .wide .cv ul{flex-direction:column;gap:calc(var(--u)*.7);font-size:ca
 /* широка обкладинка: підписи під бородою, обличчя відкрите */
 html[lang] .wide .cv h1{font-size:calc(var(--u)*5.2);max-width:54%}html[lang] .wide .cv .cap{padding-bottom:calc(var(--u)*3)}html[lang] .wide .cv ul{font-size:calc(var(--u)*2.5);line-height:1.35;gap:calc(var(--u)*.5);margin-top:calc(var(--u)*1.4)}
 html[lang] .wide .cv .ft{margin-top:calc(var(--u)*1)}
+/* латина */
+html[lang=la] .cv .iss{font-size:calc(var(--u)*3.2)}
