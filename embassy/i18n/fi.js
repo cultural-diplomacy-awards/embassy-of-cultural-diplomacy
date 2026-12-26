@@ -79,10 +79,16 @@ KD_T["fi"]={
    "”Uskon. Kohti tähtiä!” — ritarikunta niille, joiden valo johdattaa ihmiskuntaa korkeimpia ihanteita kohti."
   ],
   "velich": [
-   "Palkinto ja kunniamerkki",
+   "Palkinto",
    "Kansainvälinen palkinto",
    "”Ukrainan naisen suuruus”",
    "Kunnianosoitus ukrainalaisille naisille, joiden lahjakkuus, viisaus ja murtumaton henki kasvattavat Ukrainan suuruutta maailmassa."
+  ],
+  "velichOrd": [
+   "Kunniamerkki",
+   "Tähden maailmanritarikunta",
+   "”Ukrainan naisen suuruus”",
+   "Korkein kunnianosoitus ukrainalaiselle naiselle — kahdeksansakarainen tähti, jota valaisevat hänen viisautensa, kauneutensa ja murtumaton voimansa."
   ],
   "hip": [
    "Kunniamerkki",
@@ -165,7 +171,7 @@ KD_T["fi"]={
  "fConsent": "Hyväksyn tietojen ja kuvien käsittelyn ja julkaisun järjestön sivustolla.",
  "fSend": "Lähetä",
  "fOk": "Kiitos! Ehdotus on lähetetty.",
- "awOpts": [ "Palkinto ”Kulttuuridiplomatia”", "Kulttuuridiplomatian Kultaisen tähden maailmanritarikunta", "Ritarikunta ”Credo”", "Palkinto ”Ukrainan naisen suuruus”", "Hippokrateen ritarikunta", "Maailmanritarikunta ”Grandees of Odessa”", "Maailmanritarikunta EcoArt", "Yhdeksän muusan heraldinen ritarikunta", "Merkki ”Kulttuuridiplomaatti”" ],
+ "awOpts": [ "Palkinto ”Kulttuuridiplomatia”", "Kulttuuridiplomatian Kultaisen tähden maailmanritarikunta", "Ritarikunta ”Credo”", "Palkinto ”Ukrainan naisen suuruus”", "Tähden maailmanritarikunta ”Ukrainan naisen suuruus”", "Hippokrateen ritarikunta", "Maailmanritarikunta ”Grandees of Odessa”", "Maailmanritarikunta EcoArt", "Yhdeksän muusan heraldinen ritarikunta", "Merkki ”Kulttuuridiplomaatti”" ],
  "brand": "<span class=\"ln\">Kulttuuridiplomatian</span><span class=\"ln\">suurlähetystö</span>",
  "h1": "<span class=\"ln\">Kulttuuridiplomatian</span><span class=\"ln\">suurlähetystö</span>",
  "foot": "<span class=\"ln\">Kansalaisjärjestö</span><span class=\"ln\">”Kulttuuridiplomatian suurlähetystö”</span>",

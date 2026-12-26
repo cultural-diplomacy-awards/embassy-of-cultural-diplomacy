@@ -81,10 +81,16 @@ KD_T["en"]={
    "“I believe. To the stars!” — an order for those whose light leads humankind towards its highest ideals."
   ],
   "velich": [
-   "Award and order",
+   "Award",
    "International Award",
    "“Greatness of the Woman of Ukraine”",
    "A tribute to Ukrainian women whose talent, wisdom and unbreakable spirit add to the greatness of Ukraine in the world."
+  ],
+  "velichOrd": [
+   "Order",
+   "World Order of the Star",
+   "“Greatness of the Woman of Ukraine”",
+   "The highest distinction in honour of the Ukrainian woman — an eight-pointed star, radiant with her wisdom, beauty and unbreakable strength."
   ],
   "hip": [
    "Order",
@@ -167,7 +173,7 @@ KD_T["en"]={
  "fConsent": "I agree to the processing and publication of the data and photos on the organization’s website.",
  "fSend": "Send",
  "fOk": "Thank you! The nomination has been sent.",
- "awOpts": [ "“Cultural Diplomacy” Award", "World Order of the Golden Star of Cultural Diplomacy", "Order “Credo”", "“Greatness of the Woman of Ukraine” Award", "Order of Hippocrates", "World Order “Grandees of Odessa”", "World Order of EcoArt", "Heraldic Order of the Nine Muses", "Badge “Cultural Diplomat”" ],
+ "awOpts": [ "“Cultural Diplomacy” Award", "World Order of the Golden Star of Cultural Diplomacy", "Order “Credo”", "“Greatness of the Woman of Ukraine” Award", "World Order of the Star “Greatness of the Woman of Ukraine”", "Order of Hippocrates", "World Order “Grandees of Odessa”", "World Order of EcoArt", "Heraldic Order of the Nine Muses", "Badge “Cultural Diplomat”" ],
  "foot": "<span class=\"ln\">Public organization</span><span class=\"ln\">“Embassy of Cultural Diplomacy”</span>",
  "foName": "<span class=\"ln\">Roman Volodymyrovych</span><span class=\"ln\">Kashyrin</span>"
 };

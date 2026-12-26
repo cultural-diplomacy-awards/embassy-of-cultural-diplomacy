@@ -79,10 +79,16 @@ KD_T["tr"]={
    "“İnanıyorum. Yıldızlara!” — ışığı insanlığı en yüce ideallere yönelten kişiler için bir nişan."
   ],
   "velich": [
-   "Ödül ve nişan",
+   "Ödül",
    "Uluslararası Ödül",
    "“Ukrayna Kadınının Büyüklüğü”",
    "Yeteneği, bilgeliği ve kırılmaz ruhuyla Ukrayna’nın dünyadaki büyüklüğünü artıran Ukraynalı kadınlara saygı."
+  ],
+  "velichOrd": [
+   "Nişan",
+   "Yıldız Dünya Nişanı",
+   "“Ukrayna Kadınının Büyüklüğü”",
+   "Ukraynalı kadının onuruna verilen en yüksek nişan — onun bilgeliği, güzelliği ve kırılmaz gücüyle ışıldayan sekiz köşeli bir yıldız."
   ],
   "hip": [
    "Nişan",
@@ -165,7 +171,7 @@ KD_T["tr"]={
  "fConsent": "Verilerin ve fotoğrafların işlenmesini ve kuruluşun sitesinde yayımlanmasını kabul ediyorum.",
  "fSend": "Gönder",
  "fOk": "Teşekkürler! Öneri gönderildi.",
- "awOpts": [ "“Kültürel Diplomasi” Ödülü", "Kültürel Diplomasi Altın Yıldız Dünya Nişanı", "“Credo” Nişanı", "“Ukrayna Kadınının Büyüklüğü” Ödülü", "Hipokrat Nişanı", "Dünya Nişanı “Grandees of Odessa”", "Dünya Nişanı EcoArt", "Heraldik Nişan Dokuz Müz", "“Kültür Diplomatı” Rozeti" ],
+ "awOpts": [ "“Kültürel Diplomasi” Ödülü", "Kültürel Diplomasi Altın Yıldız Dünya Nişanı", "“Credo” Nişanı", "“Ukrayna Kadınının Büyüklüğü” Ödülü", "Yıldız Dünya Nişanı “Ukrayna Kadınının Büyüklüğü”", "Hipokrat Nişanı", "Dünya Nişanı “Grandees of Odessa”", "Dünya Nişanı EcoArt", "Heraldik Nişan Dokuz Müz", "“Kültür Diplomatı” Rozeti" ],
  "brand": "<span class=\"ln\">Kültürel Diplomasi</span><span class=\"ln\">Elçiliği</span>",
  "h1": "<span class=\"ln\">Kültürel Diplomasi</span><span class=\"ln\">Elçiliği</span>",
  "foot": "<span class=\"ln\">Sivil toplum kuruluşu</span><span class=\"ln\">“Kültürel Diplomasi Elçiliği”</span>",

@@ -79,10 +79,16 @@ KD_T["lv"]={
    "“Es ticu. Uz zvaigznēm!” — ordenis tiem, kuru gaisma ved cilvēci uz augstākajiem ideāliem."
   ],
   "velich": [
-   "Balva un ordenis",
+   "Balva",
    "Starptautiskā balva",
    "“Ukrainas sievietes diženums”",
    "Godinājums ukrainietēm, kuru talants, gudrība un nesalaužamais gars vairo Ukrainas diženumu pasaulē."
+  ],
+  "velichOrd": [
+   "Ordenis",
+   "Zvaigznes pasaules ordenis",
+   "“Ukrainas sievietes diženums”",
+   "Augstākais apbalvojums Ukrainas sievietes godam — astoņstaru zvaigzne, ko apmirdz viņas gudrība, skaistums un nesalaužamais spēks."
   ],
   "hip": [
    "Ordenis",
@@ -165,7 +171,7 @@ KD_T["lv"]={
  "fConsent": "Piekrītu datu un fotoattēlu apstrādei un publicēšanai organizācijas vietnē.",
  "fSend": "Sūtīt",
  "fOk": "Paldies! Pieteikums nosūtīts.",
- "awOpts": [ "Balva “Kultūras diplomātija”", "Kultūras diplomātijas Zelta zvaigznes pasaules ordenis", "Ordenis “Credo”", "Balva “Ukrainas sievietes diženums”", "Hipokrāta ordenis", "Pasaules ordenis “Grandees of Odessa”", "Pasaules ordenis EcoArt", "Deviņu mūzu heraldiskais ordenis", "Zīme “Kultūras diplomāts”" ],
+ "awOpts": [ "Balva “Kultūras diplomātija”", "Kultūras diplomātijas Zelta zvaigznes pasaules ordenis", "Ordenis “Credo”", "Balva “Ukrainas sievietes diženums”", "Zvaigznes pasaules ordenis “Ukrainas sievietes diženums”", "Hipokrāta ordenis", "Pasaules ordenis “Grandees of Odessa”", "Pasaules ordenis EcoArt", "Deviņu mūzu heraldiskais ordenis", "Zīme “Kultūras diplomāts”" ],
  "brand": "<span class=\"ln\">Kultūras diplomātijas</span><span class=\"ln\">vēstniecība</span>",
  "h1": "<span class=\"ln\">Kultūras diplomātijas</span><span class=\"ln\">vēstniecība</span>",
  "foot": "<span class=\"ln\">Sabiedriskā organizācija</span><span class=\"ln\">“Kultūras diplomātijas vēstniecība”</span>",

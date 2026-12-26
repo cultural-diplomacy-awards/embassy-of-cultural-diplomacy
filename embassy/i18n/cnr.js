@@ -79,10 +79,16 @@ KD_T["cnr"]={
    "„Vjerujem. Ka zvijezdama!” — orden za one čija svjetlost vodi čovječanstvo ka najvišim idealima."
   ],
   "velich": [
-   "Nagrada i orden",
+   "Nagrada",
    "Međunarodna nagrada",
    "„Veličina žene Ukrajine”",
    "Počast Ukrajinkama čiji talenat, mudrost i neslomljivi duh uvećavaju veličinu Ukrajine u svijetu."
+  ],
+  "velichOrd": [
+   "Orden",
+   "Svjetski orden Zvijezde",
+   "„Veličina žene Ukrajine”",
+   "Najviše odlikovanje u čast ukrajinske žene — osmokraka zvijezda, obasjana njenom mudrošću, ljepotom i neslomljivom snagom."
   ],
   "hip": [
    "Orden",
@@ -165,7 +171,7 @@ KD_T["cnr"]={
  "fConsent": "Saglasan/saglasna sam s obradom i objavom podataka i fotografija na sajtu organizacije.",
  "fSend": "Pošalji",
  "fOk": "Hvala! Prijedlog je poslat.",
- "awOpts": [ "Nagrada „Kulturna diplomatija”", "Svjetski orden Zlatne zvijezde kulturne diplomatije", "Orden „Credo”", "Nagrada „Veličina žene Ukrajine”", "Orden Hipokrata", "Svjetski orden „Grandees of Odessa”", "Svjetski orden EcoArt", "Heraldički orden Devet muza", "Znak „Kulturni diplomata”" ],
+ "awOpts": [ "Nagrada „Kulturna diplomatija”", "Svjetski orden Zlatne zvijezde kulturne diplomatije", "Orden „Credo”", "Nagrada „Veličina žene Ukrajine”", "Svjetski orden Zvijezde „Veličina žene Ukrajine”", "Orden Hipokrata", "Svjetski orden „Grandees of Odessa”", "Svjetski orden EcoArt", "Heraldički orden Devet muza", "Znak „Kulturni diplomata”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">kulturne diplomatije</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">kulturne diplomatije</span>",
  "foot": "<span class=\"ln\">Nevladina organizacija</span><span class=\"ln\">„Ambasada kulturne diplomatije”</span>",

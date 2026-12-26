@@ -79,10 +79,16 @@ KD_T["pl"]={
    "„Wierzę. Ku gwiazdom!” — order dla tych, których światło prowadzi ludzkość ku najwyższym ideałom."
   ],
   "velich": [
-   "Nagroda i order",
+   "Nagroda",
    "Międzynarodowa Nagroda",
    "„Wielkość Kobiety Ukrainy”",
    "Hołd dla Ukrainek, których talent, mądrość i niezłomny duch pomnażają wielkość Ukrainy w świecie."
+  ],
+  "velichOrd": [
+   "Order",
+   "Światowy Order Gwiazdy",
+   "„Wielkość Kobiety Ukrainy”",
+   "Najwyższe wyróżnienie na cześć ukraińskiej kobiety — ośmioramienna gwiazda, opromieniona jej mądrością, pięknem i niezłomną siłą."
   ],
   "hip": [
    "Order",
@@ -165,7 +171,7 @@ KD_T["pl"]={
  "fConsent": "Wyrażam zgodę na przetwarzanie i publikację danych i zdjęć na stronie organizacji.",
  "fSend": "Wyślij",
  "fOk": "Dziękujemy! Zgłoszenie zostało wysłane.",
- "awOpts": [ "Nagroda „Dyplomacja Kulturalna”", "Światowy Order Złotej Gwiazdy Dyplomacji Kulturalnej", "Order „Credo”", "Nagroda „Wielkość Kobiety Ukrainy”", "Order Hipokratesa", "Światowy Order „Grandees of Odessa”", "Światowy Order EcoArt", "Order heraldyczny Dziewięciu Muz", "Odznaka „Dyplomata Kulturalny”" ],
+ "awOpts": [ "Nagroda „Dyplomacja Kulturalna”", "Światowy Order Złotej Gwiazdy Dyplomacji Kulturalnej", "Order „Credo”", "Nagroda „Wielkość Kobiety Ukrainy”", "Światowy Order Gwiazdy „Wielkość Kobiety Ukrainy”", "Order Hipokratesa", "Światowy Order „Grandees of Odessa”", "Światowy Order EcoArt", "Order heraldyczny Dziewięciu Muz", "Odznaka „Dyplomata Kulturalny”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Dyplomacji Kulturalnej</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Dyplomacji Kulturalnej</span>",
  "foot": "<span class=\"ln\">Organizacja społeczna</span><span class=\"ln\">„Ambasada Dyplomacji Kulturalnej”</span>",

@@ -81,10 +81,16 @@ KD_T["de"]={
    "„Ich glaube. Zu den Sternen!“ — ein Orden für jene, deren Licht die Menschheit zu ihren höchsten Idealen führt."
   ],
   "velich": [
-   "Preis und Orden",
+   "Preis",
    "Internationaler Preis",
    "„Größe der Frau der Ukraine“",
    "Eine Ehrung ukrainischer Frauen, deren Talent, Weisheit und unbeugsamer Geist die Größe der Ukraine in der Welt mehren."
+  ],
+  "velichOrd": [
+   "Orden",
+   "Weltorden des Sterns",
+   "„Größe der Frau der Ukraine“",
+   "Die höchste Auszeichnung zu Ehren der ukrainischen Frau — ein achtstrahliger Stern, erleuchtet von ihrer Weisheit, Schönheit und unbeugsamen Kraft."
   ],
   "hip": [
    "Orden",
@@ -167,7 +173,7 @@ KD_T["de"]={
  "fConsent": "Ich stimme der Verarbeitung und Veröffentlichung der Daten und Fotos auf der Website zu.",
  "fSend": "Senden",
  "fOk": "Danke! Der Vorschlag wurde gesendet.",
- "awOpts": [ "Preis „Kulturdiplomatie“", "Weltorden des Goldenen Sterns der kulturellen Diplomatie", "Orden „Credo“", "Preis „Größe der Frau der Ukraine“", "Hippokrates-Orden", "Weltorden „Grandees of Odessa“", "Weltorden EcoArt", "Heraldischer Orden der Neun Musen", "Ehrenzeichen „Kulturdiplomat“" ],
+ "awOpts": [ "Preis „Kulturdiplomatie“", "Weltorden des Goldenen Sterns der kulturellen Diplomatie", "Orden „Credo“", "Preis „Größe der Frau der Ukraine“", "Weltorden des Sterns „Größe der Frau der Ukraine“", "Hippokrates-Orden", "Weltorden „Grandees of Odessa“", "Weltorden EcoArt", "Heraldischer Orden der Neun Musen", "Ehrenzeichen „Kulturdiplomat“" ],
  "foot": "<span class=\"ln\">Gemeinnützige Organisation</span><span class=\"ln\">„Botschaft der kulturellen Diplomatie“</span>",
  "foName": "<span class=\"ln\">Roman Wolodymyrowytsch</span><span class=\"ln\">Kaschyrin</span>"
 };

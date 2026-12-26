@@ -79,10 +79,16 @@ KD_T["ga"]={
    "“Creidim. Chun na réaltaí!” — ord dóibh siúd a dtreoraíonn a solas an cine daonna i dtreo na n-idéal is airde."
   ],
   "velich": [
-   "Gradam agus ord",
+   "Gradam",
    "Gradam Idirnáisiúnta",
    "“Mórgacht Bhean na hÚcráine”",
    "Ómós do mhná na hÚcráine a mhéadaíonn a dtallann, a gciall agus a spiorad dobhriste mórgacht na hÚcráine ar fud an domhain."
+  ],
+  "velichOrd": [
+   "Ord",
+   "Ord Domhanda na Réalta",
+   "“Mórgacht Bhean na hÚcráine”",
+   "An onóir is airde in ómós do bhean na hÚcráine — réalta ocht rinn, soilsithe ag a gaois, a háilleacht agus a neart dobhriste."
   ],
   "hip": [
    "Ord",
@@ -165,7 +171,7 @@ KD_T["ga"]={
  "fConsent": "Aontaím le próiseáil agus foilsiú na sonraí agus na ngrianghraf ar shuíomh na heagraíochta.",
  "fSend": "Seol",
  "fOk": "Go raibh maith agat! Seoladh an t-ainmniúchán.",
- "awOpts": [ "Gradam “Taidhleoireacht Chultúrtha”", "Ord Domhanda Réalta Óir na Taidhleoireachta Cultúrtha", "Ord “Credo”", "Gradam “Mórgacht Bhean na hÚcráine”", "Ord Hippocrates", "Ord Domhanda “Grandees of Odessa”", "Ord Domhanda EcoArt", "Ord Araltach na Naoi Múis", "Suaitheantas “Taidhleoir Cultúrtha”" ],
+ "awOpts": [ "Gradam “Taidhleoireacht Chultúrtha”", "Ord Domhanda Réalta Óir na Taidhleoireachta Cultúrtha", "Ord “Credo”", "Gradam “Mórgacht Bhean na hÚcráine”", "Ord Domhanda na Réalta “Mórgacht Bhean na hÚcráine”", "Ord Hippocrates", "Ord Domhanda “Grandees of Odessa”", "Ord Domhanda EcoArt", "Ord Araltach na Naoi Múis", "Suaitheantas “Taidhleoir Cultúrtha”" ],
  "brand": "<span class=\"ln\">Ambasáid na</span><span class=\"ln\">Taidhleoireachta Cultúrtha</span>",
  "h1": "<span class=\"ln\">Ambasáid na</span><span class=\"ln\">Taidhleoireachta Cultúrtha</span>",
  "foot": "<span class=\"ln\">Eagraíocht phobail</span><span class=\"ln\">“Ambasáid na Taidhleoireachta Cultúrtha”</span>",

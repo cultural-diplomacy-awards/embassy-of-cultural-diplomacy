@@ -79,10 +79,16 @@ KD_T["nl"]={
    "„Ik geloof. Naar de sterren!” — een orde voor hen wier licht de mensheid naar haar hoogste idealen leidt."
   ],
   "velich": [
-   "Prijs en orde",
+   "Prijs",
    "Internationale Prijs",
    "„Grootheid van de Vrouw van Oekraïne”",
    "Een eerbetoon aan Oekraïense vrouwen wier talent, wijsheid en onbreekbare geest de grootheid van Oekraïne in de wereld vergroten."
+  ],
+  "velichOrd": [
+   "Orde",
+   "Wereldorde van de Ster",
+   "„Grootheid van de Vrouw van Oekraïne”",
+   "De hoogste onderscheiding ter ere van de Oekraïense vrouw — een achtpuntige ster, stralend van haar wijsheid, schoonheid en onbreekbare kracht."
   ],
   "hip": [
    "Orde",
@@ -165,7 +171,7 @@ KD_T["nl"]={
  "fConsent": "Ik ga akkoord met de verwerking en publicatie van de gegevens en foto’s op de site van de organisatie.",
  "fSend": "Verzenden",
  "fOk": "Dank u! De voordracht is verzonden.",
- "awOpts": [ "Prijs „Culturele Diplomatie”", "Wereldorde van de Gouden Ster van Culturele Diplomatie", "Orde „Credo”", "Prijs „Grootheid van de Vrouw van Oekraïne”", "Orde van Hippocrates", "Wereldorde „Grandees of Odessa”", "Wereldorde EcoArt", "Heraldische orde van de Negen Muzen", "Ereteken „Cultureel Diplomaat”" ],
+ "awOpts": [ "Prijs „Culturele Diplomatie”", "Wereldorde van de Gouden Ster van Culturele Diplomatie", "Orde „Credo”", "Prijs „Grootheid van de Vrouw van Oekraïne”", "Wereldorde van de Ster „Grootheid van de Vrouw van Oekraïne”", "Orde van Hippocrates", "Wereldorde „Grandees of Odessa”", "Wereldorde EcoArt", "Heraldische orde van de Negen Muzen", "Ereteken „Cultureel Diplomaat”" ],
  "brand": "<span class=\"ln\">Ambassade van</span><span class=\"ln\">Culturele Diplomatie</span>",
  "h1": "<span class=\"ln\">Ambassade van</span><span class=\"ln\">Culturele Diplomatie</span>",
  "foot": "<span class=\"ln\">Maatschappelijke organisatie</span><span class=\"ln\">„Ambassade van Culturele Diplomatie”</span>",

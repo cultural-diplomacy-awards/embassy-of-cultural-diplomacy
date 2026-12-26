@@ -5,6 +5,7 @@ const AW = [
   {k:"gs", p:"../order-golden-star/", d3:"../order-golden-star/3d/", bg:"", img:"../order-golden-star/knyha/img/order-photo.jpg"},
   {k:"credo", p:"../order-credo/", d3:"../order-credo/3d/", bg:"", img:"../order-credo/star.jpg"},
   {k:"velich", p:"../velich-zhinky-ukrainy/", d3:"../velich-zhinky-ukrainy/3d/", bg:"n", img:"../velich-zhinky-ukrainy/medal.jpg"},
+  {k:"velichOrd", p:"../order-velich/", d3:"../velich-zhinky-ukrainy/orden-3d/", bg:"", img:"../velich-zhinky-ukrainy/orden-knyha/img/order-star.webp"},
   {k:"hip", p:"../order-hippocrates/", d3:"../order-hippocrates/3d/", bg:"", img:"../order-hippocrates/order-square.jpg"},
   {k:"go", p:"../grandy-odesy/", d3:"../grandy-odesy/3d/", bg:"", img:"../grandy-odesy/order-square.jpg"},
   {k:"eco", p:"../order-ecoart/", d3:"../order-ecoart/3d/", bg:"e", img:"../order-ecoart/order-square.jpg"},
@@ -61,4 +62,4 @@ $("#form").addEventListener("submit",async e=>{
 });
 addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit);
 setLang(KD_START);
-starTap({mark:"#top .emb-j",key:"embSky",file:"ad-astra.js?v=202612230730",langs:"#langs,#lflags",get:()=>code,set:setLang,fit:()=>fit()});
+starTap({mark:"#top .emb-j",key:"embSky",file:"ad-astra.js?v=202612261630",langs:"#langs,#lflags",get:()=>code,set:setLang,fit:()=>fit()});

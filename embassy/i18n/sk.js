@@ -79,10 +79,16 @@ KD_T["sk"]={
    "„Verím. Ku hviezdam!“ — rád pre tých, ktorých svetlo vedie ľudstvo k najvyšším ideálom."
   ],
   "velich": [
-   "Cena a rád",
+   "Cena",
    "Medzinárodná cena",
    "„Veľkosť ženy Ukrajiny“",
    "Pocta Ukrajinkám, ktorých talent, múdrosť a nezlomný duch rozmnožujú veľkosť Ukrajiny vo svete."
+  ],
+  "velichOrd": [
+   "Rád",
+   "Svetový rád Hviezdy",
+   "„Veľkosť ženy Ukrajiny“",
+   "Najvyššie vyznamenanie na počesť ukrajinskej ženy — osemcípa hviezda, ožiarená jej múdrosťou, krásou a nezlomnou silou."
   ],
   "hip": [
    "Rád",
@@ -165,7 +171,7 @@ KD_T["sk"]={
  "fConsent": "Súhlasím so spracovaním a zverejnením údajov a fotografií na stránke organizácie.",
  "fSend": "Odoslať",
  "fOk": "Ďakujeme! Návrh bol odoslaný.",
- "awOpts": [ "Cena „Kultúrna diplomacia“", "Svetový rád Zlatej hviezdy kultúrnej diplomacie", "Rád „Credo“", "Cena „Veľkosť ženy Ukrajiny“", "Rád Hippokrata", "Svetový rád „Grandees of Odessa“", "Svetový rád EcoArt", "Heraldický rád Deviatich múz", "Odznak „Kultúrny diplomat“" ],
+ "awOpts": [ "Cena „Kultúrna diplomacia“", "Svetový rád Zlatej hviezdy kultúrnej diplomacie", "Rád „Credo“", "Cena „Veľkosť ženy Ukrajiny“", "Svetový rád Hviezdy „Veľkosť ženy Ukrajiny“", "Rád Hippokrata", "Svetový rád „Grandees of Odessa“", "Svetový rád EcoArt", "Heraldický rád Deviatich múz", "Odznak „Kultúrny diplomat“" ],
  "brand": "<span class=\"ln\">Veľvyslanectvo</span><span class=\"ln\">kultúrnej diplomacie</span>",
  "h1": "<span class=\"ln\">Veľvyslanectvo</span><span class=\"ln\">kultúrnej diplomacie</span>",
  "foot": "<span class=\"ln\">Občianske združenie</span><span class=\"ln\">„Veľvyslanectvo kultúrnej diplomacie“</span>",

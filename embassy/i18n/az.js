@@ -79,10 +79,16 @@ KD_T["az"]={
    "“İnanıram. Ulduzlara doğru!” — işığı bəşəriyyəti ən uca ideallara aparanlar üçün orden."
   ],
   "velich": [
-   "Mükafat və orden",
+   "Mükafat",
    "Beynəlxalq mükafat",
    "“Ukrayna Qadınının Əzəməti”",
    "İstedadı, müdrikliyi və sınmaz ruhu ilə Ukraynanın dünyadakı əzəmətini artıran ukraynalı qadınlara ehtiram."
+  ],
+  "velichOrd": [
+   "Orden",
+   "Ulduz Dünya Ordeni",
+   "“Ukrayna Qadınının Əzəməti”",
+   "Ukraynalı qadının şərəfinə ən yüksək mükafat — onun müdrikliyi, gözəlliyi və sınmaz gücü ilə nurlanan səkkizguşəli ulduz."
   ],
   "hip": [
    "Orden",
@@ -165,7 +171,7 @@ KD_T["az"]={
  "fConsent": "Məlumatların və fotoların təşkilatın saytında emalına və dərcinə razıyam.",
  "fSend": "Göndər",
  "fOk": "Təşəkkür edirik! Təklif göndərildi.",
- "awOpts": [ "“Mədəni Diplomatiya” mükafatı", "Mədəni Diplomatiyanın Qızıl Ulduz Dünya Ordeni", "“Kredo” ordeni", "“Ukrayna Qadınının Əzəməti” mükafatı", "Hippokrat ordeni", "Dünya Ordeni “Grandees of Odessa”", "Dünya Ordeni EcoArt", "Doqquz Muza Heraldik Ordeni", "“Mədəni diplomat” nişanı" ],
+ "awOpts": [ "“Mədəni Diplomatiya” mükafatı", "Mədəni Diplomatiyanın Qızıl Ulduz Dünya Ordeni", "“Kredo” ordeni", "“Ukrayna Qadınının Əzəməti” mükafatı", "Ulduz Dünya Ordeni “Ukrayna Qadınının Əzəməti”", "Hippokrat ordeni", "Dünya Ordeni “Grandees of Odessa”", "Dünya Ordeni EcoArt", "Doqquz Muza Heraldik Ordeni", "“Mədəni diplomat” nişanı" ],
  "brand": "<span class=\"ln\">Mədəni Diplomatiya</span><span class=\"ln\">Səfirliyi</span>",
  "h1": "<span class=\"ln\">Mədəni Diplomatiya</span><span class=\"ln\">Səfirliyi</span>",
  "foot": "<span class=\"ln\">İctimai təşkilat</span><span class=\"ln\">“Mədəni Diplomatiya Səfirliyi”</span>",

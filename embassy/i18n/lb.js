@@ -79,10 +79,16 @@ KD_T["lb"]={
    "„Ech gleewen. Bei d’Stären!“ — en Orden fir déi, deenen hiert Liicht d’Mënschheet zu hiren héchsten Idealer féiert."
   ],
   "velich": [
-   "Präis an Uerden",
+   "Präis",
    "Internationale Präis",
    "„Gréisst vun der Fra vun der Ukrain“",
    "Eng Éierung fir ukrainesch Fraen, deenen hiren Talent, hir Wäisheet an hiren onbeugsame Geescht d’Gréisst vun der Ukrain an der Welt méieren."
+  ],
+  "velichOrd": [
+   "Uerden",
+   "Weltuerden vum Stär",
+   "„Gréisst vun der Fra vun der Ukrain“",
+   "Déi héchst Auszeechnung zu Éiere vun der ukrainescher Fra — en aachtzackege Stär, erliicht vun hirer Wäisheet, Schéinheet an onbeugsamer Kraaft."
   ],
   "hip": [
    "Uerden",
@@ -165,7 +171,7 @@ KD_T["lb"]={
  "fConsent": "Ech sinn d’accord mat der Veraarbechtung an der Publikatioun vun den Donnéeën a Fotoen op der Säit vun der Organisatioun.",
  "fSend": "Schécken",
  "fOk": "Merci! D’Propos gouf geschéckt.",
- "awOpts": [ "Präis „Kulturell Diplomatie“", "Weltuerden vum Gëllene Stär vun der kultureller Diplomatie", "Uerden „Credo“", "Präis „Gréisst vun der Fra vun der Ukrain“", "Hippokrates-Uerden", "Weltuerden „Grandees of Odessa“", "Weltuerden EcoArt", "Heraldeschen Orden vun den Néng Musen", "Zeechen „Kulturellen Diplomat“" ],
+ "awOpts": [ "Präis „Kulturell Diplomatie“", "Weltuerden vum Gëllene Stär vun der kultureller Diplomatie", "Uerden „Credo“", "Präis „Gréisst vun der Fra vun der Ukrain“", "Weltuerden vum Stär „Gréisst vun der Fra vun der Ukrain“", "Hippokrates-Uerden", "Weltuerden „Grandees of Odessa“", "Weltuerden EcoArt", "Heraldeschen Orden vun den Néng Musen", "Zeechen „Kulturellen Diplomat“" ],
  "brand": "<span class=\"ln\">Ambassade vun der</span><span class=\"ln\">kultureller Diplomatie</span>",
  "h1": "<span class=\"ln\">Ambassade vun der</span><span class=\"ln\">kultureller Diplomatie</span>",
  "foot": "<span class=\"ln\">Gemengnëtzeg Organisatioun</span><span class=\"ln\">„Ambassade vun der kultureller Diplomatie“</span>",

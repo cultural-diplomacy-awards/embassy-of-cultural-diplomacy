@@ -79,10 +79,16 @@ KD_T["et"]={
    "„Ma usun. Tähtede poole!“ — orden neile, kelle valgus juhib inimkonda kõrgeimate ideaalide poole."
   ],
   "velich": [
-   "Auhind ja orden",
+   "Auhind",
    "Rahvusvaheline auhind",
    "„Ukraina naise suurus“",
    "Austusavaldus Ukraina naistele, kelle anne, tarkus ja murdumatu vaim suurendavad Ukraina suurust maailmas."
+  ],
+  "velichOrd": [
+   "Orden",
+   "Tähe maailmaorden",
+   "„Ukraina naise suurus“",
+   "Kõrgeim autasu Ukraina naise auks — kaheksaharuline täht, mida valgustavad tema tarkus, ilu ja murdumatu jõud."
   ],
   "hip": [
    "Orden",
@@ -165,7 +171,7 @@ KD_T["et"]={
  "fConsent": "Nõustun andmete ja fotode töötlemise ning avaldamisega organisatsiooni lehel.",
  "fSend": "Saada",
  "fOk": "Aitäh! Ettepanek on saadetud.",
- "awOpts": [ "Auhind „Kultuuridiplomaatia“", "Kultuuridiplomaatia Kuldtähe maailmaorden", "Orden „Credo“", "Auhind „Ukraina naise suurus“", "Hippokratese orden", "Maailmaorden „Grandees of Odessa“", "Maailmaorden EcoArt", "Üheksa muusa heraldiline orden", "Märk „Kultuuridiplomaat“" ],
+ "awOpts": [ "Auhind „Kultuuridiplomaatia“", "Kultuuridiplomaatia Kuldtähe maailmaorden", "Orden „Credo“", "Auhind „Ukraina naise suurus“", "Tähe maailmaorden „Ukraina naise suurus“", "Hippokratese orden", "Maailmaorden „Grandees of Odessa“", "Maailmaorden EcoArt", "Üheksa muusa heraldiline orden", "Märk „Kultuuridiplomaat“" ],
  "brand": "<span class=\"ln\">Kultuuridiplomaatia</span><span class=\"ln\">saatkond</span>",
  "h1": "<span class=\"ln\">Kultuuridiplomaatia</span><span class=\"ln\">saatkond</span>",
  "foot": "<span class=\"ln\">Mittetulundusühing</span><span class=\"ln\">„Kultuuridiplomaatia saatkond“</span>",

@@ -79,10 +79,16 @@ KD_T["ro"]={
    "„Cred. Spre stele!” — un ordin pentru cei a căror lumină călăuzește omenirea spre cele mai înalte idealuri."
   ],
   "velich": [
-   "Premiu și ordin",
+   "Premiu",
    "Premiul Internațional",
    "„Măreția Femeii Ucrainei”",
    "Un omagiu adus femeilor ucrainene al căror talent, înțelepciune și spirit neînfrânt sporesc măreția Ucrainei în lume."
+  ],
+  "velichOrd": [
+   "Ordin",
+   "Ordinul Mondial al Stelei",
+   "„Măreția Femeii Ucrainei”",
+   "Cea mai înaltă distincție în onoarea femeii ucrainene — o stea cu opt raze, luminată de înțelepciunea, frumusețea și puterea ei neînfrântă."
   ],
   "hip": [
    "Ordin",
@@ -165,7 +171,7 @@ KD_T["ro"]={
  "fConsent": "Sunt de acord cu prelucrarea și publicarea datelor și fotografiilor pe site-ul organizației.",
  "fSend": "Trimite",
  "fOk": "Mulțumim! Propunerea a fost trimisă.",
- "awOpts": [ "Premiul „Diplomație Culturală”", "Ordinul Mondial al Stelei de Aur a Diplomației Culturale", "Ordinul „Credo”", "Premiul „Măreția Femeii Ucrainei”", "Ordinul lui Hipocrate", "Ordinul Mondial „Grandees of Odessa”", "Ordinul Mondial EcoArt", "Ordinul heraldic al celor Nouă Muze", "Insigna „Diplomat Cultural”" ],
+ "awOpts": [ "Premiul „Diplomație Culturală”", "Ordinul Mondial al Stelei de Aur a Diplomației Culturale", "Ordinul „Credo”", "Premiul „Măreția Femeii Ucrainei”", "Ordinul Mondial al Stelei „Măreția Femeii Ucrainei”", "Ordinul lui Hipocrate", "Ordinul Mondial „Grandees of Odessa”", "Ordinul Mondial EcoArt", "Ordinul heraldic al celor Nouă Muze", "Insigna „Diplomat Cultural”" ],
  "brand": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Diplomației Culturale</span>",
  "h1": "<span class=\"ln\">Ambasada</span><span class=\"ln\">Diplomației Culturale</span>",
  "foot": "<span class=\"ln\">Organizație obștească</span><span class=\"ln\">„Ambasada Diplomației Culturale”</span>",

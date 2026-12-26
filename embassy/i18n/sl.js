@@ -79,10 +79,16 @@ KD_T["sl"]={
    "»Verjamem. K zvezdam!« — red za tiste, katerih luč vodi človeštvo k najvišjim idealom."
   ],
   "velich": [
-   "Nagrada in red",
+   "Nagrada",
    "Mednarodna nagrada",
    "»Veličina ukrajinske ženske«",
    "Poklon Ukrajinkam, katerih talent, modrost in neuklonljiv duh množijo veličino Ukrajine v svetu."
+  ],
+  "velichOrd": [
+   "Red",
+   "Svetovni red zvezde",
+   "»Veličina ukrajinske ženske«",
+   "Najvišje odlikovanje v čast ukrajinski ženski — osmerokraka zvezda, obsijana z njeno modrostjo, lepoto in neuklonljivo močjo."
   ],
   "hip": [
    "Red",
@@ -165,7 +171,7 @@ KD_T["sl"]={
  "fConsent": "Strinjam se z obdelavo in objavo podatkov in fotografij na strani organizacije.",
  "fSend": "Pošlji",
  "fOk": "Hvala! Predlog je poslan.",
- "awOpts": [ "Nagrada »Kulturna diplomacija«", "Svetovni red zlate zvezde kulturne diplomacije", "Red »Credo«", "Nagrada »Veličina ukrajinske ženske«", "Hipokratov red", "Svetovni red »Grandees of Odessa«", "Svetovni red EcoArt", "Heraldični red Devetih muz", "Znak »Kulturni diplomat«" ],
+ "awOpts": [ "Nagrada »Kulturna diplomacija«", "Svetovni red zlate zvezde kulturne diplomacije", "Red »Credo«", "Nagrada »Veličina ukrajinske ženske«", "Svetovni red zvezde »Veličina ukrajinske ženske«", "Hipokratov red", "Svetovni red »Grandees of Odessa«", "Svetovni red EcoArt", "Heraldični red Devetih muz", "Znak »Kulturni diplomat«" ],
  "brand": "<span class=\"ln\">Veleposlaništvo</span><span class=\"ln\">kulturne diplomacije</span>",
  "h1": "<span class=\"ln\">Veleposlaništvo</span><span class=\"ln\">kulturne diplomacije</span>",
  "foot": "<span class=\"ln\">Nevladna organizacija</span><span class=\"ln\">»Veleposlaništvo kulturne diplomacije«</span>",

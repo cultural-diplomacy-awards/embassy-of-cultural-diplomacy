@@ -79,10 +79,16 @@ KD_T["hu"]={
    "„Hiszek. A csillagokig!” — rend azoknak, akiknek fénye a legmagasabb eszmények felé vezeti az emberiséget."
   ],
   "velich": [
-   "Díj és rendjel",
+   "Díj",
    "Nemzetközi díj",
    "„Az ukrán nő nagysága”",
    "Tisztelgés azon ukrán nők előtt, akiknek tehetsége, bölcsessége és töretlen lelke gyarapítja Ukrajna nagyságát a világban."
+  ],
+  "velichOrd": [
+   "Rendjel",
+   "A Csillag Világrendje",
+   "„Az ukrán nő nagysága”",
+   "A legmagasabb kitüntetés az ukrán nő tiszteletére — nyolcágú csillag, amelyet bölcsessége, szépsége és töretlen ereje ragyog be."
   ],
   "hip": [
    "Rendjel",
@@ -165,7 +171,7 @@ KD_T["hu"]={
  "fConsent": "Hozzájárulok az adatok és fotók kezeléséhez és közzétételéhez a szervezet oldalán.",
  "fSend": "Küldés",
  "fOk": "Köszönjük! A jelölést elküldtük.",
- "awOpts": [ "„Kulturális Diplomácia” díj", "A Kulturális Diplomácia Aranycsillag Világrendje", "„Credo” rendjel", "„Az ukrán nő nagysága” díj", "Hippokratész-rend", "Világrend „Grandees of Odessa”", "Világrend EcoArt", "A Kilenc Múzsa heraldikai rendje", "„Kulturális diplomata” jelvény" ],
+ "awOpts": [ "„Kulturális Diplomácia” díj", "A Kulturális Diplomácia Aranycsillag Világrendje", "„Credo” rendjel", "„Az ukrán nő nagysága” díj", "A Csillag Világrendje „Az ukrán nő nagysága”", "Hippokratész-rend", "Világrend „Grandees of Odessa”", "Világrend EcoArt", "A Kilenc Múzsa heraldikai rendje", "„Kulturális diplomata” jelvény" ],
  "brand": "<span class=\"ln\">A Kulturális Diplomácia</span><span class=\"ln\">Nagykövetsége</span>",
  "h1": "<span class=\"ln\">A Kulturális Diplomácia</span><span class=\"ln\">Nagykövetsége</span>",
  "foot": "<span class=\"ln\">Társadalmi szervezet</span><span class=\"ln\">„A Kulturális Diplomácia Nagykövetsége”</span>",

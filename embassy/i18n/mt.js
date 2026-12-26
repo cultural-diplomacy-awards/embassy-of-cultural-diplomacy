@@ -79,10 +79,16 @@ KD_T["mt"]={
    "“Nemmen. Lejn l-istilel!” — ordni għal dawk li d-dawl tagħhom jiggwida lill-umanità lejn l-ogħla ideali."
   ],
   "velich": [
-   "Premju u ordni",
+   "Premju",
    "Premju Internazzjonali",
    "“Il-Kobor tal-Mara tal-Ukrajna”",
    "Ġieħ lin-nisa Ukreni li t-talent, l-għerf u l-ispirtu bla tfixkil tagħhom ikabbru l-kobor tal-Ukrajna fid-dinja."
+  ],
+  "velichOrd": [
+   "Ordni",
+   "Ordni Dinji tal-Kewkba",
+   "“Il-Kobor tal-Mara tal-Ukrajna”",
+   "L-ogħla unur f’ġieħ il-mara Ukrena — stilla bi tmien ponot, imdawla bl-għerf, is-sbuħija u l-qawwa bla tfixkil tagħha."
   ],
   "hip": [
    "Ordni",
@@ -165,7 +171,7 @@ KD_T["mt"]={
  "fConsent": "Naqbel mal-ipproċessar u l-pubblikazzjoni tad-data u r-ritratti fuq is-sit tal-għaqda.",
  "fSend": "Ibgħat",
  "fOk": "Grazzi! In-nominazzjoni ntbagħtet.",
- "awOpts": [ "Premju “Diplomazija Kulturali”", "Ordni Dinji tal-Kewkba tad-Deheb tad-Diplomazija Kulturali", "Ordni “Credo”", "Premju “Il-Kobor tal-Mara tal-Ukrajna”", "Ordni ta’ Ippokrate", "Ordni Dinji “Grandees of Odessa”", "Ordni Dinji EcoArt", "Ordni Araldiku tad-Disa' Mużi", "Badge “Diplomatiku Kulturali”" ],
+ "awOpts": [ "Premju “Diplomazija Kulturali”", "Ordni Dinji tal-Kewkba tad-Deheb tad-Diplomazija Kulturali", "Ordni “Credo”", "Premju “Il-Kobor tal-Mara tal-Ukrajna”", "Ordni Dinji tal-Kewkba “Il-Kobor tal-Mara tal-Ukrajna”", "Ordni ta’ Ippokrate", "Ordni Dinji “Grandees of Odessa”", "Ordni Dinji EcoArt", "Ordni Araldiku tad-Disa' Mużi", "Badge “Diplomatiku Kulturali”" ],
  "brand": "<span class=\"ln\">Ambaxxata tad-</span><span class=\"ln\">Diplomazija Kulturali</span>",
  "h1": "<span class=\"ln\">Ambaxxata tad-</span><span class=\"ln\">Diplomazija Kulturali</span>",
  "foot": "<span class=\"ln\">Għaqda mhux governattiva</span><span class=\"ln\">“Ambaxxata tad-Diplomazija Kulturali”</span>",

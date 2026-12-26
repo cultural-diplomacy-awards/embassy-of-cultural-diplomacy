@@ -79,10 +79,16 @@ KD_T["pt"]={
    "«Creio. Rumo às estrelas!»: uma ordem para aqueles cuja luz conduz a humanidade aos seus mais altos ideais."
   ],
   "velich": [
-   "Prêmio e ordem",
+   "Prêmio",
    "Prêmio Internacional",
    "«Grandeza da Mulher da Ucrânia»",
    "Uma homenagem às mulheres ucranianas cujo talento, sabedoria e espírito inquebrantável engrandecem a Ucrânia no mundo."
+  ],
+  "velichOrd": [
+   "Ordem",
+   "Ordem Mundial da Estrela",
+   "«Grandeza da Mulher da Ucrânia»",
+   "A mais alta distinção em honra da mulher ucraniana: uma estrela de oito pontas, iluminada por sua sabedoria, beleza e força inquebrantável."
   ],
   "hip": [
    "Ordem",
@@ -165,7 +171,7 @@ KD_T["pt"]={
  "fConsent": "Concordo com o tratamento e a publicação dos dados e fotos no site da organização.",
  "fSend": "Enviar",
  "fOk": "Obrigado! A indicação foi enviada.",
- "awOpts": [ "Prêmio «Diplomacia Cultural»", "Ordem Mundial da Estrela de Ouro da Diplomacia Cultural", "Ordem «Credo»", "Prêmio «Grandeza da Mulher da Ucrânia»", "Ordem de Hipócrates", "Ordem Mundial «Grandees of Odessa»", "Ordem Mundial EcoArt", "Ordem heráldica das Nove Musas", "Insígnia «Diplomata Cultural»" ],
+ "awOpts": [ "Prêmio «Diplomacia Cultural»", "Ordem Mundial da Estrela de Ouro da Diplomacia Cultural", "Ordem «Credo»", "Prêmio «Grandeza da Mulher da Ucrânia»", "Ordem Mundial da Estrela «Grandeza da Mulher da Ucrânia»", "Ordem de Hipócrates", "Ordem Mundial «Grandees of Odessa»", "Ordem Mundial EcoArt", "Ordem heráldica das Nove Musas", "Insígnia «Diplomata Cultural»" ],
  "brand": "<span class=\"ln\">Embaixada da</span><span class=\"ln\">Diplomacia Cultural</span>",
  "h1": "<span class=\"ln\">Embaixada da</span><span class=\"ln\">Diplomacia Cultural</span>",
  "foot": "<span class=\"ln\">Organização pública</span><span class=\"ln\">«Embaixada da Diplomacia Cultural»</span>",

@@ -79,10 +79,16 @@ KD_T["cs"]={
    "„Věřím. Ke hvězdám!“ — řád pro ty, jejichž světlo vede lidstvo k nejvyšším ideálům."
   ],
   "velich": [
-   "Cena a řád",
+   "Cena",
    "Mezinárodní cena",
    "„Velikost ženy Ukrajiny“",
    "Pocta Ukrajinkám, jejichž talent, moudrost a nezlomný duch rozmnožují velikost Ukrajiny ve světě."
+  ],
+  "velichOrd": [
+   "Řád",
+   "Světový řád Hvězdy",
+   "„Velikost ženy Ukrajiny“",
+   "Nejvyšší vyznamenání na počest ukrajinské ženy — osmicípá hvězda, ozářená její moudrostí, krásou a nezlomnou silou."
   ],
   "hip": [
    "Řád",
@@ -165,7 +171,7 @@ KD_T["cs"]={
  "fConsent": "Souhlasím se zpracováním a zveřejněním údajů a fotografií na webu organizace.",
  "fSend": "Odeslat",
  "fOk": "Děkujeme! Návrh byl odeslán.",
- "awOpts": [ "Cena „Kulturní diplomacie“", "Světový řád Zlaté hvězdy kulturní diplomacie", "Řád „Credo“", "Cena „Velikost ženy Ukrajiny“", "Řád Hippokrata", "Světový řád „Grandees of Odessa“", "Světový řád EcoArt", "Heraldický řád Devíti múz", "Odznak „Kulturní diplomat“" ],
+ "awOpts": [ "Cena „Kulturní diplomacie“", "Světový řád Zlaté hvězdy kulturní diplomacie", "Řád „Credo“", "Cena „Velikost ženy Ukrajiny“", "Světový řád Hvězdy „Velikost ženy Ukrajiny“", "Řád Hippokrata", "Světový řád „Grandees of Odessa“", "Světový řád EcoArt", "Heraldický řád Devíti múz", "Odznak „Kulturní diplomat“" ],
  "brand": "<span class=\"ln\">Velvyslanectví</span><span class=\"ln\">kulturní diplomacie</span>",
  "h1": "<span class=\"ln\">Velvyslanectví</span><span class=\"ln\">kulturní diplomacie</span>",
  "foot": "<span class=\"ln\">Veřejná organizace</span><span class=\"ln\">„Velvyslanectví kulturní diplomacie“</span>",

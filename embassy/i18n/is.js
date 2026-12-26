@@ -79,10 +79,16 @@ KD_T["is"]={
    "„Ég trúi. Til stjarnanna!“ — orða fyrir þá sem lýsa mannkyninu leiðina að æðstu hugsjónum."
   ],
   "velich": [
-   "Verðlaun og orða",
+   "Verðlaun",
    "Alþjóðleg verðlaun",
    "„Mikilfengleiki úkraínsku konunnar“",
    "Heiður til úkraínskra kvenna sem auka mikilfengleika Úkraínu í heiminum með hæfileikum, visku og óbugandi anda."
+  ],
+  "velichOrd": [
+   "Orða",
+   "Heimsorða Stjörnunnar",
+   "„Mikilfengleiki úkraínsku konunnar“",
+   "Æðsta viðurkenning til heiðurs úkraínsku konunni — átta arma stjarna, uppljómuð af visku hennar, fegurð og óbugandi styrk."
   ],
   "hip": [
    "Orða",
@@ -165,7 +171,7 @@ KD_T["is"]={
  "fConsent": "Ég samþykki vinnslu og birtingu gagna og mynda á síðu samtakanna.",
  "fSend": "Senda",
  "fOk": "Takk! Tilnefningin hefur verið send.",
- "awOpts": [ "Verðlaunin „Menningarerindrekstur“", "Heimsorða Gullstjörnu menningarerindrekstrar", "Orðan „Credo“", "Verðlaunin „Mikilfengleiki úkraínsku konunnar“", "Hippókratesarorðan", "Heimsorða „Grandees of Odessa“", "Heimsorða EcoArt", "Heraldísk orða níu músanna", "Merkið „Menningarerindreki“" ],
+ "awOpts": [ "Verðlaunin „Menningarerindrekstur“", "Heimsorða Gullstjörnu menningarerindrekstrar", "Orðan „Credo“", "Verðlaunin „Mikilfengleiki úkraínsku konunnar“", "Heimsorða Stjörnunnar „Mikilfengleiki úkraínsku konunnar“", "Hippókratesarorðan", "Heimsorða „Grandees of Odessa“", "Heimsorða EcoArt", "Heraldísk orða níu músanna", "Merkið „Menningarerindreki“" ],
  "brand": "<span class=\"ln\">Sendiráð</span><span class=\"ln\">menningarerindrekstrar</span>",
  "h1": "<span class=\"ln\">Sendiráð</span><span class=\"ln\">menningarerindrekstrar</span>",
  "foot": "<span class=\"ln\">Félagasamtök</span><span class=\"ln\">„Sendiráð menningarerindrekstrar“</span>",

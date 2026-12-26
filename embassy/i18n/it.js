@@ -79,10 +79,16 @@ KD_T["it"]={
    "«Credo. Verso le stelle!»: un ordine per coloro la cui luce guida l’umanità verso i suoi ideali più alti."
   ],
   "velich": [
-   "Premio e ordine",
+   "Premio",
    "Premio Internazionale",
    "«Grandezza della Donna d’Ucraina»",
    "Un omaggio alle donne ucraine il cui talento, saggezza e spirito indomito accrescono la grandezza dell’Ucraina nel mondo."
+  ],
+  "velichOrd": [
+   "Ordine",
+   "Ordine Mondiale della Stella",
+   "«Grandezza della Donna d’Ucraina»",
+   "La più alta onorificenza in onore della donna ucraina: una stella a otto punte, illuminata dalla sua saggezza, dalla sua bellezza e dalla sua forza indomita."
   ],
   "hip": [
    "Ordine",
@@ -165,7 +171,7 @@ KD_T["it"]={
  "fConsent": "Acconsento al trattamento e alla pubblicazione dei dati e delle foto sul sito dell’organizzazione.",
  "fSend": "Invia",
  "fOk": "Grazie! La candidatura è stata inviata.",
- "awOpts": [ "Premio «Diplomazia Culturale»", "Ordine Mondiale della Stella d’Oro della Diplomazia Culturale", "Ordine «Credo»", "Premio «Grandezza della Donna d’Ucraina»", "Ordine di Ippocrate", "Ordine Mondiale «Grandees of Odessa»", "Ordine Mondiale EcoArt", "Ordine araldico delle Nove Muse", "Distintivo «Diplomatico Culturale»" ],
+ "awOpts": [ "Premio «Diplomazia Culturale»", "Ordine Mondiale della Stella d’Oro della Diplomazia Culturale", "Ordine «Credo»", "Premio «Grandezza della Donna d’Ucraina»", "Ordine Mondiale della Stella «Grandezza della Donna d’Ucraina»", "Ordine di Ippocrate", "Ordine Mondiale «Grandees of Odessa»", "Ordine Mondiale EcoArt", "Ordine araldico delle Nove Muse", "Distintivo «Diplomatico Culturale»" ],
  "brand": "<span class=\"ln\">Ambasciata della</span><span class=\"ln\">Diplomazia Culturale</span>",
  "h1": "<span class=\"ln\">Ambasciata della</span><span class=\"ln\">Diplomazia Culturale</span>",
  "foot": "<span class=\"ln\">Organizzazione pubblica</span><span class=\"ln\">«Ambasciata della Diplomazia Culturale»</span>",

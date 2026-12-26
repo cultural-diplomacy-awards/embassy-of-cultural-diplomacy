@@ -79,10 +79,16 @@ KD_T["ca"]={
    "«Crec. Cap a les estrelles!»: un orde per a aquells la llum dels quals guia la humanitat cap als ideals més alts."
   ],
   "velich": [
-   "Premi i orde",
+   "Premi",
    "Premi Internacional",
    "«Grandesa de la Dona d’Ucraïna»",
    "Un homenatge a les dones ucraïneses el talent, la saviesa i l’esperit indomable de les quals engrandeixen Ucraïna al món."
+  ],
+  "velichOrd": [
+   "Orde",
+   "Orde Mundial de l’Estrella",
+   "«Grandesa de la Dona d’Ucraïna»",
+   "La més alta distinció en honor de la dona ucraïnesa: una estrella de vuit puntes, il·luminada per la seva saviesa, la seva bellesa i la seva força indomable."
   ],
   "hip": [
    "Orde",
@@ -165,7 +171,7 @@ KD_T["ca"]={
  "fConsent": "Accepto el tractament i la publicació de les dades i fotos al web de l’organització.",
  "fSend": "Envia",
  "fOk": "Gràcies! La proposta s’ha enviat.",
- "awOpts": [ "Premi «Diplomàcia Cultural»", "Orde Mundial de l’Estrella d’Or de la Diplomàcia Cultural", "Orde «Credo»", "Premi «Grandesa de la Dona d’Ucraïna»", "Orde d’Hipòcrates", "Orde Mundial «Grandees of Odessa»", "Orde Mundial EcoArt", "Orde heràldic de les Nou Muses", "Insígnia «Diplomàtic Cultural»" ],
+ "awOpts": [ "Premi «Diplomàcia Cultural»", "Orde Mundial de l’Estrella d’Or de la Diplomàcia Cultural", "Orde «Credo»", "Premi «Grandesa de la Dona d’Ucraïna»", "Orde Mundial de l’Estrella «Grandesa de la Dona d’Ucraïna»", "Orde d’Hipòcrates", "Orde Mundial «Grandees of Odessa»", "Orde Mundial EcoArt", "Orde heràldic de les Nou Muses", "Insígnia «Diplomàtic Cultural»" ],
  "brand": "<span class=\"ln\">Ambaixada de la</span><span class=\"ln\">Diplomàcia Cultural</span>",
  "h1": "<span class=\"ln\">Ambaixada de la</span><span class=\"ln\">Diplomàcia Cultural</span>",
  "foot": "<span class=\"ln\">Organització social</span><span class=\"ln\">«Ambaixada de la Diplomàcia Cultural»</span>",

@@ -79,10 +79,16 @@ KD_T["es"]={
    "«Creo. ¡Hacia las estrellas!»: una orden para quienes con su luz guían a la humanidad hacia sus más altos ideales."
   ],
   "velich": [
-   "Premio y orden",
+   "Premio",
    "Premio Internacional",
    "«Grandeza de la Mujer de Ucrania»",
    "Un homenaje a las mujeres ucranianas cuyo talento, sabiduría y espíritu inquebrantable engrandecen a Ucrania en el mundo."
+  ],
+  "velichOrd": [
+   "Orden",
+   "Orden Mundial de la Estrella",
+   "«Grandeza de la Mujer de Ucrania»",
+   "La más alta distinción en honor de la mujer ucraniana: una estrella de ocho puntas, iluminada por su sabiduría, su belleza y su fuerza inquebrantable."
   ],
   "hip": [
    "Orden",
@@ -165,7 +171,7 @@ KD_T["es"]={
  "fConsent": "Acepto el tratamiento y la publicación de los datos y fotos en el sitio de la organización.",
  "fSend": "Enviar",
  "fOk": "¡Gracias! La candidatura ha sido enviada.",
- "awOpts": [ "Premio «Diplomacia Cultural»", "Orden Mundial de la Estrella de Oro de la Diplomacia Cultural", "Orden «Credo»", "Premio «Grandeza de la Mujer de Ucrania»", "Orden de Hipócrates", "Orden Mundial «Grandees of Odessa»", "Orden Mundial EcoArt", "Orden heráldica de las Nueve Musas", "Insignia «Diplomático Cultural»" ],
+ "awOpts": [ "Premio «Diplomacia Cultural»", "Orden Mundial de la Estrella de Oro de la Diplomacia Cultural", "Orden «Credo»", "Premio «Grandeza de la Mujer de Ucrania»", "Orden Mundial de la Estrella «Grandeza de la Mujer de Ucrania»", "Orden de Hipócrates", "Orden Mundial «Grandees of Odessa»", "Orden Mundial EcoArt", "Orden heráldica de las Nueve Musas", "Insignia «Diplomático Cultural»" ],
  "brand": "<span class=\"ln\">Embajada de la</span><span class=\"ln\">Diplomacia Cultural</span>",
  "h1": "<span class=\"ln\">Embajada de la</span><span class=\"ln\">Diplomacia Cultural</span>",
  "foot": "<span class=\"ln\">Organización pública</span><span class=\"ln\">«Embajada de la Diplomacia Cultural»</span>",

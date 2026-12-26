@@ -79,10 +79,16 @@ KD_T["lt"]={
    "„Tikiu. Į žvaigždes!“ — ordinas tiems, kurių šviesa veda žmoniją į aukščiausius idealus."
   ],
   "velich": [
-   "Premija ir ordinas",
+   "Premija",
    "Tarptautinė premija",
    "„Ukrainos moters didybė“",
    "Pagarba ukrainietėms, kurių talentas, išmintis ir nepalaužiama dvasia didina Ukrainos didybę pasaulyje."
+  ],
+  "velichOrd": [
+   "Ordinas",
+   "Žvaigždės pasaulinis ordinas",
+   "„Ukrainos moters didybė“",
+   "Aukščiausias apdovanojimas Ukrainos moters garbei — aštuonkampė žvaigždė, nušviesta jos išminties, grožio ir nepalaužiamos stiprybės."
   ],
   "hip": [
    "Ordinas",
@@ -165,7 +171,7 @@ KD_T["lt"]={
  "fConsent": "Sutinku, kad duomenys ir nuotraukos būtų tvarkomi ir skelbiami organizacijos svetainėje.",
  "fSend": "Siųsti",
  "fOk": "Ačiū! Pasiūlymas išsiųstas.",
- "awOpts": [ "Premija „Kultūrinė diplomatija“", "Kultūrinės diplomatijos Aukso žvaigždės pasaulinis ordinas", "Ordinas „Credo“", "Premija „Ukrainos moters didybė“", "Hipokrato ordinas", "Pasaulinis ordinas „Grandees of Odessa“", "Pasaulinis ordinas EcoArt", "Devynių mūzų heraldinis ordinas", "Ženklas „Kultūros diplomatas“" ],
+ "awOpts": [ "Premija „Kultūrinė diplomatija“", "Kultūrinės diplomatijos Aukso žvaigždės pasaulinis ordinas", "Ordinas „Credo“", "Premija „Ukrainos moters didybė“", "Žvaigždės pasaulinis ordinas „Ukrainos moters didybė“", "Hipokrato ordinas", "Pasaulinis ordinas „Grandees of Odessa“", "Pasaulinis ordinas EcoArt", "Devynių mūzų heraldinis ordinas", "Ženklas „Kultūros diplomatas“" ],
  "brand": "<span class=\"ln\">Kultūrinės diplomatijos</span><span class=\"ln\">ambasada</span>",
  "h1": "<span class=\"ln\">Kultūrinės diplomatijos</span><span class=\"ln\">ambasada</span>",
  "foot": "<span class=\"ln\">Visuomeninė organizacija</span><span class=\"ln\">„Kultūrinės diplomatijos ambasada“</span>",

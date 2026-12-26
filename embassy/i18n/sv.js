@@ -79,10 +79,16 @@ KD_T["sv"]={
    "”Jag tror. Mot stjärnorna!” — en orden för dem vars ljus leder mänskligheten mot dess högsta ideal."
   ],
   "velich": [
-   "Pris och orden",
+   "Pris",
    "Internationellt pris",
    "”Den ukrainska kvinnans storhet”",
    "En hyllning till ukrainska kvinnor vars talang, visdom och obrutna anda ökar Ukrainas storhet i världen."
+  ],
+  "velichOrd": [
+   "Orden",
+   "Världsorden av Stjärnan",
+   "”Den ukrainska kvinnans storhet”",
+   "Den högsta utmärkelsen till den ukrainska kvinnans ära — en åttauddig stjärna som strålar av hennes visdom, skönhet och obrutna styrka."
   ],
   "hip": [
    "Orden",
@@ -165,7 +171,7 @@ KD_T["sv"]={
  "fConsent": "Jag samtycker till behandling och publicering av uppgifter och bilder på organisationens webbplats.",
  "fSend": "Skicka",
  "fOk": "Tack! Nomineringen har skickats.",
- "awOpts": [ "Priset ”Kulturdiplomati”", "Världsorden av Guldstjärnan för kulturdiplomati", "Orden ”Credo”", "Priset ”Den ukrainska kvinnans storhet”", "Hippokratesorden", "Världsorden ”Grandees of Odessa”", "Världsorden EcoArt", "De nio musernas heraldiska orden", "Märket ”Kulturdiplomat”" ],
+ "awOpts": [ "Priset ”Kulturdiplomati”", "Världsorden av Guldstjärnan för kulturdiplomati", "Orden ”Credo”", "Priset ”Den ukrainska kvinnans storhet”", "Världsorden av Stjärnan ”Den ukrainska kvinnans storhet”", "Hippokratesorden", "Världsorden ”Grandees of Odessa”", "Världsorden EcoArt", "De nio musernas heraldiska orden", "Märket ”Kulturdiplomat”" ],
  "brand": "<span class=\"ln\">Ambassaden för</span><span class=\"ln\">kulturdiplomati</span>",
  "h1": "<span class=\"ln\">Ambassaden för</span><span class=\"ln\">kulturdiplomati</span>",
  "foot": "<span class=\"ln\">Ideell organisation</span><span class=\"ln\">”Ambassaden för kulturdiplomati”</span>",

@@ -79,10 +79,16 @@ KD_T["crh"]={
    "«İnanam. Yıldızlarğa!» — nurı insaniyetni eñ yüksek ideallarğa alıp barğanlar içün orden."
   ],
   "velich": [
-   "Mükâfat ve orden",
+   "Mükâfat",
    "Halqara mükâfat",
    "«Ukraina Qadınınıñ Büyükligi»",
    "İstidadı, aqılı ve sınmaz ruhunen Ukrainanıñ dünyadaki büyükligini arttırğan ukrainalı qadınlarğa hürmet."
+  ],
+  "velichOrd": [
+   "Orden",
+   "Yıldız Dünya Ordeni",
+   "«Ukraina Qadınınıñ Büyükligi»",
+   "Ukrainalı qadınnıñ şerefine eñ yüksek mükâfat — onıñ aqılı, güzelligi ve sınmaz quvetinen nurlanğan sekiz köşeli yıldız."
   ],
   "hip": [
    "Orden",
@@ -165,7 +171,7 @@ KD_T["crh"]={
  "fConsent": "Malümatlar ve fotoresimlerniñ teşkilât saytında işlenmesine ve derc etilmesine razıman.",
  "fSend": "Yiber",
  "fOk": "Sağ oluñız! Teqdim yiberildi.",
- "awOpts": [ "«Medeniy Diplomatiya» mükâfatı", "Medeniy Diplomatiyanıñ Altın Yıldız Dünya Ordeni", "«Credo» ordeni", "«Ukraina Qadınınıñ Büyükligi» mükâfatı", "Gippokrat ordeni", "Dünya Ordeni «Grandees of Odessa»", "Dünya Ordeni EcoArt", "Doquz Muza Geraldik Ordeni", "«Medeniy diplomat» nişanı" ],
+ "awOpts": [ "«Medeniy Diplomatiya» mükâfatı", "Medeniy Diplomatiyanıñ Altın Yıldız Dünya Ordeni", "«Credo» ordeni", "«Ukraina Qadınınıñ Büyükligi» mükâfatı", "Yıldız Dünya Ordeni «Ukraina Qadınınıñ Büyükligi»", "Gippokrat ordeni", "Dünya Ordeni «Grandees of Odessa»", "Dünya Ordeni EcoArt", "Doquz Muza Geraldik Ordeni", "«Medeniy diplomat» nişanı" ],
  "brand": "<span class=\"ln\">Medeniy Diplomatiya</span><span class=\"ln\">Elçihanesi</span>",
  "h1": "<span class=\"ln\">Medeniy Diplomatiya</span><span class=\"ln\">Elçihanesi</span>",
  "foot": "<span class=\"ln\">İçtimaiy teşkilât</span><span class=\"ln\">«Medeniy Diplomatiya Elçihanesi»</span>",

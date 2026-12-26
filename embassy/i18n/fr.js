@@ -81,10 +81,16 @@ KD_T["fr"]={
    "« Je crois. Vers les étoiles ! » — un ordre pour ceux dont la lumière guide l’humanité vers ses plus hauts idéaux."
   ],
   "velich": [
-   "Prix et ordre",
+   "Prix",
    "Prix international",
    "« Grandeur de la femme d’Ukraine »",
    "Un hommage aux femmes ukrainiennes dont le talent, la sagesse et l’esprit invincible accroissent la grandeur de l’Ukraine dans le monde."
+  ],
+  "velichOrd": [
+   "Ordre",
+   "Ordre mondial de l’Étoile",
+   "« Grandeur de la femme d’Ukraine »",
+   "La plus haute distinction en l’honneur de la femme ukrainienne — une étoile à huit branches, illuminée par sa sagesse, sa beauté et sa force invincible."
   ],
   "hip": [
    "Ordre",
@@ -167,7 +173,7 @@ KD_T["fr"]={
  "fConsent": "J’accepte le traitement et la publication des données et photos sur le site de l’organisation.",
  "fSend": "Envoyer",
  "fOk": "Merci ! La candidature a été envoyée.",
- "awOpts": [ "Prix « Diplomatie culturelle »", "Ordre mondial de l’Étoile d’or de la diplomatie culturelle", "Ordre « Credo »", "Prix « Grandeur de la femme d’Ukraine »", "Ordre d’Hippocrate", "Ordre mondial « Grandees of Odessa »", "Ordre mondial EcoArt", "Ordre héraldique des Neuf Muses", "Insigne « Diplomate culturel »" ],
+ "awOpts": [ "Prix « Diplomatie culturelle »", "Ordre mondial de l’Étoile d’or de la diplomatie culturelle", "Ordre « Credo »", "Prix « Grandeur de la femme d’Ukraine »", "Ordre mondial de l’Étoile « Grandeur de la femme d’Ukraine »", "Ordre d’Hippocrate", "Ordre mondial « Grandees of Odessa »", "Ordre mondial EcoArt", "Ordre héraldique des Neuf Muses", "Insigne « Diplomate culturel »" ],
  "foot": "<span class=\"ln\">Organisation publique</span><span class=\"ln\">« Ambassade de la diplomatie culturelle »</span>",
  "foName": "<span class=\"ln\">Roman Volodymyrovytch</span><span class=\"ln\">Kachyrine</span>"
 };
