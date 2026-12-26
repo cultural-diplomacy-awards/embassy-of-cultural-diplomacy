@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="uk"><meta charset="utf-8"><!-- Картка-прев'ю премії: python3 tools/prevyu/render.py -->
 <style>
-*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;color:#fff;text-align:center;background:radial-gradient(ellipse 75% 85% at 50% 36%,#2f86f2 0,#0d57c2 45%,#062a6b 100%)}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;color:#fff;text-align:center;background:radial-gradient(ellipse 75% 85% at 50% 36%,#22408f 0,#101c50 48%,#080d2c 100%)}
 #rays,#sky,#fx{position:absolute;inset:0}
 .fr{position:absolute;inset:16px;border:2px solid #e4c98f;border-radius:10px}.fr:after{content:"";position:absolute;inset:6px;border:1px solid rgba(228,201,143,.45);border-radius:6px}
-#seat{position:absolute;left:600px;top:212px;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1c4ea6,#071c4c 78%);box-shadow:0 0 0 5px #e4c98f,0 0 0 10px rgba(228,201,143,.25),0 18px 50px rgba(0,0,0,.45)}
-#em{position:absolute;left:600px;top:212px;width:480px;height:435px;margin:-185px 0 0 -240px;transform-origin:50% 42.56%}
+#seat{position:absolute;left:600px;top:204px;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d3679,#070c28 78%);box-shadow:0 0 0 5px #e4c98f,0 0 0 10px rgba(228,201,143,.25),0 18px 50px rgba(0,0,0,.45)}
+#em{position:absolute;left:600px;top:204px;width:480px;height:435px;margin:-185px 0 0 -240px;transform-origin:50% 42.56%}
 #em img{width:480px;height:435px;display:block}
 .t{position:absolute;left:0;right:0;white-space:nowrap}
-#nm{position:absolute;inset:0;transform-origin:600px 500px}.a{top:443px;font:600 27px Montserrat;color:#ffe3a3;letter-spacing:.04em}.b{top:474px;font:700 66px/80px Lora;text-shadow:0 4px 18px rgba(0,0,0,.45)}.c{top:564px;font:600 23px Montserrat;color:#ffe3a3}
+#nm{position:absolute;inset:0;transform-origin:600px 500px}.a{top:417px;font:700 47px/56px Montserrat;color:#ffe3a3;letter-spacing:.02em}.b{top:471px;font:700 66px/80px Lora;text-shadow:0 4px 18px rgba(0,0,0,.45)}.c{top:565px;font:600 23px Montserrat;color:#ffe3a3}
 </style>
 <canvas id="rays" width="1200" height="630"></canvas><canvas id="sky" width="1200" height="630"></canvas><div class="fr"></div>
 <div id="seat"></div><div id="em"><div data-jewel3d="/assets/3d-embassy/"><img src="/logo.png"></div></div><canvas id="fx" width="1200" height="630"></canvas>
@@ -19,13 +19,13 @@ const stars=[...Array(170)].map(()=>[R()*1200,R()*630,.5+R()*1.5,R(),1+(R()*3|0)
 const sp=[...Array(26)].map((_,i)=>{const a=i/26*TAU+R()*.2;return[a,.75+R()*.55,R(),1+(R()*2|0),8+R()*17]});
 const ez=x=>x<0?0:x>1?1:x*x*(3-2*x);
 function star(g,x,y,r,o,c){if(o<=0)return;g.globalAlpha=o;const h=g.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,c);h.addColorStop(1,"rgba(255,220,140,0)");g.fillStyle=h;g.beginPath();for(let i=0;i<8;i++){const a=i*TAU/8,q=i%2?r*.12:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill();g.beginPath();g.arc(x,y,r*.3,0,TAU);g.fill()}
-window.frame=t=>{const it=jewel3d.items[0],f=ez((t-.3)/1.1)*(1-ez((t-2.7)/1.2)),n=ez((t-4)/1.1)*(1-ez((t-6.5)/1.2)),s=.54+.36*f;
+window.frame=t=>{const it=jewel3d.items[0],f=ez((t-.3)/1.1)*(1-ez((t-2.7)/1.2)),n=ez((t-4)/1.1)*(1-ez((t-6.5)/1.2)),s=.5+.33*f;
  $("em").style.transform=`scale(${s})`;$("em").style.filter=`drop-shadow(0 ${4+22*f}px ${6+20*f}px rgba(0,10,40,.55))`;
- $("nm").style.transform=`translateY(${-245*n}px) scale(${1+.32*n})`;$("em").style.opacity=$("seat").style.opacity=1-.8*n;
+ $("nm").style.transform=`translateY(${-235*n}px) scale(${1+.32*n})`;$("em").style.opacity=$("seat").style.opacity=1-.8*n;
  it.pose=[.62*Math.sin(TAU*t/T*2),.08*Math.sin(TAU*t/T)];jewel3d.draw(it,t+60);
  let g=$("sky").getContext("2d");g.clearRect(0,0,1200,630);g.fillStyle="#fff";for(const a of stars){g.globalAlpha=.2+.6*(.5+.5*Math.sin(TAU*(t*a[4]/T+a[3])));g.beginPath();g.arc(a[0],a[1],a[2],0,TAU);g.fill()}
- g=$("rays").getContext("2d");g.clearRect(0,0,1200,630);const w=g.createRadialGradient(600,212,60,600,212,560);w.addColorStop(0,"rgba(255,212,150,.55)");w.addColorStop(1,"rgba(255,212,150,0)");g.fillStyle=w;g.globalAlpha=.3+.55*Math.max(f,n);
- for(let i=0;i<24;i++){const a=(i+t/T*2)*TAU/24,d=i%2?.035:.06;g.beginPath();g.moveTo(600,212);g.lineTo(600+900*Math.cos(a-d),212+900*Math.sin(a-d));g.lineTo(600+900*Math.cos(a+d),212+900*Math.sin(a+d));g.fill()}
- g=$("fx").getContext("2d");g.clearRect(0,0,1200,630);for(const a of sp){const o=Math.pow(.5+.5*Math.sin(TAU*(t*a[3]*2/T+a[2])),3),k=165+(110*f),y=212+Math.sin(a[0])*k*a[1]*.85;if(y<420&&y>30)star(g,600+Math.cos(a[0])*k*a[1]*1.45,y,a[4],o,"#fff6d8")}
+ g=$("rays").getContext("2d");g.clearRect(0,0,1200,630);const w=g.createRadialGradient(600,204,60,600,204,560);w.addColorStop(0,"rgba(255,204,150,.55)");w.addColorStop(1,"rgba(255,204,150,0)");g.fillStyle=w;g.globalAlpha=.16+.34*Math.max(f,n);
+ for(let i=0;i<24;i++){const a=(i+t/T*2)*TAU/24,d=i%2?.035:.06;g.beginPath();g.moveTo(600,204);g.lineTo(600+900*Math.cos(a-d),204+900*Math.sin(a-d));g.lineTo(600+900*Math.cos(a+d),204+900*Math.sin(a+d));g.fill()}
+ g=$("fx").getContext("2d");g.clearRect(0,0,1200,630);for(const a of sp){const o=Math.pow(.5+.5*Math.sin(TAU*(t*a[3]*2/T+a[2])),3),k=165+(110*f),y=204+Math.sin(a[0])*k*a[1]*.85;if(y<420&&y>30)star(g,600+Math.cos(a[0])*k*a[1]*1.45,y,a[4],o,"#fff6d8")}
 };
 </script></html>
