@@ -55,7 +55,7 @@ window.RX={
 "You see the finished pages before the issue comes out. Nothing appears without your consent.":["Sie sehen die fertigen Seiten vor dem Erscheinen. Ohne Ihre Zustimmung erscheint nichts.","U ziet de voltooide pagina’s vóór het verschijnen. Zonder uw toestemming verschijnt er niets.","Paruoštus puslapius pamatote prieš numeriui pasirodant. Be Jūsų sutikimo niekas nepasirodo.","Du ser de ferdige sidene før utgaven kommer. Ingenting utgis uten ditt samtykke."],
 "The entrance":["Der Auftritt","De entree","Išėjimas","Entreen"],
 "The issue opens, and the light falls upon your name.":["Die Ausgabe öffnet sich, und das Licht fällt auf Ihren Namen.","Het nummer gaat open en het licht valt op uw naam.","Numeris atsiveria, ir šviesa krinta ant Jūsų vardo.","Utgaven åpner seg, og lyset faller på navnet ditt."],
-"He tested the vaccine on himself":["Er testete den Impfstoff an sich selbst","Hij testte het vaccin op zichzelf","Jis išbandė vakciną su savimi","Han testet vaksinen på seg selv"],
+"The light that Odesa gave back":["Das Licht, das Odesa zurückgab","Het licht dat Odesa teruggaf","Šviesa, kurią sugrąžino Odesa","Lyset som Odesa ga tilbake"],
 "The physician of Kos":["Der Arzt von Kos","De arts van Kos","Gydytojas iš Koso","Legen fra Kos"],
 "The rhythm that saves a life":["Der Rhythmus, der Leben rettet","Het ritme dat levens redt","Ritmas, gelbstintis gyvybę","Rytmen som redder liv"],
 "Holders of the Order":["Die Träger des Ordens","Dragers van de Orde","Ordino kavalieriai","Ordenens innehavere"],
