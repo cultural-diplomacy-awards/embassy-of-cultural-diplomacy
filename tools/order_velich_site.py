@@ -17,56 +17,27 @@ STAR='../velich-zhinky-ukrainy/orden-knyha/img/order-star.webp'
 D3='../velich-zhinky-ukrainy/orden-3d/'
 
 # ---------- символіка: заголовок, абзаци, колір променів (r,g,b)
-STEPS=[
-('214,228,250',('Срібне сяйво','The silver radiance','Серебряное сияние'),[
- ('Першим очі засліплює срібло. Десятки карбованих променів, гострих і тонких, мов листя, вкрите інеєм, розходяться навсібіч і творять велике сяйво. Кожен має власну жилку, власний блиск, власну тінь.',
-  'Silver is the first to dazzle the eye. Dozens of chased rays, sharp and slender like leaves touched with hoarfrost, spread in every direction and form one great radiance. Each has a vein, a gleam and a shadow of its own.',
-  'Первым взор ослепляет серебро. Десятки чеканных лучей, острых и тонких, словно листья в инее, расходятся во все стороны и рождают великое сияние. У каждого своя прожилка, свой блеск, своя тень.'),
- ('Срібло здавна вважають кольором чистоти й шляхетності. Тут воно оспівує світло, яке жінка випромінює довкола себе: у родині, у праці, у долі свого народу.',
-  'Silver has long been held the colour of purity and nobility. Here it sings of the light that a woman sheds around her: in her family, in her labour, in the destiny of her people.',
-  'Серебро издавна считают цветом чистоты и благородства. Здесь оно воспевает свет, который женщина излучает вокруг себя: в семье, в труде, в судьбе своего народа.')]),
-('255,205,110',('Золота восьмипроменева зірка','The golden eight-rayed star','Золотая восьмилучевая звезда'),[
- ('На сріблі лежить золота зірка з вісьмома променями. Її вигнуті грані сходяться в гострий гребінь, і світло ковзає ними, мов сонце по банях собору.',
-  'Upon the silver rests a golden star of eight rays. Its curving facets meet in a sharp crest, and light glides along them like sunshine over cathedral domes.',
-  'На серебре покоится золотая звезда о восьми лучах. Её изогнутые грани сходятся в острый гребень, и свет скользит по ним, словно солнце по куполам собора.'),
- ('Восьмипроменева зоря сяє в українській вишивці, на писанках і на покрові Богородиці в давніх іконах. Це знак оберегу, материнства і провідного світла. Саме тому Орден носить ім’я Зірки.',
-  'The eight-rayed star shines in Ukrainian embroidery, on painted Easter eggs and on the veil of the Mother of God in ancient icons. It is a sign of protection, of motherhood and of guiding light. That is why the Order bears the name of the Star.',
-  'Восьмилучевая звезда сияет в украинской вышивке, на писанках и на покрове Богородицы в древних иконах. Это знак оберега, материнства и путеводного света. Именно поэтому Орден носит имя Звезды.')]),
-('255,226,160',('Золоте коло з іменем Ордена','The golden circle with the Order’s name','Золотой круг с именем Ордена'),[
- ('Медальйон оперезано золотим кільцем, а край його обвиває кручений джгут, подібний до вінка чи дівочої коси. Коло не має ні початку, ні кінця: так триває жіноча вірність і так тримається рід.',
-  'The medallion is girded with a golden ring, and a twisted cord winds along its edge like a wreath or a maiden’s braid. The circle has neither beginning nor end: such is a woman’s fidelity, and so a family line endures.',
-  'Медальон опоясан золотым кольцом, а край его обвивает кручёный жгут, подобный венку или девичьей косе. У круга нет ни начала, ни конца: так длится женская верность и так держится род.'),
- ('По колу викарбувано слова, що звучать як присяга: <span class="nb">«Всесвітній Орден</span> <span class="nb">Велич Жінки України»</span>.',
-  'Around it are engraved words that sound like an oath: the World Order “Greatness of the Woman of Ukraine”.',
-  'По кругу вычеканены слова, звучащие как присяга: «Всемирный Орден Величие Женщины Украины».')]),
-('190,214,255',('Зоря над чолом','The star above her brow','Звезда над челом'),[
- ('Угорі медальйона спалахує сліпучо-білий камінь. Від нього віялом розходяться золоті промені, немов сонце сходить над самим чолом жінки.',
-  'At the crest of the medallion flashes a dazzling white stone. Golden rays fan out from it, as though the sun were rising above the very brow of the woman.',
-  'В вершине медальона вспыхивает ослепительно-белый камень. От него веером расходятся золотые лучи, словно солнце восходит над самым челом женщины.'),
- ('Це вища іскра: талант, покликання, натхнення. Вона горить на тлі глибокої синьої емалі, що нагадує небо над Україною тієї миті, коли ніч уже відступає перед світанком.',
-  'It is the highest spark: talent, vocation, inspiration. It burns against deep blue enamel that recalls the sky over Ukraine at the moment when night is already yielding to dawn.',
-  'Это высшая искра: талант, призвание, вдохновение. Она горит на фоне глубокой синей эмали, напоминающей небо над Украиной в тот миг, когда ночь уже отступает перед рассветом.')]),
-('255,190,205',('Жінка, що стала Тризубом','The woman who became the Trident','Женщина, ставшая Трезубцем'),[
- ('Серце Ордена промовляє без слів. Постать жінки зі здійнятими руками зливається з Тризубом, і державний знак постає живим. Її стан стає його осердям, її руки підносять його крила.',
-  'The heart of the Order speaks without words. The figure of a woman with uplifted arms merges with the Trident, and the emblem of the state comes alive. Her form becomes its core, her arms raise its wings.',
-  'Сердце Ордена говорит без слов. Фигура женщины с воздетыми руками сливается с Трезубцем, и державный знак оживает. Её стан становится его сердцевиной, её руки возносят его крылья.'),
- ('У цьому жесті впізнається Оранта, Заступниця з мозаїк Софії Київської, що віками молиться за свій народ. Думка майстра величава: Україна стоїть, бо стоїть її Жінка.',
-  'In this gesture one recognises the Orans, the Protectress of the Saint Sophia mosaics in Kyiv, who has prayed for her people through the ages. The master’s thought is majestic: Ukraine stands because her Woman stands.',
-  'В этом жесте узнаётся Оранта, Заступница с мозаик Софии Киевской, веками молящаяся за свой народ. Мысль мастера величественна: Украина стоит, потому что стоит её Женщина.')]),
-('255,214,120',('Вінець із колосся','The wreath of wheat','Венец из колосьев'),[
- ('Обабіч постаті здіймається золоте колосся. Унизу стебла перевито стрічкою, і два снопи складаються у вінець, гідний переможниці.',
-  'On either side of the figure rise golden ears of wheat. Below, the stems are bound with a ribbon, and the two sheaves form a wreath worthy of a victor.',
-  'По обе стороны фигуры поднимаются золотые колосья. Внизу стебли перевиты лентой, и два снопа складываются в венец, достойный победительницы.'),
- ('Колос говорить про хліб, щедрість і продовження життя. Він дякує кожній, хто сіє добро, ростить дітей, плекає науку, мистецтво й красу рідної землі.',
-  'The ear of wheat speaks of bread, of generosity and of life going on. It gives thanks to every woman who sows goodness, raises children and nurtures the learning, the art and the beauty of her native land.',
-  'Колос говорит о хлебе, щедрости и продолжении жизни. Он благодарит каждую, кто сеет добро, растит детей, взращивает науку, искусство и красоту родной земли.')]),
-('255,240,205',('Орден промовляє цілком','The Order speaks as one','Орден говорит как единое целое'),[
- ('Срібло, золото, синь емалі й білий вогонь каменя зливаються в один величний акорд. Небо, земля, рід і держава зійшлися навколо Жінки, бо саме вона їх єднає.',
-  'Silver, gold, the blue of enamel and the white fire of the stone merge into one majestic chord. Sky, earth, kin and country have gathered around the Woman, for it is she who unites them.',
-  'Серебро, золото, синева эмали и белый огонь камня сливаются в один величественный аккорд. Небо, земля, род и держава сошлись вокруг Женщины, ибо именно она их соединяет.'),
- ('Та, хто носить цю зірку на грудях, носить на собі шану цілого народу.',
-  'She who wears this star upon her breast wears the honour of an entire people.',
-  'Та, кто носит эту звезду на груди, носит на себе почёт целого народа.')]),
+STEPS=[ # авторський опис Романа Каширіна (26.12.2026), українською дослівно
+('255,205,110',('Восьмипроменева зірка','The eight-rayed star','Восьмилучевая звезда'),[
+ ('Символ вічності, гармонії та виходу за межі буденного. Вона уособлює оновлення, яке лауреатка привносить у світ.',
+  'A symbol of eternity, of harmony and of rising beyond the everyday. It embodies the renewal that the laureate brings into the world.',
+  'Символ вечности, гармонии и выхода за пределы обыденного. Она олицетворяет обновление, которое лауреат привносит в мир.')]),
+('255,226,160',('Золоте «пір’я»','The golden “plumage”','Золотые «перья»'),[
+ ('Поверх зелених граней створює живе сяйво, що символізує світло внутрішньої сили, яке бачать інші.',
+  'Laid over the green facets, it creates a living radiance that symbolises the light of inner strength which others behold.',
+  'Поверх зелёных граней создают живое сияние, символизирующее свет внутренней силы, который видят другие.')]),
+('190,214,255',('Князівський Тризуб','The princely Trident','Княжеский Трезубец'),[
+ ('Давня тамга роду Рюриковичів та схема Світового Древа, що вкорінює власницю в генетичний код нації.',
+  'The ancient tamga of the House of Rurik and the pattern of the World Tree, rooting its bearer in the genetic code of the nation.',
+  'Древняя тамга рода Рюриковичей и схема Мирового Древа, укореняющая обладательницу в генетическом коде нации.')]),
+('255,190,205',('Крилата Берегиня','The winged Berehynia','Крылатая Берегиня'),[
+ ('Образ, що перегукується з монументальною фігурою на Майдані Незалежності. Сяйво над її головою відсилає до образу «Жони, одягненої в сонце» — символу материнської святості.',
+  'An image that echoes the monumental figure on Independence Square in Kyiv. The radiance above her head recalls the “Woman clothed with the sun”, a symbol of maternal holiness.',
+  'Образ, перекликающийся с монументальной фигурой на Майдане Независимости. Сияние над её головой отсылает к образу «Жены, облечённой в солнце», символу материнской святости.')]),
+('255,214,120',('Колосся пшениці та вінець тріумфу','Ears of wheat and the wreath of triumph','Колосья пшеницы и венец триумфа'),[
+ ('Знак достатку, зерно, що проростає майбутніми здобутками.',
+  'A sign of abundance, the grain that sprouts into achievements to come.',
+  'Знак достатка, зерно, прорастающее будущими свершениями.')]),
 ]
 steps=''.join(f'<article data-ray="{l}"><h3>{S(*h)}</h3>{P(*ps)}</article>' for l,h,ps in STEPS)
 
@@ -151,10 +122,7 @@ html=f'''<!DOCTYPE html>
  'Это вершина пути, который начинается с <a class="u" data-prize href="../velich-zhinky-ukrainy/">Международной премии «Величие Женщины Украины»</a>. Лауреат премии получает почётную грамоту, а самых выдающихся общественная организация «Посольство культурной дипломатии» венчает Орденом.'))}</div></section>
 
 <section id="symbol"><div class="w"><div class="two"><h2>{S('Опис Ордена і таємниця його символів','The Order described and its symbols revealed','Описание Ордена и тайна его символов')}</h2>
-{P(('Знак Ордена має вигляд золотої восьмипроменевої зірки, покладеної на срібне багатопроменеве сяйво. У центрі круглий медальйон із синьою емаллю: постать жінки, злита з Тризубом, між двома золотими колосками, а над нею променистий білий камінь. Довкола медальйона золоте кільце з іменем Ордена.',
- 'The insignia of the Order is a golden eight-rayed star laid upon a silver radiance of many rays. At its centre is a round medallion of blue enamel: the figure of a woman merged with the Trident between golden ears of wheat, with a radiant white stone above her. The medallion is encircled by a golden ring bearing the name of the Order.',
- 'Знак Ордена представляет собой золотую восьмилучевую звезду, возложенную на серебряное многолучевое сияние. В центре круглый медальон с синей эмалью: фигура женщины, слитая с Трезубцем, между золотыми колосьями, а над ней лучистый белый камень. Вокруг медальона золотое кольцо с именем Ордена.'),
-('Гортайте далі, і Орден оживе у сяйві променів, відкриваючи свої таємниці одну за одною.','Scroll on, and the Order will come alive in a blaze of rays, revealing its secrets one by one.','Листайте дальше, и Орден оживёт в сиянии лучей, открывая свои тайны одну за другой.'))}</div>
+{P(('Гортайте далі, і Орден оживе у сяйві променів, відкриваючи свої таємниці одну за одною.','Scroll on, and the Order will come alive in a blaze of rays, revealing its secrets one by one.','Листайте дальше, и Орден оживёт в сиянии лучей, открывая свои тайны одну за другой.'),)}</div>
 <div class="look"><div class="fig"><canvas id="rays" aria-hidden="true"></canvas><div class="order" data-jewel3d="{D3}" data-jewel3d-fit="1.02"><img src="{STAR}" width="851" height="772" alt=""></div></div><div class="steps">{steps}</div></div></div></section>
 
 <section id="nominations"><div class="w"><div class="two"><h2>{S('Номінації','Nominations','Номинации')}</h2>{P(('Величі тісно в межах однієї справи. Орден вшановує жінок у тих самих номінаціях, що й Міжнародна премія «Велич Жінки України»: від порятунку життів до високої моди, від науки до вокального мистецтва.','Greatness cannot be confined to a single calling. The Order honours women in the same nominations as the International Award “Greatness of the Woman of Ukraine”: from saving lives to haute couture, from science to the art of song.','Величию тесно в пределах одного дела. Орден чествует женщин в тех же номинациях, что и Международная премия «Величие Женщины Украины»: от спасения жизней до высокой моды, от науки до вокального искусства.'))}</div>
