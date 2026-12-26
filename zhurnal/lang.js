@@ -70,7 +70,7 @@ window.RX={
 "Please tick the consent box.":["Bitte setzen Sie das Häkchen zur Einwilligung.","Vink alstublieft het toestemmingsvakje aan.","Pažymėkite sutikimo langelį.","Kryss av for samtykke."],
 /* сторінка героїні */
 "Your name":["Ihr Name","Uw naam","Jūsų vardas","Ditt navn"],
-"This is a sample page. The photo was made with artificial intelligence; your story will take the place of the text.":["Dies ist eine Beispielseite. Das Foto wurde mit künstlicher Intelligenz erstellt; an die Stelle des Textes tritt Ihre Geschichte.","Dit is een voorbeeldpagina. De foto is gemaakt met kunstmatige intelligentie; op de plaats van de tekst komt uw verhaal.","Tai puslapio pavyzdys. Nuotrauka sukurta dirbtiniu intelektu, o teksto vietoje bus Jūsų istorija.","Dette er en eksempelside. Bildet er laget med kunstig intelligens; historien din kommer i stedet for teksten."],
+"This is a sample page. Your portrait and your story will be here.":["Dies ist eine Beispielseite. Hier werden Ihr Porträt und Ihre Geschichte stehen.","Dit is een voorbeeldpagina. Hier komen uw portret en uw verhaal.","Tai pavyzdinis puslapis. Čia bus Jūsų portretas ir Jūsų istorija.","Dette er en eksempelside. Her kommer ditt portrett og din historie."],
 "Partner content":["Anzeige","Partnerbijdrage","Reklaminis turinys","Annonsørinnhold"],
 "Model · heroine of The Runway":["Model · Heldin des Laufstegs","Model · heldin van de catwalk","Modelis · „Podiumo“ herojė","Modell · heltinne på catwalken"],
 "She steps out, and the hall forgets to breathe.":["Sie tritt hervor, und der Saal vergisst zu atmen.","Zij verschijnt, en de zaal vergeet te ademen.","Ji išeina, ir salė pamiršta kvėpuoti.","Hun trer frem, og salen glemmer å puste."],

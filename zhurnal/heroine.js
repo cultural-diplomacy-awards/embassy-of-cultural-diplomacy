@@ -3,7 +3,7 @@
 const {esc}=RY,t=a=>esc(RY.t(a)),H=window.H,safe=u=>/^(https?:|mailto:)/.test(u)?esc(u):"#";
 RY.on(L=>{const W=(...a)=>RY.t(a),page=()=>{const i=PAGES.findIndex(p=>p.type==="portrait"&&(!H.id||p.id===H.id));return i<0?1:i+1};
 document.title=RY.t(H.name)+(L?" — RYTM":" — РИТМ");
-document.getElementById("app").innerHTML=(H.sample?`<p class="sm">${W("Це зразок сторінки. Фото створено штучним інтелектом, на місці тексту буде Ваша історія.","This is a sample page. The photo was made with artificial intelligence; your story will take the place of the text.","Ceci est un exemple. La photo a été créée par intelligence artificielle ; votre histoire remplacera ce texte.")}</p>`:H.partner?`<p class="sm">${W("Партнерський матеріал","Partner content","Contenu partenaire")}</p>`:"")+
+document.getElementById("app").innerHTML=(H.sample?`<p class="sm">${W("Це зразок сторінки. Тут будуть Ваш портрет і Ваша історія.","This is a sample page. Your portrait and your story will be here.","Ceci est un exemple. Votre portrait et votre histoire prendront place ici.")}</p>`:H.partner?`<p class="sm">${W("Партнерський матеріал","Partner content","Contenu partenaire")}</p>`:"")+
 `<section class="hh"><img src="${esc(H.photo)}" alt="${t(H.name)}" style="object-position:${esc(H.pos||"50% 15%")}"><div class="w"><h1>${t(H.name)}</h1><p class="ro">${t(H.role)}</p><p class="qu">${t(H.motto)}</p></div></section>
 <section class="st"><div class="w"><h2>${t(H.title)}</h2>${H.story.map(p=>`<p>${t(p)}</p>`).join("")}</div></section>
 <section class="fa"><div class="w"><dl>${H.facts.map(f=>`<div><dt>${t(f[0])}</dt><dd>${t(f[1])}</dd></div>`).join("")}</dl></div></section>
