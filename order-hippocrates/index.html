@@ -170,6 +170,8 @@ footer a{color:var(--gold2)}
 .mag-t{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}.mag-t b{font:600 clamp(2rem,4vw,3rem)/1.08 var(--serif);text-wrap:balance}.mag-t p{color:#dcebf0}.mag-t .cta{margin-top:8px}.mag-s{color:#fff;border-color:var(--gold2)}
 @media(max-width:760px){.mag{grid-template-columns:minmax(0,1fr)}.mag-i{padding:34px 20px 0}.mag-i img{width:220px}.mag .btn{width:100%}}
 
+.alm{text-align:left;background:radial-gradient(circle at 24% 42%,#2b3fa6,#141f63 58%,#0a1038)}.alm-k{color:#f0d696;font-weight:600}
+
 /* жива коштовність */
 .medal .jw-btn{color:#fff8e6;background:linear-gradient(180deg,rgba(90,11,25,.85),rgba(50,6,14,.9));border-color:rgba(176,132,47,.75)}
 </style>
@@ -179,7 +181,7 @@ footer a{color:var(--gold2)}
 <header>
   <div class="container bar">
     <a class="brand" href="#top"><img src="order-square.jpg" alt=""><b data-t="brand"></b></a>
-    <nav class="nav"><a href="#idea" data-t="nIdea"></a><a href="#symbol" data-t="nSym"></a><a href="#goals" data-t="nGoals"></a><a href="#structure" data-t="nStr"></a><a href="#zhurnal" data-t="nMag"></a><a href="#apply" data-t="nApply"></a></nav>
+    <nav class="nav"><a href="#idea" data-t="nIdea"></a><a href="#zhurnal" data-t="nMag"></a><a href="#almanakh" data-t="nAlm"></a><a href="#symbol" data-t="nSym"></a><a href="#goals" data-t="nGoals"></a><a href="#structure" data-t="nStr"></a><a href="#apply" data-t="nApply"></a></nav>
     <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
   </div>
 </header>
@@ -195,7 +197,7 @@ footer a{color:var(--gold2)}
       <div class="cta">
         <a class="btn btn-crimson" href="#apply" data-t="ctaApply"></a>
         <a class="btn btn-ghost" href="#idea" data-t="ctaMore"></a>
-        <a class="btn btn-gold" href="#zhurnal" data-t="ctaMag"></a>
+        <a class="btn btn-gold" href="#zhurnal" style="gap:.35em" data-t="ctaMag"></a>
       </div>
     </div>
     <div class="medal" data-jewel3d="3d/" data-jewel="sweep rays tilt view" data-jewel-tone="light" data-jewel-foil=".hero h1 .gd"><img src="order.jpg" width="900" height="800" data-t-alt="medalAlt" alt=""></div>
@@ -214,6 +216,57 @@ footer a{color:var(--gold2)}
       <p data-t="ideaP2"></p>
       <p data-t="ideaP3"></p>
     </div>
+  </div>
+</section>
+
+<section class="alt" id="zhurnal">
+  <div class="container">
+    <div class="eyebrow" data-t="mgEb"></div>
+    <h2 style="margin-top:10px"><span class="ln" data-t="mgH"></span></h2>
+    <div class="mag">
+      <a class="mag-i" data-mag="../hippokrat/" href="../hippokrat/" tabindex="-1" aria-hidden="true"><img src="hippokrat-cover.jpg?v=4" width="560" height="976" alt="" loading="lazy"></a>
+      <div class="mag-t">
+        <b data-t="mgT"></b>
+        <p data-t="mgP"></p>
+        <div class="cta"><a class="btn btn-gold" data-mag="../hippokrat/" href="../hippokrat/" data-t="mgB"></a><a class="btn mag-s" data-mag="../zhurnal-hippokrat/" href="../zhurnal-hippokrat/" data-t="mgS"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="holders">
+  <div class="container" style="text-align:center">
+    <div class="eyebrow" data-t="hoEb"></div>
+    <h2 data-t="hoH"></h2>
+    <div class="mag alm" id="almanakh">
+      <a class="mag-i" data-mag="knyha/" href="knyha/" tabindex="-1" aria-hidden="true"><img src="../embassy/biblioteka/covers/hippocrates-uk.webp" data-cv width="460" height="651" alt="" loading="lazy"></a>
+      <div class="mag-t">
+        <span class="alm-k" data-t="alEb"></span>
+        <b data-t="alT"></b>
+        <p data-t="alP"></p>
+        <div class="cta"><a class="btn btn-gold" data-mag="knyha/" href="knyha/" data-t="alB"></a></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px);align-items:center;max-width:1000px;margin:28px auto 0;text-align:left">
+      <a href="markin.jpg" target="_blank" rel="noopener" style="display:block;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.25),0 0 0 3px rgba(201,164,92,.6)"><img src="markin.jpg" width="1200" height="1544" loading="lazy" alt="Yevhen Markin" style="display:block;width:100%;height:auto"></a>
+      <div style="min-width:0">
+        <h3 data-t="mkName" style="font-size:1.9rem"></h3>
+        <p data-t="mkCountry" style="margin-top:4px;font-weight:600"></p>
+        <p data-t="mkRole" style="margin-top:12px"></p>
+        <p data-t="mkAward" style="margin-top:16px"></p>
+        <p data-t="mkDec" style="margin-top:12px;font-weight:600"></p>
+        <a href="../laureates/yevhen-markin/" class="btn btn-gold" data-t="mkMore" style="margin-top:16px;display:inline-flex"></a>
+      </div>
+    
+    <a href="../laureates/nazarii-melnyk/" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;max-width:1000px;margin:24px auto 0;padding:16px;border-radius:18px;text-decoration:none;text-align:left;background:rgba(201,164,92,.08);border:1px solid rgba(201,164,92,.45)">
+      <img src="../laureates/nazarii-melnyk/order.jpg" alt="" style="width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #c9a45c">
+      <span style="min-width:0"><b data-t="nmName" style="display:block;font-size:1.3rem"></b><span data-t="nmRole" style="display:block;margin-top:4px"></span><span data-t="nmMore" style="display:block;margin-top:6px;font-weight:600;color:#b8892e"></span></span>
+    </a>
+    <a href="https://www.facebook.com/share/v/1KmKD5SBUy/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;max-width:560px;margin:26px auto 0;padding:18px 22px;border-radius:18px;background:#1877f2;color:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,.3)">
+      <span style="flex:none;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:30px">▶</span>
+      <span style="text-align:left;min-width:0"><b data-t="nmVid" style="display:block;font-size:1.1rem"></b><small style="opacity:.85">Facebook · Посольство культурної дипломатії</small></span>
+    </a>
+  </div>
   </div>
 </section>
 
@@ -309,48 +362,6 @@ footer a{color:var(--gold2)}
   </div>
 </section>
 
-<section class="alt" id="holders">
-  <div class="container" style="text-align:center">
-    <div class="eyebrow" data-t="hoEb"></div>
-    <h2 data-t="hoH"></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px);align-items:center;max-width:1000px;margin:28px auto 0;text-align:left">
-      <a href="markin.jpg" target="_blank" rel="noopener" style="display:block;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.25),0 0 0 3px rgba(201,164,92,.6)"><img src="markin.jpg" width="1200" height="1544" loading="lazy" alt="Yevhen Markin" style="display:block;width:100%;height:auto"></a>
-      <div style="min-width:0">
-        <h3 data-t="mkName" style="font-size:1.9rem"></h3>
-        <p data-t="mkCountry" style="margin-top:4px;font-weight:600"></p>
-        <p data-t="mkRole" style="margin-top:12px"></p>
-        <p data-t="mkAward" style="margin-top:16px"></p>
-        <p data-t="mkDec" style="margin-top:12px;font-weight:600"></p>
-        <a href="../laureates/yevhen-markin/" class="btn btn-gold" data-t="mkMore" style="margin-top:16px;display:inline-flex"></a>
-      </div>
-    
-    <a href="../laureates/nazarii-melnyk/" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;max-width:1000px;margin:24px auto 0;padding:16px;border-radius:18px;text-decoration:none;text-align:left;background:rgba(201,164,92,.08);border:1px solid rgba(201,164,92,.45)">
-      <img src="../laureates/nazarii-melnyk/order.jpg" alt="" style="width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #c9a45c">
-      <span style="min-width:0"><b data-t="nmName" style="display:block;font-size:1.3rem"></b><span data-t="nmRole" style="display:block;margin-top:4px"></span><span data-t="nmMore" style="display:block;margin-top:6px;font-weight:600;color:#b8892e"></span></span>
-    </a>
-    <a href="https://www.facebook.com/share/v/1KmKD5SBUy/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;max-width:560px;margin:26px auto 0;padding:18px 22px;border-radius:18px;background:#1877f2;color:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,.3)">
-      <span style="flex:none;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:30px">▶</span>
-      <span style="text-align:left;min-width:0"><b data-t="nmVid" style="display:block;font-size:1.1rem"></b><small style="opacity:.85">Facebook · Посольство культурної дипломатії</small></span>
-    </a>
-  </div>
-  </div>
-</section>
-
-<section id="zhurnal">
-  <div class="container">
-    <div class="eyebrow" data-t="mgEb"></div>
-    <h2 style="margin-top:10px"><span class="ln" data-t="mgH"></span></h2>
-    <div class="mag">
-      <a class="mag-i" data-mag="../hippokrat/" href="../hippokrat/" tabindex="-1" aria-hidden="true"><img src="hippokrat-cover.jpg?v=4" width="560" height="976" alt="" loading="lazy"></a>
-      <div class="mag-t">
-        <b data-t="mgT"></b>
-        <p data-t="mgP"></p>
-        <div class="cta"><a class="btn btn-gold" data-mag="../hippokrat/" href="../hippokrat/" data-t="mgB"></a><a class="btn mag-s" data-mag="../zhurnal-hippokrat/" href="../zhurnal-hippokrat/" data-t="mgS"></a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="yt" style="padding:clamp(48px,7vw,88px) 0;text-align:center"><div class="container"><h2 data-t="ytH"></h2><div style="position:relative;width:100%;max-width:900px;aspect-ratio:16/9;margin:18px auto 0;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)"><iframe data-yt="lG9qgDQQCh0" title="YouTube video" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></section>
 
 <section id="founder" style="padding:clamp(48px,7vw,88px) 0;text-align:center">
@@ -396,6 +407,7 @@ footer a{color:var(--gold2)}
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;
 const T = {
   uk: {
+    nAlm: "Альманах", alEb: "📖 Альманах", alT: "Альманах кавалерів Ордена Гіппократа «Гранд Доктор»", alP: "Золота книга шани лікарям, чиї знання осяяні добротою, а праця дарує людям життя й надію. Символіка Ордена, розвороти кавалерів, дипломи й урочиста ода.", alB: "Відкрити альманах →",
     nMag: "Журнал", ctaMag: "Журнал «ГІППОКРАТ»", mgEb: "📖 Журнал", mgH: "Журнал «ГІППОКРАТ»", mgT: "Величний глянцевий журнал про лікарів і мистецтво зцілення", mgP: "Кавалери Ордена, мудрість острова Кос, подвиги першовідкривачів і поради сучасної медицини. Гортайте сторінки й слухайте їхній шелест.", mgB: "Гортати журнал", mgS: "Сайт журналу",
     nmVid: "Назарій Мельник: відео вручення — у Facebook",
     ytH: "🎬 Відео «Посольства культурної дипломатії»",
@@ -465,6 +477,7 @@ const T = {
     footCredo: "Всесвітній Орден Золотої Зірки «Кредо» →", footHome: "← На головну сайту"
   },
   de: {
+    nAlm: "Almanach", alEb: "📖 Almanach", alT: "Almanach der Träger des Hippokrates-Ordens „Grand Doctor“", alP: "Das goldene Ehrenbuch der Ärzte, deren Wissen von Güte erleuchtet ist und deren Wirken den Menschen Leben und Hoffnung schenkt. Symbolik des Ordens, Seiten der Träger, Diplome und eine feierliche Ode.", alB: "Almanach öffnen →",
     nMag: "Magazin", ctaMag: "Magazin HIPPOCRATES", mgEb: "📖 Magazin", mgH: "Magazin HIPPOCRATES", mgT: "Ein erhabenes Hochglanzmagazin über Ärzte und die Kunst des Heilens", mgP: "Die Träger des Ordens, die Weisheit der Insel Kos, die Taten der Wegbereiter und Rat der modernen Medizin. Blättern Sie und lauschen Sie dem Rascheln der Seiten (Magazin auf Ukrainisch, Englisch und Französisch).", mgB: "Magazin öffnen", mgS: "Website des Magazins",
     nmVid: "Nazarii Melnyk: Video der Verleihung auf Facebook",
     ytH: "🎬 Video der „Botschaft der Kulturdiplomatie“",
@@ -534,6 +547,7 @@ const T = {
     footCredo: "Weltorden des Goldenen Sterns „Credo“ →", footHome: "← Zur Startseite"
   },
   en: {
+    nAlm: "Almanac", alEb: "📖 Almanac", alT: "Almanac of the Holders of the Order of Hippocrates “Grand Doctor”", alP: "The golden book of honour to physicians whose knowledge is lit by kindness and whose labour gives people life and hope. The symbolism of the Order, the holders’ spreads, their diplomas and a solemn ode.", alB: "Open the almanac →",
     nMag: "Magazine", ctaMag: "HIPPOCRATES magazine", mgEb: "📖 Magazine", mgH: "HIPPOCRATES magazine", mgT: "A stately glossy magazine about physicians and the art of healing", mgP: "Holders of the Order, the wisdom of the island of Kos, the feats of the pioneers and the advice of modern medicine. Turn the pages and hear them rustle.", mgB: "Open the magazine", mgS: "Magazine website",
     nmVid: "Nazarii Melnyk: presentation video on Facebook",
     ytH: "🎬 Video of the “Embassy of Cultural Diplomacy”",
@@ -603,6 +617,7 @@ const T = {
     footCredo: "World Order of the Golden Star “Credo” →", footHome: "← Main site"
   },
   fr: {
+    nAlm: "Almanach", alEb: "📖 Almanach", alT: "Almanach des chevaliers de l’Ordre d’Hippocrate « Grand Docteur »", alP: "Le livre d’or des médecins dont le savoir est illuminé par la bonté et dont l’œuvre offre aux hommes la vie et l’espérance. La symbolique de l’Ordre, les pages des chevaliers, leurs diplômes et une ode solennelle.", alB: "Ouvrir l’almanach →",
     nMag: "Magazine", ctaMag: "Magazine HIPPOCRATES", mgEb: "📖 Magazine", mgH: "Magazine HIPPOCRATES", mgT: "Un majestueux magazine sur les médecins et l’art de guérir", mgP: "Les chevaliers de l’Ordre, la sagesse de l’île de Cos, les exploits des pionniers et les conseils de la médecine moderne. Tournez les pages et écoutez leur froissement.", mgB: "Feuilleter le magazine", mgS: "Site du magazine",
     nmVid: "Nazarii Melnyk : vidéo de la remise sur Facebook",
     ytH: "🎬 Vidéo de l’« Ambassade de la diplomatie culturelle »",
@@ -681,7 +696,8 @@ function setLang(code){
   document.documentElement.lang = code;
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
-  document.querySelectorAll("[data-mag]").forEach(a => a.href = a.dataset.mag + "?lang=" + (code === "de" && a.dataset.mag.includes("/hippokrat/") ? "en" : code));
+  document.querySelectorAll("[data-mag]").forEach(a => { const m = a.dataset.mag; a.href = m + "?lang=" + (m === "knyha/" ? (code === "uk" ? "uk" : "en") : code === "de" && m.includes("/hippokrat/") ? "en" : code); });
+  $("[data-cv]").src = "../embassy/biblioteka/covers/hippocrates-" + (code === "uk" ? "uk" : "en") + ".webp";
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
   $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#goalList").innerHTML = L.goals.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");
@@ -734,7 +750,7 @@ function pickLang(){
   const n = (navigator.language || "uk").slice(0,2); return T[n] ? n : "uk";
 }
 setLang(pickLang());
-starTap({ mark: "#top .medal", key: "hippoSky", file: "ad-astra.js?v=202612261330", langs: "#langs", get: () => document.documentElement.lang, set: setLang, fit: () => fitAll() });
+starTap({ mark: "#top .medal", key: "hippoSky", file: "ad-astra.js?v=202612261830", langs: "#langs", get: () => document.documentElement.lang, set: setLang, fit: () => fitAll() });
 
 /* форма */
 const form = $("#form"), err = $("#f-err"), ok = $("#ok"), send = $("#send"), out = $("#out"), ot = $("#out-text"), cp = $("#copied");
