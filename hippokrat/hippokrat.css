@@ -129,3 +129,6 @@ html[lang=en] .cv .iss,html[lang=fr] .cv .iss{font-size:calc(var(--u)*3.2)}
 .wide .cv .mast{left:15%;width:70%;top:calc(var(--u)*7)}
 .wide .cap .by{font-size:calc(var(--u)*2.9)}
 html[lang] .wide .cv ul{flex-direction:column;gap:calc(var(--u)*.7);font-size:calc(var(--u)*2.7)}html[lang] .wide .cv ul li+li::before{display:none}
+/* широка обкладинка: підписи під бородою, обличчя відкрите */
+html[lang] .wide .cv h1{font-size:calc(var(--u)*5.2);max-width:54%}html[lang] .wide .cv .cap{padding-bottom:calc(var(--u)*3)}html[lang] .wide .cv ul{font-size:calc(var(--u)*2.5);line-height:1.35;gap:calc(var(--u)*.5);margin-top:calc(var(--u)*1.4)}
+html[lang] .wide .cv .ft{margin-top:calc(var(--u)*1)}

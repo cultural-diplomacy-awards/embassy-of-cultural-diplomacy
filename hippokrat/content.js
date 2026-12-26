@@ -3,7 +3,7 @@
 const T=(uk,en,fr)=>[uk,en,fr];
 window.RUBRICS={order:T("Орден","The Order","L’Ordre"),holders:T("Кавалери","Holders","Les Chevaliers"),history:T("Історія","History","Histoire"),pioneers:T("Першовідкривачі","Pioneers","Les Pionniers"),heart:T("Серце","Heart","Le Cœur"),mind:T("Мозок","The Brain","Le Cerveau"),calm:T("Спокій","Calm","Sérénité")};
 window.PAGES=[
-{type:"cover",img:"cover.jpg?v=5",themes:[T("Медицина","Medicine","Médecine"),T("Наука","Science","Science"),T("Історія","History","Histoire"),T("Етика","Ethics","Éthique"),T("Здоров’я","Health","Santé")],issue:T("Зима–весна 2027","Winter–Spring 2027","Hiver–Printemps 2027"),
+{type:"cover",img:"cover.jpg?v=6",themes:[T("Медицина","Medicine","Médecine"),T("Наука","Science","Science"),T("Історія","History","Histoire"),T("Етика","Ethics","Éthique"),T("Здоров’я","Health","Santé")],issue:T("Зима–весна 2027","Winter–Spring 2027","Hiver–Printemps 2027"),
  main:T("Лікар з острова Кос","The physician of Kos","Le médecin de Cos"),
  lines:[T("Кавалери Ордена","Holders of the Order","Les chevaliers de l’Ordre"),T("Ритм, що рятує життя","The rhythm that saves a life","Le rythme qui sauve une vie"),T("Світло, яке повернула Одеса","The light that Odesa gave back","La lumière rendue par Odesa")]},
 {type:"art",img:"temple-dawn.jpg",pos:"50% 60%",at:"bottom",dark:1,quote:T("Де є любов до людини, там є й любов до лікарського мистецтва.","Where there is love of humankind, there is also love of the healing art.","Là où est l’amour des hommes, là est aussi l’amour de l’art de guérir."),by:T("Гіппократівський корпус, «Настанови»","Hippocratic Corpus, Precepts","Corpus hippocratique, « Préceptes »")},
