@@ -118,3 +118,9 @@ h1,h2{font-family:var(--serif);font-weight:800;line-height:1.02;text-wrap:balanc
 @media(max-width:430px){.lng button{min-width:38px}#pos{font-size:12px}}
 html[lang=fr] .wide .cv ul{font-size:calc(var(--u)*2.3);gap:calc(var(--u)*4)}.wide .cv ul li{flex:none}html[lang=fr] .wide .cv ul li+li::before{left:calc(var(--u)*-2.3)}
 .lk{display:inline-block;margin-top:.7em;padding:.7em 1.5em;border-radius:99px;background:linear-gradient(#f8e4b0,#d3a550);color:#3a0712;font-weight:700;text-decoration:none;white-space:nowrap}
+.cv{overflow:hidden}.cv .wo{transform-origin:50% 34%;animation:live 9s ease-in-out infinite alternate}
+@keyframes live{from{transform:scale(1)}to{transform:scale(1.05)}}
+.spk{pointer-events:none}.spk path{fill:#fffbe8;opacity:0;animation:spk 5.2s ease-in-out infinite}
+.spk g:nth-child(1) path{animation-delay:-0.00s}.spk g:nth-child(2) path{animation-delay:-2.17s}.spk g:nth-child(3) path{animation-delay:-4.33s}.spk g:nth-child(4) path{animation-delay:-1.30s}.spk g:nth-child(5) path{animation-delay:-3.47s}.spk g:nth-child(6) path{animation-delay:-0.43s}.spk g:nth-child(7) path{animation-delay:-2.60s}.spk g:nth-child(8) path{animation-delay:-4.77s}.spk g:nth-child(9) path{animation-delay:-1.73s}.spk g:nth-child(10) path{animation-delay:-3.90s}.spk g:nth-child(11) path{animation-delay:-0.87s}.spk g:nth-child(12) path{animation-delay:-3.03s}
+@keyframes spk{0%,76%,100%{opacity:0;transform:scale(.2) rotate(0)}88%{opacity:1;transform:scale(1) rotate(30deg)}}
+@media(prefers-reduced-motion:reduce){.cv .wo,.spk path{animation:none}}
