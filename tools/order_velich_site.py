@@ -69,20 +69,14 @@ SHOTS=[('yevheniia-kharsiuk','yevheniia-kharsiuk-photo.jpg',1024,1536,'50% 20%',
 ('iryna-balan','iryna-balan-photo.jpg',788,1400,'50% 45%',('Ірина Балан','Iryna Balan','Ирина Балан'))]
 shots=''.join(f'<a data-q class="shot" href="../laureates/{s}/"><img src="{I}{f}" width="{w}" height="{h}" loading="lazy" alt="{n[0]}" style="object-position:{p}"><b>{S(*n)}</b></a>' for s,f,w,h,p,n in SHOTS)
 
-ODE=[("Над Україною зоря сіяє,|То велич жінки в золотім вінці;|Вона і рід, і правду зберігає,|І віри світоч у своїй руці.",
-"Above Ukraine a radiant star is burning,|A woman’s greatness crowned in shining gold;|She guards her kin and truth with steadfast yearning|And bears the lamp of faith, serene and bold.",
-"Над Украиной звёздный свет сияет,|То женщины величие в венце;|Она и род, и правду сохраняет|С огнём высокой веры на лице."),
-("У слові, пісні, праці і науці|Її талант, як колос, золотий;|Вона гойдає вічність на долоні|І дарить світу подих свій святий.",
-"In word and song, in toil and every learning|Her talent ripens like the golden grain;|Eternity she cradles, pages turning,|And breathes her holy breath on hill and plain.",
-"И в слове, и в труде, и в песне звонкой|Её талант, как колос, золотой;|Качает вечность, как в руках ребёнка,|И дарит миру вздох она святой."),
-("Через моря, кордони і століття|Несе вона Вкраїни честь і стяг,|І пломеніє, мов зоря орденська,|Її служіння на усіх шляхах.",
-"Across the seas, through borders and through ages|She bears the honour and the flag of home;|And like the Order’s star, through all life’s stages,|Her service shines wherever she may roam.",
-"Через моря, границы и столетья|Несёт она отчизны честь и стяг,|И пламенеет орденской звездою|Её служенье на любых путях."),
-("Тож лийся, гімне, понад небесами,|Хай кожне серце вторить, мов струна:|Шана Тобі, Українська Жінко,|Велична, вірна, вільна і ясна!",
-"So flow, o hymn, above the heavens sounding,|Let every heart reply like strings that ring:|Honour to You, O Woman of Ukraine,|Majestic, faithful, free, of You we sing!",
-"Так лейся, гимн, над всеми небесами,|Пусть сердце каждое звучит струной:|Почёт Тебе, о Женщина Украйны,|Великой, верной, вольной, неземной!")]
-br=lambda s:s.replace('|','<br>')
-ode=''.join(T('p',br(a),br(b),br(c)) for a,b,c in ODE)
+# Гімн-Ода — дослівно з сайту премії (розділ #ode), переклади з його словників
+_v=Path('velich-zhinky-ukrainy');_h=(_v/'index.html').read_text(encoding='utf8')
+def _dic(f): return {json.loads(a):json.loads(b) for a,b in re.findall(r'("(?:[^"\\]|\\.)*"): ("(?:[^"\\]|\\.)*")',(_v/f).read_text(encoding='utf8'))}
+_en,_sk=_dic('i18n-en.js'),_dic('ad-astra.js');_o=_h[_h.index('id="ode"'):];_o=_o[:_o.index('</section>')]
+three=lambda s:(s,_en[s],_sk[s])
+ode_h=S(*three(re.search(r'<h2>(.*?)</h2>',_o)[1]))
+ode_p=T('p',*three(re.search(r'<p class="intro">(.*?)</p>',_o)[1]),' class="intro"')
+ode=''.join(T('p',*('<br>'.join(x) for x in zip(*(three(l) for l in st.split('<br>'))))) for st in re.findall(r'<p>(.*?)</p>',_o))
 
 NAV=[('symbol','Символіка','Symbolism','Символика'),('nominations','Номінації','Nominations','Номинации'),('holders','Кавалерки','Holders','Кавалеры'),('almanac','Альманах','Almanac','Альманах'),('apply','Подати кандидатуру','Nominate','Предложить кандидатуру')]
 nav=''.join(f'<a href="#{i}">{S(a,b,c)}</a>' for i,a,b,c in NAV)
@@ -143,7 +137,7 @@ html=f'''<!DOCTYPE html>
 <div><h2>{S('Альманах кавалерок','Almanac of the Holders','Альманах кавалеров')}</h2>{T('p','Золота скрижаль честі, що оживає під пальцями. Сторінки гортаються з шелестом, і на кожному розвороті постає доля, гідна захоплення.','A golden tablet of honour that comes alive beneath the fingers. Its pages turn with a rustle, and every spread reveals a destiny worthy of admiration.','Золотая скрижаль чести, оживающая под пальцами. Страницы листаются с шелестом, и на каждом развороте предстаёт судьба, достойная восхищения.')}
 <a class="btn g" data-alm href="../velich-zhinky-ukrainy/orden-knyha/">{S('Гортати альманах','Turn the pages','Листать альманах')}</a></div></div><div data-snv-lib></div></section>
 
-<section id="ode"><div class="w"><h2>{S('Ода Українській Жінці','Ode to the Woman of Ukraine','Ода Украинской Женщине')}</h2><div class="poem">{ode}</div></div></section>
+<section id="ode"><div class="w"><h2>{ode_h}</h2>{ode_p}<div class="poem">{ode}</div></div></section>
 
 <section id="apply"><div class="w two"><div><h2>{S('Назвіть ту, що гідна зірки','Name the one worthy of the star','Назовите ту, что достойна звезды')}</h2>{T('p','Розкажіть нам про жінку, перед величчю якої Ви схиляєте голову. Можна подати й власну кандидатуру.','Tell us of a woman before whose greatness you bow your head. You may also put forward your own candidacy.','Расскажите нам о женщине, перед величием которой Вы склоняете голову. Можно предложить и собственную кандидатуру.')}
 <a class="mail" href="mailto:grin_baron@ukr.net">grin_baron@ukr.net</a></div>
