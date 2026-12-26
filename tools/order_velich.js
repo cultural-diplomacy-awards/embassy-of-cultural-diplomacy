@@ -11,8 +11,13 @@ function lists(){const D=OV_NOM[lang],open=$$('#spec details').map(d=>d.open),k=
   $('#spec').innerHTML=D.S.map((g,i)=>`<details${open[i]?' open':''}><summary>${g[0]}</summary><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
   $('#f-nom').innerHTML=D.C.map(c=>[c[0],c[1].map(n=>n[0])]).concat(D.S).map(g=>`<optgroup label="${g[0]}">${g[1].map(x=>`<option>${x}</option>`).join('')}</optgroup>`).join('');if(k>0)$('#f-nom').selectedIndex=k}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=[...b.parentNode.children].indexOf(b);noms();$('#tabs').children[tab].focus({preventScroll:true})}};
+// ---- журнал «РИТМ»: вантажиться, коли до нього догортали; мова змінюється на тій самій сторінці
+const mf=$('#mag');let mu='uk',near=false;
+function mag(u){mu=u;$('[data-mag]').href='../rytm/?lang='+u;if(!near)return;
+  const b=mf.contentDocument&&mf.contentDocument.querySelector('.lng [data-l='+u+']');if(b)b.click();else mf.src='../rytm/?lang='+u}
+{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();near=true;mf.src='../rytm/?lang='+mu}},{rootMargin:'900px 0px'});o.observe(mf)}
 // ---- мова: перемикається на місці
-function setLang(l){lang=l;const en=l==='en',u=en?'en':'uk';root.dataset.lang=l;root.lang=u;document.title=OV_T[l].title;
+function setLang(l){lang=l;const en=l==='en',u=en?'en':'uk';root.dataset.lang=l;mag(u);root.lang=u;document.title=OV_T[l].title;
   $$('[data-alm]').forEach(a=>a.href='../velich-zhinky-ukrainy/orden-knyha/?lang='+u);$('[data-cv]').src='../embassy/biblioteka/covers/velich-order-'+u+'.webp';
   $$('[data-emb]').forEach(a=>a.href='../embassy/'+(en?'?lang=en':''));$$('[data-prize]').forEach(a=>a.href='../velich-zhinky-ukrainy/'+(en?'?lang=en':''));
   $$('[data-q]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+(en?'?lang=en':''));
@@ -65,5 +70,5 @@ $('#form').onsubmit=async e=>{e.preventDefault();const t=OV_T[lang],m=$('#msg'),
   b.disabled=false};
 let s;try{s=localStorage.getItem('kd-lang')}catch{}const q=new URLSearchParams(location.search).get('lang');if(q)s=q==='uk'?'uk':'en';
 setLang(s==='en'?'en':'uk');
-starTap({mark:'#top .order',key:'ovSky',base:'sky',file:'ad-astra.js?v=202612260830',ready:()=>window.AD_ASTRA?AD_ASTRA():false,langs:'.lang',get:()=>lang,set:setLang});
+starTap({mark:'#top .order',key:'ovSky',base:'sky',file:'ad-astra.js?v=202612261330',ready:()=>window.AD_ASTRA?AD_ASTRA():false,langs:'.lang',get:()=>lang,set:setLang});
 }

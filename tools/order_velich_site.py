@@ -78,8 +78,8 @@ ode_h=S(*three(re.search(r'<h2>(.*?)</h2>',_o)[1]))
 ode_p=T('p',*three(re.search(r'<p class="intro">(.*?)</p>',_o)[1]),' class="intro"')
 ode=''.join(T('p',*('<br>'.join(x) for x in zip(*(three(l) for l in st.split('<br>'))))) for st in re.findall(r'<p>(.*?)</p>',_o))
 
-NAV=[('symbol','Символіка','Symbolism','Символика'),('nominations','Номінації','Nominations','Номинации'),('holders','Кавалерки','Holders','Кавалеры'),('almanac','Альманах','Almanac','Альманах'),('apply','Подати кандидатуру','Nominate','Предложить кандидатуру')]
-nav=''.join(f'<a href="#{i}">{S(a,b,c)}</a>' for i,a,b,c in NAV)
+NAV=[('symbol','Символіка','Symbolism','Символика'),('nominations','Номінації','Nominations','Номинации'),('way','Шлях до зірки','The path to the star','Путь к звезде'),('holders','Кавалерки','Holders','Кавалеры'),('almanac','Альманах','Almanac','Альманах'),('rytm','Журнал «РИТМ»','“RYTM” magazine','Журнал «РИТМ»'),('ode','Гімн-Ода','The Ode','Гимн-Ода'),('apply','Подати кандидатуру','Nominate','Предложить кандидатуру')]
+nav=''.join(f'<a class="btn{" g" if i in ("almanac","rytm") else ""}" href="#{i}">{S(a,b,c)}</a>' for i,a,b,c in NAV)
 
 css=Path('tools/order_velich.css').read_text(encoding='utf8')
 js=Path('tools/order_velich.js').read_text(encoding='utf8')
@@ -105,6 +105,7 @@ html=f'''<!DOCTYPE html>
 {T('p','Коштовна зірка для тієї, чиє життя саме стало світлом. Найвища шана красі, мудрості й незламній силі української жінки.','A jewelled star for the woman whose own life has become light. The highest tribute to the beauty, wisdom and unbreakable strength of the Ukrainian woman.','Драгоценная звезда для той, чья жизнь сама стала светом. Высшая почесть красоте, мудрости и несокрушимой силе украинской женщины.')}
 <div class="go"><a class="btn g" href="#symbol">{S('Роздивитися Орден','Explore the Order','Рассмотреть Орден')}</a><a class="btn" href="#apply">{S('Подати кандидатуру','Nominate a candidate','Предложить кандидатуру')}</a></div></div></div>
 <nav aria-label="Розділи">{nav}</nav>
+<div class="soc" data-snv-slot></div>
 </section>
 
 <section id="about"><div class="w two"><h2>{S('Зірка, що обирає найвеличніших','The star that chooses the greatest','Звезда, избирающая величайших')}</h2>
@@ -137,6 +138,10 @@ html=f'''<!DOCTYPE html>
 <div><h2>{S('Альманах кавалерок','Almanac of the Holders','Альманах кавалеров')}</h2>{T('p','Золота скрижаль честі, що оживає під пальцями. Сторінки гортаються з шелестом, і на кожному розвороті постає доля, гідна захоплення.','A golden tablet of honour that comes alive beneath the fingers. Its pages turn with a rustle, and every spread reveals a destiny worthy of admiration.','Золотая скрижаль чести, оживающая под пальцами. Страницы листаются с шелестом, и на каждом развороте предстаёт судьба, достойная восхищения.')}
 <a class="btn g" data-alm href="../velich-zhinky-ukrainy/orden-knyha/">{S('Гортати альманах','Turn the pages','Листать альманах')}</a></div></div><div data-snv-lib></div></section>
 
+<section id="rytm"><div class="w"><h2>{S('Журнал «РИТМ»','“RYTM” magazine','Журнал «РИТМ»')}</h2>{T('p','Розкішний глянець, у якому велич жінки звучить мовою моди, моделінгу, стилю, психології, медицини й дизайну. Торкніться сторінки, і вона перегорнеться з живим шелестом.','A sumptuous glossy in which the greatness of woman speaks the language of fashion, modelling, style, psychology, medicine and design. Touch a page, and it will turn with a living rustle.','Роскошный глянец, в котором величие женщины звучит языком моды, моделинга, стиля, психологии, медицины и дизайна. Коснитесь страницы, и она перевернётся с живым шелестом.')}</div>
+<div class="mag"><iframe id="mag" title="РИТМ" allow="autoplay"></iframe></div>
+<div class="w mgo"><a class="btn g" data-mag href="../rytm/">{S('Відкрити на весь екран','Open full screen','Открыть на весь экран')}</a></div></section>
+
 <section id="ode"><div class="w"><h2>{ode_h}</h2>{ode_p}<div class="poem">{ode}</div></div></section>
 
 <section id="apply"><div class="w two"><div><h2>{S('Назвіть ту, що гідна зірки','Name the one worthy of the star','Назовите ту, что достойна звезды')}</h2>{T('p','Розкажіть нам про жінку, перед величчю якої Ви схиляєте голову. Можна подати й власну кандидатуру.','Tell us of a woman before whose greatness you bow your head. You may also put forward your own candidacy.','Расскажите нам о женщине, перед величием которой Вы склоняете голову. Можно предложить и собственную кандидатуру.')}
@@ -153,13 +158,13 @@ html=f'''<!DOCTYPE html>
 <footer><p class="f">{S('Всесвітній Орден Зірки «Велич Жінки України»','World Order of the Star “Greatness of the Woman of Ukraine”','Всемирный Орден Звезды «Величие Женщины Украины»')}</p><p><a data-prize href="../velich-zhinky-ukrainy/">{S('Сайт Міжнародної премії','Website of the International Award','Сайт Международной премии')}</a></p><p><a data-emb href="../embassy/">{S('ГО «Посольство культурної дипломатії»','NGO “Embassy of Cultural Diplomacy”','ОО «Посольство культурной дипломатии»')}</a></p></footer>
 
 <script src="nominations.js"></script>
-<script src="../assets/star-tap.js?v=202612260800"></script>
+<script src="../assets/star-tap.js?v=202612261330"></script>
 <script>
 {js}
 </script>
 <script src="../assets/stone-sparkle.js?v=202612151900"></script>
 <script src="../assets/jewel3d.js?v=202612212230"></script>
-<script src="../assets/sites-nav.js?v=202612260800"></script>
+<script src="../assets/sites-nav.js?v=202612261330"></script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
 </body></html>
 '''

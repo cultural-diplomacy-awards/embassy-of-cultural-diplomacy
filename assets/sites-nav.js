@@ -125,7 +125,11 @@
     ".snv-card em{font:600 12px/1 Montserrat,Arial,sans-serif;font-style:normal;color:#c9d0da}" +
     /* комп'ютер: плаваючі кнопки теж з'являються лише після першого екрана, щоб не закривати головний екран */
     ".snv-btn,.snv-fbbtn{transition:opacity .35s ease,transform .35s ease}html.snv-top .snv-btn,html.snv-top .snv-fbbtn{opacity:0;transform:translateY(24px);pointer-events:none}";
+  /* сайт із місцем [data-snv-slot]: обидві кнопки стоять у ньому з підписами, а не плавають над текстом */
+  css.textContent += "[data-snv-slot] .snv-btn,[data-snv-slot] .snv-fbbtn,html.snv-top [data-snv-slot] .snv-btn,html.snv-top [data-snv-slot] .snv-fbbtn{position:static;opacity:1;transform:none;pointer-events:auto;width:auto;height:50px;padding:0 18px 0 8px;display:flex;align-items:center;gap:9px;border-radius:999px;font:700 14px/1 Montserrat,'Segoe UI',Arial,sans-serif;white-space:nowrap}" +
+    "[data-snv-slot] .snv-btn img{width:34px;height:34px}[data-snv-slot] .snv-btn span{display:inline}[data-snv-slot] .snv-fbbtn{color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35) inset}.snv-pop.slot{bottom:14px;max-height:calc(100vh - 28px)}";
   document.head.appendChild(css);
+  var slot = null, fbb = null;
 
   function lang() { var l = (document.documentElement.lang || "uk").slice(0, 2); return TX[l] ? l : (l === "ru" ? "uk" : "en"); }
   function q(lg) { return lg === "uk" ? "" : "?lang=" + (document.documentElement.lang || lg); } /* сайт відкривається тією ж мовою */
@@ -164,6 +168,7 @@
   function render() {
     var lg = lang(), t = TX[lg];
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>"; btn.setAttribute("aria-label", t.btn);
+    if (slot) fbb.innerHTML = FBI + "<span>" + FBT[lg][0] + "</span>";
     pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
       return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) +
         "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
@@ -221,10 +226,11 @@
     fixOld();
     var f = document.querySelector("footer");
     if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
-    document.body.appendChild(pop); document.body.appendChild(btn);
+    slot = document.querySelector("[data-snv-slot]"); if (slot) pop.classList.add("slot");
+    document.body.appendChild(pop); (slot || document.body).appendChild(btn);
     var topZone = function () { document.documentElement.classList.toggle("snv-top", window.scrollY < window.innerHeight * 0.55 && !pop.classList.contains("open")); };
     topZone(); window.addEventListener("scroll", topZone, { passive: true });
-    var fb = document.createElement("a"); fb.className = "snv-fbbtn"; fb.href = FB; fb.target = "_blank"; fb.rel = "noopener"; fb.title = "Facebook — " + FBN[0] + " / " + FBN[1]; fb.setAttribute("aria-label", fb.title); fb.innerHTML = FBI; document.body.appendChild(fb);
+    var fb = document.createElement("a"); fb.className = "snv-fbbtn"; fb.href = FB; fb.target = "_blank"; fb.rel = "noopener"; fb.title = "Facebook — " + FBN[0] + " / " + FBN[1]; fb.setAttribute("aria-label", fb.title); fb.innerHTML = FBI; fbb = fb; (slot || document.body).appendChild(fb);
     var secs = [].filter.call(document.querySelectorAll("body > section, body > main > section"), function (x) { return x !== sec && x.offsetHeight > 0; });
     var at = [];
     if (secs.length) at.push(secs[0]);
