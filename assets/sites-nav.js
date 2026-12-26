@@ -26,6 +26,9 @@
     { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich.webp", d3: "velich-zhinky-ukrainy/3d/", bg: "n", n: {
       uk: ["Міжнародна премія", "«Велич Жінки України»"], en: ["International Award", "“Greatness of the Woman of Ukraine”"],
       de: ["Internationaler Preis", "„Größe der Frau der Ukraine“"], fr: ["Prix international", "« Grandeur de la femme d’Ukraine »"], ja: ["国際賞", "「ウクライナ女性の偉大さ」"] } },
+    { p: "order-velich/", img: "assets/nav/velich-order.webp", d3: "velich-zhinky-ukrainy/orden-3d/", n: {
+      uk: ["Всесвітній орден Зірки", "«Велич Жінки України»"], en: ["World Order of the Star", "“Greatness of the Woman of Ukraine”"],
+      de: ["Weltorden des Sterns", "„Größe der Frau der Ukraine“"], fr: ["Ordre mondial de l’Étoile", "« Grandeur de la femme d’Ukraine »"], ja: ["星の世界勲章", "「ウクライナ女性の偉大さ」"] } },
     { p: "order-hippocrates/", img: "assets/nav/hip.webp", d3: "order-hippocrates/3d/", n: {
       uk: ["Всесвітній орден Гіппократа", "«Гранд Доктор»"], en: ["World Order of Hippocrates", "“Grand Doctor”"],
       de: ["Weltorden des Hippokrates", "„Grand Doctor“"], fr: ["Ordre mondial d’Hippocrate", "« Grand Doctor »"], ja: ["ヒポクラテス世界勲章", "「グランドドクター」"] } },

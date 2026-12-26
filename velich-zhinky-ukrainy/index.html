@@ -202,6 +202,8 @@ p{margin:0 0 14px}a{color:inherit}
 .alm-k{color:#f0d696;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
 .alm-t b{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4vw,40px);line-height:1.1}
 .alm-t small{color:#d6dcf2;font-size:15px}
+.ordc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;margin-top:22px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 24% 45%,#b01c49,#6a0826 50%,#33040f);color:#fff;text-decoration:none;box-shadow:0 26px 60px rgba(90,6,32,.35);transition:transform .2s}.ordc:hover{transform:translateY(-4px)}.ordc>img,.ordc .ss-ov{margin:0}.ordc>img{display:block;width:min(320px,86%);height:auto;justify-self:center;padding:22px 0;filter:drop-shadow(0 16px 20px rgba(20,0,6,.6))}
+@media(max-width:760px){.ordc{grid-template-columns:1fr}.ordc>img{width:min(260px,76%);padding:26px 0 0}}
 .alm-btn{align-self:flex-start;margin-top:8px;padding:12px 22px;border-radius:999px;background:linear-gradient(180deg,#f3d995,#c99a3e);color:#1a1405;font-weight:700}
 @media(max-width:760px){.alm{grid-template-columns:1fr}.alm-coll{min-height:220px}}
 </style>
@@ -217,6 +219,12 @@ p{margin:0 0 14px}a{color:inherit}
         <small>29 лауреаток і кавалерок ордена · грамоти, ордени, підстави нагородження</small>
         <span class="alm-btn">Відкрити альманах →</span>
       </div>
+    </a>
+    <a class="ordc" href="../order-velich/" onclick="this.href='../order-velich/?lang='+(document.documentElement.lang==='en'?'en':'uk')">
+      <img src="orden-knyha/img/order-star.webp" width="851" height="772" alt="" loading="lazy">
+      <div class="alm-t"><b>Всесвітній орден Зірки «Велич Жінки України»</b>
+        <small>Вершина шляху лауреатки: символіка, кавалерки та сяйво найвищої відзнаки</small>
+        <span class="alm-btn">Відкрити сайт ордена →</span></div>
     </a>
   </div>
 </section>
@@ -603,16 +611,16 @@ addEventListener("resize",fitAll);
 if(document.fonts)document.fonts.ready.then(fitAll);
 })();
 </script>
-<script src="../assets/star-tap.js?v=202612220930"></script>
+<script src="../assets/star-tap.js?v=202612260730"></script>
 <script src="../assets/hymn.js"></script>
 <script src="../assets/jewel.js?v=202612211900"></script>
 <script src="../assets/stone-sparkle.js?v=202612151900"></script>
 <script src="../assets/jewel3d.js?v=202612212230"></script>
-<script src="../assets/sites-nav.js?v=202612212300"></script>
+<script src="../assets/sites-nav.js?v=202612260730"></script>
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
-const V='202612252230';let L='uk',DICT=null,loading=null;
+const V='202612260730';let L='uk',DICT=null,loading=null;
 try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
 const TITLE_UK=document.title;
 const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
@@ -632,7 +640,7 @@ const set=l=>{L=l;if(!(window.Sky&&Sky.live))try{localStorage.setItem('vzu-lang'
 document.querySelectorAll('.slang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
 new MutationObserver(ms=>{if(L==='en')ms.forEach(m=>m.addedNodes.forEach(tr))}).observe(document.body,{childList:true,subtree:true});
 if(L==='en')load().then(apply);
-starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612220900',langs:'.slang',get:()=>L,set});
+starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612260730',langs:'.slang',get:()=>L,set});
 })();
 </script>
 <script src="../assets/autovideo.js?v=202612212350"></script>

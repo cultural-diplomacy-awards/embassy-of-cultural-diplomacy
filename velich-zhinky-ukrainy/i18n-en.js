@@ -1,5 +1,9 @@
 /* English texts of the «Велич Жінки України» award site (key = the Ukrainian text fragment). */
 window.VZU_EN={
+"Всесвітній орден Зірки «Велич Жінки України»": "World Order of the Star “Greatness of the Woman of Ukraine”",
+"Всесвітній орден Зірки": "World Order of the Star",
+"Вершина шляху лауреатки: символіка, кавалерки та сяйво найвищої відзнаки": "The summit of a laureate’s path: the symbolism, the holders and the radiance of the highest distinction",
+"Відкрити сайт ордена →": "Open the website of the Order →",
 "Велич Жінки України": "Greatness of the Woman of Ukraine",
 "Про премію": "The Award",
 "Відзнака": "The Medal",
