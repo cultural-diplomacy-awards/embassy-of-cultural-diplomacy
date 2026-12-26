@@ -31,7 +31,7 @@ window.RX={
 "It could not be sent automatically. Copy the text and send it to the editors’ address.":["Der automatische Versand ist fehlgeschlagen. Kopieren Sie den Text und senden Sie ihn an die Adresse der Redaktion.","Automatisch versturen is niet gelukt. Kopieer de tekst en stuur die naar het adres van de redactie.","Nepavyko išsiųsti automatiškai. Nukopijuokite tekstą ir išsiųskite jį redakcijos adresu.","Den kunne ikke sendes automatisk. Kopier teksten og send den til redaksjonens adresse."],
 "Copy the text":["Text kopieren","Tekst kopiëren","Kopijuoti tekstą","Kopier teksten"],"Copied":["Kopiert","Gekopieerd","Nukopijuota","Kopiert"],
 "RYTM — a magazine for women":["RYTM — das Magazin für Frauen","RYTM — het magazine voor vrouwen","RYTM — žurnalas moterims","RYTM — magasinet for kvinner"],
-"Winter 2027":["Winter 2027","Winter 2027","2027 m. žiema","Vinter 2027"],"Spring 2027":["Frühling 2027","Lente 2027","2027 m. pavasaris","Vår 2027"],
+"Winter–Spring 2027":["Winter–Frühling 2027","Winter–lente 2027","2027 m. žiema–pavasaris","Vinter–vår 2027"],"Spring 2027":["Frühling 2027","Lente 2027","2027 m. pavasaris","Vår 2027"],
 "The voice that saved an opera":["Die Stimme, die eine Oper rettete","De stem die een opera redde","Balsas, išgelbėjęs operą","Stemmen som reddet en opera"],
 "A capsule of seven pieces":["Eine Kapsel aus sieben Teilen","Een capsule van zeven stuks","Septynių drabužių kapsulė","En kapsel med sju plagg"],
 "The right to pause":["Das Recht auf eine Pause","Het recht op een pauze","Teisė į pauzę","Retten til en pause"],

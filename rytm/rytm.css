@@ -124,3 +124,11 @@ html[lang=fr] .wide .cv ul{font-size:calc(var(--u)*2.3);gap:calc(var(--u)*4)}.wi
 .spk g:nth-child(1) path{animation-delay:-0.00s}.spk g:nth-child(2) path{animation-delay:-2.17s}.spk g:nth-child(3) path{animation-delay:-4.33s}.spk g:nth-child(4) path{animation-delay:-1.30s}.spk g:nth-child(5) path{animation-delay:-3.47s}.spk g:nth-child(6) path{animation-delay:-0.43s}.spk g:nth-child(7) path{animation-delay:-2.60s}.spk g:nth-child(8) path{animation-delay:-4.77s}.spk g:nth-child(9) path{animation-delay:-1.73s}.spk g:nth-child(10) path{animation-delay:-3.90s}.spk g:nth-child(11) path{animation-delay:-0.87s}.spk g:nth-child(12) path{animation-delay:-3.03s}
 @keyframes spk{0%,76%,100%{opacity:0;transform:scale(.2) rotate(0)}88%{opacity:1;transform:scale(1) rotate(30deg)}}
 @media(prefers-reduced-motion:reduce){.cv .wo,.spk path{animation:none}}
+
+/* ---- підказка «Гортайте сторінки» на обкладинці ---- */
+.cv .ft{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*3);margin-top:calc(var(--u)*3)}.cv .ft .num{margin:0;white-space:nowrap}
+.flip{display:flex;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*1.7) calc(var(--u)*3.6);border-radius:99px;background:linear-gradient(#fbe3a8,#d9a344);color:#3a0716;font-size:calc(var(--u)*3.5);font-weight:700;line-height:1.2;white-space:nowrap}
+.flip svg{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:flip 1.8s ease-in-out infinite}
+@keyframes flip{0%,100%{transform:translateX(18%)}50%{transform:translateX(-22%)}}
+html[lang=en] .flip,html[lang=fr] .flip{font-size:calc(var(--u)*3.1)}.wide .cv .ft{margin-top:calc(var(--u)*1.4)}.wide .flip{font-size:calc(var(--u)*2.5);padding:calc(var(--u)*1.1) calc(var(--u)*2.8)}.wide .flip svg{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+html[lang=uk] body:not(.wide) .cv .ft .num{font-size:calc(var(--u)*3.7)}
