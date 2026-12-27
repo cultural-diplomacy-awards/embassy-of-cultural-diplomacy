@@ -13,7 +13,7 @@ const GH=/github\.io$/.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nw=t=>esc(t).replace(/«[^«»]{1,30}»|“[^“”]{1,30}”|№ \d+|No\. \d+/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
 const ln=(...a)=>a.map(x=>`<span class="ln">${x}</span>`).join("");
-const medal=`<span class="medal star"><img src="../logo.png" alt=""></span>`;                 // емблема премії
+const medal=`<span class="medal star"><img src="../logo-premii.png" alt=""></span>`;                 // емблема премії
 const badge=`<span class="medal rnd"><img src="img/badge.webp" alt=""></span>`;               // Почесний знак (обкладинка)
 const gstar=`<span class="medal gs"><img src="../order-golden-star/knyha/img/order-star.webp" alt=""></span>`; // Орден Золотої Зірки
 const TX={

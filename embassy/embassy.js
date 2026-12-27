@@ -1,7 +1,7 @@
 // Код сторінки Посольства. Тексти мов — embassy/i18n/<код>.js (KD_T), реєстр — registry.js, полиця — lib-books.js.
 const T = KD_T;
 const AW = [
-  {k:"cd", p:"../", d3:"../assets/3d-embassy/", bg:"", img:"../laureates/ivan-marchuk/emblem.jpg"},
+  {k:"cd", p:"../", d3:"../assets/3d-premiia/", bg:"", img:"../laureates/ivan-marchuk/emblem.jpg"},
   {k:"gs", p:"../order-golden-star/", d3:"../order-golden-star/3d/", bg:"", img:"../order-golden-star/knyha/img/order-photo.jpg"},
   {k:"credo", p:"../order-credo/", d3:"../order-credo/3d/", bg:"", img:"../order-credo/star.jpg"},
   {k:"velich", p:"../velich-zhinky-ukrainy/", d3:"../velich-zhinky-ukrainy/3d/", bg:"n", img:"../velich-zhinky-ukrainy/medal.jpg"},

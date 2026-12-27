@@ -1,4 +1,4 @@
-"""Картка-прев'ю премії «Культурна дипломатія»: og5.jpg (картка посилання) і ролик для месенджерів.
+"""Картка-прев'ю премії «Культурна дипломатія»: og6.jpg (картка посилання) і ролик для месенджерів.
 Запуск з кореня репозиторію: python3 tools/prevyu/render.py <тека для кадрів>  (потрібні playwright, ffmpeg)"""
 import sys,json,subprocess,threading,functools,http.server,pathlib
 from playwright.sync_api import sync_playwright
@@ -6,7 +6,7 @@ out=pathlib.Path(sys.argv[1]); out.mkdir(parents=True,exist_ok=True); still="sti
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 s=http.server.ThreadingHTTPServer(("127.0.0.1",0),H); threading.Thread(target=s.serve_forever,daemon=True).start()
-cfg=json.load(open("assets/3d-embassy/order.json"))
+cfg=json.load(open("assets/3d-premiia/order.json"))
 for i,x in enumerate(cfg["stones"]): x[3]=[2,4,8/3][i%3]   # періоди кратні 8 с: ролик замкнений у коло
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
