@@ -3,7 +3,7 @@
    Не вдалося (немає WebGL2, немає файлів) — лишається звичайна картинка з усіма її ефектами.
    Усі знаки сторінки малює один спільний WebGL-контекст, тому їх може бути скільки завгодно.
    Дрібні знаки (до 200 px) беруть полегшені карти з 3d/s/. Поза екраном — пауза.
-   Орден сам повертається з боку на бік; пальцем або мишею його можна обертати повністю.
+   Орден сам повертається з боку на бік; пальцем або мишею його можна повернути в межах лиця: зворот не показується ніде.
    jewel3d.scan(root) — підхопити розмітку, додану пізніше. */
 (function () {
 "use strict";
@@ -179,6 +179,8 @@ function draw(it, t) {
   }
   it.mix += ((held ? 0 : 1) - it.mix) * .05;
   var T = t + it.ph, a = it.amp * Math.sin(T * .78) * it.mix + it.off, b = .10 * Math.sin(T * .53 + 1) * it.mix;
+  if (Math.abs(it.off) >= .8 && act !== it) it.vel = 0;
+  it.off = Math.max(-.8, Math.min(.8, it.off)); a = Math.max(-1, Math.min(1, a)); // лише лицем: гладкий зворот не показуємо ніколи, навіть коли крутять пальцем
   if (it.pose) { a = it.pose[0]; b = it.pose[1]; }
   var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), R = new Float32Array([ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca]);
   var N = it.small ? 10 : 24, mesh = it.set.mesh, ar = cfg.size[1] / cfg.size[0], ed = cfg.metal || [.86, .58, .18], bk = cfg.back || [.8, .56, .2];
