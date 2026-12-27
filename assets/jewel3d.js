@@ -128,7 +128,7 @@ function make(host) {
   loadSet(dir, small).then(function (set) {
     if (!host.isConnected) { host.__j3d = 0; return; }
     var cv = document.createElement("canvas"); cv.className = "j3d"; cv.setAttribute("aria-hidden", "true");
-    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1 };
+    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
     var free = host.getAttribute("data-jewel3d-touch") === "off"; // знак у стрічці, яку гортають пальцем: лише крутиться сам
     if (!free) box.style.touchAction = "pan-y"; img.draggable = false;
@@ -178,7 +178,7 @@ function draw(it, t) {
     if (Math.abs(it.vel) < .004) it.off += (Math.round(it.off / 6.28319) * 6.28319 - it.off) * .025; // повертається лицем
   }
   it.mix += ((held ? 0 : 1) - it.mix) * .05;
-  var T = t + it.ph, a = it.amp * Math.sin(T * .78) * it.mix + it.off, b = .10 * Math.sin(T * .53 + 1) * it.mix;
+  var T = t * it.sp + it.ph, a = it.amp * Math.sin(T * .78) * it.mix + it.off, b = .10 * Math.sin(T * .53 + 1) * it.mix;
   if (it.pose) { a = it.pose[0]; b = it.pose[1]; }
   var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), R = new Float32Array([ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca]);
   var N = it.small ? 10 : 24, mesh = it.set.mesh, ar = cfg.size[1] / cfg.size[0], ed = cfg.metal || [.86, .58, .18], bk = cfg.back || [.8, .56, .2];
