@@ -22,6 +22,9 @@
   .shelf .slot::after{bottom:-13px;height:13px}
   .shelf .rib{height:10%;bottom:-8%}
   .shelf .badge{font-size:.5rem;letter-spacing:0;padding:3px;border-radius:9px}
+  /* одна книга в останньому ряду стоїть посередині, полиця під нею — на всю ширину */
+  .shelf .slot:nth-child(3n+1):nth-last-child(2),.shelf .slot:nth-child(3n+1):last-child{grid-column:2}
+  .shelf .slot:nth-child(3n+1):nth-last-child(2)::after,.shelf .slot:nth-child(3n+1):last-child::after{left:-100%;right:-100%}
   /* вільне місце в останньому ряду займає підпис, полиця йде до краю */
   .shelf .hint:nth-child(3n){grid-column:auto;position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.95rem}
   .shelf .hint:nth-child(3n) i{display:none}
