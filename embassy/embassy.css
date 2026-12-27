@@ -115,10 +115,15 @@ textarea{min-height:120px;resize:vertical}
 footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;text-align:center}
 footer .ln{color:#fff}
 /* жива коштовність */
-.emb-j{width:min(240px,60vw);margin:0 auto;position:relative}
+.emb-j{width:min(300px,66vw);margin:0 auto;position:relative}
 .hero .emb-j .emb{display:block;width:100%}
 .emb-j .jw-btn{margin-top:18px}
 
 /* Полиця альманахів на фасаді — shelf.css */
+/* знак Посольства над рельєфною картою Землі, назва — лите золото */
+.hero .emb-j{z-index:1}.hero .emb-j .emb{height:auto}
+.hero .mapa{display:block;width:min(430px,88vw);height:auto;margin:-6px auto 0;position:relative;filter:drop-shadow(0 16px 14px rgba(0,0,0,.65))}
+.hero h1{margin-top:16px;text-shadow:none;filter:drop-shadow(0 1px 0 #8a5a1b) drop-shadow(0 2px 0 #6d4511) drop-shadow(0 8px 10px rgba(0,0,0,.7))}
+.hero .sub{text-transform:uppercase;letter-spacing:.05em;font-weight:600;font-size:clamp(.72rem,3.25vw,1.15rem);text-wrap:balance}
 .hero .shelf{margin:26px auto 44px;scroll-margin-top:90px}
   
