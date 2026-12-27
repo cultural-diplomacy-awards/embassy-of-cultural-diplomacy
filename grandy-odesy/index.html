@@ -348,7 +348,7 @@ document.addEventListener("click",go);document.addEventListener("keydown",e=>{if
 <script>/* Промені й салют навколо Ордена чергуються: угорі сторінки та у «Відзнаках лауреата». Працює, лише коли розділ на екрані */
 [["salut0","orden1","#hm"],["salut","awards",".om"]].forEach(([id,sid,om])=>{const cv=document.getElementById(id),sec=document.getElementById(sid);if(!cv||!window.IntersectionObserver)return;
 const c=cv.getContext("2d"),PAL=[["#ffe9a8","#f6c65b"],["#ffffff","#8fe3ff"],["#ffd36b","#ff8f5a"],["#bfe6ff","#4f9dff"],["#fff3c4","#ff7fa8"],["#d9fff2","#4fd8c0"]];
-let W=0,H=0,D=1,R=[],raf=0,vis=false,next=0,last=0,mt=0,ph=0,side=0,pal=0;const rnd=(a,b)=>a+Math.random()*(b-a);
+let W=0,H=0,D=1,R=[],raf=0,vis=false,next=0,last=0,mt=0,ph=6,inn=false,side=0,pal=0;const rnd=(a,b)=>a+Math.random()*(b-a);
 function size(){const li=sec.querySelector("#awl li")||sec.querySelector(om),sr=sec.getBoundingClientRect();if(!li)return;const w=Math.round(sr.width),h=Math.round(li.getBoundingClientRect().bottom-sr.top+(id==="salut0"?Math.min(170,w*.3):0));if(w===W&&h===H)return;
 W=w;H=h;D=Math.min(1.5,devicePixelRatio||1);cv.style.height=H+"px";cv.width=W*D;cv.height=H*D}
 function launch(t){const o=sec.querySelector(om),sr=sec.getBoundingClientRect();if(!o)return;const b=o.getBoundingClientRect(),cx=b.left-sr.left+b.width/2,cy=b.top-sr.top+b.height/2;side=(side+1)%4;
@@ -359,7 +359,9 @@ R.push({t,x,y,y0:Math.min(H,cy+b.height*.75),up:rnd(.75,1),life:rnd(1.9,2.5),rad
 function line(x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
 function frame(ms){raf=0;if(!vis)return;const t=ms/1000;const dt=t-last;if(dt>.5){next=Math.min(next,t);R=R.filter(f=>t-f.t<.5)}last=t;
 if(t>mt){size();mt=t+.5}
-/* цикл 14 с: промені (0–6), салют (6–12,2), останні іскри гаснуть — і знову промені */
+/* щойно Орден з'явився на екрані — одразу салют: перші залпи вже розкриваються */
+{const o=sec.querySelector(om),b=o&&o.getBoundingClientRect(),m=b&&b.top+b.height/2,now=!!b&&m>40&&m<innerHeight-30;if(now&&!inn){ph=6;R=[];for(const d of[.95,.6,.25])launch(t-d);next=t+.5}inn=now}
+/* цикл 14 с: салют (6–12,2), останні іскри гаснуть, промені (0–6) — і знову салют */
 ph=(ph+Math.min(.1,Math.max(0,dt)))%14;sec.classList.toggle("salut-on",ph>5.6&&ph<13.4);
 if(ph>6&&ph<12.2&&t>=next){launch(t);if(Math.random()<.35)launch(t+.25);next=t+rnd(.45,.85)}
 c.setTransform(D,0,0,D,0,0);c.globalCompositeOperation="source-over";c.clearRect(0,0,W,H);c.globalCompositeOperation="lighter";c.lineCap="round";
