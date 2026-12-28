@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),P=PAGES,M=P.length,root=document.documentElement,book=$("#book"),stage=$("#stage");
 let L=0,single=true,pw=0,ph=0,cur=0,busy=false,drag=null,pd=null,queue=0,hinted=false;   // cur — номер сторінки (на розвороті — правої; M — задня обкладинка)
 const LG=["uk","en"],LI=l=>LG.indexOf(l);try{L=Math.max(0,LI(localStorage.getItem("zlatotvir-lang")))}catch(e){}{const q=/[?&]lang=(uk|en)/.exec(location.search);if(q)L=LI(q[1])}
-const t=a=>a?(a[L]||a[1]).replace(/\|/g," ").replace(/ (?=[:;?!»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/[\p{L}]+(?:-[\p{L}]+)+/gu,m=>`<span class="nw">${m}</span>`):"";
+const t=a=>a?(a[L]||a[1]).replace(/\|/g," ").replace(/ (?=[:;?!»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/[\p{L}\d]+(?:-[\p{L}]+)+/gu,m=>`<span class="nw">${m}</span>`):"";
 /* рядки за змістом: «|» у тексті */
 const tl=a=>a&&a[L].includes("|")?a[L].split("|").map(x=>`<span class="ln">${t([x,x])}</span>`).join(" "):t(a);
 const mast=()=>`<img class="mast" src="img/lytyi-${LG[L]}.webp" alt="${L?"ZLATOTVIR":"ЗЛАТОТВІР"}" draggable="false">`;
@@ -22,11 +22,13 @@ order:(p,i)=>["st one",rays+`<div class="halo"></div><div class="o3d" data-jewel
 star:(p,i)=>["st",rays+`<div class="ord"><img src="img/medal.webp" alt="${t(p.h||p.line)}" draggable="false">${spk(700,1300,[[.12,.02,60],[.88,.02,52],[.5,.38,46],[.12,.62,56],[.86,.74,60],[.4,.95,48],[.27,.56,40]],"","xMidYMid meet")}</div><div class="cap bottom dark">${tag(p)}<h2>${tl(p.h)}</h2><p class="ld">${tl(p.lead)}</p></div>`+fo(i,1)],
 text:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${tl(p.h)}</h2><div class="bd"><div class="${p.drop?"drop":""}">${p.p.map(x=>`<p>${t(x)}</p>`).join("")}</div>${p.pull?`<div class="pull">${tl(p.pull)}</div>`:""}${p.note?`<div class="note">${t(p.note)}</div>`:""}${p.sign?`<div class="sign">${t(p.sign)}</div>`:""}${p.link?`<div><a class="lk" draggable="false" href="../${p.link[0]}?lang=${L?"en":"uk"}${p.link[2]||""}">${t(p.link[1])}</a></div>`:""}</div>`+fo(i)],
 list:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${tl(p.h)}</h2><div class="bd"><ol>${p.items.map(q=>`<li><b>${t(q[0])}</b>${t(q[1])}</li>`).join("")}</ol>${p.note?`<div class="note">${t(p.note)}</div>`:""}</div>`+fo(i)],
-toc:(p,i)=>["tx toc night",`<h2>${t(p.name)}</h2><div class="bd">${P.map((q,j)=>(q.type==="art"||q.type==="star"||q.type==="laur"||q.type==="order")&&q.sec&&!q.skip?`<a href="#p${j+1}" data-go="${j}"><b>${j+1}</b><span><strong>${secName(q)}</strong>${t(q.toc||q.h)}</span></a>`:"").join("")}</div>`+fo(i)],
+toc:(p,i)=>["tx toc night"+(p.stars?" many":""),`<h2>${t(p.name)}</h2><div class="bd">${P.map((q,j)=>(q.type==="art"||q.type==="star"||q.type==="laur"||q.type==="order")&&q.sec&&!q.skip&&!p.stars===!q.star?`<a href="#p${j+1}" data-go="${j}"><b>${j+1}</b><span><strong>${secName(q)}</strong>${t(q.toc||q.h)}</span></a>`:"").join("")}</div>`+fo(i)],
 back:p=>["bk",rays+`${mast()}<div class="q"><span class="ln">${t(p.line)}</span></div><div class="ord"><img src="img/medal.webp" alt="${t(p.h||p.line)}" draggable="false">${spk(700,1300,[[.12,.02,60],[.88,.02,52],[.5,.38,46],[.12,.62,56],[.86,.74,60],[.4,.95,48],[.27,.56,40]],"","xMidYMid meet")}</div><div class="sm">${t(p.small)}</div>${ram}<div class="gl"></div>`]};
 let els=[];
 const meas=document.createElement("div");meas.id="meas";document.body.append(meas);
-function make(){meas.innerHTML="";els=P.map((p,i)=>{const e=document.createElement("section"),[c,h]=V[p.type](p,i);e.className=`pg ${c} ${i%2?"even":"odd"}`;e.innerHTML=h;meas.append(e);return e});fit()}
+function make(){meas.innerHTML="";els=P.map((p,i)=>{const e=document.createElement("section"),[c,h]=V[p.type](p,i);e.className=`pg ${c} ${i%2?"even":"odd"}`;e.innerHTML=h.replace(/ src="(img\/(?!medal|lytyi|cover)|\.\.\/)/g,' data-s="$1');meas.append(e);return e});near(cur);fit()}
+/* картинки вантажаться лише поблизу: у журналі понад сімдесят сторінок */
+function near(c){for(let i=Math.max(0,c-5);i<Math.min(M,c+8);i++)els[i].querySelectorAll("[data-s]").forEach(m=>{m.src=m.dataset.s;delete m.dataset.s})}
 /* текст заповнює сторінку; слова ніколи не розриваються */
 const pulls=e=>{for(const h of e.querySelectorAll(".pull")){let f=parseFloat(h.style.fontSize)||1.42,n=0;while(h.scrollWidth>h.clientWidth+1&&n++<30)h.style.fontSize=(f*=.96)+"em"}};
 function fit(){for(const e of els){const home=e.parentNode;if(home!==meas)meas.append(e);
@@ -46,7 +48,7 @@ function layout(){const W=stage.clientWidth,H=stage.clientHeight,was=single;sing
 let sl,sr;
 function put(s,i){if(i>=0&&i<M){if(els[i].parentNode!==s){back(s);s.append(els[i])}}else back(s)}
 function back(s){while(s.firstChild)meas.append(s.firstChild)}
-function show(){if(!sl){sl=document.createElement("div");sl.className="slot l";sr=document.createElement("div");sr.className="slot r";book.append(sl,sr)}
+function show(){near(cur);if(!sl){sl=document.createElement("div");sl.className="slot l";sr=document.createElement("div");sr.className="slot r";book.append(sl,sr)}
  put(sl,single?-1:cur-1);put(sr,cur);window.jewel3d&&[sl,sr].forEach(s=>jewel3d.scan(s));cam(cur);ui();for(let i=cur-3;i<cur+5;i++)els[i]&&els[i].querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}))}
 const cam=c=>book.style.transform=`translateX(${single?0:c===0?-pw/2:c>=M?pw/2:0}px)`;
 /* ---- шелест: той самий, що в альманахах ---- */
