@@ -51,6 +51,20 @@ body #platon .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body #platon .
 /* заголовки грецьким написом: власний шрифт Академії (усі українські й латинські літери) */
 @font-face{font-family:"Arkadia Greek";src:url(arkadia-greek.woff) format("woff");font-display:swap}
 :is(#platon,#vytoky,#top,#napriamy,#shliakhy,#istoriia,#knyhy,#hra,#vstup) :is(h2,h3,.pr small,.br dt,.br dd b,.tl b){font-family:"Arkadia Greek",Forum,Georgia,serif;font-weight:400;line-height:1.16}#napriamy .naos h3{font-size:clamp(23px,2vw,27px)}
+/* мрія в хмарах: світанкове небо над морем і хмари (малюнки Романа); «Тоді» й «Сьогодні» пливуть назустріч і зливаються в одну Мету */
+body .br{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);background:linear-gradient(var(--marble),#f4f1ec00 90px,#f4f1ec00 calc(100% - 80px),var(--marble)),url(nebo.webp) center/100% 100% no-repeat;padding-block:clamp(90px,9vw,130px) clamp(110px,11vw,160px)}
+.br::before,.br::after{content:"";position:absolute;z-index:-1;aspect-ratio:1170/530;background:url(khmara.webp) center/100% 100%;opacity:.5}
+.br::before{width:min(520px,80vw);top:9%;left:-9%;animation:plyv 34s ease-in-out infinite alternate}.br::after{width:min(620px,95vw);bottom:12%;right:-14%;animation:plyv 42s ease-in-out infinite alternate-reverse}
+@keyframes plyv{to{transform:translateX(16vw)}}
+body .br dl{max-width:1120px;gap:0}
+body .br dt{color:#12296b;font-size:clamp(34px,3.8vw,50px);padding:40px 0 4px;text-shadow:0 0 18px #fff,0 0 6px #fffc}
+body .br dd{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1170/590;margin:0 -14px;padding:2% 19% 4%;border:0!important;background:url(khmara.webp) center/100% 100% no-repeat;font-size:22px;font-weight:700;line-height:1.28;text-wrap:balance;animation:khm 9s ease-in-out infinite alternate}
+body .br dd:nth-of-type(even){animation-name:khm2}
+body .br dd b{color:#8a2413;font-size:clamp(25px,2.4vw,31px);margin-bottom:4px}
+body .br dd.one{grid-column:1/-1;justify-self:center;width:min(780px,100%);margin:0;font-size:clamp(23px,2.6vw,33px);animation:khm3 10s ease-in-out infinite alternate}body .br dd.one b{font-size:clamp(28px,3vw,40px)}
+@keyframes khm{from{transform:translateX(-14px)}to{transform:translateX(12px)}}@keyframes khm2{from{transform:translateX(14px)}to{transform:translateX(-12px)}}@keyframes khm3{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+@media(max-width:760px){body .br .w{width:100%}body .br dl{grid-template-columns:minmax(0,1fr);overflow:visible}body .br dd{width:min(350px,94vw);margin:0;padding:2% 17% 4%;aspect-ratio:1170/640;font-size:20px}body .br dd:nth-of-type(odd){justify-self:start;margin-left:-6px}body .br dd:nth-of-type(even){justify-self:end;margin:-26px -6px 0 0}body .br dd.one{justify-self:center;width:min(400px,102vw);margin:0 -10px}body .br dt{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){.br::before,.br::after,body .br dd{animation:none!important}}
 /* портик: старовинні колони (малюнок Романа) стоять попереду, стіна з висіченими написами — у глибині; літери тоновані червоним, як у давніх греків */
 body .naos{--k:112px;--p:42px;--l:78px;--t:92px;--b:84px;background:#2a190b;color:#2b1809;padding:calc(var(--t) + 34px) var(--p) calc(var(--b) + 34px)}
 .glyb,.glyb b{position:absolute;inset:0}.glyb{z-index:0;overflow:hidden}
@@ -157,8 +171,7 @@ header{background:var(--deep);color:#fff}.hero{padding-top:clamp(32px,6vh,64px)}
 <dd><b><span lang="uk">Тоді</span><span lang="en">Then</span></b><span lang="uk">Платон, філософ із душею поета</span><span lang="en">Plato, a philosopher with the soul of a poet</span></dd>
 <dd><b><span lang="uk">Сьогодні</span><span lang="en">Today</span></b><span lang="uk">Митці Одеси, поети з душею філософів</span><span lang="en">The artists of Odesa, poets with the souls of philosophers</span></dd>
 <dt><span lang="uk">Мета</span><span lang="en">The purpose</span></dt>
-<dd><b><span lang="uk">Тоді</span><span lang="en">Then</span></b><span lang="uk">Істина, Добро і Краса</span><span lang="en">Truth, Goodness and Beauty</span></dd>
-<dd><b><span lang="uk">Сьогодні</span><span lang="en">Today</span></b><span lang="uk">Істина, Добро і Краса</span><span lang="en">Truth, Goodness and Beauty</span></dd>
+<dd class="one"><b><span lang="uk">Тоді й сьогодні</span><span lang="en">Then and today</span></b><span lang="uk">Істина, Добро і Краса</span><span lang="en">Truth, Goodness and Beauty</span></dd>
 </dl></div></div>
 <div class="w fin"><div class="sv"><b class="sv-t"></b><div class="sv-p">
 <h2><span lang="uk">Чому її заснували митці</span><span lang="en">Why artists founded it</span></h2>
