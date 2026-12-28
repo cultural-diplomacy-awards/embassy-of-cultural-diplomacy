@@ -14,14 +14,14 @@
 <meta property="og:url" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/premiia/">
 <meta property="og:title" content="Міжнародна премія «Культурна дипломатія»">
 <meta property="og:description" content="Відзнака ГО «Посольство культурної дипломатії» за видатний внесок у міжкультурний діалог і взаєморозуміння між народами.">
-<meta property="og:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/og7.jpg">
+<meta property="og:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/og8.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Міжнародна премія «Культурна дипломатія»">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/og7.jpg">
-<link rel="icon" href="../logo-premii.png?v=2">
+<meta name="twitter:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/og8.jpg">
+<link rel="icon" href="../assets/nabir/znak-ico.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -31,9 +31,8 @@ main{position:relative;z-index:2;height:100%;height:100svh;display:flex;flex-dir
 .stage{position:relative;--s:min(88vw,56vh,620px);width:var(--s);height:calc(var(--s)*.906)}
 .rays{position:absolute;left:50%;top:42.5%;width:260vmax;height:260vmax;margin:-130vmax;background:repeating-conic-gradient(rgba(255,226,150,.12) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 26%);mask:radial-gradient(circle,#000 4%,transparent 26%);animation:r 60s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
-.seat{position:absolute;left:50%;top:42.5%;width:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d3679,#070c28 78%);box-shadow:0 0 0 4px #e4c98f,0 0 0 9px rgba(228,201,143,.25),0 18px 50px rgba(0,0,0,.45)}
-#em{position:absolute;inset:0;transform-origin:50% 42.5%;transform:scale(.5)}
-#em img{width:100%;height:100%;display:block}
+#em{position:absolute;inset:0;transform-origin:50% 50%;transform:scale(.62)}
+#em{display:flex;align-items:center;justify-content:center;gap:4%;height:85%}#em img{display:block;width:44%;height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}#em img+img{width:48%}
 .a,.c{white-space:nowrap;color:#ffe3a3;font-size:clamp(13px,3.6vw,22px)}
 h1{white-space:nowrap;font:700 clamp(24px,8.4vw,104px)/1.1 "Cormorant Garamond",Georgia,serif;text-shadow:0 4px 18px rgba(0,0,0,.45);margin:0}
 a{white-space:nowrap;padding:14px 32px;border-radius:99px;background:linear-gradient(135deg,#f3d995,#c99a3e);color:#0b2f73;text-decoration:none;font-size:16px}
@@ -44,16 +43,15 @@ a{white-space:nowrap;padding:14px 32px;border-radius:99px;background:linear-grad
 </head>
 <body>
 <main>
-  <div class="stage"><div class="rays"></div><div class="seat"></div><div id="em"><div data-jewel3d="../assets/3d-premiia/" data-jewel3d-touch="off" style="height:100%"><img src="../logo-premii.png?v=2" alt=""></div></div></div>
+  <div class="stage"><div class="rays"></div><div id="em"><img src="../assets/nabir/dyplom-s.webp" alt=""><img src="../cultural-diplomat/znak-3d.webp" alt=""></div></div>
   <div id="nm"><div class="a">Міжнародна премія</div>
   <h1><span>«Культурна</span> <span>дипломатія»</span></h1></div>
   <div class="c">ГО «Посольство культурної дипломатії»</div>
   <a href="../">Увійти на сайт</a>
 </main>
 <script src="../assets/starsky.js?v=202612160800" data-mode="page"></script>
-<script src="../assets/jewel3d.js?v=202612280235"></script>
 <script>
-/* По черзі вилітають і повертаються на місце знак, потім назва — і відкривається сайт премії */
+/* По черзі вилітають і повертаються на місце диплом зі знаком, потім назва — і відкривається сайт премії */
 (function () {
   var em = document.getElementById("em"), nm = document.getElementById("nm"), t0 = Date.now(), go = false;
   function fly() {
@@ -61,12 +59,12 @@ a{white-space:nowrap;padding:14px 32px;border-radius:99px;background:linear-grad
     var E = "cubic-bezier(.45,.05,.25,1)", D = 3800, S = em.parentNode.getBoundingClientRect(), N = nm.getBoundingClientRect();
     var up = S.top + S.height * .425 - (N.top + N.height / 2);
     function pop(el, a, b, delay) { return el.animate([a, Object.assign({ offset: .32 }, b), Object.assign({ offset: .68 }, b), a], { duration: D, delay: delay, easing: E }); }
-    pop(em, { transform: "scale(.5)" }, { transform: "scale(1)" }, 0);
+    pop(em, { transform: "scale(.62)" }, { transform: "scale(1)" }, 0);
     /* поки летить назва, знак тихо відступає */
     pop(em.parentNode, { opacity: 1 }, { opacity: .22 }, D);
     pop(nm, { transform: "translateY(0) scale(.62)" }, { transform: "translateY(" + up + "px) scale(1)" }, D).onfinish = function () { location.replace("../"); };
   }
-  var w = setInterval(function () { if (document.hidden) return; if (em.querySelector(".j3d-on") || Date.now() - t0 > 4000) { clearInterval(w); setTimeout(fly, 500); } }, 100);
+  var w = setInterval(function () { if (document.hidden) return; if ([].every.call(em.querySelectorAll("img"), function (i) { return i.complete; }) || Date.now() - t0 > 4000) { clearInterval(w); setTimeout(fly, 500); } }, 100);
   addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
 })();
 </script>
