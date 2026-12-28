@@ -172,7 +172,8 @@
   }
   function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
   function render() {
-    var lg = lang(), t = TX[lg];
+    var lg = lang(), t = TX[lg], own = document.documentElement.getAttribute("data-snv-title-" + lg) || document.documentElement.getAttribute("data-snv-title-en"); /* своя назва стрічки й кнопки на окремому сайті */
+    if (own) t = Object.assign({}, t, { btn: own });
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>"; btn.setAttribute("aria-label", t.btn);
     if (slot) fbb.innerHTML = FBI + "<span>" + FBT[lg][0] + "</span>";
     pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
@@ -239,7 +240,8 @@
     var fb = document.createElement("a"); fb.className = "snv-fbbtn"; fb.href = FB; fb.target = "_blank"; fb.rel = "noopener"; fb.title = "Facebook — " + FBN[0] + " / " + FBN[1]; fb.setAttribute("aria-label", fb.title); fb.innerHTML = FBI; fbb = fb; (slot || document.body).appendChild(fb);
     var secs = [].filter.call(document.querySelectorAll("body > section, body > main > section"), function (x) { return x !== sec && x.offsetHeight > 0; });
     var at = [];
-    if (secs.length) at.push(secs[0]);
+    var place = document.querySelector("[data-snv-strip]"); /* місце першої стрічки можна вказати на сторінці */
+    if (place || secs.length) at.push(place || secs[0]);
     if (secs.length >= 5) at.push(secs[Math.floor(secs.length / 2)]);
     at.forEach(function (x) {
       var st = document.createElement("section"); st.className = "snv-strip"; x.parentNode.insertBefore(st, x.nextSibling); strips.push(st);
