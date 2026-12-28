@@ -58,14 +58,15 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 @media(max-width:820px){#top .w,.pair,.gets,.sy,#aim .in{grid-template-columns:minmax(0,1fr)}#top .medal{order:-1;max-width:250px}.medal.big{max-width:min(330px,82%)}nav{order:3;width:100%}
 .pair{gap:50px}.gets{gap:26px}}
 @media(max-width:480px){.go .btn{width:100%}}
-</style></head><body>
+</style><link rel="preload" as="image" href="../assets/lyti/cyr.webp?v=202612281440"><style>@media(max-width:820px){#top{padding-top:14px}#top .w{row-gap:16px}#top .w>div:first-child{display:contents}#top .lyt{order:-2}#top .w>div:first-child>p{margin:0}}</style>
+</head><body>
 <header><div class="w"><a class="brand" data-emb href="../embassy/"><span lang="uk">ГО «Посольство культурної дипломатії»</span><span lang="en">NGO “Embassy of Cultural Diplomacy”</span></a>
 <nav><a href="#who"><span lang="uk">Почесне звання</span><span lang="en">The title</span></a><a href="#set"><span lang="uk">Відзнаки</span><span lang="en">Insignia</span></a><a href="#ex"><span lang="uk">Приклад нагороди</span><span lang="en">Example</span></a><a href="#rules"><span lang="uk">Положення</span><span lang="en">Regulations</span></a><a href="#apply"><span lang="uk">Подати заявку</span><span lang="en">Apply</span></a></nav>
 <div class="lang"><button data-set="uk" aria-pressed="true">УКР</button><button data-set="en" aria-pressed="false">ENG</button></div></div></header>
 
 <section id="top"><div class="w"><div>
-<h1 lang="uk"><span class="and">Почесне звання</span><span class="ln">«Заслужений митець України»</span></h1>
-<h1 lang="en"><span class="and">Honorary title</span><span class="ln">“Honoured Artist of Ukraine”</span></h1>
+<h1 lang="uk" data-lyti=".and,.ln"><span class="and">Почесне звання</span><span class="ln">«Заслужений митець України»</span></h1>
+<h1 lang="en" data-lyti=".and,.ln"><span class="and">Honorary title</span><span class="ln">“Honoured Artist of Ukraine”</span></h1>
 <p lang="uk">Напередодні Дня Незалежності України ми урочисто вшановуємо митців, чий талант, натхненна праця і любов до Батьківщини є гордістю нашого народу.</p>
 <p lang="en">On the eve of the Independence Day of Ukraine we solemnly honour the artists whose talent, inspired labour and love of their Homeland are the pride of our people.</p>
 <div class="go"><a class="btn g" href="#apply"><span lang="uk">Подати заявку</span><span lang="en">Apply</span></a><a class="btn" href="#set"><span lang="uk">Роздивитися відзнаки</span><span lang="en">See the insignia</span></a></div>
@@ -136,4 +137,5 @@ document.getElementById('copy').onclick=async()=>{const s=$$('#copy span'),o=s.m
 let v;try{v=localStorage.getItem('kd-lang')}catch{}v=new URLSearchParams(location.search).get('lang')||v;setLang(v&&v!=='uk'?'en':'uk')}
 </script>
 <script src="../assets/jewel3d.js?v=202612280500"></script>
-<script src="../assets/sites-nav.js?v=202612281400"></script></body></html>
+<script src="../assets/sites-nav.js?v=202612281400"></script><script src="../assets/lyti/karta.js?v=202612281440"></script><script src="../assets/lyti/lyti.js?v=202612281440"></script>
+</body></html>

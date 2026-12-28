@@ -34,18 +34,18 @@ main{position:relative;z-index:2;height:100%;height:100svh;display:flex;flex-dir
 #em{position:absolute;inset:0;transform-origin:50% 50%;transform:scale(.62)}
 #em{display:flex;align-items:center;justify-content:center;gap:4%;height:85%}#em img{display:block;width:44%;height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}#em img+img{width:48%}
 .a,.c{white-space:nowrap;color:#ffe3a3;font-size:clamp(13px,3.6vw,22px)}
-h1{white-space:nowrap;font:700 clamp(24px,8.4vw,104px)/1.1 "Cormorant Garamond",Georgia,serif;text-shadow:0 4px 18px rgba(0,0,0,.45);margin:0}
+#nm{width:min(100%,1000px)}h1{font:700 clamp(24px,8.4vw,104px)/1.1 "Cormorant Garamond",Georgia,serif;text-shadow:0 4px 18px rgba(0,0,0,.45);margin:0}
 a{white-space:nowrap;padding:14px 32px;border-radius:99px;background:linear-gradient(135deg,#f3d995,#c99a3e);color:#0b2f73;text-decoration:none;font-size:16px}
 #nm{position:relative;z-index:3;transform:scale(.62);margin:-2vh 0}
 #nm .a{font-size:min(8.6vw,6vh,60px);font-weight:700;line-height:1.25}h1 span{white-space:nowrap}
 @media(max-aspect-ratio:1/1){h1{font-size:min(16vw,11vh);line-height:1}h1 span{display:block}#nm{margin:-4vh 0}}
 </style>
+<link rel="preload" as="image" href="../assets/lyti/cyr.webp?v=202612281440">
 </head>
 <body>
 <main>
   <div class="stage"><div class="rays"></div><div id="em"><img src="../assets/nabir/dyplom-s.webp" alt=""><img src="../cultural-diplomat/znak-3d.webp" alt=""></div></div>
-  <div id="nm"><div class="a">Міжнародна премія</div>
-  <h1><span>«Культурна</span> <span>дипломатія»</span></h1></div>
+  <div id="nm"><h1 data-lyti="span" data-lyti-max="110"><span>Міжнародна премія</span><span>«Культурна дипломатія»</span></h1></div>
   <div class="c">ГО «Посольство культурної дипломатії»</div>
   <a href="../">Увійти на сайт</a>
 </main>
@@ -68,5 +68,6 @@ a{white-space:nowrap;padding:14px 32px;border-radius:99px;background:linear-grad
   addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
 })();
 </script>
+<script src="../assets/lyti/karta.js?v=202612281440"></script><script src="../assets/lyti/lyti.js?v=202612281440"></script>
 </body>
 </html>
