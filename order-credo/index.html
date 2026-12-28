@@ -665,8 +665,9 @@ function setLang(code){
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
-  $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => i === "✨" ? `<div class="card cen-card">${cenSvg(h)}<div><h3>${h}</h3><p>${p}</p></div></div>` : i === "⭐" ? `<div class="card" data-ow-card><span class="ow" data-ow="3d/" data-ow-img="../assets/nav/credo.webp"></span><div data-ow-dim><h3>${h}</h3><p>${p}</p></div></div>` : `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => i === "✨" ? `<div class="card cen-card">${cenSvg(h)}<div><h3>${h}</h3><p>${p}</p></div></div>` : i === "⭐" ? `<div class="card" data-ow-card><span class="ow" data-ow="3d/" data-ow-img="../assets/nav/credo.webp"></span><div data-ow-dim><h3>${h}</h3><p>${p}</p></div></div>` : i === "🧭" ? `<div class="card"><div class="kompas"></div><h3>${h}</h3><p>${p}</p></div>` : `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   if (window.cenPortal) cenPortal($("#symGrid"));
+  if (window.compassMount) compassMount($("#symGrid"), L.kompas);
   if (window.orderWindow) { orderWindow($("#symGrid")); if (window.jewel3d) jewel3d.scan($("#symGrid")); }
   $("#chips").innerHTML = L.noms.map(n => `<span>${n}</span>`).join("");
   $("#hGrid").innerHTML = L.groups.map(([i,h,list]) => `<div class="card"><h3><span>${i}</span><span>${h}</span></h3><ul>${list.map(([n,d]) => `<li><b>${(u => u ? `<a href="../laureates/${u}/" style="color:var(--gold2)">${n} →</a>` : n)(((L.links || CREDO_LINKS).find(([r]) => new RegExp(r).test(n)) || [,""])[1])}</b><small>${d}</small></li>`).join("")}</ul></div>`).join("");
@@ -718,7 +719,7 @@ function pickLang(){
   const n = (navigator.language || "uk").slice(0,2); return T[n] ? n : "uk";
 }
 setLang(pickLang());
-starTap({ mark: "#top .star", key: "credoSky", file: "ad-astra.js?v=202612281540", base: "sky", langs: "#langs",
+starTap({ mark: "#top .star", key: "credoSky", file: "ad-astra.js?v=202612281730", base: "sky", langs: "#langs",
   get: () => back, set: setLang, fit: () => fitAll(), ready: () => !!(T.sky = window.AD_ASTRA) });
 
 /* форма */
@@ -753,6 +754,7 @@ $("#copy").addEventListener("click", async () => {
 <script src="../assets/media-i18n.js?v=202612280330" defer></script>
 <script src="../assets/sites-nav.js?v=202612281400"></script>
 <script src="../assets/cen-portal.js?v=202612281710"></script>
+<script src="../assets/compass.js?v=202612281730"></script>
 <script src="../assets/jewel.js?v=202612211900"></script>
 <script src="../assets/stone-sparkle.js?v=202612280205"></script>
 <script src="../assets/order-window.js?v=202612281600"></script>
