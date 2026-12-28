@@ -28,24 +28,29 @@ p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}a{color:inherit}img{display:blo
 .btn{font:400 21px/1.15 Forum,Georgia,serif;min-height:52px;padding:12px 28px;border:1px solid #ffe9b5;border-radius:3px;background:linear-gradient(#f9dc97,#c98f35);color:#241503;box-shadow:0 2px 0 #7c5314,0 10px 26px #0005,inset 0 1px 0 #fff8;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
 .btn:active{transform:translateY(2px)}.btn.q{background:#0c1c4de0;color:#fff6df;border-color:var(--gold);box-shadow:none}
 .go{display:flex;flex-wrap:wrap;gap:12px}
-/* сувої: папірус на золотих валиках, розкочується, коли гість доходить до блока */
-.sv{position:relative;display:flex;flex-direction:column;padding-bottom:24px;height:100%;text-align:left}
-.sv-t,.sv-b b{display:block;position:relative;height:34px;flex:none;z-index:2}
-.sv-t::before,.sv-b b::before{content:"";position:absolute;inset:8px 0;border-radius:9px;background:radial-gradient(circle at 9px 50%,#fff3c4 0 2px,#e9b64e 4px,#8a5a16 9px,#0000 9.500px),radial-gradient(circle at calc(100% - 9px) 50%,#fff3c4 0 2px,#e9b64e 4px,#8a5a16 9px,#0000 9.500px),linear-gradient(#7c5314,#ffe9b5 30%,#d79f3f 55%,#6b430d) 12px 4px/calc(100% - 24px) 10px no-repeat}
-.sv-t::after,.sv-b b::after{content:"";position:absolute;inset:0 22px;border-radius:5px/17px;background:linear-gradient(90deg,#5a390f66,#0000 3%,#0000 97%,#5a390f66),linear-gradient(#b8935a,#f8ebcb 28%,#ecd7a6 55%,#a67c42 90%,#7d5828);box-shadow:0 7px 12px -4px #3a250a80}
-.sv-p{flex:1;margin:-12px 30px 0;padding:46px clamp(20px,3.4vw,52px) 44px;background:linear-gradient(90deg,#b98d4a59,#0000 5%,#0000 95%,#b98d4a59),repeating-linear-gradient(1deg,#a67c420d 0 1px,#0000 1px 5px),repeating-linear-gradient(91deg,#a67c420f 0 1px,#0000 1px 7px),#f4e6c5}
-.sv-b{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none;z-index:2}.sv-b b{width:100%}
+/* сувої: справжній папірус на різьблених валиках (малюнок Романа), розкочується, коли гість доходить до блока */
+.sv{--r:66px;position:relative;display:flex;flex-direction:column;padding-bottom:calc(var(--r)*.7);height:100%;text-align:left}
+.sv-t,.sv-b b{display:block;height:var(--r);flex:none;position:relative;z-index:2;border:0 solid #0000;border-width:0 calc(var(--r)*1.036);border-image:url(suvii-v.webp) 0 228 fill stretch;filter:drop-shadow(0 7px 7px #2a1a0670)}
+.sv-b b{border-image-source:url(suvii-n.webp);width:100%}
+.sv-p{flex:1;margin:calc(var(--r)*-.15) calc(var(--r)*.95) 0;padding:calc(var(--r)*.62) clamp(26px,3.2vw,48px) calc(var(--r)*.8);border:0 solid #0000;border-image:url(papirus.webp) 0 45 fill/0 28px stretch}
+#istoriia .sv-p{border-image-source:url(papirus-w.webp)}
+.sv-b{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none;z-index:2}
+#platon .sv-p p:first-child,body .sv small,.sv .tl b,.fin .sv p{color:#7d210c}.fin .sv p{color:var(--ink)}.fin .sv p:nth-last-child(-n+2){color:#7d210c}.sv h2,.sv h3{color:#102a6b}
 @property --o{syntax:"<number>";inherits:true;initial-value:1}
 .sv-on .sv{--o:0;transition:--o var(--sv,1.8s) cubic-bezier(.45,.05,.3,1)}.sv-on .sv.o{--o:1}
 .sv-on .sv-p{clip-path:inset(0 0 calc((1 - var(--o))*100%) 0)}
-.sv-on .sv-b{transform:translateY(calc((var(--o) - 1)*(100% - 52px)))}
-.sv-on .sv-b b::after,.sv-on .sv-t::after{transform:scaleY(calc(1.35 - .35*var(--o)))}
+.sv-on .sv-b{transform:translateY(calc((var(--o) - 1)*(100% - var(--r)*1.85)))}
 .sv-on .pr article+article .sv{transition-delay:.3s}
-.pr{max-width:1160px!important}.fin .sv{max-width:900px;margin:auto;text-align:center}
-#platon .t{padding-inline:clamp(16px,2.6vw,40px) max(16px,calc(50vw - 610px))}
-@media(max-width:900px){#platon .t{padding:26px 8px 44px}.sv-p{margin-inline:22px;padding-inline:18px}.sv-t::after,.sv-b b::after{inset-inline:15px}#vytoky>.w,#istoriia>.w{width:calc(100% - 16px)}.sv-on .pr article+article .sv{transition-delay:0s}}
+.pr{max-width:1180px!important;column-gap:24px!important}.fin .sv{max-width:960px;margin:auto;text-align:center}
+body #platon .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body #platon .t{padding-inline:12px max(12px,calc(50vw - 640px))}
+@media(max-width:900px){.sv{--r:48px}#istoriia .sv-p{border-image-source:url(papirus.webp)}body #platon .g{grid-template-columns:minmax(0,1fr)}body #platon .t{padding:26px 0 44px}.sv-p{padding-inline:20px}#vytoky>.w,#istoriia>.w{width:100%}.sv-on .pr article+article .sv{transition-delay:0s}}
 @media print{.sv-on .sv{--o:1}}
 .meander{height:46px;background:var(--meander) center/40px 30px repeat-x,var(--blue);border-block:3px solid #c99a4a}
+</style><link rel="preload" as="font" type="font/woff" href="arkadia-greek.woff" crossorigin>
+<style>
+/* заголовки грецьким написом: власний шрифт Академії (усі українські й латинські літери) */
+@font-face{font-family:"Arkadia Greek";src:url(arkadia-greek.woff) format("woff");font-display:swap}
+:is(#platon,#vytoky,#top,#napriamy,#shliakhy,#istoriia,#knyhy,#hra,#vstup) :is(h2,h3,.pr small,.br dt,.br dd b,.tl b){font-family:"Arkadia Greek",Forum,Georgia,serif;font-weight:400;line-height:1.16}#napriamy .naos h3{font-size:clamp(23px,2vw,27px)}
 </style></head><body>
 
 <style>
