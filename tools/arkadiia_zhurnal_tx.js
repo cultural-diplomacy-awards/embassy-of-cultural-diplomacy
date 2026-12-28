@@ -1,7 +1,7 @@
 const T=(uk,en)=>[uk,en];
 window.TOCL=T("Лауреати","Laureates");
 window.RUBRICS={plato:T("Засновник Академії","The founder of the Academy"),hist:T("Історія","History"),arc:T("Аркадія","Arcadia"),nine:T("Дев’ять напрямів","The nine disciplines"),ord:T("Сузір’я Орденів","The constellation of Orders"),
-cd:T("Премія й Орден «Культурна дипломатія»","The “Cultural Diplomacy” Award and Order"),credo:T("Орден «Кредо»","The Order “Credo”"),velich:T("«Велич Жінки України»","“Greatness of the Woman of Ukraine”"),hip:T("Орден Гіппократа","The Order of Hippocrates"),go:T("«Гранди Одеси»","“Grandees of Odessa”")};
+cd:T("Премія й Орден «Культурна дипломатія»","The “Cultural Diplomacy” Award and Order"),credo:T("Орден «Кредо»","The Order “Credo”"),velich:T("«Велич Жінки України»","“Greatness of the Woman of Ukraine”"),hip:T("Орден Гіппократа","The Order of Hippocrates"),zas:T("«Заслужений митець України»","“Honoured Artist of Ukraine”"),go:T("«Гранди Одеси»","“Grandees of Odessa”")};
 const O=(d,img,h,lead,skip)=>({type:"order",sec:"ord",skip,d3:"../../"+d,img:"../../"+img,alt:h,h,lead});
 window.PAGES=[
 {type:"cover",img:"cover.jpg?v=1",themes:[T("Мудрість","Wisdom"),T("Мистецтво","Art"),T("Культура","Culture"),T("Медицина","Medicine")],issue:T("Зима–весна 2027","Winter–Spring 2027"),

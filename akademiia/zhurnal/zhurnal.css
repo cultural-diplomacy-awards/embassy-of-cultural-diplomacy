@@ -150,6 +150,9 @@ html[lang] .cv .iss{font-size:calc(var(--u)*2.45);gap:calc(var(--u)*1.35);letter
 /* друга сторінка змісту: зірки в один рядок */
 .many .bd strong{display:none}.many .bd a>span{font:600 1.12em/1.15 var(--serif)}.many .bd .nw{font:inherit}.many .bd b{font-size:1.2em;width:1.9em}
 
+/* комплект лауреатки: на широкому екрані тримаємо верх грамоти в кадрі */
+img[src*="drahomaretska"]{object-position:50% 22%!important}
+
 /* ---- «АКАДЕМІЯ АРКАДІЯ» ---- */
 .cv .mast{left:9%;width:82%;top:calc(var(--u)*9)}.bk .mast{left:22%;width:56%;top:7%}.bk .q{top:calc(7% + var(--u)*27)}
 .wide .cv .mast{left:20%;width:60%;top:calc(var(--u)*6.5)}

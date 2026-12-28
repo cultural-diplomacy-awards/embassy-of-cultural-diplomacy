@@ -3,7 +3,7 @@
 import json,os,re,shutil,sys
 sys.path.insert(0,'tools')
 from arkadiia_lau import collect,AW
-S='zasluzhenyi/knyha/';D='akademiia/knyha/';SITE='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/';V='202612282000'
+S='zasluzhenyi/knyha/';D='akademiia/knyha/';SITE='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/';V='202612282030'
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,t): os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8').write(t)
 def sub(t,x,y): assert x in t,x[:80]; return t.replace(x,y)
@@ -46,7 +46,7 @@ b=sub(b,'${EB[l.kind](l)}' if '${EB[l.kind](l)}' in b else ':EB[l.kind](l)}',':E
 b=sub(b,'<div class="sig">${medal}<div class="on">${ORDER}</div></div>','<div class="sig">${medL(l)}<div class="on">${awName(l)}</div></div>')
 b=sub(b,'<div class="pg lau ${l.g}"><i class="frame"></i>${medal}','<div class="pg lau ${l.g}${l.aw.length>1?" multi":""}"><i class="frame"></i>${medL(l)}')
 b=sub(b,'<span class="ln">${TX.eyeb(l)}</span>','${l.aw.map(a=>`<span class="ln">${AWL(a.k).join(" ")}</span>`).join("")}')
-b=sub(b,'<div><a class="more" href="${TX.lauUrl(l)}" target="_blank" rel="noopener">${TX.more(l)}</a></div>','<div><a class="more" href="${l.page?`${SITE}laureates/${l.page}/?lang=${LANG}`:`${SITE}grandy-odesy/?lang=${LANG}`}" target="_blank" rel="noopener">${TX.more(l)}</a></div>')
+b=sub(b,'<div><a class="more" href="${TX.lauUrl(l)}" target="_blank" rel="noopener">${TX.more(l)}</a></div>','<div><a class="more" href="${l.page?`${SITE}laureates/${l.page}/?lang=${LANG}`:`${SITE}${l.url}?lang=${LANG}`}" target="_blank" rel="noopener">${TX.more(l)}</a></div>')
 wr(D+'book.js',b)
 def names(t):
     for x,y in[('/zasluzhenyi/','/akademiia/'),('Сайт звання<','Сайт Академії<'),('Title website<','Academy website<'),('«Заслужені митці України»','Академії Аркадія'),('“Honoured Artists of Ukraine”','of Academy Arcadia')]: t=t.replace(x,y)
@@ -56,7 +56,7 @@ def page(lang,l=None):
     e=lang=='en';t=names(rd(S+('en/' if e else '')+'index.html'))
     T='Almanac of Academy Arcadia' if e else 'Альманах Академії Аркадія'
     if l: T=(l['en']['name'] if e else l['name'])+' — '+T
-    d=f'A golden book of {len(L)} laureates of awards, Orders and distinctions: singers, artists, scholars, physicians and the great women of Ukraine.' if e else f'Золота книга шани: {len(L)} розвороти лауреатів премій, Орденів і відзнак. Митці, вчені, лікарі та величні жінки України.'
+    d=f'A golden book of {len(L)} laureates of awards, Orders and distinctions: singers, artists, scholars, physicians and the great women of Ukraine.' if e else f'Золота книга шани: {len(L)} розворотів лауреатів премій, Орденів і відзнак. Митці, вчені, лікарі та величні жінки України.'
     t=re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\n?','',t);t=re.sub(r'<title>.*?</title>',f'<title>{T}</title>',t,flags=re.S)
     t=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{d}">',t)
     url=SITE+D+('en/' if e else '')+(l['slug']+'/' if l else '')

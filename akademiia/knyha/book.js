@@ -118,7 +118,7 @@ L.forEach((l,i)=>{
    <div class="body"><ul class="roles">${l.roles.map(r=>`<li>${nw(r)}</li>`).join("")}</ul>
    <h4>${TX.reasonsH}</h4><ol class="reasons">${l.reasons.map(r=>`<li>${nw(r)}</li>`).join("")}</ol>
    ${ml?`<div class="meta">${ml}</div>`:`<div class="meta empty"></div>`}
-   <div><a class="more" href="${l.page?`${SITE}laureates/${l.page}/?lang=${LANG}`:`${SITE}grandy-odesy/?lang=${LANG}`}" target="_blank" rel="noopener">${TX.more(l)}</a></div></div>
+   <div><a class="more" href="${l.page?`${SITE}laureates/${l.page}/?lang=${LANG}`:`${SITE}${l.url}?lang=${LANG}`}" target="_blank" rel="noopener">${TX.more(l)}</a></div></div>
    <div class="folio">${n+1}</div></div>`});
 });
 P.push({cls:"paper back",html:`<div class="pg fin ode"><i class="frame"></i>${medal}<h3>${TX.odeH}</h3><i class="orn"></i>

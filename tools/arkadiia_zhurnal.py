@@ -3,7 +3,7 @@
 import json,os,sys,re,shutil
 sys.path.insert(0,'tools')
 from arkadiia_lau import collect,AW
-S='zlatotvir/';D='akademiia/zhurnal/';V='4';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
+S='zlatotvir/';D='akademiia/zhurnal/';V='5';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,t): open(p,'w',encoding='utf8').write(t)
 def sub(t,x,y): assert x in t,x[:80]; return t.replace(x,y)
@@ -12,7 +12,7 @@ for l in collect():
     e=l['en'];n=len(L);tone=['ivory','navy','night'][n%3]
     o=dict(type='one',sec=l['grp'],tone=tone,img='../../'+l['img'],kind=l['kind'],ar=round(l['w']/l['h'],3),h=[l['name'],e['name']],c=[l['country'],e['country']],
       aw=[[' '.join(AW[a['k']][0]),' '.join(AW[a['k']][1])] for a in l['aw']],p=[[r,(e['roles']+['']*9)[i]] for i,r in enumerate(l['roles'][:3])],
-      pull=[l['reasons'][0].rstrip(';.')+'.',e['reasons'][0].rstrip(';.')+'.'],link='laureates/%s/'%l['page'] if l['page'] else 'grandy-odesy/')
+      pull=[l['reasons'][0].rstrip(';.')+'.',e['reasons'][0].rstrip(';.')+'.'],link='laureates/%s/'%l['page'] if l['page'] else l['url'])
     if l['grp'] not in first: first.add(l['grp']);o['toc']=1
     L.append(o)
 wr(D+'content.js','/* Збирає tools/arkadiia_zhurnal.py; тексти правити в tools/arkadiia_zhurnal_tx.js */\nwindow.LAU='+json.dumps(L,ensure_ascii=False)+';\n'+rd('tools/arkadiia_zhurnal_tx.js'))
@@ -47,7 +47,7 @@ wr(D+'zhurnal.css',rd(S+'zlatotvir.css').replace('img/velvet.jpg','../../zlatotv
 wr(D+'index.html',f'''<!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>АКАДЕМІЯ АРКАДІЯ</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Журнал «Академія Аркадія»: Платон, дев’ять напрямів, сузір’я Орденів і {len(L)} лауреати. Українською й англійською.">
+<meta name="description" content="Журнал «Академія Аркадія»: Платон, дев’ять напрямів, сузір’я Орденів і {len(L)} сторінок лауреатів. Українською й англійською.">
 <meta property="og:title" content="Журнал «АКАДЕМІЯ АРКАДІЯ»"><meta property="og:description" content="Істина, Добро і Краса. Гортайте сторінки зі звуком."><meta property="og:type" content="website"><meta property="og:url" content="{U}">
 <meta property="og:image" content="{U.replace('zhurnal/','og.jpg')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
