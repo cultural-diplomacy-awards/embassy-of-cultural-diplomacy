@@ -141,3 +141,7 @@ html[lang] .wide .cv .cap{padding:calc(var(--u)*16) calc(var(--u)*8) calc(var(--
 .st .ord{height:51%;top:31%}.wide .st .ord{height:55%;top:30%}.st .rays{top:31%}
 html[lang] .cv .iss{font-size:calc(var(--u)*2.45);gap:calc(var(--u)*1.35);letter-spacing:.03em}.wide .bk .q{top:calc(var(--u)*27.5);font-size:calc(var(--u)*4.2);left:12%;right:12%}.wide .bk .ord{height:46%;top:62%}.wide .bk .rays{top:62%}
 .gild .lk{background:linear-gradient(#1d3b96,#0d1f63);color:#ffe9b8}
+/* живий Орден на сторінці */
+.one .rays{top:33%}.o3d{position:absolute;left:5%;width:90%;top:33%;aspect-ratio:1;translate:0 -50%;z-index:2}.o3d>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*4) rgba(0,3,24,.7))}
+.halo{position:absolute;left:-10%;width:120%;top:33%;aspect-ratio:1;translate:0 -50%;background:radial-gradient(circle,rgba(255,214,128,.62),rgba(214,150,50,.26) 38%,transparent 66%);animation:hal 5s ease-in-out infinite alternate}@keyframes hal{from{opacity:.6;scale:.94}to{opacity:1;scale:1.05}}
+.wide .o3d{left:17%;width:66%;top:34%}.wide .one .rays,.wide .halo{top:34%}#meas .o3d{display:none}

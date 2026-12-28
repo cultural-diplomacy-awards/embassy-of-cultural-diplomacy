@@ -15,10 +15,12 @@ const V={
 cover:p=>["cv",`<img class="wo" src="img/${p.img}" alt="${["Леонардо да Вінчі в синьому береті й оксамиті із золотою українською вишивкою","Leonardo da Vinci in a blue beret and velvet with golden Ukrainian embroidery"][L]}" draggable="false"><div class="sh"></div>${spk(100,100,[[.13,.03,7],[.52,.025,8],[.9,.05,7],[.33,.05,6]],"sp1","none")}${mast()}<p class="mot">${t(p.motto)}</p><div class="cap bottom"><div class="iss">${p.themes.map(x=>`<span>${t(x)}</span>`).join("<i></i>")}</div><h1>${t(p.main)}</h1><p class="sub">${t(p.sub)}</p><div class="ft"><div class="num">${t(p.issue)}</div><div class="flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>${["Гортайте сторінки","Swipe the pages"][L]}</span></div></div></div>${ram}<div class="gl"></div>`],
 laur:(p,i)=>["la",`<img class="im" src="img/promeni.jpg" alt="" draggable="false"><figure><img src="img/${p.img}" alt="${t(p.h)}" draggable="false"></figure><div class="cap bottom dark">${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p></div>`+fo(i,1)],
 art:(p,i)=>["",im(p)+`<div class="gl"></div><div class="cap ${p.at}${p.dark?" dark":""}">${p.quote?`<p class="q">${t(p.quote)}</p>${p.by?`<p class="by">${t(p.by)}</p>`:""}`:`${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p>`}</div>`+fo(i,p.dark)],
+/* живий тривимірний Орден: спільний рушій assets/jewel3d.js, p.d3 — тека з картами; без WebGL лишається світлина */
+order:(p,i)=>["st one",rays+`<div class="halo"></div><div class="o3d" data-jewel3d="${p.d3}" data-jewel3d-touch="off" data-jewel3d-amp=".7"><img src="${p.img}" alt="${t(p.alt)}" draggable="false"></div><div class="cap bottom dark">${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p></div>`+fo(i,1)],
 star:(p,i)=>["st",rays+`<div class="ord"><img src="img/medal.webp" alt="${t(p.h||p.line)}" draggable="false">${spk(700,1300,[[.12,.02,60],[.88,.02,52],[.5,.38,46],[.12,.62,56],[.86,.74,60],[.4,.95,48],[.27,.56,40]],"","xMidYMid meet")}</div><div class="cap bottom dark">${tag(p)}<h2>${t(p.h)}</h2><p>${t(p.lead)}</p></div>`+fo(i,1)],
 text:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><div class="${p.drop?"drop":""}">${p.p.map(x=>`<p>${t(x)}</p>`).join("")}</div>${p.pull?`<div class="pull">${t(p.pull)}</div>`:""}${p.note?`<div class="note">${t(p.note)}</div>`:""}${p.sign?`<div class="sign">${t(p.sign)}</div>`:""}${p.link?`<div><a class="lk" draggable="false" href="../${p.link[0]}?lang=${L?"en":"uk"}${p.link[2]||""}">${t(p.link[1])}</a></div>`:""}</div>`+fo(i)],
 list:(p,i)=>["tx "+p.tone,`${tag(p)}<h2>${t(p.h)}</h2><div class="bd"><ol>${p.items.map(q=>`<li><b>${t(q[0])}</b>${t(q[1])}</li>`).join("")}</ol>${p.note?`<div class="note">${t(p.note)}</div>`:""}</div>`+fo(i)],
-toc:(p,i)=>["tx toc night",`<h2>${t(p.name)}</h2><div class="bd">${P.map((q,j)=>(q.type==="art"||q.type==="star"||q.type==="laur")&&q.sec&&!q.skip?`<a href="#p${j+1}" data-go="${j}"><b>${j+1}</b><span><strong>${secName(q)}</strong>${t(q.toc||q.h)}</span></a>`:"").join("")}</div>`+fo(i)],
+toc:(p,i)=>["tx toc night",`<h2>${t(p.name)}</h2><div class="bd">${P.map((q,j)=>(q.type==="art"||q.type==="star"||q.type==="laur"||q.type==="order")&&q.sec&&!q.skip?`<a href="#p${j+1}" data-go="${j}"><b>${j+1}</b><span><strong>${secName(q)}</strong>${t(q.toc||q.h)}</span></a>`:"").join("")}</div>`+fo(i)],
 back:p=>["bk",rays+`${mast()}<div class="q">${t(p.line)}</div><div class="ord"><img src="img/medal.webp" alt="${t(p.h||p.line)}" draggable="false">${spk(700,1300,[[.12,.02,60],[.88,.02,52],[.5,.38,46],[.12,.62,56],[.86,.74,60],[.4,.95,48],[.27,.56,40]],"","xMidYMid meet")}</div><div class="sm">${t(p.small)}</div>${ram}<div class="gl"></div>`]};
 let els=[];
 const meas=document.createElement("div");meas.id="meas";document.body.append(meas);
@@ -40,7 +42,7 @@ let sl,sr;
 function put(s,i){if(i>=0&&i<M){if(els[i].parentNode!==s){back(s);s.append(els[i])}}else back(s)}
 function back(s){while(s.firstChild)meas.append(s.firstChild)}
 function show(){if(!sl){sl=document.createElement("div");sl.className="slot l";sr=document.createElement("div");sr.className="slot r";book.append(sl,sr)}
- put(sl,single?-1:cur-1);put(sr,cur);cam(cur);ui();for(let i=cur-3;i<cur+5;i++)els[i]&&els[i].querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}))}
+ put(sl,single?-1:cur-1);put(sr,cur);window.jewel3d&&[sl,sr].forEach(s=>jewel3d.scan(s));cam(cur);ui();for(let i=cur-3;i<cur+5;i++)els[i]&&els[i].querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}))}
 const cam=c=>book.style.transform=`translateX(${single?0:c===0?-pw/2:c>=M?pw/2:0}px)`;
 /* ---- шелест: той самий, що в альманахах ---- */
 let ac=null,sound=true;try{sound=localStorage.getItem("almanakh-sound")!=="off"}catch(e){}
@@ -54,7 +56,7 @@ function rustle(){if(!sound)return;const a=ctx();if(!a)return;const t0=a.current
 for(const e of["pointerdown","keydown"])addEventListener(e,()=>sound&&ctx(),true);
 /* ---- аркуш із трьох сегментів, що вигинається ---- */
 const inc=()=>single?1:2,can=f=>f?cur+inc()<=(single?M-1:M):cur-inc()>=0;
-const clone=i=>{if(i<0||i>=M){const b=document.createElement("div");b.className="pg blank";return b}const c=els[i].cloneNode(true);c.querySelectorAll("img").forEach(m=>m.decoding="sync");return c};
+const clone=i=>{if(i<0||i>=M){const b=document.createElement("div");b.className="pg blank";return b}const c=els[i].cloneNode(true);c.querySelectorAll("img").forEach(m=>m.decoding="sync");const a=els[i].querySelectorAll("canvas");c.querySelectorAll("canvas").forEach((m,j)=>{try{a[j].width&&m.getContext("2d").drawImage(a[j],0,0)}catch(e){}});return c};
 /* тінь від аркуша на сторінках під ним */
 const shR=document.createElement("div"),shL=document.createElement("div");shR.className="under r";shL.className="under l";
 function begin(f){const to=cur+(f?inc():-inc()),F=f?cur:to,B=single?-1:F+1,T=document.createElement("div");T.className="turn";
