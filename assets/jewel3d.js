@@ -4,6 +4,7 @@
    Усі знаки сторінки малює один спільний WebGL-контекст, тому їх може бути скільки завгодно.
    Дрібні знаки (до 200 px) беруть полегшені карти з 3d/s/. Поза екраном — пауза.
    Орден сам повертається з боку на бік; пальцем або мишею його можна повернути в межах лиця: зворот не показується ніде.
+   data-jewel3d-stand — Орден стоїть лицем і не крутиться: лише мерехтять камені й ледь поблискує метал; пальцем повертається й сам стає рівно.
    jewel3d.scan(root) — підхопити розмітку, додану пізніше. */
 (function () {
 "use strict";
@@ -17,24 +18,24 @@ var COMMON = "#version 300 es\nprecision highp float;uniform mat3 uR;uniform vec
 var VS = COMMON + "in vec3 q;uniform sampler2D uH;uniform float uShell,uN;out vec2 v;out vec3 P;out float k;out float wl;out float zz;" +
 "void main(){v=q.xy;wl=q.z;float z;if(uShell>.5){k=float(gl_InstanceID)/(uN-1.);z=mix(-uDim.z,uDim.w,k);}else{k=1.;z=textureLod(uH,q.xy,0.).b*63.75+1.;if(q.z>2.5)z=-uDim.z;}" +
 "zz=z;P=pos(q.xy,z);gl_Position=cam(P,0.);}";
-var FS = "#version 300 es\nprecision highp float;in vec2 v;in vec3 P;in float k;in float wl;in float zz;uniform sampler2D uC,uM,uH;uniform mat3 uR;uniform vec2 uCen;uniform vec4 uDim;uniform float uShell,uT;uniform vec3 uEdge,uBack;out vec4 o;\n" +
+var FS = "#version 300 es\nprecision highp float;in vec2 v;in vec3 P;in float k;in float wl;in float zz;uniform sampler2D uC,uM,uH;uniform mat3 uQ;uniform vec2 uCen;uniform vec4 uDim;uniform float uShell,uT;uniform vec3 uEdge,uBack;out vec4 o;\n" +
 "float env(vec3 r){float s=.5+.5*r.y;return .25+.55*s+.9*smoothstep(.10,.0,abs(r.x*.8+r.y*.35-.32))+.6*smoothstep(.16,.0,abs(r.x*.9-r.y*.3+.55))+.35*smoothstep(.3,.0,abs(r.y-.75));}\n" +
 "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}\n" +
 "void main(){if(v.x<0.||v.y<0.||v.x>1.||v.y>1.)discard;vec4 hm=texture(uH,v);float a=hm.g;a=clamp((a-.5)/max(fwidth(a),.02)+.5,0.,1.);if((a<.04&&wl<.5)||(uShell>.5&&zz>1.6&&hm.b*63.75<zz-.5))discard;" +
 "vec3 c=texture(uC,v).rgb,n=texture(uM,v).rgb*2.-1.;vec3 V=normalize(vec3(0,0," + DIST + ")-P);" +
 "if(uShell>.5){" +
  // зворот — гладкий метал
- "if(!gl_FrontFacing&&k<.01){vec3 N=normalize(uR*vec3((v-uCen)*vec2(.55,-.55),-1.));float e=env(reflect(-V,N));o=vec4(min(uBack*(.42+.72*e),1.),a);}" +
+ "if(!gl_FrontFacing&&k<.01){vec3 N=normalize(uQ*vec3((v-uCen)*vec2(.55,-.55),-1.));float e=env(reflect(-V,N));o=vec4(min(uBack*(.42+.72*e),1.),a);}" +
  "else{vec3 e3=uEdge*(.28+.42*k)+c*.12;float s=pow(max(0.,sin(k*9.42)),2.)*.07;o=vec4(e3+s*vec3(1.,.85,.5),a);}" +
  "return;}" +
-"if(wl>.5){vec2 d=normalize((v-uCen)*vec2(1.,-uDim.x));vec3 W=normalize(uR*vec3(d,.25));o=vec4(min(uEdge*(.34+.62*env(reflect(-V,W)))+.10*max(0.,W.y),1.),1.);return;}" + // бік диска
-"vec3 N=normalize(uR*normalize(n)),L=normalize(vec3(-.35,.55,.8)),H=normalize(L+V);" +
+"if(wl>.5){vec2 d=normalize((v-uCen)*vec2(1.,-uDim.x));vec3 W=normalize(uQ*vec3(d,.25));o=vec4(min(uEdge*(.34+.62*env(reflect(-V,W)))+.10*max(0.,W.y),1.),1.);return;}" + // бік диска
+"vec3 N=normalize(uQ*normalize(n)),L=normalize(vec3(-.35,.55,.8)),H=normalize(L+V);" +
 "float mx=max(c.r,max(c.g,c.b)),e=env(reflect(-V,N)),e0=env(vec3(0,0,1));" +
 "float lit=.62+.38*clamp(dot(N,L)*1.15,0.,1.3);" +
 "vec3 metal=c*(lit*.92+.42*(e-e0*.6))+c*c*.35*max(0.,e-1.);" +
 "metal+=pow(max(dot(N,H),0.),60.)*vec3(1.,.93,.75)*.5*smoothstep(.15,.5,mx);" +
-"vec3 en=c*(lit+.06)+vec3(.42)*smoothstep(1.05,1.6,env(reflect(-V,normalize(uR*vec3(n.xy*.35,1.)))));" +
-"vec2 f=floor(v*uDim.y/3.5);vec3 Ns=normalize(uR*normalize(vec3(n.xy*.6+vec2(hash(f),hash(f+9.))*.9-.45,1.)));" +
+"vec3 en=c*(lit+.06)+vec3(.42)*smoothstep(1.05,1.6,env(reflect(-V,normalize(uQ*vec3(n.xy*.35,1.)))));" +
+"vec2 f=floor(v*uDim.y/3.5);vec3 Ns=normalize(uQ*normalize(vec3(n.xy*.6+vec2(hash(f),hash(f+9.))*.9-.45,1.)));" +
 "vec3 st=c*(.7+.45*env(reflect(-V,Ns)))+vec3(1.)*pow(max(dot(Ns,H),0.),24.)*.7;" +
 "float w1=smoothstep(.72,.95,hm.r),w2=smoothstep(.3,.45,hm.r)*(1.-smoothstep(.55,.7,hm.r));" +
 "o=vec4(min(mix(mix(metal,en,w1),st,w2),1.),a);}";
@@ -128,7 +129,8 @@ function make(host) {
   loadSet(dir, small).then(function (set) {
     if (!host.isConnected) { host.__j3d = 0; return; }
     var cv = document.createElement("canvas"); cv.className = "j3d"; cv.setAttribute("aria-hidden", "true");
-    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
+    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, stand: host.hasAttribute("data-jewel3d-stand"), ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
+    it.sh = items.length * 1.7;
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
     var free = host.getAttribute("data-jewel3d-touch") === "off"; // знак у стрічці, яку гортають пальцем: лише крутиться сам
     if (!free) box.style.touchAction = "pan-y"; img.draggable = false;
@@ -181,22 +183,25 @@ function draw(it, t) {
   var T = t * it.sp + it.ph, a = it.amp * Math.sin(T * .78) * it.mix + it.off, b = .10 * Math.sin(T * .53 + 1) * it.mix;
   if (Math.abs(it.off) >= .8 && act !== it) it.vel = 0;
   it.off = Math.max(-.8, Math.min(.8, it.off)); a = Math.max(-1, Math.min(1, a)); // лише лицем: гладкий зворот не показуємо ніколи, навіть коли крутять пальцем
+  if (it.stand) { a = it.off; b = 0; }
   if (it.pose) { a = it.pose[0]; b = it.pose[1]; }
-  var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), R = new Float32Array([ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca]);
+  function rot(a, b) { var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b); return new Float32Array([ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca]); }
+  // Q — поворот лише для блиску металу; у нерухомого Ордена він ледь дихає, сам Орден стоїть
+  var R = rot(a, b), Q = it.stand && !it.pose ? rot(a + .045 * Math.sin(T * .9 + it.sh), .035 * Math.sin(T * .67 + it.sh * 2)) : R;
   var N = it.small ? 10 : 24, mesh = it.set.mesh, ar = cfg.size[1] / cfg.size[0], ed = cfg.metal || [.86, .58, .18], bk = cfg.back || [.8, .56, .2];
   g.viewport(0, 0, w, h); g.enable(g.SCISSOR_TEST); g.scissor(0, 0, w, h);
   g.enable(g.DEPTH_TEST); g.depthMask(true); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   g.disable(g.BLEND); g.enable(g.SAMPLE_ALPHA_TO_COVERAGE);
   it.set.tex.forEach(function (x, i) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, x); });
-  function common(P) { g.useProgram(P.p); g.uniformMatrix3fv(P.u("uR"), false, R); g.uniform1f(P.u("uAsp"), w / h); g.uniform2f(P.u("uCen"), cfg.center[0], cfg.center[1]); g.uniform4f(P.u("uDim"), ar, cfg.size[0], cfg.depth || 26, cfg.lift || 1.5); g.uniform1i(P.u("uH"), 2); g.uniform1f(P.u("uT"), t); }
-  var A = X.A; common(A); g.uniform1i(A.u("uC"), 0); g.uniform1i(A.u("uM"), 1); g.uniform1f(A.u("uN"), N);
+  function common(P) { g.useProgram(P.p); g.uniformMatrix3fv(P.u("uR"), false, R); g.uniform1f(P.u("uAsp"), w / h); g.uniform2f(P.u("uCen"), cfg.center[0], cfg.center[1]); g.uniform4f(P.u("uDim"), ar, cfg.size[0], cfg.depth || 26, cfg.lift || 1.5); g.uniform1i(P.u("uH"), 2); g.uniform1f(P.u("uT"), it.stand ? t + it.sh * 3 : t); }
+  var A = X.A; common(A); g.uniformMatrix3fv(A.u("uQ"), false, Q); g.uniform1i(A.u("uC"), 0); g.uniform1i(A.u("uM"), 1); g.uniform1f(A.u("uN"), N);
   g.uniform3f(A.u("uEdge"), ed[0], ed[1], ed[2]); g.uniform3f(A.u("uBack"), bk[0], bk[1], bk[2]);
   g.uniform1f(A.u("uShell"), 0); g.bindVertexArray(mesh.o); g.drawElements(g.TRIANGLES, mesh.n, g.UNSIGNED_INT, 0);
   g.uniform1f(A.u("uShell"), 1); g.bindVertexArray(X.quad); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, N);
   g.disable(g.SAMPLE_ALPHA_TO_COVERAGE);
   if (it.set.pts) {
     g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); g.depthMask(false); g.disable(g.DEPTH_TEST);
-    common(X.S); g.uniform1f(X.S.u("uPx"), w * (it.small ? 2.2 : 1.5)); g.bindVertexArray(it.set.pts); g.drawArrays(g.POINTS, 0, it.set.n);
+    common(X.S); g.uniform1f(X.S.u("uPx"), w * (it.small ? 2.2 : it.stand ? 2.6 : 1.5)); g.bindVertexArray(it.set.pts); g.drawArrays(g.POINTS, 0, it.set.n);
   }
   it.c.clearRect(0, 0, w, h); it.c.drawImage(X.cv, 0, X.cv.height - h, w, h, 0, 0, w, h);
 }
