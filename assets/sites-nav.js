@@ -41,6 +41,9 @@
     { p: "order-nine-muses/", img: "assets/nav/muses.webp", d3: "order-nine-muses/3d/", bg: "s", n: {
       uk: ["Геральдичний Орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
       de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },
+    { p: "zasluzhenyi/", img: "assets/nav/zasluzhenyi.webp", d3: "zasluzhenyi/3d-disk/", bg: "n", n: {
+      uk: ["Громадська відзнака", "«Заслужений митець України»"], en: ["Civic Distinction", "“Honoured Artist of Ukraine”"],
+      de: ["Bürgerliche Auszeichnung", "„Verdienter Künstler der Ukraine“"], fr: ["Distinction civique", "« Artiste émérite d’Ukraine »"], ja: ["市民団体の栄誉章", "「ウクライナ功労芸術家」"] } },
     { p: "cultural-diplomat/", img: "assets/nav/sign.webp", d3: "cultural-diplomat/3d/", bg: "n", n: {
       uk: ["Почесний знак", "«Культурний дипломат»"], en: ["Badge of Honour", "“Cultural Diplomat”"],
       de: ["Ehrenzeichen", "„Kulturdiplomat“"], fr: ["Insigne d’honneur", "« Diplomate culturel »"], ja: ["名誉章", "「文化外交官」"] } }
