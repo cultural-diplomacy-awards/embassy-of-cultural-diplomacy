@@ -96,6 +96,13 @@
 - `order.json` також: `lift` — висота борту плаского знака, `side` — радіус гладкого боку круглої медалі до самого звороту.
 - Де що лежить: `order-credo/3d/`, `order-golden-star/3d/` (спільна з `en/`), `velich-zhinky-ukrainy/3d/` (знак премії, не ордена), `grandy-odesy/3d/`, `order-nine-muses/3d/`, `order-hippocrates/3d/` (знімок випрямлено анфас), `cultural-diplomat/3d/`, `order-ecoart/3d/`, `assets/3d-embassy/` (герб: головна, `embassy/`).
 
+## Академія Аркадія (сайт організації, з 28.12.2026)
+
+- `akademiia/` — сайт-храм ГО «Академія Аркадія», УКР | ENG у розмітці (`lang`), усе в `index.html`. Картини: `hero.webp` і `hero-m.webp` (телефон) — храм, `plato.webp` — Платон (картина Романа; оригінал `platon-khram.jpg`, він же для журналу й альманаху), `game.webp` — інтер’єр. Гра лишається за адресою `akademiia-arkadiia/`.
+- У стрічці «Наші нагороди» — запис `akademiia/` в `assets/sites-nav.js`, картинка `assets/nav/akademiia.webp`.
+
+- Альманах `akademiia/knyha/` (72 лауреати з усіх книг, УКР | ENG): `python3 tools/arkadiia_book.py`, тексти `tools/arkadiia_book_tx.js`. Журнал `akademiia/zhurnal/` (96 сторінок): `python3 tools/arkadiia_zhurnal.py`, статті `tools/arkadiia_zhurnal_tx.js`. Обидва беруть лауреатів через `tools/arkadiia_lau.py` з `data.js` усіх альманахів: після додавання лауреата запустити обидві команди й підняти `V`. Файли в `knyha/`, `zhurnal/content.js`, `zhurnal.js`, `zhurnal.css` вручну не правити.
+
 ## Академія Аркадія (гра)
 
 - `akademiia-arkadiia/` — тривимірна гра-храм (WebGL2, без бібліотек), УКР | ENG, `?lang=uk|en`. `texts.js` — усі тексти (`TX`) і жіночі форми звертань (`FEM`); `engine.js` — рушій; `models.js` — мармурові статуї, крило, капітель; `people.js` — живі люди: скелет із 25 кісток, хода, подих, погляд, моргання, мова, волосся прядями; `p-<ім'я>.js` (тіло, одяг, волосся, стиснуто deflate) і `s-<ім'я>.webp` (шкіра обличчя й очі) для `hero`, `heroine`, `plato`, `hippo`, `hermes`, `museA`, `museB`, `museC` — тіла й обличчя з відкритої бібліотеки MakeHuman (CC0), одяг і волосся власні; `world.js` — світи (`W.man` ставить живу людину, `W.hero` — героя чи героїню); `game.js` — хід гри, вибір «Мандрівниця / Мандрівник» (`setSex`).
