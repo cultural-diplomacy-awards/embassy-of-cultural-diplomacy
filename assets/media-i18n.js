@@ -5,6 +5,10 @@
   var D = {
     "«Час української пісні»": { en: "“The Hour of Ukrainian Song”", de: "„Die Stunde des ukrainischen Liedes“", fr: "« L’Heure de la chanson ukrainienne »", ja: "「ウクライナの歌の時間」" },
     "Facebook · Посольство культурної дипломатії": { en: "Facebook · Embassy of Cultural Diplomacy", de: "Facebook · Botschaft der Kulturdiplomatie", fr: "Facebook · Ambassade de la diplomatie culturelle", ja: "Facebook · 文化外交大使館" },
+    "Прямий ефір радіо": { en: "Live on the radio", de: "Live im Radio", fr: "En direct à la radio", ja: "ラジオ生放送" },
+    "Урочисте вручення диплома": { en: "Solemn presentation of the diploma", de: "Feierliche Überreichung des Diploms", fr: "Remise solennelle du diplôme", ja: "賞状の厳かな授与" },
+    "Міжнародної премії": { en: "of the International Award", de: "des Internationalen Preises", fr: "du Prix international", ja: "国際賞" },
+    "Дмитру Галану": { en: "to Dmytro Halan", de: "an Dmytro Halan", fr: "à Dmytro Halan", ja: "ドミトロ・ハラン氏へ" },
     "Наталія Багмут": { en: "Nataliia Bahmut", ja: "ナタリア・バフムト" },
     "і Роман Каширін": { en: "and Roman Kashyrin", de: "und Roman Kashyrin", fr: "et Roman Kashyrin", ja: "とロマン・カシリン" },
     "Міжнародна премія": { en: "International Award", de: "Internationaler Preis", fr: "Prix international", ja: "国際賞" },

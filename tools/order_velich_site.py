@@ -132,7 +132,8 @@ html=f'''<!DOCTYPE html>
 
 <section id="holders"><div class="w"><h2>{S('Кавалерки Ордена','Holders of the Order','Кавалеры Ордена')}</h2>{T('p','Кожне ім’я сяє власним світлом. Торкніться його, і відкриється сторінка звершень.','Every name shines with a light of its own. Touch it, and a page of achievements will open.','Каждое имя сияет собственным светом. Коснитесь его, и откроется страница свершений.',' class="lead"')}
 <ul class="names">{holders}</ul><h3 class="sp">{S('Урочисті миті','Solemn moments','Торжественные мгновения')}</h3><div class="shots">{shots}</div>
-<div class="film"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="../laureates/iryna-balan/video-poster.jpg" width="540" height="960"><source src="../laureates/iryna-balan/ceremony.mp4" type="video/mp4"></video><p>{S('Урочисте нагородження Ірини Балан','The solemn award ceremony of Iryna Balan','Торжественное награждение Ирины Балан')}</p></div></div></section>
+<div class="film"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="../laureates/iryna-balan/video-poster.jpg" width="540" height="960"><source src="../laureates/iryna-balan/ceremony.mp4" type="video/mp4"></video><p>{S('Урочисте нагородження Ірини Балан','The solemn award ceremony of Iryna Balan','Торжественное награждение Ирины Балан')}</p></div>
+<div class="film wide"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="../media/radio-ua-chicago.jpg" width="960" height="540"><source src="../media/radio-ua-chicago.mp4" type="video/mp4"></video><p>{S('Прямий ефір радіо «UA Chicago». Урочисте вручення диплома Міжнародної премії «Культурна дипломатія» Дмитру Галану','Live on Radio UA Chicago. Solemn presentation of the diploma of the International Award “Cultural Diplomacy” to Dmytro Halan','Прямой эфир радио «UA Chicago». Торжественное вручение диплома Международной премии «Культурная дипломатия» Дмитрию Галану')}</p></div></div></section>
 
 <section id="almanac"><div class="w"><div class="bk"><a data-alm href="../velich-zhinky-ukrainy/orden-knyha/" aria-label="Альманах кавалерок"><i></i><img src="../embassy/biblioteka/covers/velich-order-uk.webp" data-cv width="460" height="651" alt="" loading="lazy"></a></div>
 <div><h2>{S('Альманах кавалерок','Almanac of the Holders','Альманах кавалеров')}</h2>{T('p','Золота скрижаль честі, що оживає під пальцями. Сторінки гортаються з шелестом, і на кожному розвороті постає доля, гідна захоплення.','A golden tablet of honour that comes alive beneath the fingers. Its pages turn with a rustle, and every spread reveals a destiny worthy of admiration.','Золотая скрижаль чести, оживающая под пальцами. Страницы листаются с шелестом, и на каждом развороте предстаёт судьба, достойная восхищения.')}
@@ -158,13 +159,13 @@ html=f'''<!DOCTYPE html>
 <footer><p class="f">{S('Всесвітній Орден Зірки «Велич Жінки України»','World Order of the Star “Greatness of the Woman of Ukraine”','Всемирный Орден Звезды «Величие Женщины Украины»')}</p><p><a data-prize href="../velich-zhinky-ukrainy/">{S('Сайт Міжнародної премії','Website of the International Award','Сайт Международной премии')}</a></p><p><a data-emb href="../embassy/">{S('ГО «Посольство культурної дипломатії»','NGO “Embassy of Cultural Diplomacy”','ОО «Посольство культурной дипломатии»')}</a></p></footer>
 
 <script src="nominations.js"></script>
-<script src="../assets/star-tap.js?v=202612261330"></script>
+<script src="../assets/star-tap.js?v=202612280330"></script>
 <script>
 {js}
 </script>
-<script src="../assets/stone-sparkle.js?v=202612151900"></script>
-<script src="../assets/jewel3d.js?v=202612212230"></script>
-<script src="../assets/sites-nav.js?v=202612261330"></script>
+<script src="../assets/stone-sparkle.js?v=202612280205"></script>
+<script src="../assets/jewel3d.js?v=202612280235"></script>
+<script src="../assets/sites-nav.js?v=202612280235"></script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
 </body></html>
 '''
