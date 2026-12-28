@@ -3,7 +3,7 @@
 import json,os,sys,re,shutil
 sys.path.insert(0,'tools')
 from arkadiia_lau import collect,AW
-S='zlatotvir/';D='akademiia/zhurnal/';V='5';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
+S='zlatotvir/';D='akademiia/zhurnal/';V='6';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,t): open(p,'w',encoding='utf8').write(t)
 def sub(t,x,y): assert x in t,x[:80]; return t.replace(x,y)
@@ -20,6 +20,7 @@ j=rd(S+'zlatotvir.js')
 j=j.replace('"ZLATOTVIR":"ЗЛАТОТВІР"','"ACADEMY ARCADIA":"АКАДЕМІЯ АРКАДІЯ"').replace('zlatotvir-lang','arkadiia-zh-lang').replace('«ЗЛАТОТВІР»','«АКАДЕМІЯ АРКАДІЯ»')
 j=sub(j,'"Леонардо да Вінчі в синьому береті й оксамиті із золотою українською вишивкою","Leonardo da Vinci in a blue beret and velvet with golden Ukrainian embroidery"','"Платон на сходах мармурового храму Академії","Plato on the steps of the marble temple of the Academy"')
 j=sub(j,'[[.13,.03,7],[.52,.025,8],[.9,.05,7],[.33,.05,6]]','[[.12,.05,7],[.5,.03,8],[.88,.05,7],[.5,.375,7]]')
+j=sub(j,'<div class="o3d"','<div class="o3d${p.d3.includes("zasluzhenyi")?" kol":""}"')
 j=sub(j,'laur:(p,i)=>','''one:(p,i)=>["tx on1 "+p.tone+" k-"+p.kind,`<div class="ph"><figure style="--ar:${p.ar}"><img src="${p.img}" alt="${t(p.h)}" draggable="false"></figure></div><div class="aws">${p.aw.map(a=>`<span>${t(a)}</span>`).join("")}</div><h2>${t(p.h)}</h2><p class="ct">${t(p.c)}</p><div class="bd"><div>${p.p.map(x=>`<p>${t(x)}</p>`).join("")}</div><div class="pull">${t(p.pull)}</div><div><a class="lk" draggable="false" href="../../${p.link}?lang=${L?"en":"uk"}">${["Сторінка лауреата","The laureate’s page"][L]}</a></div></div>`+fo(i)],
 laur:(p,i)=>''')
 j=sub(j,'(q.type==="art"||q.type==="star"||q.type==="laur"||q.type==="order")&&q.sec&&!q.skip&&!p.stars===!q.star','(q.type==="art"||q.type==="order"||q.toc)&&q.sec&&!q.skip')
@@ -33,6 +34,7 @@ wr(D+'zhurnal.css',rd(S+'zlatotvir.css').replace('img/velvet.jpg','../../zlatotv
 .wide .cv .mast{left:20%;width:60%;top:calc(var(--u)*6.5)}
 .wide .cv .wo{object-position:50% 0}
 .cv .mot{display:none}
+.st .o3d.kol{aspect-ratio:1260/2340;height:60%;width:auto;top:3.5%;left:50%;right:auto;translate:-50% 0}.st .o3d.kol img{width:100%;height:100%;object-fit:contain}
 .bk .ord img{object-fit:contain}
 .on1 .ph{flex:0 0 40%;min-height:0;display:flex;align-items:center;justify-content:center;margin-bottom:calc(var(--u)*3);container-type:size}
 .on1 figure{height:min(100cqh,calc(100cqw / var(--ar)));aspect-ratio:var(--ar);padding:calc(var(--u)*.9);background:linear-gradient(135deg,#ffeab0,#b9812c 32%,#f8dc94 56%,#8a5a16 82%,#ffe6a6);box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3) #0006}

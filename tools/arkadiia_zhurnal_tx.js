@@ -45,7 +45,7 @@ O("order-nine-muses/3d/","akademiia-arkadiia/o-m.webp",T("Орден|Дев’я
 O("order-ecoart/3d/","order-ecoart/order.webp",T("Орден|EcoArt","Order|of EcoArt"),T("Творчість,|що звучить в унісон із природою","Art that sounds|in unison with nature"),1),
 O("grandy-odesy/3d/","grandy-odesy/order.webp",T("Орден|«Гранди Одеси»","Order|“Grandees of Odessa”"),T("Для людей,|чиє життя стало окрасою міста","For people whose lives|have become the city’s adornment"),1),
 O("cultural-diplomat/3d/","cultural-diplomat/znak-3d.webp",T("Почесний знак|«Культурний дипломат»","Badge of Honour|“Cultural Diplomat”"),T("Золотий Гермес|для посланців культури","Golden Hermes|for the envoys of culture"),1),
-O("zasluzhenyi/3d-disk/","zasluzhenyi/knyha/img/order-star.webp",T("«Заслужений|митець України»","“Honoured Artist|of Ukraine”"),T("Громадське почесне звання|для творців краси","A civic honorary title|for the creators of beauty"),1),
+O("zasluzhenyi/3d/","zasluzhenyi/medal-2.webp",T("«Заслужений|митець України»","“Honoured Artist|of Ukraine”"),T("Громадське почесне звання|для творців краси","A civic honorary title|for the creators of beauty"),1),
 ...LAU,
 {type:"text",tone:"gild",name:T("Запрошення","Invitation"),h:T("Наступна колона|чекає на Ваше ім’я","The next column|awaits your name"),
  p:[T("Брама Академії Аркадія відчинена для митців і вчених, лікарів і педагогів, меценатів і творців добра.","The gate of Academy Arcadia stands open to artists and scholars, physicians and teachers, patrons and makers of good."),

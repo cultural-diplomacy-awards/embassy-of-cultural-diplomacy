@@ -3,7 +3,7 @@
 import json,os,re,shutil,sys
 sys.path.insert(0,'tools')
 from arkadiia_lau import collect,AW
-S='zasluzhenyi/knyha/';D='akademiia/knyha/';SITE='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/';V='202612282030'
+S='zasluzhenyi/knyha/';D='akademiia/knyha/';SITE='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/';V='202612282110'
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,t): os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8').write(t)
 def sub(t,x,y): assert x in t,x[:80]; return t.replace(x,y)
@@ -34,7 +34,7 @@ b=sub(b,'P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"><
 j0=b.index('hp("toc short",4');j1=b.index('L.forEach((l,i)=>{\n')
 OR=['gold','credo','velichO','hip','muz','eco','go','dip','zas']
 ORD=[('order-golden-star/knyha/img/order-star.webp','Золота Зірка культурної дипломатії','Golden Star of Cultural Diplomacy'),('order-credo/knyha/img/order-star.webp','«Кредо»','“Credo”'),('velich-zhinky-ukrainy/orden-knyha/img/order-star.webp','«Велич Жінки України»','“Greatness of the Woman of Ukraine”'),
-('order-hippocrates/knyha/img/order-star.webp','Гіппократа «Гранд Доктор»','of Hippocrates “Grand Doctor”'),('akademiia-arkadiia/o-m.webp','Дев’яти Муз','of the Nine Muses'),('order-ecoart/order.webp','EcoArt','EcoArt'),('grandy-odesy/order.webp','«Гранди Одеси»','“Grandees of Odessa”'),('cultural-diplomat/znak-3d.webp','«Культурний дипломат»','“Cultural Diplomat”'),('zasluzhenyi/medal-disk.webp','«Заслужений митець України»','“Honoured Artist of Ukraine”')]
+('order-hippocrates/knyha/img/order-star.webp','Гіппократа «Гранд Доктор»','of Hippocrates “Grand Doctor”'),('akademiia-arkadiia/o-m.webp','Дев’яти Муз','of the Nine Muses'),('order-ecoart/order.webp','EcoArt','EcoArt'),('grandy-odesy/order.webp','«Гранди Одеси»','“Grandees of Odessa”'),('cultural-diplomat/znak-3d.webp','«Культурний дипломат»','“Cultural Diplomat”'),('zasluzhenyi/medal-2.webp','«Заслужений митець України»','“Honoured Artist of Ukraine”')]
 for o in ORD: assert os.path.exists(o[0]),o
 b=b[:j0]+'''hp("platon",3,`<img src="../plato.webp" alt="${TX.plA}">`);
 hp("prose",4,TX.prose);
