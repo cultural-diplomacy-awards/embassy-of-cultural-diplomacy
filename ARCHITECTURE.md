@@ -133,6 +133,7 @@
 - Сайт громадського проєкту: `zasluzhenyi/index.html`, УКР | ENG у розмітці (`lang`). Медаль і обкладинку посвідчення відтворено чітко за світлиною: малюнок `tools/3d/zasluzhenyi_svg.py`, 3D — `tools/3d/zasluzhenyi.py` (`3d/` зі стрічкою, `3d-disk/` лише медаль), обкладинка й обробка світлини набору — `tools/3d/zasluzhenyi_cover.py <світлина>`.
 - Скрізь зазначати, що це громадська відзнака ГО, а не державна нагорода. Проєкт присвячено лише цьому званню.
 - У планці: медаль і посвідчення (`s:3` з полем `p` — власне зображення); запис у `assets/sites-nav.js`.
+- Альманах «Заслужені митці України»: `zasluzhenyi/knyha/` (одна книга, УКР | ENG, 3D-гортання зі звуком). Файли книги НЕ правити вручну: лауреати й сторінки — `tools/zasluzhenyi_book.py`, тексти — `tools/zasluzhenyi_book_tx.js`; збирання: `python3 tools/zasluzhenyi_book.py`, далі `python3 tools/almanac_cards.py covers cards meta only=zasluzhenyi/knyha/`. Основа — `order-hippocrates/knyha/`. На сайті звання — кнопки `data-alm` і розділ `#almanakh`; у бібліотеці — `cv:"mytets"`.
 - Чистий бланк грамоти (`hramota.webp`, без імені, номера й дати) робить `tools/zasluzhenyi_hramota.py` з PDF-макета; сам PDF у репозиторій не класти.
 
 ## Литі золоті назви на всіх сайтах (з 28.12.2026)
