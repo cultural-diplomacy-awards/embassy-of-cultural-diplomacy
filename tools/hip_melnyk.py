@@ -59,5 +59,5 @@ for lg,d in OV.items():
     s=s[:b]+'\n'+add.rstrip('\n')+s[b:]
 s=s.replace('<span>🇺🇦</span><b data-t="countries"></b><span>🇺🇦</span>','<span>🇺🇦</span><b data-t="countries"></b><span>🇨🇦</span>')
 s=s.replace('<a href="${S[s]}" target="_blank" rel="noopener">${L.src_}</a>','${S[s]?`<a href="${S[s]}" target="_blank" rel="noopener">${L.src_}</a>`:""}')
-s=s.replace('href="../ivan-marchuk/emblem.jpg" target="_blank" rel="noopener"><img src="../ivan-marchuk/emblem.jpg"','href="order.jpg" target="_blank" rel="noopener"><img src="order.jpg"')
+s=s.replace('href="../../assets/nabir/nabir-premii.jpg" target="_blank" rel="noopener"><img src="../../assets/nabir/nabir-premii.jpg"','href="order.jpg" target="_blank" rel="noopener"><img src="order.jpg"')
 open(f,'w',encoding='utf-8').write(s); print('ok')

@@ -75,14 +75,14 @@ def build(slug, p):
     s = tpl
     a = s.index('const S = {'); b = s.index('\nlet L;'); s = s[:a] + js + s[b:]
     hero_img = p['hero']
-    s = s.replace('<img class="medal" src="emblem.jpg"', f'<img class="medal" src="{hero_img}"')
+    s = s.replace('<img class="medal" src="../../assets/nabir/dyplom-kolo.webp" style="clip-path:none"', f'<img class="medal" src="{hero_img}"')
     s = s.replace('<span class="ln">Ivan Marchuk</span>', f'<span class="ln">{p["latin"]}</span>')
     s = s.replace('<span>🇺🇦</span><b data-t="countries"></b><span>🇺🇦</span>', f'<span>{p["flag"]}</span><b data-t="countries"></b><span>{p["flag"]}</span>')
     i = s.index('<a class="site-btn"'); j = s.index('</a>', i) + 4; s = s[:i] + s[j:]
     s = re.sub(r'\s*<div class="more">.*?</div>', '', s, count=1, flags=re.S)
     for k, e in zip(['🎨', '🏛️', '🌍', '🏆'], p['roleIcons']):
         s = s.replace(f'<span class="e">{k}</span>', f'<span class="e">{e}</span>', 1)
-    s = s.replace('href="emblem.jpg" target="_blank" rel="noopener"><img src="emblem.jpg"', 'href="../ivan-marchuk/emblem.jpg" target="_blank" rel="noopener"><img src="../ivan-marchuk/emblem.jpg"')
+    s = s.replace('href="../../assets/nabir/nabir-premii.jpg" target="_blank" rel="noopener"><img src="../../assets/nabir/nabir-premii.jpg"', 'href="../../assets/nabir/nabir-premii.jpg" target="_blank" rel="noopener"><img src="../../assets/nabir/nabir-premii.jpg"')
     s = re.sub(r'\s*<div><span data-t="mNo"></span><b>№ 03</b></div>\s*<div><span data-t="mDate"></span><b>12.05.2022</b></div>', '', s)
     s = re.sub(r'<div class="tags">.*?</div>', '<div class="tags">' + ''.join(f'<span>#{t}</span>' for t in p['tags']) + '</div>', s, count=1, flags=re.S)
     extra_html = ''

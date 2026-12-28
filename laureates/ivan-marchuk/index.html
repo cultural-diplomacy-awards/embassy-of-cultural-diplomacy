@@ -12,8 +12,8 @@
 <meta property="og:url" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/laureates/ivan-marchuk/">
 <meta property="og:title" content="Іван Марчук — премія «Культурна дипломатія»">
 <meta property="og:description" content="Народний художник України, творець пльонтанізму. Рішення № 03 від 12.05.2022, Київ.">
-<meta property="og:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/laureates/ivan-marchuk/og.jpg">
-<meta property="og:image:secure_url" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/laureates/ivan-marchuk/og.jpg">
+<meta property="og:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/laureates/ivan-marchuk/og2.jpg">
+<meta property="og:image:secure_url" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/laureates/ivan-marchuk/og2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Іван Марчук — премія «Культурна дипломатія»">
 <meta name="twitter:description" content="Народний художник України, творець пльонтанізму. Рішення № 03 від 12.05.2022, Київ.">
-<meta name="twitter:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/laureates/ivan-marchuk/og.jpg">
-<link rel="icon" href="../../logo-premii.png?v=2">
+<meta name="twitter:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/laureates/ivan-marchuk/og2.jpg">
+<link rel="icon" href="../../assets/nabir/znak-ico.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
   header{position:sticky;top:0;z-index:20;background:rgba(13,27,46,.97);box-shadow:0 6px 24px rgba(0,0,0,.25)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
   .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-  .brand img{width:46px}
+  .brand-pair{display:flex;align-items:center;gap:6px;flex:none}.brand-pair img{display:block;height:46px;width:auto}@media(max-width:389px){.brand-pair img{height:38px}}
   .brand b{font-family:var(--serif);font-size:1.1rem;line-height:1.1;display:block}
   .brand small{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
   .right{display:flex;align-items:center;gap:16px}
@@ -222,7 +222,7 @@
 <header>
   <div class="container bar">
     <a class="brand" href="../../">
-      <img src="../../logo-premii.png?v=2" alt="">
+      <span class="brand-pair"><img src="../../assets/nabir/dyplom-mini.webp" width="140" height="200" alt=""><img src="../../assets/nabir/znak-mini.webp" width="200" height="200" alt=""></span>
       <span><b data-t="brand"></b><small data-t="brandSub"></small></span>
     </a>
     <div class="right">
@@ -236,7 +236,7 @@
   <div class="container hero-grid">
     <div class="portrait" data-jewel="sweep">
       <div class="portrait-inner">
-        <img class="medal" src="emblem.jpg" alt="" data-t-alt="ordName">
+        <img class="medal" src="../../assets/nabir/dyplom-kolo.webp" style="clip-path:none" alt="" data-t-alt="ordName">
       </div>
     </div>
     <div>
@@ -287,7 +287,7 @@
     <div class="eyebrow" data-t="ordEb"></div>
     <h2 data-t="ordH"></h2>
     <div class="order-grid">
-      <a class="order-badge velvet-frame" href="emblem.jpg" target="_blank" rel="noopener"><img src="emblem.jpg" width="1080" height="1080" loading="lazy" data-t-alt="ordName" alt=""></a>
+      <a class="order-badge velvet-frame" href="../../assets/nabir/nabir-premii.jpg" target="_blank" rel="noopener"><img src="../../assets/nabir/nabir-premii.jpg" width="1080" height="1080" loading="lazy" data-t-alt="ordName" alt=""></a>
       <div>
         <p data-t="ordP" style="color:#34404f"></p>
         <div class="order-meta">
@@ -350,7 +350,7 @@ const T = {
       ["Панно «До далеких планет»","Інститут теоретичної фізики, Київ","Монументальне керамічне панно в будівлі Інституту теоретичної фізики імені М. М. Боголюбова НАН України.","up"]
     ],
     src_: "Джерело →", wkMore: "Більше творів — на сайті митця →",
-    ordEb: "🏆 Премія", ordH: `${ln("Міжнародна премія")}${ln("«Культурна дипломатія»")}`, ordName: "Емблема ГО «Посольство культурної дипломатії» на червоному оксамиті",
+    ordEb: "🏆 Премія", ordH: `${ln("Міжнародна премія")}${ln("«Культурна дипломатія»")}`, ordName: "Диплом премії та почесний знак «Культурний дипломат»",
     ordP: `${bl("Рішення про присвоєння")}${ln("Міжнародної премії «Культурна дипломатія»")}${bl("№ 03 від 12 травня 2022 року, місто Київ.")}`,
     mNo: "Рішення", mDate: "Дата рішення", mCity: "Місто", city: "Київ",
     share: "🔗 Поділитися", toHome: "🏛️ Про премію", copied: "Посилання скопійовано",
@@ -385,7 +385,7 @@ const T = {
       ["Wandbild „Zu fernen Planeten“","Institut für Theoretische Physik, Kyjiw","Monumentales Keramikpanel im Boholjubow-Institut für Theoretische Physik der Akademie der Wissenschaften der Ukraine.","up"]
     ],
     src_: "Quelle →", wkMore: "Weitere Werke auf der Website des Künstlers →",
-    ordEb: "🏆 Preis", ordH: `${ln("Internationaler Preis")}${ln("„Kulturdiplomatie“")}`, ordName: "Emblem der „Botschaft der Kulturdiplomatie“ auf rotem Samt",
+    ordEb: "🏆 Preis", ordH: `${ln("Internationaler Preis")}${ln("„Kulturdiplomatie“")}`, ordName: "Diplom des Preises und Ehrenzeichen „Kulturdiplomat“",
     ordP: `${bl("Beschluss über die Verleihung des")}${ln("Internationalen Preises „Kulturdiplomatie“")}${bl("Nr. 03 vom 12. Mai 2022, Kyjiw.")}`,
     mNo: "Beschluss", mDate: "Datum des Beschlusses", mCity: "Ort", city: "Kyjiw",
     share: "🔗 Teilen", toHome: "🏛️ Über den Preis", copied: "Link kopiert",
@@ -420,7 +420,7 @@ const T = {
       ["Panel “To Distant Planets”","Institute for Theoretical Physics, Kyiv","A monumental ceramic panel in the Bogolyubov Institute for Theoretical Physics of the National Academy of Sciences of Ukraine.","up"]
     ],
     src_: "Source →", wkMore: "More works on the artist’s website →",
-    ordEb: "🏆 The award", ordH: `${ln("International Award")}${ln("“Cultural Diplomacy”")}`, ordName: "Emblem of the “Embassy of Cultural Diplomacy” on red velvet",
+    ordEb: "🏆 The award", ordH: `${ln("International Award")}${ln("“Cultural Diplomacy”")}`, ordName: "Award diploma and the “Cultural Diplomat” badge of honour",
     ordP: `${bl("Decision on conferring the")}${ln("International Award “Cultural Diplomacy”")}${bl("No. 03 dated May 12, 2022, Kyiv.")}`,
     mNo: "Decision", mDate: "Date of decision", mCity: "City", city: "Kyiv",
     share: "🔗 Share", toHome: "🏛️ About the award", copied: "Link copied",

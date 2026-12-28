@@ -125,7 +125,7 @@
 ## Набір лауреата на сайті премії (з 28.12.2026)
 
 - На першому екрані кореневого `index.html` замість знака — блок `.nabir`: чистий бланк диплома, чисте посвідчення «Культурний дипломат», знак у футлярі (`assets/nabir/`, дотик збільшує). Підписи — `set.dip`, `set.cert`, `set.badge` у `lang.js`. На бланках немає імен, номерів, дат, підпису й печатки — і не додавати.
-- З 28.12.2026 знак-вінок премії («INTERNATIONAL AWARD · CULTURAL DIPLOMACY») прибрано з планки і з сайту премії (`index.html`, `premiia/`, картка `og8.jpg`): замість нього диплом і круглий знак «Культурний дипломат» (`assets/nabir/dyplom-mini.webp`, `znak-mini.webp`, `assets/nav/cd-dyplom.webp`). Не повертати.
+- З 28.12.2026 знак-вінок премії («INTERNATIONAL AWARD · CULTURAL DIPLOMACY») прибрано з планки і з сайту премії (`index.html`, `premiia/`, картка `og8.jpg`): замість нього диплом і круглий знак «Культурний дипломат» (`assets/nabir/dyplom-mini.webp`, `znak-mini.webp`, `assets/nav/cd-dyplom.webp`). На сторінках лауреатів і в картці премії на сайті Посольства — так само: `assets/nabir/dyplom-kolo.webp` (коло з дипломом) і `assets/nabir/nabir-premii.jpg` (диплом + знак). Не повертати.
 - У планці диплом премії (веде на сайт премії) — рядок `s:3` у `AW`, зображення `planka/i/dyplom.webp`.
 
 ## «Заслужений митець України» (`zasluzhenyi/`, з 28.12.2026)

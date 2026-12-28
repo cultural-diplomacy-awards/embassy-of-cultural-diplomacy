@@ -1,7 +1,7 @@
 // Код сторінки Посольства. Тексти мов — embassy/i18n/<код>.js (KD_T), реєстр — registry.js, полиця — lib-books.js.
 const T = KD_T;
 const AW = [
-  {k:"cd", p:"../", d3:"../assets/3d-premiia/", bg:"", img:"../laureates/ivan-marchuk/emblem.jpg"},
+  {k:"cd", p:"../", img:"../assets/nabir/dyplom-kolo.webp"},
   {k:"gs", p:"../order-golden-star/", d3:"../order-golden-star/3d/", bg:"", img:"../order-golden-star/knyha/img/order-photo.jpg"},
   {k:"credo", p:"../order-credo/", d3:"../order-credo/3d/", bg:"", img:"../order-credo/star.jpg"},
   {k:"velich", p:"../velich-zhinky-ukrainy/", d3:"../velich-zhinky-ukrainy/3d/", bg:"n", img:"../velich-zhinky-ukrainy/medal.jpg"},
@@ -39,7 +39,7 @@ function setLang(c){
   $("#langs").value=c; document.querySelectorAll("#lflags button").forEach(b=>b.classList.toggle("active",b.dataset.l===c)); document.documentElement.dir=["ar","he"].includes(c)?"rtl":"ltr";
   $("#dirs").innerHTML=L.dirs.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
   $("#powers").innerHTML=L.powers.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
-  $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><span class="m3 ${a.bg||""}" data-jewel3d="${a.d3}"><img src="${a.img}" alt="" loading="lazy"></span><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join(""); window.jewel3d&&jewel3d.scan($("#awgrid"));
+  $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><span class="m3 ${a.bg||""}"${a.d3?` data-jewel3d="${a.d3}"`:""}><img src="${a.img}" alt="" loading="lazy"></span><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join(""); window.jewel3d&&jewel3d.scan($("#awgrid"));
   $("#chips").innerHTML=[["all",L.all],["cd",L.kinds.cd],["credo",L.kinds.credo],["velich",L.kinds.velich],["hip",L.kinds.hip],["go",L.kinds.go]].map(([k,t])=>`<button class="chip${k===filter?" active":""}" data-k="${k}">${t} (${k==="all"?REG.length:REG.filter(r=>r.k===k).length})</button>`).join("");
   $("#nLib").textContent=c==="uk"?"Бібліотека альманахів":"Library of Almanacs"; renderLib(c==="uk"?"uk":"en");
   $("#q").placeholder=L.search;

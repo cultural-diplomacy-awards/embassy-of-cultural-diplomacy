@@ -58,5 +58,5 @@ for lg,d in OV.items():
     add=''.join(f'    {k}: '+(v if v.startswith('`') else json.dumps(v,ensure_ascii=False))+',\n' for k,v in d.items())
     s=s[:b]+'\n'+add.rstrip('\n')+s[b:]
 s=s.replace('<a href="${S[s]}" target="_blank" rel="noopener">${L.src_}</a>','${S[s]?`<a href="${S[s]}" target="_blank" rel="noopener">${L.src_}</a>`:""}')
-s=s.replace('href="../ivan-marchuk/emblem.jpg" target="_blank" rel="noopener"><img src="../ivan-marchuk/emblem.jpg"','href="order.jpg" target="_blank" rel="noopener"><img src="order.jpg"')
+s=s.replace('href="../../assets/nabir/nabir-premii.jpg" target="_blank" rel="noopener"><img src="../../assets/nabir/nabir-premii.jpg"','href="order.jpg" target="_blank" rel="noopener"><img src="order.jpg"')
 open(f,'w',encoding='utf-8').write(s); print('ok')

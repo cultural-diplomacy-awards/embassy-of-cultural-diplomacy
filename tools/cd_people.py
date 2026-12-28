@@ -2,7 +2,7 @@
 UA = '🇺🇦'
 CD = {}
 CD['volodymyr-horianskyi'] = dict(
- flag=UA, latin='Volodymyr Horianskyi', icon='🎭', hero='../ivan-marchuk/emblem.jpg', extra=['sign'],
+ flag=UA, latin='Volodymyr Horianskyi', icon='🎭', hero='../../assets/nabir/dyplom-kolo.webp', extra=['sign'],
  roleIcons=['🎭', '🏛️', '🎬', '🎓'],
  ogRole='Актор театру і кіно · Народний артист України', ogLine='Почесний знак «Культурний дипломат» · Київ',
  ogDesc='Актор театру і кіно, народний артист України. Премія «Культурна дипломатія» та Почесний знак «Культурний дипломат».',
@@ -110,7 +110,7 @@ CD['vasyl-vovkun'] = dict(
   en=[['Lviv Opera', 'Since 2017', 'Heads the Solomiya Krushelnytska Lviv National Opera.', 'lo'], ['Shevchenko Prize', '“Theatre arts”', 'The National Prize was awarded for productions in the “Ukrainian Breakthrough” project.', 'loda'], ['Ukraine at the UN', 'New York', 'A presentation of Ukraine’s cultural heritage for the UN’s 60th anniversary at the Ukrainian Institute.', 'lb']],
   fr=[['Opéra de Lviv', 'Depuis 2017', 'Dirige l’Opéra national Solomiya-Krouchelnytska de Lviv.', 'lo'], ['Prix Chevtchenko', '« Arts du théâtre »', 'Le Prix national a été décerné pour des mises en scène du projet « Percée ukrainienne ».', 'loda'], ['L’Ukraine à l’ONU', 'New York', 'Une présentation du patrimoine culturel ukrainien pour les 60 ans de l’ONU à l’Institut ukrainien.', 'lb']]))
 CD['kamaliia'] = dict(
- fem=True, flag=UA, latin='Kamaliya', icon='🎤', hero='../ivan-marchuk/emblem.jpg', extra=[],
+ fem=True, flag=UA, latin='Kamaliya', icon='🎤', hero='../../assets/nabir/dyplom-kolo.webp', extra=[],
  roleIcons=['🎤', '👑', '🌍', '🏅'],
  ogRole='Співачка · Mrs. World 2008 · Заслужена артистка України', ogLine='Міжнародна премія · Київ',
  ogDesc='Співачка, заслужена артистка України, Mrs. World 2008. Міжнародна премія «Культурна дипломатія».',
