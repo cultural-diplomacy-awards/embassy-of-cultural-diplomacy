@@ -14,7 +14,7 @@
     { p: "akademiia-arkadiia/", img: "assets/nav/arkadiia.webp", n: {
       uk: ["Тривимірна гра", "«Академія Аркадія»"], en: ["A game in 3D", "“Academy Arcadia”"],
       de: ["Spiel in 3D", "„Akademie Arkadien“"], fr: ["Jeu en 3D", "« Académie Arcadie »"], ja: ["3Dの冒険ゲーム", "「アカデミー・アルカディア」"] } },
-    { p: "", img: "assets/nav/cd.webp", d3: "assets/3d-premiia/", n: {
+    { p: "", img: "assets/nav/cd.webp?v=2", d3: "assets/3d-premiia/", n: {
       uk: ["Міжнародна премія", "«Культурна дипломатія»"], en: ["International Award", "“Cultural Diplomacy”"],
       de: ["Internationaler Preis", "„Kulturdiplomatie“"], fr: ["Prix international", "« Diplomatie culturelle »"], ja: ["国際賞", "「文化外交」"] } },
     { p: "order-golden-star/", img: "assets/nav/gs.webp", d3: "order-golden-star/3d/", n: {

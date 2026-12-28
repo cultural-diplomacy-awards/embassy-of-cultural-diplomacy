@@ -1,4 +1,4 @@
-"""Картка-прев'ю премії «Культурна дипломатія»: og6.jpg (картка посилання) і ролик для месенджерів.
+"""Картка-прев'ю премії «Культурна дипломатія»: og7.jpg (картка посилання) і ролик для месенджерів.
 Запуск з кореня репозиторію: python3 tools/prevyu/render.py <тека для кадрів>  (потрібні playwright, ffmpeg)"""
 import sys,json,subprocess,threading,functools,http.server,pathlib
 from playwright.sync_api import sync_playwright
