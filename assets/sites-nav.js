@@ -23,7 +23,7 @@
     { p: "order-credo/", img: "assets/nav/credo.webp", d3: "order-credo/3d/", n: {
       uk: ["Всесвітній Орден Золотої Зірки", "«Кредо»"], en: ["World Order of the Golden Star", "“Credo”"],
       de: ["Weltorden des Goldenen Sterns", "„Credo“"], fr: ["Ordre mondial de l’Étoile d’or", "« Credo »"], ja: ["黄金の星世界勲章", "「クレド」"] } },
-    { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich.webp", d3: "velich-zhinky-ukrainy/3d/", bg: "n", n: {
+    { p: "velich-zhinky-ukrainy/", img: "assets/nav/velich-hramota.webp", n: {
       uk: ["Міжнародна премія", "«Велич Жінки України»"], en: ["International Award", "“Greatness of the Woman of Ukraine”"],
       de: ["Internationaler Preis", "„Größe der Frau der Ukraine“"], fr: ["Prix international", "« Grandeur de la femme d’Ukraine »"], ja: ["国際賞", "「ウクライナ女性の偉大さ」"] } },
     { p: "order-velich/", img: "assets/nav/velich-order.webp", d3: "velich-zhinky-ukrainy/orden-3d/", n: {

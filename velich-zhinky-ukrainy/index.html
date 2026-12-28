@@ -13,16 +13,16 @@
 <meta property="og:title" content="Міжнародна премія «Велич Жінки України»">
 <meta property="og:description" content="">
 <meta name="twitter:description" content="">
-<meta property="og:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/velich-zhinky-ukrainy/og-v4.jpg">
-<meta property="og:image:secure_url" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/velich-zhinky-ukrainy/og-v4.jpg">
+<meta property="og:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/velich-zhinky-ukrainy/og-v5.jpg">
+<meta property="og:image:secure_url" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/velich-zhinky-ukrainy/og-v5.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Міжнародна премія «Велич Жінки України»">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Міжнародна премія «Велич Жінки України»">
-<meta name="twitter:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/velich-zhinky-ukrainy/og-v4.jpg">
-<link rel="icon" href="medal.jpg">
+<meta name="twitter:image" content="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/velich-zhinky-ukrainy/og-v5.jpg">
+<link rel="icon" href="../assets/icons/hramota-velich.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -230,10 +230,15 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
 @keyframes hrGold{to{transform:translateX(18.75%)}}
 @keyframes hrLight{0%,45%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(400%) skewX(-18deg)}}
 @media(max-width:760px){.hr-3d{width:94%}}
+/* Грамота премії вгорі сторінки — замість круглого знака */
+.medal.hrm .hr-3d{width:70%;z-index:1}
+.medal.hrm img{width:100%;clip-path:none}
+.brand .lg{width:auto!important;height:40px!important}.brand .lg img{width:auto;height:40px;border-radius:0;clip-path:none}
+@media(max-width:760px){.medal.hrm{aspect-ratio:1/1.16}.medal.hrm .hr-3d{width:80%}}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="lg"><img src="medal.jpg" alt=""><span class="twk" style="left:49.7%;top:27.2%;--tw:90%"><i></i></span></span>Велич Жінки України</a>
+    <a class="brand" href="#top"><span class="lg"><img src="../assets/nabir/hramota-velich-mini.webp" alt=""></span>Велич Жінки України</a>
     <nav class="nav" aria-label="Розділи">
       <a href="#about">Про премію</a><a href="#award">Відзнака</a><a href="#laureates">Лауреатки</a><a href="#rytm">Журнал</a><a href="#nominations">Номінації</a><a href="#special">Спеціальні</a><a href="#goals">Цілі</a><a href="#ode">Гімн-Ода</a><a href="#apply">Подати кандидатуру</a>
     </nav>
@@ -253,7 +258,7 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
         <a class="btn ghost" href="https://www.facebook.com/share/p/1ELuSigNn6/" target="_blank" rel="noopener">Відео нагородження</a>
       </div>
     </div>
-    <div class="medal" data-jewel3d="3d/" data-jewel3d-fit=".9" data-jewel="sweep tilt view" data-jewel-label="medal" data-jewel-btn="overlay" data-jewel-foil=".hero h1 em"><img src="medal.jpg" alt="Медаль Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба, пшеничних колосків і синьої емалі" width="900" height="900"><span class="twk" style="left:49.7%;top:30.4%;--tw:36%"><i></i></span></div>
+    <div class="medal hrm" data-jewel="none" data-jewel-foil=".hero h1 em"><div class="hr-3d"><div class="hr-p"><img src="hramota.webp" width="1200" height="1698" alt="Бланк почесної Грамоти Міжнародної премії «Велич Жінки України» в золотій орнаментальній рамі"><b class="hr-g"></b><b class="hr-l"></b><span class="twk" style="left:49.8%;top:22%;--tw:26%"><i></i></span></div></div></div>
   </div>
 </section>
 
@@ -691,7 +696,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script src="../assets/jewel.js?v=202612211900"></script>
 <script src="../assets/stone-sparkle.js?v=202612280205"></script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
-<script src="../assets/sites-nav.js?v=202612280235"></script>
+<script src="../assets/sites-nav.js?v=202612281400"></script>
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){

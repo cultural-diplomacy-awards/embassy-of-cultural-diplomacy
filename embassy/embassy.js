@@ -4,7 +4,7 @@ const AW = [
   {k:"cd", p:"../", img:"../assets/nabir/dyplom-kolo.webp"},
   {k:"gs", p:"../order-golden-star/", d3:"../order-golden-star/3d/", bg:"", img:"../order-golden-star/knyha/img/order-photo.jpg"},
   {k:"credo", p:"../order-credo/", d3:"../order-credo/3d/", bg:"", img:"../order-credo/star.jpg"},
-  {k:"velich", p:"../velich-zhinky-ukrainy/", d3:"../velich-zhinky-ukrainy/3d/", bg:"n", img:"../velich-zhinky-ukrainy/medal.jpg"},
+  {k:"velich", p:"../velich-zhinky-ukrainy/", img:"../assets/nabir/hramota-velich-kolo.webp"},
   {k:"velichOrd", p:"../order-velich/", d3:"../velich-zhinky-ukrainy/orden-3d/", bg:"", img:"../velich-zhinky-ukrainy/orden-knyha/img/order-star.webp"},
   {k:"hip", p:"../order-hippocrates/", d3:"../order-hippocrates/3d/", bg:"", img:"../order-hippocrates/order-square.jpg"},
   {k:"go", p:"../grandy-odesy/", d3:"../grandy-odesy/3d/", bg:"", img:"../grandy-odesy/order-square.jpg"},
