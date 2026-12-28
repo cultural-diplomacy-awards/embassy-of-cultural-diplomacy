@@ -65,6 +65,13 @@ body .br dd.one{grid-column:1/-1;justify-self:center;width:min(780px,100%);margi
 @keyframes khm{from{transform:translateX(-14px)}to{transform:translateX(12px)}}@keyframes khm2{from{transform:translateX(14px)}to{transform:translateX(-12px)}}@keyframes khm3{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
 @media(max-width:760px){body .br .w{width:100%}body .br dl{grid-template-columns:minmax(0,1fr);overflow:visible}body .br dd{width:min(350px,94vw);margin:0;padding:2% 17% 4%;aspect-ratio:1170/640;font-size:20px}body .br dd:nth-of-type(odd){justify-self:start;margin-left:-6px}body .br dd:nth-of-type(even){justify-self:end;margin:-26px -6px 0 0}body .br dd.one{justify-self:center;width:min(400px,102vw);margin:0 -10px}body .br dt{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.br::before,.br::after,body .br dd{animation:none!important}}
+/* дотик до хмари: вона підпливає ближче разом зі словами, інші відступають */
+body .br dd{position:relative;cursor:pointer;scale:1;transition:scale .8s cubic-bezier(.3,1.25,.5,1),opacity .6s,filter .6s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body .br dd:focus:not(:focus-visible){outline:0}
+@media(hover:hover){body .br dd:hover{scale:1.04}}
+body .br dd.blyz{scale:1.32;z-index:5;animation-play-state:paused;filter:drop-shadow(0 14px 26px #1c2f6a59)}body .br dd.one.blyz{scale:1.2}
+.br dl:has(.blyz) dd:not(.blyz),.br dl:has(.blyz) dt{opacity:.35}.br dt{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){body .br dd{transition:none}}
 /* портик: старовинні колони (малюнок Романа) стоять попереду, стіна з висіченими написами — у глибині; літери тоновані червоним, як у давніх греків */
 body .naos{--k:112px;--p:42px;--l:78px;--t:92px;--b:84px;background:#2a190b;color:#2b1809;padding:calc(var(--t) + 34px) var(--p) calc(var(--b) + 34px)}
 .glyb,.glyb b{position:absolute;inset:0}.glyb{z-index:0;overflow:hidden}
@@ -290,6 +297,10 @@ const shelest=s=>{if(mute||!AC||AC.state!='running'||document.hidden)return;cons
 for(let i=0;i<n;i++){const u=i/n;if(i%Math.floor(f*.035)==0)t=.25+Math.random()*.75;w+=(t-w)*.0012;if(Math.random()<26/f)g=.5+Math.random()*.9;g*=.9965;d[i]=(Math.random()*2-1)*(w*.5+g)*Math.min(1,u*9)*Math.pow(1-u,.8)}
 const q=AC.createBufferSource(),hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),v=AC.createGain();q.buffer=b;hp.type='highpass';hp.frequency.value=900;lp.type='lowpass';lp.frequency.value=4800;v.gain.value=.22;q.connect(hp).connect(lp).connect(v).connect(AC.destination);q.start()};
 zb.onclick=()=>{mute=!mute;zb.setAttribute('aria-pressed',!mute);try{localStorage.setItem('ak-zvuk',mute?'0':'1')}catch{}if(!mute){wake();setTimeout(()=>shelest(1),120)}else if(AC)AC.suspend()};
+/* хмари */
+{const D=$$('.br dd'),set=x=>D.forEach(d=>{const on=d===x&&!d.classList.contains('blyz');d.classList.toggle('blyz',on);d.setAttribute('aria-pressed',on)});
+D.forEach(d=>{d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-pressed',false);d.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();set(d)}})});
+document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.br dd');if(d||document.querySelector('.br .blyz'))set(d)});document.addEventListener('keydown',e=>{if(e.key=='Escape')set(null)})}
 /* сувої */
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){R.classList.add('sv-on');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.style.setProperty('--sv',Math.min(3,1.1+e.target.offsetHeight/650)+'s');e.target.classList.add('o');shelest(parseFloat(e.target.style.getPropertyValue('--sv')))}}),{rootMargin:'0px 0px -22% 0px'});$$('.sv').forEach(s=>io.observe(s))}
 /* Квітка Життя на фронтоні */
