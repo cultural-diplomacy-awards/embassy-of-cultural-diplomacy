@@ -9,7 +9,7 @@ uk:{
  goalA:"Ступайте до першого випробування",goalB:"Ступайте до Арки мудрості",goalC:"Ступайте до Вівтаря совісті",goalD:"Підніміться до вершини",
  open:"Торкнутися",talk:"Говорити з Платоном",go:"Увійти до брами",
  st:["Випробування духу","Арка мудрості","Вівтар совісті"],
- intro:["Радій, мандрівнику! Ти переступив поріг, за яким думка знаходить крила.","Колись у священному гаю Академа я навчав шукати Істину, Добро і Красу. Там стояли жертовники Музам і Гермесу. Сьогодні вони оживають тут, в Академії Аркадія.","Вісім колон тримають це небо, а дев’ята, Філософія, горить у твоєму серці. Торкнися кожної, і вона розкриє тобі свій напрям.","Попереду три брами й три шляхи. Гермес, Гіппократ і Музи чекають на твій подвиг. У кінці кожного шляху сяє Орден. Візьми ліхтар і йди!"],
+ intro:["Радій, мандрівнику! Ти переступив поріг, за яким думка знаходить крила.","Колись у священному гаю Академа я навчав шукати Істину, Добро і Красу. Сьогодні митці запалили той самий світильник в Одесі, і сяє він в Академії Аркадія.","Вісім колон тримають це небо, а дев’ята, Філософія, горить у твоєму серці. Торкнися кожної, і вона розкриє тобі свій напрям.","Попереду три брами й три шляхи. Гермес, Гіппократ і Музи чекають на твій подвиг. У кінці кожного шляху сяє Орден. Візьми ліхтар і йди!"],
  again:["Світло твого ліхтаря стало яскравішим. Обирай наступну браму: храм вірить у тебе!"],
  fin:["Ти повернувся іншим, мандрівнику! Гермес дав тобі слово, Гіппократ дав милосердя, Музи дали пісню.","Три світла злилися в одне, і небо Аркадії розкрилося над тобою. А тепер злети над храмом: там, де Аркадія живе й сяє нині, на тебе чекає вінець Академії!"],
  cols:{
@@ -78,7 +78,7 @@ en:{
  goalA:"Walk to the first trial",goalB:"Walk to the Arch of Wisdom",goalC:"Walk to the Altar of Conscience",goalD:"Ascend to the summit",
  open:"Touch",talk:"Speak with Plato",go:"Enter the gate",
  st:["Trial of the spirit","Arch of Wisdom","Altar of Conscience"],
- intro:["Rejoice, traveller! You have crossed the threshold where thought finds its wings.","Once, in the sacred grove of Academus, I taught the search for Truth, Goodness and Beauty. Altars to the Muses and to Hermes stood there. Today they live again, here in Academy Arcadia.","Eight columns uphold this sky, and the ninth, Philosophy, burns within your heart. Touch each one and it will reveal its calling.","Before you stand three gates and three paths. Hermes, Hippocrates and the Muses await your deeds. At the end of every path shines an Order. Take the lantern and go!"],
+ intro:["Rejoice, traveller! You have crossed the threshold where thought finds its wings.","Once, in the sacred grove of Academus, I taught the search for Truth, Goodness and Beauty. Today artists have lit that same lamp in Odesa, and it shines in Academy Arcadia.","Eight columns uphold this sky, and the ninth, Philosophy, burns within your heart. Touch each one and it will reveal its calling.","Before you stand three gates and three paths. Hermes, Hippocrates and the Muses await your deeds. At the end of every path shines an Order. Take the lantern and go!"],
  again:["The light of your lantern has grown brighter. Choose the next gate: the temple believes in you!"],
  fin:["You return transformed, traveller! Hermes gave you the word, Hippocrates gave you mercy, the Muses gave you song.","Three lights have become one, and the sky of Arcadia opens above you. Now soar above the temple: where Arcadia lives and shines today, the crown of the Academy awaits you!"],
  cols:{
