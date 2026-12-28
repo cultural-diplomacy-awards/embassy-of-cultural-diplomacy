@@ -151,4 +151,4 @@ html[lang] .cv .iss{font-size:calc(var(--u)*2.45);gap:calc(var(--u)*1.35);letter
 .many .bd strong{display:none}.many .bd a>span{font:600 1.12em/1.15 var(--serif)}.many .bd .nw{font:inherit}.many .bd b{font-size:1.2em;width:1.9em}
 
 /* комплект лауреатки: на широкому екрані тримаємо верх грамоти в кадрі */
-img[src*="drahomaretska"]{object-position:50% 22%!important}
+img[src*="drahomaretska"],img[src*="yakimenko"]{object-position:50% 22%!important}

@@ -1,8 +1,8 @@
 """Комплект лауреата «Заслужений митець України»: грамота + медаль у футлярі + посвідчення на оксамиті.
-python3 komplekt.py грамота.jpg velvet.jpg вихід.jpg   (з кореня репозиторію; футляр — зі світлини zasluzhenyi/nabir.jpg)"""
+python3 komplekt.py грамота.jpg velvet.jpg вихід.jpg [сторінка_посвідчення_з_портретом.png]   (з кореня репозиторію; футляр — зі світлини zasluzhenyi/nabir.jpg)"""
 import sys,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFilter
-G,V,OUT=sys.argv[1:4]; Z='zasluzhenyi/'; LZ=Image.LANCZOS
+G,V,OUT=sys.argv[1:4]; PV=sys.argv[4] if len(sys.argv)>4 else 'zasluzhenyi/posvidchennia.webp'; Z='zasluzhenyi/'; LZ=Image.LANCZOS
 # футляр
 c=Image.open(Z+'nabir.jpg').convert('RGB').crop((790,30,1150,610)).resize((1080,1740),LZ)
 a=cv2.bilateralFilter(np.array(c),15,28,9)
@@ -22,7 +22,7 @@ W,H=1248,2071; b=Image.open(V).convert('RGBA').resize((W,H),LZ)
 def put(im,w,cx,cy,rot,r=26):
     im=im.resize((w,round(im.height*w/im.width)),LZ); pad=Image.new('RGBA',(im.width+8,im.height+8)); pad.paste(im,(4,4)); im=pad.rotate(rot,Image.BICUBIC,expand=True)
     s,p=shadow(im,r,10,24,.75); X,Y=cx-im.width//2,cy-im.height//2; full=Image.new('RGBA',(W,H)); full.paste(s,(X-p,Y-p)); b.alpha_composite(full); full=Image.new('RGBA',(W,H)); full.paste(im,(X,Y)); b.alpha_composite(full)
-put(Image.open(Z+'posvidchennia.webp').convert('RGBA'),362,950,372,-6)
+put(Image.open(PV).convert('RGBA'),362,950,372,-6)
 put(Image.open(G).convert('RGBA'),670,464,640,2.5)
 put(c,404,952,885,0,22)
 b.convert('RGB').save(OUT,quality=88,progressive=True)
