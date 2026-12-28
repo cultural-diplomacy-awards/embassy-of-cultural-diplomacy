@@ -91,6 +91,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,26,.88);backdrop-fi
 .sym-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:24px 22px}
 .card .ic{font-size:1.9rem;display:block;margin-bottom:10px}
+#symGrid .ow{margin:5px 0 18px 5px}
 .card h3{font-size:1.45rem;color:#fff;margin-bottom:8px}
 .card p{color:var(--mute);font-size:.95rem}
 @media(max-width:980px){.sym-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -665,7 +666,8 @@ function setLang(code){
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
-  $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => i === "✨" ? `<div class="card cen-card">${cenSvg(h)}<div><h3>${h}</h3><p>${p}</p></div></div>` : `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => i === "✨" ? `<div class="card cen-card">${cenSvg(h)}<div><h3>${h}</h3><p>${p}</p></div></div>` : i === "⭐" ? `<div class="card" data-ow-card><span class="ow" data-ow="3d/" data-ow-img="../assets/nav/credo.webp"></span><div data-ow-dim><h3>${h}</h3><p>${p}</p></div></div>` : `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+  if (window.orderWindow) { orderWindow($("#symGrid")); if (window.jewel3d) jewel3d.scan($("#symGrid")); }
   $("#chips").innerHTML = L.noms.map(n => `<span>${n}</span>`).join("");
   $("#hGrid").innerHTML = L.groups.map(([i,h,list]) => `<div class="card"><h3><span>${i}</span><span>${h}</span></h3><ul>${list.map(([n,d]) => `<li><b>${(u => u ? `<a href="../laureates/${u}/" style="color:var(--gold2)">${n} →</a>` : n)(((L.links || CREDO_LINKS).find(([r]) => new RegExp(r).test(n)) || [,""])[1])}</b><small>${d}</small></li>`).join("")}</ul></div>`).join("");
   $("#moreRec").innerHTML = (L.more||CREDO_MORE[code]||CREDO_MORE.uk).map(([u,i,e,n,r,m]) => `<a class="recent" href="../laureates/${u}/"><img src="../laureates/oleh-pinchuk/credo-star.jpg" alt=""><div><div class="eyebrow">${i} ${e}</div><b><span class="ln">${n}</span></b><span>${r}</span><em>${m}</em></div></a>`).join("");
@@ -752,6 +754,7 @@ $("#copy").addEventListener("click", async () => {
 <script src="../assets/sites-nav.js?v=202612281400"></script>
 <script src="../assets/jewel.js?v=202612211900"></script>
 <script src="../assets/stone-sparkle.js?v=202612280205"></script>
+<script src="../assets/order-window.js?v=202612281600"></script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
 <script src="../assets/lyti/karta.js?v=202612281440"></script><script src="../assets/lyti/lyti.js?v=202612281440"></script>

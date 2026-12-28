@@ -19,7 +19,7 @@ document.head.appendChild(css);
 
 function start(card) {
   var w = card.querySelector(".ow"), seen = false, timer = 0, busy = false;
-  if (!w) return;
+  if (!w || card.__ow) return; card.__ow = 1;
   w.innerHTML = '<span class="ow-f"><span class="ow-m" data-jewel3d="' + w.getAttribute("data-ow") + '" data-jewel3d-touch="off"><img src="' + w.getAttribute("data-ow-img") + '" alt=""></span></span>';
   function next(d) { clearTimeout(timer); if (seen) timer = setTimeout(fly, d); }
   function fly() {
@@ -35,5 +35,7 @@ function start(card) {
   if (!window.IntersectionObserver) return;
   new IntersectionObserver(function (es) { var v = es[es.length - 1].isIntersecting; if (v === seen) return; seen = v; next(500); }, { threshold: .6 }).observe(card);
 }
-[].forEach.call(document.querySelectorAll("[data-ow-card]"), start);
+/* orderWindow(корінь) — для карток, які сторінка перемальовує (зміна мови) */
+window.orderWindow = function (root) { [].forEach.call((root || document).querySelectorAll("[data-ow-card]"), start); };
+window.orderWindow();
 })();
