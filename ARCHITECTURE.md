@@ -111,6 +111,11 @@
 
 - Усі відео на сайтах (не в альманахах) рухаються самі: `assets/autovideo.js`, позначка `<video data-auto data-snd data-full muted loop playsinline …>` без `controls`; YouTube — `<iframe data-yt="ID" …>` без `src`. Нове відео додавати саме так; відео без звукової доріжки — без `data-snd`.
 
+## Знак «Культурний дипломат» (з 28.12.2026)
+
+- Усюди стоїть новий об'ємний знак (`cultural-diplomat/znak-3d.webp`, 3D — `cultural-diplomat/3d/`). У світлини, картки й обкладинки його вставляє `tools/znak_diplomat_put.py`; видані посвідчення й дипломи не змінювати.
+- «Орденська планка» на телефоні Романа відкривається зі старого репозиторію `grandeeodessa-rgb/cultural-diplomacy-award`: після кожної зміни `planka/`, `assets/jewel3d.js`, `assets/stone-sparkle.js` чи 3D-карт перенести їх і туди, а в `planka/sw.js` підняти версію.
+
 ## Дотик до знака (`assets/star-tap.js`)
 
 - `assets/star-tap.js` підключено на сайтах орденів, премій і Посольства; виклик `starTap({…})` стоїть у скрипті сторінки, опис параметрів — на початку файлу. `assets/sky-words.js` — рушій і підписи спільних блоків (`sites-nav.js`, `jewel.js`, `autovideo.js`), `<сайт>/ad-astra.js` — доповнення текстів цього сайту; обидва вантажаться лише за потреби, у розмітку й мета-теги їх не виносити.
