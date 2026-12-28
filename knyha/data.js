@@ -59,9 +59,9 @@ window.BOOK={
      "Presented together with the Award: World Order of the Golden Star of Cultural Diplomacy"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082
   },
   {
    "slug": "andranik-oganisyan",
@@ -182,9 +182,9 @@ window.BOOK={
      "Presented together with the Award: World Order of the Golden Star of Cultural Diplomacy"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "videos": [
     {
      "url": "https://www.facebook.com/share/v/1EEuGSBnxA/",
@@ -249,17 +249,10 @@ window.BOOK={
      "Presented together with the Award: Badge of Honour “Cultural Diplomat”"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "photos": [
-    {
-     "src": "../laureates/ivan-marchuk/emblem.jpg",
-     "w": 1080,
-     "h": 1080,
-     "cap": "Емблема Міжнародної премії «Культурна дипломатія»",
-     "cap_en": "Emblem of the International Award “Cultural Diplomacy”"
-    },
     {
      "src": "../laureates/volodymyr-horianskyi/sign.jpg",
      "w": 1080,
@@ -340,17 +333,10 @@ window.BOOK={
     ],
     "hon": []
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "photos": [
-    {
-     "src": "../laureates/ivan-marchuk/emblem.jpg",
-     "w": 1080,
-     "h": 1080,
-     "cap": "Емблема Міжнародної премії «Культурна дипломатія»",
-     "cap_en": "Emblem of the International Award “Cultural Diplomacy”"
-    },
     {
      "src": "../laureates/hanna-andriushchenko/diploma-web.jpg",
      "w": 1200,
@@ -495,17 +481,10 @@ window.BOOK={
      "Presented together with the Award: Badge of Honour “Cultural Diplomat” (certificate No. 098 of 01.12.2026)"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "photos": [
-    {
-     "src": "../laureates/ivan-marchuk/emblem.jpg",
-     "w": 1080,
-     "h": 1080,
-     "cap": "Емблема Міжнародної премії «Культурна дипломатія»",
-     "cap_en": "Emblem of the International Award “Cultural Diplomacy”"
-    },
     {
      "src": "../laureates/yevheniia-holovachova/diploma-web.jpg",
      "w": 1000,
@@ -574,9 +553,9 @@ window.BOOK={
     ],
     "hon": []
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082
   },
   {
    "slug": "ihor-sokolyk",
@@ -636,17 +615,10 @@ window.BOOK={
      "Presented together with the Award: Honorary Badge “Cultural Diplomacy” Ukraine – Canada (certificate No. 106 of 01.07.2026)"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "photos": [
-    {
-     "src": "../laureates/ivan-marchuk/emblem.jpg",
-     "w": 1080,
-     "h": 1080,
-     "cap": "Емблема Міжнародної премії «Культурна дипломатія»",
-     "cap_en": "Emblem of the International Award “Cultural Diplomacy”"
-    },
     {
      "src": "../laureates/ihor-sokolyk/badge-certificate.jpg",
      "w": 1600,
@@ -790,17 +762,10 @@ window.BOOK={
      "Presented together with the Award: World Order of the Golden Star of Cultural Diplomacy (certificate No. 499 of 16.08.2026)"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "photos": [
-    {
-     "src": "../laureates/ivan-marchuk/emblem.jpg",
-     "w": 1080,
-     "h": 1080,
-     "cap": "Емблема Міжнародної премії «Культурна дипломатія»",
-     "cap_en": "Emblem of the International Award “Cultural Diplomacy”"
-    },
     {
      "src": "../laureates/larysa-bajus/award-set.jpg",
      "w": 1400,
@@ -866,9 +831,9 @@ window.BOOK={
      "Presented together with the Award: World Order of the Golden Star of Cultural Diplomacy"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082
   },
   {
    "slug": "mariia-kyrychenko",
@@ -918,17 +883,10 @@ window.BOOK={
     ],
     "hon": []
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "photos": [
-    {
-     "src": "../laureates/ivan-marchuk/emblem.jpg",
-     "w": 1080,
-     "h": 1080,
-     "cap": "Емблема Міжнародної премії «Культурна дипломатія»",
-     "cap_en": "Emblem of the International Award “Cultural Diplomacy”"
-    },
     {
      "src": "../laureates/mariia-kyrychenko/diploma-web.jpg",
      "w": 1400,
@@ -1075,17 +1033,10 @@ window.BOOK={
      "Presented together with the Award: World Order of the Golden Star of Cultural Diplomacy"
     ]
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "photos": [
-    {
-     "src": "../laureates/ivan-marchuk/emblem.jpg",
-     "w": 1080,
-     "h": 1080,
-     "cap": "Емблема Міжнародної премії «Культурна дипломатія»",
-     "cap_en": "Emblem of the International Award “Cultural Diplomacy”"
-    },
     {
      "src": "../laureates/oleh-pinchuk/certificate-web.jpg",
      "w": 1400,
@@ -1228,9 +1179,9 @@ window.BOOK={
     ],
     "hon": []
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082
   },
   {
    "slug": "taras-bahrii",
@@ -1358,9 +1309,9 @@ window.BOOK={
     ],
     "hon": []
    },
-   "img": "../laureates/ivan-marchuk/emblem.jpg",
-   "w": 1080,
-   "h": 1080,
+   "img": "../assets/nabir/dyplom-s.webp",
+   "w": 760,
+   "h": 1082,
    "videos": [
     {
      "url": "https://www.facebook.com/share/v/1EJDLphMzo/",

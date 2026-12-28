@@ -470,3 +470,20 @@ body.sides.slim .bar .lng button{height:40px}
 body.sides.slim .nav .arrow{top:max(calc(50% - 26px),264px)}
 body.sides .bar a.emb{grid-column:1;grid-row:2;margin:0}
 body.sides .bar .lng{margin:0}
+
+/* ---------- диплом премії замість знака-вінка (28.12.2026) ---------- */
+.medal.dpl{border-radius:0;overflow:hidden;aspect-ratio:760/1082;height:auto!important;box-shadow:0 0 0 calc(var(--u)*.25) rgba(168,119,38,.8),0 calc(var(--u)*1) calc(var(--u)*2.6) rgba(20,14,0,.4)!important}
+.medal.dpl img{clip-path:none;transform:none;object-fit:cover}
+.medal.dpl::after{border-radius:0}
+.cover .nest:has(.medal.dpl){padding:0}
+.cover .nest .medal.dpl{width:calc(var(--u)*36);box-shadow:0 0 0 calc(var(--u)*.4) rgba(240,211,138,.85),0 calc(var(--u)*1.6) calc(var(--u)*4) rgba(0,0,10,.75)!important}
+.title .medal.dpl{width:calc(var(--u)*30)}
+.endp .ex .medal.dpl{width:calc(var(--u)*18)}
+.fin .medal.dpl{width:calc(var(--u)*20);flex:none}
+.ode .medal.dpl{width:calc(var(--u)*11*(.5 + .5*var(--fs,1)));flex:none}
+.lau .medal.dpl{width:calc(var(--u)*11*(.4 + .6*var(--fs,1)))}
+.lau .medal.gs{width:calc(var(--u)*15*(.4 + .6*var(--fs,1)));height:auto}
+.og .lau .medal.dpl{width:calc(var(--u)*24)}
+.velvet .medal.dpl{width:66%!important;box-shadow:0 0 0 calc(var(--u)*.4) rgba(240,211,138,.8),0 calc(var(--u)*1.4) calc(var(--u)*3.4) rgba(0,0,10,.7)!important}
+.velvet:has(.medal.dpl){gap:calc(var(--u)*3.4);padding:calc(var(--u)*4.5)}
+.dip .sig .medal.dpl,.dip .sig .medal.gs{flex:0 1 auto;min-height:0;width:auto!important;height:100%!important;max-height:calc(var(--u)*40);max-width:100%}

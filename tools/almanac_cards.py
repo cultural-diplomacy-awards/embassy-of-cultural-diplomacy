@@ -47,7 +47,7 @@ def photo_vel(l):
 
 ALM = [
  dict(d='knyha/', photo=lambda l: ('knyha/' + l['img']).replace('knyha/../', '') if l['kind'] == 'photo' else None, doc=lambda l: None,
-      medal='logo.png', fallback='laureates/ivan-marchuk/emblem.jpg', cover=True,
+      medal='assets/nabir/dyplom-s.webp', fallback='assets/nabir/dyplom-s.webp', cover=True,
       kind={'uk': 'лауреатів', 'en': 'of the Laureates'},
       award={'uk': ['Міжнародної премії', '«Культурна дипломатія»'], 'en': ['of the International Award', '“Cultural Diplomacy”']},
       spread={'uk': 'Альманах лауреатів премії «Культурна дипломатія» · {n}', 'en': 'Almanac of the Laureates of the “Cultural Diplomacy” Award · {n}'},
@@ -142,13 +142,14 @@ document.body.dataset.ok=1;}});
 </script></body></html>'''
 
 def card_html(a, l, lang):
+    if a['d'] == 'knyha/' and l.get('aw') == 'order': a = dict(a, medal='order-golden-star/knyha/img/order-star.webp', fallback='order-golden-star/knyha/img/order-star.webp')
     from PIL import Image
     ph = a['photo'](l); fit = 'cover'; phbg = '#0b1438'
     if not ph:
         ph = a['doc'](l); fit = 'contain'
     if not ph: ph = a['fallback']
     w, h = Image.open(ph).size; r = max(.75, min(1.33, w / h))
-    if ph == a['fallback']: r = 1; fit = 'contain'
+    if ph == a['fallback']: r = 760 / 1082 if 'dyplom' in ph else 1; fit = 'contain'
     NOPH.append((a['d'], l['slug'])) if fit == 'contain' else None
     pw, phh = (500, round(500 / r)) if r >= 1 else (round(520 * r), 520)
     if phh > 520: phh = 520; pw = round(520 * r)

@@ -4,7 +4,7 @@
   python3 tools/cd_book.py
 Картки-прев'ю og/: python3 -m http.server 8765 &  →  python3 tools/almanac_cards.py covers cards only=knyha/"""
 import html, json, os, re
-V = "202612212130"
+V = "202612280545"
 SITE = "https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/"
 D = "knyha/"
 t = open(D + "data.js", encoding="utf8").read(); BOOK = json.loads(t[t.index("window.BOOK=") + 12:t.rindex("}") + 1])

@@ -13,16 +13,17 @@ const GH=/github\.io$/.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nw=t=>esc(t).replace(/«[^«»]{1,30}»|“[^“”]{1,30}”|№ \d+|No\. \d+/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
 const ln=(...a)=>a.map(x=>`<span class="ln">${x}</span>`).join("");
-const medal=`<span class="medal star"><img src="../logo-premii.png" alt=""></span>`;                 // емблема премії
-const badge=`<span class="medal rnd"><img src="img/badge.webp" alt=""></span>`;               // Почесний знак (обкладинка)
+const medal=`<span class="medal dpl"><img src="../assets/nabir/dyplom-s.webp" alt=""></span>`;       // диплом премії
+const badge=`<span class="medal rnd"><img src="img/badge.webp" alt=""></span>`;               // Почесний знак
 const gstar=`<span class="medal gs"><img src="../order-golden-star/knyha/img/order-star.webp" alt=""></span>`; // Орден Золотої Зірки
+const mk=l=>l.aw==="order"?gstar:medal;                                                   // нагорода особи: Орден або диплом премії
 const TX={
 uk:{
  AWARDG:ln("Міжнародної премії","«Культурна дипломатія»"), AWARD:ln("Міжнародна премія","«Культурна дипломатія»"),
  ORDER:ln("Всесвітній Орден","Золотої Зірки","культурної дипломатії"), SIGN:ln("Почесний знак","«Культурний дипломат»"),
  eyeb:l=>l.aw==="order"?ln((l.g==="f"?"Кавалерка":"Кавалер")+" Всесвітнього Ордена","Золотої Зірки культурної дипломатії"):ln((l.g==="f"?"Лауреатка":"Лауреат")+" Міжнародної премії","«Культурна дипломатія»"),
  meta:l=>l.no?`Рішення <span class="nw"><b>№ ${esc(l.no)}</b></span> · <span class="nw">${esc(l.date)}</span> · <span class="nw">м. ${esc(l.city)}</span>`:`За рішенням <span class="nw">ГО «Посольство культурної дипломатії»</span> · <span class="nw">м. ${esc(l.city)}</span>`,
- EB:{emblem:"Емблема премії",photo:"Урочиста мить"}, zoom:"Збільшити зображення",
+ EB:{emblem:"Диплом премії",order:"Знак Ордена",photo:"Урочиста мить"}, zoom:"Збільшити зображення",
  reasonsH:l=>l.aw==="order"?"За що нагороджено":"За що присвоєно", ogm:n=>`Альманах лауреатів · сторінка ${n}`,
  more:l=>l.aw==="order"?(l.g==="f"?"Сторінка кавалерки →":"Сторінка кавалера →"):(l.g==="f"?"Сторінка лауреатки →":"Сторінка лауреата →"), lauUrl:l=>`${SITE}laureates/${l.page}/?lang=uk`,
  org1:"ГО «Посольство культурної дипломатії»", big:"АЛЬМАНАХ", sub:"лауреатів", tom:"Том I · 2026",
@@ -62,7 +63,7 @@ en:{
  ORDER:ln("World Order","of the Golden Star","of Cultural Diplomacy"), SIGN:ln("Badge of Honour","“Cultural Diplomat”"),
  eyeb:l=>l.aw==="order"?ln("Holder of the World Order","of the Golden Star of Cultural Diplomacy"):ln("Laureate of the International Award","“Cultural Diplomacy”"),
  meta:l=>l.no?`Decision <span class="nw"><b>No. ${esc(l.no)}</b></span> · <span class="nw">${esc(l.date)}</span> · <span class="nw">${esc(l.city)}</span>`:`By the decision of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span> · <span class="nw">${esc(l.city)}</span>`,
- EB:{emblem:"Emblem of the Award",photo:"A solemn moment"}, zoom:"Enlarge image",
+ EB:{emblem:"Diploma of the Award",order:"Insignia of the Order",photo:"A solemn moment"}, zoom:"Enlarge image",
  reasonsH:l=>l.aw==="order"?"Grounds for the Order":"Grounds for the Award", ogm:n=>`Almanac of the Laureates · page ${n}`,
  more:l=>l.aw==="order"?"Holder’s page →":"Laureate’s page →", lauUrl:l=>`${SITE}laureates/${l.page}/?lang=en`,
  org1:"Public organization “Embassy of Cultural Diplomacy”", big:"ALMANAC", sub:"of the Laureates", tom:"Volume I · 2026",
@@ -105,7 +106,7 @@ const fullName=l=>l.name;
 const P=[];
 const folio=()=>`<div class="folio">${P.length}</div>`;
 P.push({t:"cover",cls:"cover front",html:`<i class="spine"></i><div class="cf"></div><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
- <div class="cv"><div class="org"><span class="fit">${TX.org1}</span></div><div class="nest">${badge}</div>
+ <div class="cv"><div class="org"><span class="fit">${TX.org1}</span></div><div class="nest">${medal}</div>
  <h1 class="goldt"><span class="big fit">${TX.big}</span><span class="sub">${TX.sub}</span></h1>
  <div class="award goldt">${TX.AWARDG}</div><div class="tom">${TX.tom}</div></div>`});
 P.push({t:"ex",cls:"endp back",html:`<div class="ex">${medal}<b>Ex libris</b><small>${TX.exl}</small></div>`});
@@ -123,12 +124,12 @@ const panel=(m,txt,z)=>`<div class="pic vt panel"><${z||"div"} class="velvet"${z
 L.forEach((l,i)=>{
   const n=lauLeft(i), wide=l.w/l.h>=1.2, gal=window.KGAL?KGAL.strip(B.laureates[i]):"";
   const pic=()=>`<button type="button" data-zoom="${i}" aria-label="${TX.zoom}"${wide?"":` style="aspect-ratio:${l.w}/${l.h};--ar:${(l.w/l.h).toFixed(4)}"`}><img data-src="${l.img}" alt="${esc(l.cap)}"><span class="zoom">⤢</span></button>`;
-  const body = l.kind==="emblem" ? panel(medal,l.aw==="order"?TX.ORDER:TX.AWARD)
-    : wide ? `<div class="pic hz">${pic()}</div><div class="sig">${medal}<div class="on">${l.aw==="order"?TX.ORDER:TX.AWARD}</div></div>`
+  const body = l.kind==="emblem" ? panel(mk(l),l.aw==="order"?TX.ORDER:TX.AWARD)
+    : wide ? `<div class="pic hz">${pic()}</div><div class="sig">${mk(l)}<div class="on">${l.aw==="order"?TX.ORDER:TX.AWARD}</div></div>`
     : `<div class="pic vt photo">${pic()}</div>`;
-  P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ${l.kind}${gal?" hasgal":""}"><i class="frame"></i><div class="eb">${TX.EB[l.kind]}</div>
+  P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ${l.kind}${gal?" hasgal":""}"><i class="frame"></i><div class="eb">${TX.EB[l.kind==="emblem"&&l.aw==="order"?"order":l.kind]}</div>
    ${body}${gal}${l.cap?`<div class="cap fit">${esc(l.cap)}</div>`:""}<div class="folio">${n}</div></div>`});
-  P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau ${l.g}"><i class="frame"></i>${medal}
+  P.push({cls:"paper front",slug:l.slug,html:`<div class="pg lau ${l.g}"><i class="frame"></i>${mk(l)}
    <div class="eb">${TX.eyeb(l)}</div>
    <h2>${l.lines[1]?`<span class="ln fit">${esc(l.lines[0])}</span><span class="ln fit">${esc(l.lines[1])}</span>`:`<span class="ln fit solo">${esc(l.lines[0])}</span>`}</h2><div class="ctry">${ln(...l.country.split("|").map(esc))}</div><div class="og-meta">${TX.ogm(n+1)}</div>
    <div class="body"><p class="praise">${nw(l.praise)}</p><ul class="roles">${l.roles.map(r=>`<li>${nw(r)}</li>`).join("")}</ul>
