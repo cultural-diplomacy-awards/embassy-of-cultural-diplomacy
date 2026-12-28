@@ -27,6 +27,9 @@ section{padding-block:clamp(60px,8vw,110px)}
 .nw{white-space:nowrap}
 button,.btn{font:600 17px/1.2 "Fira Sans",sans-serif;min-height:48px;padding:12px 22px;border-radius:6px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .btn.g{background:var(--gold);color:#2a1c04;border-color:var(--gold)}
+#zhurnal{background:radial-gradient(circle at 76% 50%,#27489a 0,#0000 50%),#0b1c5a;color:#eef1f8;border-top:1px solid #f1cf7a55}#zhurnal h2{color:var(--gold)}#zhurnal h2 span{display:block}#zhurnal p{margin:22px 0 26px;font-size:20px}#zhurnal p b{color:var(--gold)}
+#zhurnal .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:40px 70px;align-items:center}.mg{display:block;width:100%;max-width:370px;margin:auto;order:2}.mg img{display:block;width:100%;height:auto;box-shadow:0 30px 60px #000a;transition:transform .5s}.mg:hover img{transform:translateY(-6px)}
+@media(max-width:820px){#zhurnal .w{grid-template-columns:minmax(0,1fr)}.mg{order:0;max-width:min(320px,84%)}}
 /* рубчаста стрічка медалі */
 .rib{height:30px;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 5px),linear-gradient(90deg,var(--blue) 50%,var(--yel) 50%)}
 header{background:var(--deep);color:#fff}header .w{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-block:12px}
@@ -65,7 +68,7 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 </style><link rel="preload" as="image" href="../assets/lyti/cyr.webp?v=202612281440"><style>@media(max-width:820px){#top{padding-top:14px}#top .w{row-gap:16px}#top .w>div:first-child{display:contents}#top .lyt{order:-2}#top .w>div:first-child>p{margin:0}}</style>
 </head><body>
 <header><div class="w"><a class="brand" data-emb href="../embassy/"><span lang="uk">ГО «Посольство культурної дипломатії»</span><span lang="en">NGO “Embassy of Cultural Diplomacy”</span></a>
-<nav><a class="nalm" data-alm href="knyha/"><span lang="uk">Альманах</span><span lang="en">Almanac</span></a><a href="#who"><span lang="uk">Почесне звання</span><span lang="en">The title</span></a><a href="#set"><span lang="uk">Відзнаки</span><span lang="en">Insignia</span></a><a href="#ex"><span lang="uk">Приклад нагороди</span><span lang="en">Example</span></a><a href="#rules"><span lang="uk">Положення</span><span lang="en">Regulations</span></a><a href="#apply"><span lang="uk">Подати заявку</span><span lang="en">Apply</span></a></nav>
+<nav><a class="nalm" data-alm href="knyha/"><span lang="uk">Альманах</span><span lang="en">Almanac</span></a><a class="nalm" href="#zhurnal"><span lang="uk">Журнал</span><span lang="en">Magazine</span></a><a href="#who"><span lang="uk">Почесне звання</span><span lang="en">The title</span></a><a href="#set"><span lang="uk">Відзнаки</span><span lang="en">Insignia</span></a><a href="#ex"><span lang="uk">Приклад нагороди</span><span lang="en">Example</span></a><a href="#rules"><span lang="uk">Положення</span><span lang="en">Regulations</span></a><a href="#apply"><span lang="uk">Подати заявку</span><span lang="en">Apply</span></a></nav>
 <div class="lang"><button data-set="uk" aria-pressed="true">УКР</button><button data-set="en" aria-pressed="false">ENG</button></div></div></header>
 
 <section id="top"><div class="w"><div>
@@ -73,7 +76,7 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 <h1 lang="en" data-lyti=".and,.ln"><span class="and">Honorary title</span><span class="ln">“Honoured Artist of Ukraine”</span></h1>
 <p lang="uk">Велика шана тим, хто віддав мистецтву своє серце. Ми урочисто вшановуємо творців, чий осяйний талант, натхненна праця і любов до Батьківщини є гордістю українського народу.</p>
 <p lang="en">High honour to those who have given their hearts to art. We solemnly celebrate the creators whose radiant talent, inspired labour and love of their Homeland are the pride of the Ukrainian people.</p>
-<div class="go"><a class="btn g" href="#apply"><span lang="uk">Подати заявку</span><span lang="en">Apply</span></a><a class="btn" data-alm href="knyha/"><span lang="uk">Відкрити альманах</span><span lang="en">Open the almanac</span></a><a class="btn" href="#set"><span lang="uk">Роздивитися відзнаки</span><span lang="en">See the insignia</span></a></div>
+<div class="go"><a class="btn g" href="#apply"><span lang="uk">Подати заявку</span><span lang="en">Apply</span></a><a class="btn" data-alm href="knyha/"><span lang="uk">Відкрити альманах</span><span lang="en">Open the almanac</span></a><a class="btn" data-mag href="../zlatotvir/"><span lang="uk">Гортати журнал «Златотвір»</span><span lang="en">Read ZLATOTVIR magazine</span></a><a class="btn" href="#set"><span lang="uk">Роздивитися відзнаки</span><span lang="en">See the insignia</span></a></div>
 <p class="note" lang="uk">Громадське почесне звання ГО «Посольство культурної дипломатії». Це визнання від самого суспільства; державною нагородою воно не є.</p>
 <p class="note" lang="en">A civic honorary title of the NGO “Embassy of Cultural Diplomacy”. This is recognition from society itself; it is not a state award.</p>
 </div><div class="medal" data-jewel3d="3d/" data-jewel3d-amp=".75"><img src="medal-2.webp" width="1260" height="2340" alt="Золотиста медаль «Заслужений митець України» на синьо-жовтій стрічці"></div></div></section>
@@ -84,6 +87,12 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 <p lang="uk">Золота книга шани, у якій навіки сяють імена творців, увінчаних почесним званням. Розгорніть її синю оправу, гортайте сторінки й слухайте їхній шелест: тут живуть символи медалі, урочиста ода митцям і натхненні долі лауреатів.</p>
 <p lang="en">A golden book of honour in which the names of the creators crowned with the honorary title shine forever. Open its blue binding, turn the pages and hear them rustle: here live the symbols of the medal, a solemn ode to the artists and the inspired destinies of the laureates.</p>
 <a class="btn g" data-alm href="knyha/"><span lang="uk">Відкрити альманах</span><span lang="en">Open the almanac</span></a></div></div></section>
+
+<section id="zhurnal"><div class="w"><a class="mg" data-mag href="../zlatotvir/" aria-label="Журнал «Златотвір»"><img lang="uk" src="zlatotvir-uk.jpg" width="700" height="1162" alt="Обкладинка журналу «Златотвір»: Леонардо да Вінчі в береті та синьому оксамиті з українською вишивкою"><img lang="en" src="zlatotvir-en.jpg" width="700" height="1162" alt="Cover of ZLATOTVIR magazine: Leonardo da Vinci in a beret and blue velvet with Ukrainian embroidery"></a>
+<div><h2 lang="uk" data-lyti=".and,.ln"><span class="and">Журнал</span><span class="ln">«Златотвір»</span></h2><h2 lang="en" data-lyti=".and,.ln"><span class="and">The magazine</span><span class="ln">ZLATOTVIR</span></h2>
+<p lang="uk"><b>Мистецтво, що сяє крізь віки.</b> Величний журнал про творців, чиї імена засяяли золотом. У першому номері Леонардо да Вінчі зустрічається з геніями України: Катериною Білокур, Миколою Леонтовичем, Марією Заньковецькою, Лесею Українкою та Олександром Архипенком, а поруч сяють лауреати почесного звання.</p>
+<p lang="en"><b>Art that shines through the ages.</b> A stately magazine about creators whose names shine in gold. In the first issue Leonardo da Vinci meets the geniuses of Ukraine: Kateryna Bilokur, Mykola Leontovych, Mariia Zankovetska, Lesia Ukrainka and Alexander Archipenko, and beside them shine the laureates of the honorary title.</p>
+<a class="btn g" data-mag href="../zlatotvir/"><span lang="uk">Гортати журнал</span><span lang="en">Open the magazine</span></a></div></div></section>
 
 <section id="who"><div class="w"><h2><span lang="uk">Мистецтво, що є душею України</span><span lang="en">Art that is the soul of Ukraine</span></h2>
 <p class="lead" lang="uk">Кожен народ промовляє до вічності голосом своїх митців. Звання «Заслужений митець України» увінчує творчий шлях тих, чий дар підносить українську культуру до сяйливих вершин, береже національні традиції та уславлює Україну у світі.</p>
@@ -148,7 +157,7 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 {const $$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const title={uk:document.title,en:'Honorary Title “Honoured Artist of Ukraine”'};
 function setLang(l){root.lang=l;root.dataset.lang=l;document.title=title[l];const q=l==='en'?'?lang=en':'';
- $$('[data-emb]').forEach(a=>a.href='../embassy/'+q);$$('[data-alm]').forEach(a=>a.href='knyha/?lang='+l);$$('[data-lau]').forEach(a=>a.href='../laureates/hanna-andriushchenko/'+q);
+ $$('[data-emb]').forEach(a=>a.href='../embassy/'+q);$$('[data-alm]').forEach(a=>a.href='knyha/?lang='+l);$$('[data-mag]').forEach(a=>a.href='../zlatotvir/?lang='+l);$$('[data-lau]').forEach(a=>a.href='../laureates/hanna-andriushchenko/'+q);
  $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('kd-lang',l)}catch{}}
 $$('[data-set]').forEach(b=>b.onclick=()=>setLang(b.dataset.set));
 document.getElementById('copy').onclick=async()=>{const s=$$('#copy span'),o=s.map(e=>e.textContent);try{await navigator.clipboard.writeText('grin_baron@ukr.net');s[0].textContent='Адресу скопійовано';s[1].textContent='Address copied'}catch{s[0].textContent='Виділіть адресу вище';s[1].textContent='Select the address above'}setTimeout(()=>s.forEach((e,i)=>e.textContent=o[i]),2200)};
