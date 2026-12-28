@@ -230,11 +230,22 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
 @keyframes hrGold{to{transform:translateX(18.75%)}}
 @keyframes hrLight{0%,45%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(400%) skewX(-18deg)}}
 @media(max-width:760px){.hr-3d{width:94%}}
-/* Грамота премії вгорі сторінки — замість круглого знака */
-.medal.hrm .hr-3d{width:70%;z-index:1}
-.medal.hrm img{width:100%;clip-path:none}
+/* перший екран: знак премії, під ним назва литими золотими літерами (nazva-1/2.webp), далі текст; Грамота — в розділі #award */
+.hero .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:26px}
+.hero p{margin-inline:auto}.cta{justify-content:center}
+.hero::after{background:linear-gradient(#1b063600 0,#1b063600 45%,#1b0636b0 72%,#1b0636f0 100%)}
+.vyv{width:100%;display:grid;justify-items:center;gap:clamp(20px,3vw,30px)}
+.vyv{position:relative}
+.vyv::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-16%;width:min(1000px,150vw);height:58%;translate:-50% 0;background:radial-gradient(closest-side,#1b0636f2 0,#1b0636e0 55%,#1b063600 100%);pointer-events:none}
+.medal.znk{width:min(430px,84vw);max-width:none;margin:0 auto}
+.medal.znk .hr-3d{width:100%;z-index:1}
+.medal.znk img{width:100%;clip-path:none}
+.medal.znk .hr-p,.medal.znk .hr-l{border-radius:50%}
+.medal.znk .hr-p{box-shadow:0 0 70px #ffd36e66,0 30px 60px #0009}
+.nazva{display:block;width:min(640px,100%);height:auto}
+.hero h1{position:absolute!important;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero .kicker{margin-bottom:0}
 .brand .lg{width:auto!important;height:40px!important}.brand .lg img{width:auto;height:40px;border-radius:0;clip-path:none}
-@media(max-width:760px){.medal.hrm{aspect-ratio:1/1.16}.medal.hrm .hr-3d{width:80%}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -249,6 +260,10 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
 
 <section class="hero band" id="top"><canvas id="facets" aria-hidden="true"></canvas>
   <div class="wrap">
+    <div class="vyv">
+      <div class="medal znk" data-jewel="none" data-jewel-foil=".hero h1 em"><div class="hr-3d"><div class="hr-p"><img src="znak-premii.webp" width="1024" height="1024" fetchpriority="high" alt="Знак Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба й пшеничних колосків, над нею — сяйлива зоря"><b class="hr-l"></b><span class="twk" style="left:50%;top:25%;--tw:30%"><i></i></span></div></div></div>
+      <img class="nazva" id="nazva" src="nazva-1.webp" width="1240" height="433" alt="" aria-hidden="true">
+    </div>
     <div>
       <div class="kicker"><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></div>
       <h1><span class="ln">Міжнародна премія</span><span class="ln"><em>«Велич Жінки України»</em></span></h1>
@@ -258,7 +273,6 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
         <a class="btn ghost" href="https://www.facebook.com/share/p/1ELuSigNn6/" target="_blank" rel="noopener">Відео нагородження</a>
       </div>
     </div>
-    <div class="medal hrm" data-jewel="none" data-jewel-foil=".hero h1 em"><div class="hr-3d"><div class="hr-p"><img src="hramota.webp" width="1200" height="1698" alt="Бланк почесної Грамоти Міжнародної премії «Велич Жінки України» в золотій орнаментальній рамі"><b class="hr-g"></b><b class="hr-l"></b><span class="twk" style="left:49.8%;top:22%;--tw:26%"><i></i></span></div></div></div>
   </div>
 </section>
 
@@ -695,7 +709,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
-const V='202612281410';let L='uk',DICT=null,loading=null;
+const V='202612281430';let L='uk',DICT=null,loading=null;
 try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
 const TITLE_UK=document.title;
 const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
@@ -715,7 +729,11 @@ const set=l=>{L=l;if(!(window.Sky&&Sky.live))try{localStorage.setItem('vzu-lang'
 document.querySelectorAll('.slang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
 new MutationObserver(ms=>{if(L==='en')ms.forEach(m=>m.addedNodes.forEach(tr))}).observe(document.body,{childList:true,subtree:true});
 if(L==='en')load().then(apply);
-starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612281410',langs:'.slang',get:()=>L,set});
+/* литі літери назви йдуть за мовою заголовка */
+const nz=document.getElementById('nazva'),H1=document.querySelector('.hero h1'),NH={1:433,2:599};
+const lit=()=>{const X=window.Sky&&Sky.live&&Sky.nazva,n=X?X[0]:L==='en'?2:1,f='nazva-'+n+'.webp';if(nz.getAttribute('src')!==f){nz.height=X?X[1]:NH[n];nz.src=f}};
+new MutationObserver(lit).observe(H1,{childList:true,subtree:true,characterData:true});new MutationObserver(lit).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lit();
+starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612281430',langs:'.slang',get:()=>L,set});
 })();
 </script>
 <script src="../assets/autovideo.js?v=202612212350"></script>

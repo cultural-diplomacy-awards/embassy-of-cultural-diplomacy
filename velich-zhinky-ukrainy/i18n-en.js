@@ -43,6 +43,7 @@ window.VZU_EN={
 "Туризм і культурна спадщина": "Tourism and cultural heritage",
 "Що отримують лауреатки": "What the laureates receive",
 "Визнання, яке лишається в історії: почесна Грамота, публікація та урочисте вшанування.": "Recognition that remains in history: the Certificate of Honour, publication and a solemn tribute.",
+"Знак Міжнародної премії «Велич Жінки України»: золота жіноча постать на тлі тризуба й пшеничних колосків, над нею — сяйлива зоря": "Emblem of the International Award “Greatness of the Woman of Ukraine”: a golden female figure against the trident and ears of wheat, a radiant star above her",
 "Почесна Грамота": "The Certificate of Honour",
 "Кожній лауреатці вручається почесна Грамота Міжнародної премії": "Every laureate is presented with the Certificate of Honour of the International Award",
 "Золоте мереживо орнаменту, сяйво золотої емблеми та урочисте слово пошани: на цій Грамоті назавжди постає ім’я кожної лауреатки.": "Golden lacework of ornament, the radiance of the golden emblem and a solemn word of honour: on this Certificate the name of every laureate shines forever.",
