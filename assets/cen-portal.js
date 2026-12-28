@@ -10,10 +10,10 @@ const P = [[300,416,1],[338,423,1.1],[437,322,1.5],[543,370,1.15],[538,481,1.25]
 const RUBY = 11;
 const E = [[1,2],[2,3],[0,1],[3,4],[9,1],[4,5],[8,9],[4,8],[5,6],[6,7],[8,10],[10,11]];
 const ORDER = [2,3,1,0,4,9,5,8,6,7,10,11];
-const T0 = 1.5, GAP = .34, FLY = 2.5, HOLD = 24, BACK = 2.6, LOOP = HOLD+BACK+.5;
-P.forEach((p,i) => { p.t0 = T0 + ORDER.indexOf(i)*GAP + (i === RUBY ? .7 : 0); });
+const T0 = .4, GAP = .085, FLY = 1, HOLD = 14, BACK = 1.2, LOOP = HOLD+BACK+.2;
+P.forEach((p,i) => { p.t0 = T0 + ORDER.indexOf(i)*GAP + (i === RUBY ? .15 : 0); });
 E.forEach(e => { e.t0 = Math.max(P[e[0]].t0, P[e[1]].t0) + FLY*.72; });
-const DONE = Math.max(...E.map(e => e.t0)) + .8;
+const DONE = Math.max(...E.map(e => e.t0)) + .35;
 
 const cl = (v,a=0,b=1) => v<a?a:v>b?b:v;
 const ss = (a,b,v) => { v = cl((v-a)/(b-a)); return v*v*(3-2*v); };
@@ -99,9 +99,9 @@ function start(cv){
     size(); if (!W) return;
     g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.clearRect(0,0,W,W);
     g.translate(W/2,W/2);
-    const op = first ? cl(t/1.7) : 1, oy = eo(cl(op*1.7)), ox = .03+.97*ss(.3,1,op);
-    const calm = ss(DONE-2,DONE+.5,t)*(1-ss(HOLD-.6,HOLD+.6,t));      /* портал стихає, коли сузір’я вийшло */
-    const rush = 1-calm*.72, flash = Math.exp(-Math.pow((t-1.5)/.35,2))*(first?1:.6) + Math.exp(-Math.pow((t-HOLD-BACK+.1)/.3,2))*.9;
+    const op = first ? cl(t/.6) : 1, oy = eo(cl(op*1.7)), ox = .03+.97*ss(.3,1,op);
+    const calm = ss(DONE-.8,DONE+.4,t)*(1-ss(HOLD-.6,HOLD+.6,t));      /* портал стихає, коли сузір’я вийшло */
+    const rush = 1-calm*.72, flash = Math.exp(-Math.pow((t-.5)/.16,2))*(first?1:.6) + Math.exp(-Math.pow((t-HOLD-BACK+.05)/.16,2))*.9;
     /* глибина */
     g.save(); g.scale(ox,oy);
     g.save(); g.beginPath(); g.arc(0,0,R,0,TAU); g.clip();
@@ -117,7 +117,7 @@ function start(cv){
     g.globalCompositeOperation = "source-over";
     if (calm>0) { q = g.createRadialGradient(0,0,0,0,0,R); q.addColorStop(0,"rgba(4,6,22,.62)"); q.addColorStop(.75,"rgba(4,6,22,.4)"); q.addColorStop(1,"rgba(4,6,22,0)"); g.globalAlpha = calm; g.fillStyle = q; g.fillRect(-R,-R,2*R,2*R); }
     /* паралелі й меридіани, як на Ордені */
-    const gr = ss(DONE-2.6,DONE,t)*(1-ss(HOLD,HOLD+1.4,t));
+    const gr = ss(DONE-.9,DONE+.2,t)*(1-ss(HOLD,HOLD+.7,t));
     if (gr>0) {
       g.globalAlpha = gr*.42; g.strokeStyle = "#d4af5f"; g.lineWidth = R*.0065; g.beginPath();
       for (let i=0;i<4;i++){ const m = Math.sin(((i+now*.045)%4)/4*Math.PI-Math.PI/2)*R; g.moveTo(Math.abs(m),0); g.ellipse(0,0,Math.abs(m)+.01,R,0,0,TAU); }
@@ -149,7 +149,7 @@ function start(cv){
     const Q = P.map(p => pos(p,t,sway)), fade = 1-ss(HOLD+BACK*.7,HOLD+BACK,t);
     g.lineCap = g.lineJoin = "round";
     for (const e of E){
-      const k = ss(0,.8,t-e.t0); if (k<=0||fade<=0) continue;
+      const k = ss(0,.35,t-e.t0); if (k<=0||fade<=0) continue;
       const a = Q[e[0]], b = Q[e[1]], x = a.x+(b.x-a.x)*k, y = a.y+(b.y-a.y)*k;
       g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(x,y);
       g.globalCompositeOperation = "lighter"; g.globalAlpha = .2*fade; g.strokeStyle = "#f0c66a"; g.lineWidth = R*.055; g.stroke();
@@ -165,11 +165,11 @@ function start(cv){
       const a = Q[i]; if (t<p.t0||fade<=0) return;
       const vis = cl(a.f*5)*fade;
       if (a.f<1 || t>HOLD) for (let n=1;n<=12;n++){                      /* світловий слід */
-        const b = pos(p,t-n*.045,sway); if (t-n*.045<p.t0) break;
+        const b = pos(p,t-n*.02,sway); if (t-n*.02<p.t0) break;
         spr(i===RUBY?X.ruby:n<5?X.white:X.gold,b.x,b.y,R*.075*b.k*(1-n/14),(1-n/13)*.6*vis);
       }
       const tw = .5+.5*Math.sin(now*(1.5+i%3*.35)+i*2.1);
-      const hit = Math.exp(-Math.pow((t-p.t0-FLY*.8)/.22,2));            /* спалах, коли зоря стала на місце */
+      const hit = Math.exp(-Math.pow((t-p.t0-FLY*.8)/.11,2));            /* спалах, коли зоря стала на місце */
       if (i!==RUBY) { if (hit>.02) spr(X.white,a.x,a.y,R*.34,hit*.8); star(a,p.s,tw,vis); return; }
       if (hit>.02) spr(X.ruby,a.x,a.y,R*.8,hit);
       spr(X.ruby,a.x,a.y,R*(.27+.07*tw)*a.k,vis*(.75+.25*tw));
@@ -182,23 +182,24 @@ function start(cv){
       g.fillStyle = c; g.beginPath(); g.arc(a.x,a.y,r,0,TAU); g.fill(); g.strokeStyle = "#ffe3ec"; g.lineWidth = R*.009; g.stroke();
       g.globalCompositeOperation = "lighter";
     });
-    if (label) label.style.opacity = (ss(0,1.2,t-P[RUBY].t0-FLY*.75)*(1-ss(HOLD,HOLD+1,t))).toFixed(3);
+    if (label) label.style.opacity = (ss(0,.4,t-P[RUBY].t0-FLY*.6)*(1-ss(HOLD,HOLD+.6,t))).toFixed(3);
   }
   function tick(ms){
     if (!cv.isConnected) { io.disconnect(); return; }
     if (!on) { raf = 0; return; }
     const dt = Math.min((ms-last)/1000,.05); last = ms; t += dt;
-    if (t>LOOP) { t = .9; first = false; }
+    if (t>LOOP) { t = T0-.1; first = false; }
     draw(t, ms/1000); raf = requestAnimationFrame(tick);
   }
   const io = new IntersectionObserver(es => {
     const v = es[es.length-1], r = v.intersectionRatio;
-    if (r>=.3 && !on) { on = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    if (r>=.4 && !on) { on = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
     else if (r<=0) { on = false; t = 0; first = true; if (label) label.style.opacity = 0; }   /* пішло з екрана — наступного разу вийде з порталу знову */
-  }, {threshold:[0,.3]});
+  }, {threshold:[0,.4]});
   io.observe(cv); draw(.02,0);
   cv._draw = (a,b,f) => { on = false; first = f!==false; draw(a,b); };     /* для перевірки кадрів */
 }
+/* DONE — мить, коли сузір’я зібране */
 window.cenPortal = root => (root||document).querySelectorAll("canvas.cen-portal").forEach(start);
 window.cenPortal();
 })();
