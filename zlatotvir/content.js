@@ -6,7 +6,7 @@ window.RUBRICS={title:T("Почесне звання","The honorary title"),geni
 window.PAGES=[
 {type:"cover",img:"cover.jpg?v=1",themes:[T("Живопис","Painting"),T("Музика","Music"),T("Театр","Theatre"),T("Слово","Word"),T("Скульптура","Sculpture")],issue:T("Зима–весна 2027","Winter–Spring 2027"),
  motto:T("Мистецтво, що сяє крізь віки","Art that shines through the ages"),main:T("Творці, чиї імена засяяли золотом","Creators whose names shine in gold"),sub:T("Почесна відзнака «Заслужений митець України»","The honorary distinction “Honoured Artist of Ukraine”"),org:T("ГО «Посольство культурної дипломатії»","NGO “Embassy of Cultural Diplomacy”")},
-{type:"art",img:"spiral.jpg",at:"bottom",dark:1,quote:T("Усе минає. Створене з любов’ю сяє вічно.","All things pass. What is made with love shines forever.")},
+{type:"art",img:"maisternia.jpg",pos:"50% 22%",at:"bottom",dark:1,quote:T("Усе минає. Створене з любов’ю сяє вічно.","All things pass. What is made with love shines forever.")},
 {type:"text",tone:"ivory",name:T("Слово редакції","From the editors"),h:T("Вітаємо Вас, митцю!","We salute you, artist!"),
  p:[T("Ви розгортаєте перший номер «ЗЛАТОТВОРУ», величного журналу про людей, чиї руки, голоси й серця творять красу.","You are opening the first issue of ZLATOTVIR, a stately magazine about people whose hands, voices and hearts create beauty."),
  T("Златотвір — це золоте творіння: полотно, пісня, роль, вірш чи статуя, у яких майстер залишив частку своєї душі. Час безсилий перед такими скарбами.","Zlatotvir means a golden creation: a canvas, a song, a role, a poem or a statue in which a master has left a part of the soul. Time is powerless before such treasures."),
