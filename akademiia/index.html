@@ -55,17 +55,18 @@ p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}a{color:inherit}img{display:blo
 header,.hero{position:relative;z-index:2}
 header{display:flex;align-items:center;gap:4px 28px;padding:10px max(20px,calc(50vw - 610px))}
 nav{display:flex;gap:26px;margin-right:auto}nav a{font:400 20px/1.2 Forum,Georgia,serif;text-decoration:none;white-space:nowrap;padding:12px 0;text-shadow:0 1px 6px #0009}nav a:hover{color:var(--gold)}
+#zvuk{flex:none;width:44px;height:44px;padding:10px;border:0;background:none;color:var(--gold);cursor:pointer;margin-left:auto}#zvuk svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#zvuk[aria-pressed=true] .off,#zvuk[aria-pressed=false] .on{display:none}#zvuk[aria-pressed=false]{opacity:.7}
 .lang{display:flex;border:1px solid #f0c878aa;border-radius:3px;overflow:hidden;flex:none}.lang button{font:400 16px/1 Forum,Georgia,serif;min-height:44px;padding:8px 13px;border:0;background:#0c1c4db0;color:#fff;cursor:pointer}.lang [aria-pressed=true]{background:var(--gold);color:#241503}
 .hero{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(4px,1.5vh,20px) 16px clamp(84px,11vh,100px);width:100%}
 .hero h1{font-size:clamp(40px,8vw,88px);color:#ffe3a3;text-shadow:0 2px 18px #000a}
 .hero .lyt{width:100%;filter:drop-shadow(0 6px 14px #000a)}
 .hero p{font-size:clamp(20px,2.1vw,26px);line-height:1.3;margin:4px auto auto;text-shadow:0 1px 3px #000,0 0 14px #000}
 .hero .go{justify-content:center}
-@media(max-width:760px){header{flex-wrap:wrap;padding:8px 16px}nav{order:2;width:100%;overflow-x:auto;gap:4px 14px;justify-content:space-between;scrollbar-width:none;margin:0}nav a{font-size:17px;padding:10px 0}.lang{margin-left:auto}.hero .btn{width:100%;max-width:330px}.hero .go{width:100%}#top picture img{object-position:50% 60%}}
+@media(max-width:760px){header{flex-wrap:wrap;padding:8px 16px}nav{order:2;width:100%;overflow-x:auto;gap:4px 14px;justify-content:space-between;scrollbar-width:none;margin:0}nav a{font-size:17px;padding:10px 0}.lang{margin-left:0}.hero .btn{width:100%;max-width:330px}.hero .go{width:100%}#top picture img{object-position:50% 60%}}
 header{background:var(--deep);color:#fff}.hero{padding-top:clamp(32px,6vh,64px)}.hero h2{color:#ffe3a3;max-width:20ch;margin:0 auto auto;text-shadow:0 2px 18px #000a}
 .ak-nazva{background:radial-gradient(ellipse at 50% 100%,#2f55b4,#0000 72%),var(--deep);color:#fff;text-align:center;padding:clamp(18px,3vh,34px) 16px clamp(16px,2.6vh,28px);border-bottom:3px solid #c99a4a}.ak-nazva h1{font-size:clamp(40px,8vw,88px);color:#ffe3a3}.ak-nazva .lyt{width:100%;filter:drop-shadow(0 6px 14px #000a)}.ak-nazva p{margin:6px auto 0;font-size:clamp(20px,2.1vw,26px);line-height:1.3}
 </style>
-<header><nav><a href="#platon"><span lang="uk">Платон</span><span lang="en">Plato</span></a><a href="#vytoky"><span lang="uk">Витоки</span><span lang="en">Origins</span></a><a href="#napriamy"><span lang="uk">Напрями</span><span lang="en">Disciplines</span></a><a href="#shliakhy"><span lang="uk">Ордени</span><span lang="en">Orders</span></a><a href="#knyhy"><span lang="uk">Журнал</span><span lang="en">Magazine</span></a><a href="#vstup"><span lang="uk">Вступити</span><span lang="en">Join</span></a></nav><div class="lang"><button data-set="uk" aria-pressed="true">УКР</button><button data-set="en" aria-pressed="false">ENG</button></div></header>
+<header><nav><a href="#platon"><span lang="uk">Платон</span><span lang="en">Plato</span></a><a href="#vytoky"><span lang="uk">Витоки</span><span lang="en">Origins</span></a><a href="#napriamy"><span lang="uk">Напрями</span><span lang="en">Disciplines</span></a><a href="#shliakhy"><span lang="uk">Ордени</span><span lang="en">Orders</span></a><a href="#knyhy"><span lang="uk">Журнал</span><span lang="en">Magazine</span></a><a href="#vstup"><span lang="uk">Вступити</span><span lang="en">Join</span></a></nav><button id="zvuk" aria-pressed="true" aria-label="Шелест сувоїв / Scroll sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><div class="lang"><button data-set="uk" aria-pressed="true">УКР</button><button data-set="en" aria-pressed="false">ENG</button></div></header>
 <div class="ak-nazva"><h1 data-lyti="span" data-lyti-max="92" data-lyti-mob="58"><span lang="uk">Академія Аркадія</span><span lang="en">Academy Arcadia</span></h1>
 <p><span lang="uk">Громадська організація</span><span lang="en">Civic organization</span></p></div>
 <style>
@@ -224,8 +225,17 @@ footer{background:var(--deep);color:#f7eed9;text-align:center;padding:34px 20px 
 <footer><p class="f"><span lang="uk">Академія Аркадія</span><span lang="en">Academy Arcadia</span></p><p><a data-l href="../embassy/"><span lang="uk">ГО «Посольство культурної дипломатії»</span><span lang="en">NGO “Embassy of Cultural Diplomacy”</span></a></p><div data-snv-slot></div></footer>
 <script>
 {const $$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+/* шелест папірусу: синтезований, тихий; браузер дозволяє звук після першого дотику */
+let AC,mute=false;try{mute=localStorage.getItem('ak-zvuk')=='0'}catch{}
+const zb=document.getElementById('zvuk');zb.setAttribute('aria-pressed',!mute);
+const wake=()=>{if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!='running')AC.resume()}catch{}};
+['pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,wake,{passive:true}));
+const shelest=s=>{if(mute||!AC||AC.state!='running'||document.hidden)return;const f=AC.sampleRate,n=Math.floor(f*(s+.25)),b=AC.createBuffer(1,n,f),d=b.getChannelData(0);let w=.5,t=.5,g=0;
+for(let i=0;i<n;i++){const u=i/n;if(i%Math.floor(f*.035)==0)t=.25+Math.random()*.75;w+=(t-w)*.0012;if(Math.random()<26/f)g=.5+Math.random()*.9;g*=.9965;d[i]=(Math.random()*2-1)*(w*.5+g)*Math.min(1,u*9)*Math.pow(1-u,.8)}
+const q=AC.createBufferSource(),hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),v=AC.createGain();q.buffer=b;hp.type='highpass';hp.frequency.value=900;lp.type='lowpass';lp.frequency.value=4800;v.gain.value=.22;q.connect(hp).connect(lp).connect(v).connect(AC.destination);q.start()};
+zb.onclick=()=>{mute=!mute;zb.setAttribute('aria-pressed',!mute);try{localStorage.setItem('ak-zvuk',mute?'0':'1')}catch{}if(!mute){wake();setTimeout(()=>shelest(1),120)}else if(AC)AC.suspend()};
 /* сувої */
-if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){R.classList.add('sv-on');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.style.setProperty('--sv',Math.min(3,1.1+e.target.offsetHeight/650)+'s');e.target.classList.add('o')}}),{rootMargin:'0px 0px -22% 0px'});$$('.sv').forEach(s=>io.observe(s))}
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){R.classList.add('sv-on');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.style.setProperty('--sv',Math.min(3,1.1+e.target.offsetHeight/650)+'s');e.target.classList.add('o');shelest(parseFloat(e.target.style.getPropertyValue('--sv')))}}),{rootMargin:'0px 0px -22% 0px'});$$('.sv').forEach(s=>io.observe(s))}
 /* Квітка Життя на фронтоні */
 let s='<circle cx="650" cy="118" r="46"/><g clip-path="url(#c)">';for(let i=-4;i<5;i++)for(let j=-4;j<5;j++)s+=`<circle cx="${650+(i+j/2)*15}" cy="${118+j*13}" r="15" stroke-width="1.300"/>`;document.getElementById('fl').innerHTML=s+'</g>';
 const T={uk:'Академія Аркадія',en:'Academy Arcadia'};
