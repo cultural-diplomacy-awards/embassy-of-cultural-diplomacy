@@ -67,6 +67,9 @@ uk: {
   "foot.sections": "Розділи", "foot.contacts": "Контакти", "foot.honor": "Відзнака «Культурний дипломат»", "foot.apply": "Подати заявку",
   "foot.fb": "📘 Facebook — Положення про відзнаку", "foot.copy": "ГО «Посольство культурної дипломатії». Усі права захищено.", "foot.top": "Нагору ↑",
   "logo.alt": "Емблема ГО «Посольство культурної дипломатії»",
+  "set.dip": "Диплом Міжнародної премії «Культурна дипломатія»",
+  "set.cert": "Посвідчення до почесного знака «Культурний дипломат»",
+  "set.badge": "Почесний знак «Культурний дипломат» у футлярі",
   cats: {all:"Усі",lit:"📖 Література",music:"🎵 Музика",stage:"🎭 Сцена та кіно",art:"🎨 Мистецтво та дизайн",craft:"🏺 Ремесла та фольклор",society:"📚 Освіта, медицина, медіа",sport:"⚽ Спорт",law:"⚖️ Право та бізнес"},
   laureates: [
     ["Артисти та актори","що підкорюють сцени та екрани, несучи глядачам неперевершені емоції"],
@@ -176,6 +179,9 @@ en: {
   "foot.sections": "Sections", "foot.contacts": "Contacts", "foot.honor": "“Cultural Diplomat” distinction", "foot.apply": "Apply",
   "foot.fb": "📘 Facebook — Regulations of the distinction", "foot.copy": "NGO “Embassy of Cultural Diplomacy”. All rights reserved.", "foot.top": "Back to top ↑",
   "logo.alt": "Emblem of the NGO “Embassy of Cultural Diplomacy”",
+  "set.dip": "Diploma of the International Award “Cultural Diplomacy”",
+  "set.cert": "Certificate of the honorary badge “Cultural Diplomat”",
+  "set.badge": "Honorary badge “Cultural Diplomat” in its case",
   cats: {all:"All",lit:"📖 Literature",music:"🎵 Music",stage:"🎭 Stage & film",art:"🎨 Art & design",craft:"🏺 Crafts & folklore",society:"📚 Education, medicine, media",sport:"⚽ Sport",law:"⚖️ Law & business"},
   laureates: [
     ["Performers and actors","who conquer stages and screens, giving audiences unforgettable emotions"],
@@ -285,6 +291,9 @@ de: {
   "foot.sections": "Bereiche", "foot.contacts": "Kontakt", "foot.honor": "Auszeichnung „Kulturdiplomat“", "foot.apply": "Bewerben",
   "foot.fb": "📘 Facebook – Statut der Auszeichnung", "foot.copy": "NGO „Botschaft der Kulturdiplomatie“. Alle Rechte vorbehalten.", "foot.top": "Nach oben ↑",
   "logo.alt": "Emblem der NGO „Botschaft der Kulturdiplomatie“",
+  "set.dip": "Diplom des Internationalen Preises „Kulturdiplomatie“",
+  "set.cert": "Urkunde zum Ehrenzeichen „Kulturdiplomat“",
+  "set.badge": "Ehrenzeichen „Kulturdiplomat“ im Etui",
   cats: {all:"Alle",lit:"📖 Literatur",music:"🎵 Musik",stage:"🎭 Bühne & Film",art:"🎨 Kunst & Design",craft:"🏺 Handwerk & Folklore",society:"📚 Bildung, Medizin, Medien",sport:"⚽ Sport",law:"⚖️ Recht & Wirtschaft"},
   laureates: [
     ["Künstler und Schauspieler","die Bühnen und Leinwände erobern und dem Publikum unvergessliche Emotionen schenken"],
@@ -394,6 +403,9 @@ fr: {
   "foot.sections": "Rubriques", "foot.contacts": "Contacts", "foot.honor": "Distinction « Diplomate culturel »", "foot.apply": "Candidater",
   "foot.fb": "📘 Facebook — Règlement de la distinction", "foot.copy": "ONG « Ambassade de la diplomatie culturelle ». Tous droits réservés.", "foot.top": "Haut de page ↑",
   "logo.alt": "Emblème de l'ONG « Ambassade de la diplomatie culturelle »",
+  "set.dip": "Diplôme du Prix international « Diplomatie culturelle »",
+  "set.cert": "Certificat de l'insigne d'honneur « Diplomate culturel »",
+  "set.badge": "Insigne d'honneur « Diplomate culturel » dans son écrin",
   cats: {all:"Tous",lit:"📖 Littérature",music:"🎵 Musique",stage:"🎭 Scène et cinéma",art:"🎨 Art et design",craft:"🏺 Artisanat et folklore",society:"📚 Éducation, médecine, médias",sport:"⚽ Sport",law:"⚖️ Droit et affaires"},
   laureates: [
     ["Artistes et comédiens","qui conquièrent scènes et écrans et offrent au public des émotions inoubliables"],
@@ -503,6 +515,9 @@ ja: {
   "foot.sections": "メニュー", "foot.contacts": "お問い合わせ", "foot.honor": "名誉章「文化外交官」", "foot.apply": "応募する",
   "foot.fb": "📘 Facebook — 名誉章の規程", "foot.copy": "NGO「文化外交大使館」. All rights reserved.", "foot.top": "ページの先頭へ ↑",
   "logo.alt": "NGO「文化外交大使館」の紋章",
+  "set.dip": "国際賞「文化外交」の賞状",
+  "set.cert": "名誉章「文化外交官」の証書",
+  "set.badge": "ケース入りの名誉章「文化外交官」",
   cats: {all:"すべて",lit:"📖 文学",music:"🎵 音楽",stage:"🎭 舞台・映画",art:"🎨 美術・デザイン",craft:"🏺 工芸・民俗",society:"📚 教育・医療・メディア",sport:"⚽ スポーツ",law:"⚖️ 法律・ビジネス"},
   laureates: [
     ["俳優・アーティスト","舞台とスクリーンで観客に忘れがたい感動を届ける人々"],
