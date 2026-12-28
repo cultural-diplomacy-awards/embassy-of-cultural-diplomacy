@@ -51,6 +51,15 @@ body #platon .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body #platon .
 /* заголовки грецьким написом: власний шрифт Академії (усі українські й латинські літери) */
 @font-face{font-family:"Arkadia Greek";src:url(arkadia-greek.woff) format("woff");font-display:swap}
 :is(#platon,#vytoky,#top,#napriamy,#shliakhy,#istoriia,#knyhy,#hra,#vstup) :is(h2,h3,.pr small,.br dt,.br dd b,.tl b){font-family:"Arkadia Greek",Forum,Georgia,serif;font-weight:400;line-height:1.16}#napriamy .naos h3{font-size:clamp(23px,2vw,27px)}
+/* дев’ять напрямів, висічені на стіні храму (камінь — малюнок Романа); написи тоновані червоним, як у давніх греків */
+body .naos{background:linear-gradient(#2a180a8c,#2a180a00 130px),linear-gradient(90deg,#2a180a4d,#0000 12%,#0000 88%,#2a180a4d),url(stina.webp) center top/1040px auto;color:#2b1809;padding-bottom:84px}
+body .naos article{position:relative;isolation:isolate;padding-block:30px 34px}
+body .naos article::before{content:"";position:absolute;inset:0 18px;z-index:-1;background:radial-gradient(closest-side,#f8e9cde8,#f5e3c2b8 66%,#f3e0bd00)}
+body .naos svg{width:84px;height:84px;stroke:#6b3413;stroke-width:2.4;filter:drop-shadow(0 1.200px 0 #fff6e0) drop-shadow(0 -1px 0 #3a1a0866)}
+body #napriamy .naos h3{font-size:clamp(25px,2.2vw,30px);color:#8a2413;text-shadow:0 1px 0 #fff3d6,0 -1px 0 #4a120640;margin-bottom:12px}
+body .naos article p{font-weight:500;font-size:20px;color:#2b1809;text-shadow:0 1px 0 #fff3d6cc}
+@media(max-width:1100px) and (min-width:901px){body .naos article{padding-inline:40px}body .naos article p{font-size:18px}}
+@media(max-width:900px){body .naos{background-size:auto,auto,760px auto}body .naos article{padding:26px 50px 30px}body .naos article::before{inset:0 34px}body #napriamy .naos h3{font-size:27px}}
 /* Ордени на воскових дощечках (малюнок Романа) */
 body #shliakhy{background:linear-gradient(100deg,#fff0,#fff9 30%,#fff0 60%),var(--marble);color:var(--ink)}
 body #shliakhy h2{color:var(--blue)}
