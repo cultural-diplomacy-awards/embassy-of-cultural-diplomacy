@@ -10,7 +10,7 @@ const PFX=EN?"en/":"", ROOT=EN?(B.root_en||B.root+"en/"):B.root;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nw=t=>esc(t).replace(/«[^«»]{1,42}»|“[^“”]{1,42}”/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
-const medal=`<span class="medal"><img src="img/medal.jpg" alt=""></span>`;
+const medal=`<span class="medal dpl"><img src="img/hramota-s.webp" alt=""></span>`;
 const TX={
 uk:{
  AWARD:`<span class="ln">Міжнародної премії</span><span class="ln">«Велич Жінки України»</span>`,
