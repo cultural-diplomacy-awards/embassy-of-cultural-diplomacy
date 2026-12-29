@@ -681,7 +681,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
   .fb .bcover::before{content:"";position:absolute;inset:14px;border:1px solid rgba(233,207,143,.55);outline:1px solid rgba(233,207,143,.25);outline-offset:4px}
   .fb .bcover img{width:110px;aspect-ratio:1;border-radius:50%;background:#fbf6ea;padding:5px;box-shadow:0 0 0 2px #d8b56a,0 0 40px rgba(241,220,160,.3)}
 
-  /* порожня сторінка перед розділом */
+  .fb .bcover::before{display:none}
+.fb .obkz{inset:0!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important}.fb .obkz .spine{display:none}.fb .obkz .artv{left:0;right:0}
+.fb .obkz img{width:auto;aspect-ratio:auto;border-radius:0;background:none;padding:0;box-shadow:none}.fb .obkz img.lt{width:calc(var(--u)*var(--w))}.fb .obkz .orb .art img{width:100%;height:100%}
+.fb .bcover a.tosite{position:absolute!important;left:50%;top:71.2%;transform:translate(-50%,-50%);z-index:8!important}
+/* порожня сторінка перед розділом */
   .blankpg{display:grid;place-items:center;height:100%}
   .blankpg .fx2{font:500 26px var(--disp);color:var(--gold)}
 
@@ -1001,7 +1005,7 @@ function build(){
     if(sec.id==='cover'){
       const r=single(sec,'cover');r.kind='cover';secStart.cover=0;
       {const L=window.__ALM_LANG||'uk',o=r.pc.querySelector('.orb')||r.pc.querySelector('.star'),c=document.createElement('div');c.className='obk art obkm';c.innerHTML=OBK.front('muses',L,'<span class="medal"></span>');
-       if(o){o.classList.remove('has-live');c.querySelector('.medal').appendChild(o)}r.pc.style.display='none';r.el.appendChild(c)}
+       if(o){o.classList.remove('has-live');window.__bkOrb=o.cloneNode(true);c.querySelector('.medal').appendChild(o)}r.pc.style.display='none';r.el.appendChild(c)}
       special('<div class="endp"><img src="../order.webp" alt=""></div>','endp');
       return}
     const chapter=sec.hasAttribute('data-toc')||sec.id==='slovo'||sec.id==='zmist'||sec.id==='epigraf';
@@ -1014,7 +1018,8 @@ function build(){
   });
   if(P.length%2===1)blank();   // форзац праворуч, задня обкладинка на звороті
   special('<div class="endp"><img src="../order.webp" alt=""></div>','endp');
-  special('<div class="bcover"><img src="../order.webp" alt=""><a class="tosite" href="'+(window.__SITE_HREF||'../')+'" data-site><img src="../order-square.jpg" alt=""><span>'+T('На сайт Ордена')+'</span></a></div>','bcover');
+  special('<div class="bcover"><div class="obk art obkm obkz">'+OBK.back('muses',window.__ALM_LANG||'uk','<span class="medal"></span>')+'</div><a class="tosite" href="'+(window.__SITE_HREF||'../')+'" data-site><img src="../order-square.jpg" alt=""><span>'+T('На сайт Ордена')+'</span></a></div>','bcover');
+  {const m=P[P.length-1].el.querySelector('.obkz .medal');if(m&&window.__bkOrb)m.appendChild(window.__bkOrb)}   // той самий Орден, що й на передній обкладинці
   // номери сторінок
   P.forEach((p,i)=>{if(p.kind==='flow'||p.kind==='blank'){p.el.insertAdjacentHTML('beforeend',`<div class="ffolio" aria-hidden="true">${i}</div>`)}});
 }
