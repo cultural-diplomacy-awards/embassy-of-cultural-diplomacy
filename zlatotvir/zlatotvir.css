@@ -152,3 +152,5 @@ html[lang] .cv .iss{font-size:calc(var(--u)*2.45);gap:calc(var(--u)*1.35);letter
 
 /* комплект лауреатки: на широкому екрані тримаємо верх грамоти в кадрі */
 img[src*="drahomaretska"],img[src*="yakimenko"]{object-position:50% 22%!important}
+
+video.live{pointer-events:none;background:#12040a}video.live::-webkit-media-controls,video.live::-webkit-media-controls-start-playback-button{display:none!important}

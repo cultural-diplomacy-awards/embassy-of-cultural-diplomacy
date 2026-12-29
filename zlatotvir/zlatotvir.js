@@ -14,7 +14,7 @@ const spk=(w,h,a,c="",fit="xMidYMid slice")=>`<svg class="spk ${c}" viewBox="0 0
 const rays=`<svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true">${Array.from({length:48},(_,i)=>`<path transform="rotate(${i*7.5})" opacity="${i%2?.35:.8}" d="M0 -${i%2?80:98}L${i%2?.9:1.7} 0H-${i%2?.9:1.7}Z"/>`).join("")}</svg>`;
 const ram=`<div class="ram" aria-hidden="true"><b class="t"></b><b class="b"></b><b class="l"></b><b class="r"></b><i></i><i></i><i></i><i></i></div>`;
 const V={
-cover:p=>["cv",`<img class="wo" src="img/${p.img}" alt="${["Леонардо да Вінчі в синьому береті й оксамиті із золотою українською вишивкою","Leonardo da Vinci in a blue beret and velvet with golden Ukrainian embroidery"][L]}" draggable="false"><div class="sh"></div>${spk(100,100,[[.13,.03,7],[.52,.025,8],[.9,.05,7],[.33,.05,6]],"sp1","none")}${mast()}<p class="mot">${t(p.motto)}</p><div class="cap bottom"><div class="iss">${p.themes.map(x=>`<span>${t(x)}</span>`).join("<i></i>")}</div><h1>${tl(p.main)}</h1><p class="sub">${t(p.sub)}</p><div class="ft"><div class="num">${t(p.issue)}</div><div class="flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>${["Гортайте сторінки","Swipe the pages"][L]}</span></div></div></div>${ram}<div class="gl"></div>`],
+cover:p=>["cv",`<video class="wo live" src="img/${p.video}" poster="img/${p.img}" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="${["Леонардо да Вінчі в синьому береті й оксамиті із золотою українською вишивкою","Leonardo da Vinci in a blue beret and velvet with golden Ukrainian embroidery"][L]}"></video><div class="sh"></div>${spk(100,100,[[.13,.03,7],[.52,.025,8],[.9,.05,7],[.33,.05,6]],"sp1","none")}${mast()}<p class="mot">${t(p.motto)}</p><div class="cap bottom"><div class="iss">${p.themes.map(x=>`<span>${t(x)}</span>`).join("<i></i>")}</div><h1>${tl(p.main)}</h1><p class="sub">${t(p.sub)}</p><div class="ft"><div class="num">${t(p.issue)}</div><div class="flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>${["Гортайте сторінки","Swipe the pages"][L]}</span></div></div></div>${ram}<div class="gl"></div>`],
 laur:(p,i)=>["la",`<img class="im" src="img/promeni.jpg" alt="" draggable="false"><figure><img src="img/${p.img}" alt="${t(p.h)}" draggable="false"></figure><div class="cap bottom dark">${tag(p)}<h2>${tl(p.h)}</h2><p class="ld">${tl(p.lead)}</p></div>`+fo(i,1)],
 art:(p,i)=>["",im(p)+`<div class="gl"></div><div class="cap ${p.at}${p.dark?" dark":""}">${p.quote?`<p class="q">${tl(p.quote)}</p>${p.by?`<p class="by">${t(p.by)}</p>`:""}`:`${tag(p)}<h2>${tl(p.h)}</h2><p class="ld">${tl(p.lead)}</p>`}</div>`+fo(i,p.dark)],
 /* живий тривимірний Орден: спільний рушій assets/jewel3d.js, p.d3 — тека з картами; без WebGL лишається світлина */
@@ -49,7 +49,7 @@ let sl,sr;
 function put(s,i){if(i>=0&&i<M){if(els[i].parentNode!==s){back(s);s.append(els[i])}}else back(s)}
 function back(s){while(s.firstChild)meas.append(s.firstChild)}
 function show(){near(cur);if(!sl){sl=document.createElement("div");sl.className="slot l";sr=document.createElement("div");sr.className="slot r";book.append(sl,sr)}
- put(sl,single?-1:cur-1);put(sr,cur);window.jewel3d&&[sl,sr].forEach(s=>jewel3d.scan(s));cam(cur);ui();for(let i=cur-3;i<cur+5;i++)els[i]&&els[i].querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}))}
+ put(sl,single?-1:cur-1);put(sr,cur);window.jewel3d&&[sl,sr].forEach(s=>jewel3d.scan(s));cam(cur);ui();alive();for(let i=cur-3;i<cur+5;i++)els[i]&&els[i].querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}))}
 const cam=c=>book.style.transform=`translateX(${single?0:c===0?-pw/2:c>=M?pw/2:0}px)`;
 /* ---- шелест: той самий, що в альманахах ---- */
 let ac=null,sound=true;try{sound=localStorage.getItem("almanakh-sound")!=="off"}catch(e){}
@@ -63,7 +63,11 @@ function rustle(){if(!sound)return;const a=ctx();if(!a)return;const t0=a.current
 for(const e of["pointerdown","keydown"])addEventListener(e,()=>sound&&ctx(),true);
 /* ---- аркуш із трьох сегментів, що вигинається ---- */
 const inc=()=>single?1:2,can=f=>f?cur+inc()<=(single?M-1:M):cur-inc()>=0;
-const clone=i=>{if(i<0||i>=M){const b=document.createElement("div");b.className="pg blank";return b}const c=els[i].cloneNode(true);c.querySelectorAll("img").forEach(m=>m.decoding="sync");const a=els[i].querySelectorAll("canvas");c.querySelectorAll("canvas").forEach((m,j)=>{try{a[j].width&&m.getContext("2d").drawImage(a[j],0,0)}catch(e){}});return c};
+/* жива обкладинка: грає сама; на аркуші, що гортається, стоїть її поточний кадр */
+function still(a,c){const v=a.querySelector("video"),k=c.querySelector("video");if(!k)return;const n=document.createElement("canvas"),W=v.videoWidth,H=v.videoHeight;if(!W||v.readyState<2){const m=new Image;m.src=v.poster;m.className=k.className;m.alt="";k.replaceWith(m);return}n.width=W;n.height=H;n.className=k.className;n.getContext("2d").drawImage(v,0,0);k.replaceWith(n)}
+function alive(){for(const v of document.querySelectorAll("video.live")){v.muted=true;if(book.contains(v)&&!document.hidden){if(v.paused){const q=v.play();q&&q.catch(()=>{})}}else v.pause()}}
+document.addEventListener("visibilitychange",alive);addEventListener("pointerdown",alive,true);
+const clone=i=>{if(i<0||i>=M){const b=document.createElement("div");b.className="pg blank";return b}const c=els[i].cloneNode(true);still(els[i],c);c.querySelectorAll("img").forEach(m=>m.decoding="sync");const a=els[i].querySelectorAll("canvas");c.querySelectorAll("canvas").forEach((m,j)=>{try{a[j].width&&m.getContext("2d").drawImage(a[j],0,0)}catch(e){}});return c};
 /* тінь від аркуша на сторінках під ним */
 const shR=document.createElement("div"),shL=document.createElement("div");shR.className="under r";shL.className="under l";
 function begin(f){const to=cur+(f?inc():-inc()),F=f?cur:to,B=single?-1:F+1,T=document.createElement("div");T.className="turn";
