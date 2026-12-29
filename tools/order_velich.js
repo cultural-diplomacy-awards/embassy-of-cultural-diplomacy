@@ -70,5 +70,5 @@ $('#form').onsubmit=async e=>{e.preventDefault();const t=OV_T[lang],m=$('#msg'),
   b.disabled=false};
 let s;try{s=localStorage.getItem('kd-lang')}catch{}const q=new URLSearchParams(location.search).get('lang');if(q)s=q==='uk'?'uk':'en';
 setLang(s==='en'?'en':'uk');
-starTap({mark:'#top .order',key:'ovSky',base:'sky',file:'ad-astra.js?v=202612291615',ready:()=>window.AD_ASTRA?AD_ASTRA():false,langs:'.lang',get:()=>lang,set:setLang});
+starTap({mark:'#top .order',key:'ovSky',base:'sky',file:'ad-astra.js?v=202612291830',ready:()=>window.AD_ASTRA?AD_ASTRA():false,langs:'.lang',get:()=>lang,set:setLang});
 }

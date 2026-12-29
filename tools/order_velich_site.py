@@ -64,7 +64,8 @@ def holder(l):
       f'<em>{S(r[0],r[1],r[2])}</em><i>{S(l["country"],l["en"]["country"],RC.get(l["country"],l["country"]))}</i></a></li>')
 holders=''.join(map(holder,L))
 I='../velich-zhinky-ukrainy/orden-knyha/img/'
-SHOTS=[('yevheniia-kharsiuk','yevheniia-kharsiuk-photo.jpg',1024,1536,'50% 20%',('Євгенія Харсюк','Yevheniia Kharsiuk','Евгения Харсюк')),
+SHOTS=[('anna-hetsko','anna-hetsko-photo.jpg',720,1280,'50% 38%',('Анна Гецко','Anna Hetsko','Анна Гецко')),
+('yevheniia-kharsiuk','yevheniia-kharsiuk-photo.jpg',1024,1536,'50% 20%',('Євгенія Харсюк','Yevheniia Kharsiuk','Евгения Харсюк')),
 ('iryna-holovatiuk-yuzefpolska','iryna-holovatiuk-yuzefpolska-photo.jpg',613,1024,'50% 62%',('Ірина Головатюк-Юзефпольська','Iryna Holovatiuk-Yuzefpolska','Ирина Головатюк-Юзефпольская')),
 ('vladyslava-melnykova','vladyslava-melnykova-photo2.jpg',1400,933,'50% 40%',('Владислава Мельникова','Vladyslava Melnykova','Владислава Мельникова')),
 ('iryna-balan','iryna-balan-photo.jpg',788,1400,'50% 45%',('Ірина Балан','Iryna Balan','Ирина Балан'))]
