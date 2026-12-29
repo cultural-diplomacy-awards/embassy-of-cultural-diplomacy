@@ -44,6 +44,13 @@ p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}a{color:inherit}img{display:blo
 .pr{max-width:1180px!important;column-gap:24px!important}.fin .sv{max-width:960px;margin:auto;text-align:center}
 body #platon .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body #platon .t{padding-inline:12px max(12px,calc(50vw - 640px))}
 @media(max-width:900px){.sv{--r:48px}#istoriia .sv-p{border-image-source:url(papirus.webp)}body #platon .g{grid-template-columns:minmax(0,1fr)}body #platon .t{padding:26px 0 44px}.sv-p{padding-inline:20px}#vytoky>.w,#istoriia>.w{width:100%}.sv-on .pr article+article .sv{transition-delay:0s}}
+/* верхній сувій (Слово Платона) чекає дотику: так телефон дозволяє шелест, як у храмі Муз */
+.rz{display:none}
+.sv-on #platon .sv{height:auto;margin-bottom:calc((var(--o) - 1)*(var(--h,0px) - var(--r)*1.85 - 74px))}
+.sv-on #platon .sv:not(.o){pointer-events:none}
+.sv-on #platon .sv:not(.o) .rz{display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0 0 auto;height:calc(var(--r)*1.85 + 70px);z-index:3;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0 0 10px;font:400 27px/1.2 Forum,Georgia,serif;color:#7d210c;-webkit-tap-highlight-color:transparent}
+.rz::before{content:"";position:absolute;left:50%;top:calc(var(--r)*.925 - 32px);width:64px;height:64px;margin-left:-32px;border-radius:50%;border:3px solid #7d210c;animation:klych 2.6s ease-out infinite}
+@keyframes klych{0%{transform:scale(.35);opacity:0}25%{opacity:.95}100%{transform:scale(1.25);opacity:0}}
 @media print{.sv-on .sv{--o:1}}
 .meander{height:46px;background:var(--meander) center/40px 30px repeat-x,var(--blue);border-block:3px solid #c99a4a}
 </style><link rel="preload" as="font" type="font/woff" href="arkadia-greek.woff" crossorigin>
@@ -151,7 +158,7 @@ header{background:var(--deep);color:#fff}.hero{padding-top:clamp(32px,6vh,64px)}
 @media(max-width:900px){#platon .g{grid-template-columns:minmax(0,1fr)}#platon figure{min-height:0;aspect-ratio:4/3}#platon .t{padding:40px 20px 52px}}
 </style>
 <div id="platon" data-snv-strip role="region"><div class="g"><figure><img fetchpriority="high" src="plato.webp" width="1152" height="864" alt="Платон на мармурових сходах храму Академії: у білому гіматії, зі сувоєм у руці, підносить перст до неба"></figure>
-<div class="t"><div class="sv"><b class="sv-t"></b><div class="sv-p"><h2><span lang="uk">Слово Платона</span><span lang="en">The word of Plato</span></h2>
+<div class="t"><div class="sv"><button type="button" class="rz"><span lang="uk">Розгорнути сувій</span><span lang="en">Unroll the scroll</span></button><b class="sv-t"></b><div class="sv-p"><h2><span lang="uk">Слово Платона</span><span lang="en">The word of Plato</span></h2>
 <blockquote lang="uk"><p>Радій, мандрівнику! Академія жива, і ти стоїш на її порозі.</p><p>Колись я відкрив її в Афінах, у тінистому гаю Академа. Туди йшли юнаки й мудреці з усієї Еллади, щоб разом шукати Істину, Добро і Красу.</p><p>Минуло двадцять чотири століття. Сьогодні Академія Аркадія сяє в Одесі, над Чорним морем, і заснували її митці. Береги інші, а світло те саме. Увійди: тепер воно належить і тобі.</p></blockquote>
 <blockquote lang="en"><p>Rejoice, traveller! The Academy lives, and you stand upon its threshold.</p><p>Once I opened it in Athens, in the shady grove of Academus. Young people and sages came there from all of Hellas to seek Truth, Goodness and Beauty together.</p><p>Twenty-four centuries have passed. Today Academy Arcadia shines in Odesa, above the Black Sea, and it was founded by artists. The shores are different, the light is the same. Enter: now it belongs to you as well.</p></blockquote></div><div class="sv-b"><b></b></div></div></div></div></div>
 <div class="meander"></div>
@@ -311,7 +318,9 @@ zb.onclick=()=>{mute=!mute;zb.setAttribute('aria-pressed',!mute);try{localStorag
 D.forEach(d=>{d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-pressed',false);d.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();set(d)}})});
 document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.br dd');if(d||document.querySelector('.br .blyz'))set(d)});document.addEventListener('keydown',e=>{if(e.key=='Escape')set(null)})}
 /* сувої */
-if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){R.classList.add('sv-on');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.style.setProperty('--sv',Math.min(3,1.1+e.target.offsetHeight/650)+'s');e.target.classList.add('o');shelest(parseFloat(e.target.style.getPropertyValue('--sv')))}}),{rootMargin:'0px 0px -22% 0px'});$$('.sv').forEach(s=>io.observe(s))}
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){R.classList.add('sv-on');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.style.setProperty('--sv',Math.min(3,1.1+e.target.offsetHeight/650)+'s');e.target.classList.add('o');shelest(parseFloat(e.target.style.getPropertyValue('--sv')))}}),{rootMargin:'0px 0px -22% 0px'});const pl=document.querySelector('#platon .sv');$$('.sv').forEach(s=>s!==pl&&io.observe(s));
+const mi=()=>pl.style.setProperty('--h',pl.offsetHeight+'px');mi();if('ResizeObserver'in window)new ResizeObserver(mi).observe(pl);else addEventListener('resize',mi);
+pl.querySelector('.rz').onclick=()=>{const t=Math.min(3,1.1+pl.offsetHeight/650);pl.style.setProperty('--sv',t+'s');pl.classList.add('o');wake();if(!mute&&AC)AC.resume().then(()=>shelest(t),()=>{})}}
 /* Квітка Життя на фронтоні */
 let s='<circle cx="650" cy="118" r="46"/><g clip-path="url(#c)">';for(let i=-4;i<5;i++)for(let j=-4;j<5;j++)s+=`<circle cx="${650+(i+j/2)*15}" cy="${118+j*13}" r="15" stroke-width="1.300"/>`;document.getElementById('fl').innerHTML=s+'</g>';
 const T={uk:'Академія Аркадія',en:'Academy Arcadia'};
