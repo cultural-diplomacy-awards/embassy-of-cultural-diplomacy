@@ -28,7 +28,7 @@ section{padding-block:clamp(60px,8vw,110px)}
 button,.btn{font:600 17px/1.2 "Fira Sans",sans-serif;min-height:48px;padding:12px 22px;border-radius:6px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .btn.g{background:var(--gold);color:#2a1c04;border-color:var(--gold)}
 #zhurnal{background:radial-gradient(circle at 76% 50%,#27489a 0,#0000 50%),#0b1c5a;color:#eef1f8;border-top:1px solid #f1cf7a55}#zhurnal h2{color:var(--gold)}#zhurnal h2 span{display:block}#zhurnal p{margin:22px 0 26px;font-size:20px}#zhurnal p b{color:var(--gold)}
-#zhurnal .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:40px 70px;align-items:center}.mg{display:block;width:100%;max-width:370px;margin:auto;order:2}.mg img{display:block;width:100%;height:auto;box-shadow:0 30px 60px #000a;transition:transform .5s}.mg:hover img{transform:translateY(-6px)}
+#zhurnal .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:40px 70px;align-items:center}.mg{display:block;width:100%;max-width:370px;margin:auto;order:2}.mg img,.mg video{display:block;width:100%;height:auto;box-shadow:0 30px 60px #000a;transition:transform .5s}.mg:hover img,.mg:hover video{transform:translateY(-6px)}
 @media(max-width:820px){#zhurnal .w{grid-template-columns:minmax(0,1fr)}.mg{order:0;max-width:min(320px,84%)}}
 /* рубчаста стрічка медалі */
 .rib{height:30px;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 5px),linear-gradient(90deg,var(--blue) 50%,var(--yel) 50%)}
@@ -89,7 +89,7 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 <p lang="en">A golden book of honour in which the names of the creators crowned with the honorary title shine forever. Open its blue binding, turn the pages and hear them rustle: here live the symbols of the medal, a solemn ode to the artists and the inspired destinies of the laureates.</p>
 <a class="btn g" data-alm href="knyha/"><span lang="uk">Відкрити альманах</span><span lang="en">Open the almanac</span></a></div></div></section>
 
-<section id="zhurnal"><div class="w"><a class="mg" data-mag href="../zlatotvir/" aria-label="Журнал «Златотвір»"><img lang="uk" src="zlatotvir-uk.jpg" width="700" height="1162" alt="Обкладинка журналу «Златотвір»: Леонардо да Вінчі в береті та синьому оксамиті з українською вишивкою"><img lang="en" src="zlatotvir-en.jpg" width="700" height="1162" alt="Cover of ZLATOTVIR magazine: Leonardo da Vinci in a beret and blue velvet with Ukrainian embroidery"></a>
+<section id="zhurnal"><div class="w"><a class="mg" data-mag href="../zlatotvir/" aria-label="Журнал «Златотвір»"><video class="lv" lang="uk" src="../embassy/zhurnaly/covers/zlatotvir-uk.mp4?v=2" poster="../embassy/zhurnaly/covers/zlatotvir-uk.webp?v=2" width="552" height="920" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label=""></video><video class="lv" lang="en" src="../embassy/zhurnaly/covers/zlatotvir-en.mp4?v=2" poster="../embassy/zhurnaly/covers/zlatotvir-en.webp?v=2" width="552" height="920" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label=""></video></a>
 <div><h2 lang="uk" data-lyti=".and,.ln"><span class="and">Журнал</span><span class="ln">«Златотвір»</span></h2><h2 lang="en" data-lyti=".and,.ln"><span class="and">The magazine</span><span class="ln">ZLATOTVIR</span></h2>
 <p lang="uk"><b>Мистецтво, що сяє крізь віки.</b> Величний журнал про творців, чиї імена засяяли золотом. У першому номері Леонардо да Вінчі зустрічається з геніями України: Катериною Білокур, Максимом Березовським, Марією Заньковецькою, Лесею Українкою та Олександром Архипенком. Поруч сяють наш славетний сучасник, скульптор Олег Пінчук, і лауреати почесного звання.</p>
 <p lang="en"><b>Art that shines through the ages.</b> A stately magazine about creators whose names shine in gold. In the first issue Leonardo da Vinci meets the geniuses of Ukraine: Kateryna Bilokur, Maksym Berezovsky, Mariia Zankovetska, Lesia Ukrainka and Alexander Archipenko. Beside them shine our illustrious contemporary, the sculptor Oleh Pinchuk, and the laureates of the honorary title.</p>
@@ -166,4 +166,4 @@ let v;try{v=localStorage.getItem('kd-lang')}catch{}v=new URLSearchParams(locatio
 </script>
 <script src="../assets/jewel3d.js?v=202612280500"></script>
 <script src="../assets/sites-nav.js?v=202612290858"></script><script src="../assets/lyti/karta.js?v=202612290858"></script><script src="../assets/lyti/lyti.js?v=202612290858"></script>
-</body></html>
+<script src="../embassy/zhurnaly/live.js?v=1"></script></body></html>

@@ -6,7 +6,7 @@ window.RUBRICS={plato:T("Засновник Академії","The founder of th
 cd:T("Премія й Орден «Культурна дипломатія»","The “Cultural Diplomacy” Award and Order"),credo:T("Орден «Кредо»","The Order “Credo”"),velich:T("«Велич Жінки України»","“Greatness of the Woman of Ukraine”"),hip:T("Орден Гіппократа","The Order of Hippocrates"),zas:T("«Заслужений митець України»","“Honoured Artist of Ukraine”"),go:T("«Гранди Одеси»","“Grandees of Odessa”")};
 const O=(d,img,h,lead,skip)=>({type:"order",sec:"ord",skip,d3:"../../"+d,img:"../../"+img,alt:h,h,lead});
 window.PAGES=[
-{type:"cover",img:"cover.jpg?v=1",themes:[T("Мудрість","Wisdom"),T("Мистецтво","Art"),T("Культура","Culture"),T("Медицина","Medicine")],issue:T("Зима–весна 2027","Winter–Spring 2027"),
+{type:"cover",img:"cover-live.jpg?v=1",video:"cover.mp4?v=1",themes:[T("Мудрість","Wisdom"),T("Мистецтво","Art"),T("Культура","Culture"),T("Медицина","Medicine")],issue:T("Зима–весна 2027","Winter–Spring 2027"),
  motto:T("Істина. Добро. Краса.","Truth. Goodness. Beauty."),main:T("Платон|відчиняє браму","Plato|opens the gate"),sub:T("Сузір’я лауреатів під склепінням храму","A constellation of laureates beneath the temple vault"),org:T("",""),},
 {type:"art",img:"../../hero-m.webp",pos:"50% 50%",at:"bottom",dark:1,quote:T("Храм, у який входять,|щоб стати величнішими.","A temple you enter|to become greater.")},
 {type:"text",tone:"ivory",name:T("Слово редакції","From the editors"),h:T("Радій,|мандрівнику!","Rejoice,|traveller!"),

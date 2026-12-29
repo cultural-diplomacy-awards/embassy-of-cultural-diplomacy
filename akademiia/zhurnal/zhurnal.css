@@ -169,3 +169,5 @@ img[src*="drahomaretska"],img[src*="yakimenko"]{object-position:50% 22%!importan
 .on1 .bd{font-size:calc(var(--u)*4.2*var(--fs,1));line-height:1.42}.on1 .bd p+p{margin-top:.45em}.on1 .pull{font-size:1.12em;padding:.45em 0;margin-top:.5em}.on1 .lk{margin-top:.4em;padding:.5em 1.3em}
 .wide.single .on1 .ph{flex-basis:38%}
 .toc .bd strong+*{font-size:.9em}
+
+video.live{pointer-events:none;background:#12040a}video.live::-webkit-media-controls,video.live::-webkit-media-controls-start-playback-button{display:none!important}

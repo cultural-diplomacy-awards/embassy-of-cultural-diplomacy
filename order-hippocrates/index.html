@@ -166,9 +166,9 @@ footer a{color:var(--gold2)}
 
 /* журнал «ГІППОКРАТ» */
 .mag{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);margin-top:30px;overflow:hidden;border-radius:22px;color:#fff;background:radial-gradient(circle at 24% 42%,#0c6480,#04273a 58%,#021520);box-shadow:0 26px 60px rgba(2,30,45,.35),0 0 0 1px var(--gold2)}
-.mag-i{display:grid;place-items:center;padding:36px 20px 36px 36px}.mag-i img{display:block;width:min(270px,100%);height:auto;border-radius:3px;box-shadow:0 26px 50px rgba(0,0,0,.55)}.mag-i img[data-cv]{width:min(282px,100%)}
+.mag-i{display:grid;place-items:center;padding:36px 20px 36px 36px}.mag-i img,.mag-i video{display:block;width:min(270px,100%);height:auto;border-radius:3px;box-shadow:0 26px 50px rgba(0,0,0,.55)}.mag-i img[data-cv],.mag-i video[data-cv]{width:min(282px,100%)}
 .mag-t{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}.mag-t b{font:600 clamp(2rem,4vw,3rem)/1.08 var(--serif);text-wrap:balance}.mag-t p{color:#dcebf0}.mag-t .cta{margin-top:8px}.mag-s{color:#fff;border-color:var(--gold2)}
-@media(max-width:760px){.mag{grid-template-columns:minmax(0,1fr)}.mag-i{padding:34px 20px 0}.mag-i img{width:220px}.mag-i img[data-cv]{width:230px}.mag .btn{width:100%}}
+@media(max-width:760px){.mag{grid-template-columns:minmax(0,1fr)}.mag-i{padding:34px 20px 0}.mag-i img,.mag-i video{width:220px}.mag-i img[data-cv],.mag-i video[data-cv]{width:230px}.mag .btn{width:100%}}
 
 .alm{text-align:left;background:radial-gradient(circle at 24% 42%,#2b3fa6,#141f63 58%,#0a1038)}.alm-k{color:#f0d696;font-weight:600}
 
@@ -270,7 +270,7 @@ footer a{color:var(--gold2)}
     <div class="eyebrow" data-t="mgEb"></div>
     <h2 style="margin-top:10px"><span class="ln" data-t="mgH"></span></h2>
     <div class="mag">
-      <a class="mag-i" data-mag="../hippokrat/" href="../hippokrat/" tabindex="-1" aria-hidden="true"><img src="hippokrat-cover.jpg?v=6" width="560" height="976" alt="" loading="lazy"></a>
+      <a class="mag-i" data-mag="../hippokrat/" href="../hippokrat/" tabindex="-1" aria-hidden="true"><video class="lv" src="../embassy/zhurnaly/covers/hippokrat-uk.mp4?v=2" poster="../embassy/zhurnaly/covers/hippokrat-uk.webp?v=2" width="552" height="920" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label=""></video></a>
       <div class="mag-t">
         <b data-t="mgT"></b>
         <p data-t="mgP"></p>
@@ -877,5 +877,5 @@ $("#copy").addEventListener("click", async () => {
 <script src="../assets/sites-nav.js?v=202612290930"></script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
 <script src="../assets/lyti/karta.js?v=202612290858"></script><script src="../assets/lyti/lyti.js?v=202612290858"></script>
-</body>
+<script src="../embassy/zhurnaly/live.js?v=1"></script></body>
 </html>

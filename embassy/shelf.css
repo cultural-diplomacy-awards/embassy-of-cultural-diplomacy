@@ -45,7 +45,7 @@
 .mags a{position:relative;z-index:1;display:block;width:100%;max-width:215px;aspect-ratio:552/920;perspective:1100px}
 .mags .pp{position:absolute;inset:0;transform:rotateY(-10deg);transform-origin:left center;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .mags a:hover .pp,.mags a:focus-visible .pp{transform:rotateY(-26deg)}
-.mags img{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px 3px 3px 1px;box-shadow:0 18px 28px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.45)}
+.mags img,.mags video{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px 3px 3px 1px;box-shadow:0 18px 28px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.45)}
 .mags .pp::before,.mags .pp::after{content:"";position:absolute;inset:.35% -1.1% -.35% 1%;background:#f3f1ec;border-radius:1px 3px 3px 1px;z-index:-1}
 .mags .pp::after{inset:.7% -2.1% -.7% 2%;background:#dcd8cf;z-index:-2}
 .mags i{position:absolute;inset:0;overflow:hidden;pointer-events:none}

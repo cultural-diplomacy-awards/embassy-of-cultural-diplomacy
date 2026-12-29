@@ -23,9 +23,9 @@ button,input,select,textarea{font:inherit}:focus-visible{outline:3px solid #e8a9
 @media(max-width:860px){.hero{min-height:calc(100svh - 60px);padding-bottom:36px}.hero>img{width:100%;height:78%;object-position:50% 20%}.hero::after{background:linear-gradient(0deg,var(--night) 26%,rgba(2,18,28,.72) 46%,transparent 72%)}.hero .b{flex:1 1 100%}.hero .bs{margin-top:22px}}
 /* номер */
 .num .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,7vw,96px);align-items:center}
-.cv{display:block;perspective:1600px;padding:0 6%}.cv img{width:100%;height:auto;max-width:400px;margin:auto;border-radius:3px 7px 7px 3px;transform:rotateY(-13deg) rotateX(2deg);box-shadow:0 34px 60px rgba(2,30,45,.4),-2px 0 0 #b9ccd3;transition:transform .5s}.cv:hover img{transform:none}
+.cv{display:block;perspective:1600px;padding:0 6%}.cv img,.cv video{width:100%;height:auto;max-width:400px;margin:auto;border-radius:3px 7px 7px 3px;transform:rotateY(-13deg) rotateX(2deg);box-shadow:0 34px 60px rgba(2,30,45,.4),-2px 0 0 #b9ccd3;transition:transform .5s}.cv:hover img,.cv:hover video{transform:none}
 .num ul{list-style:none;padding:0;margin-top:24px}.num li{font:700 clamp(20px,2.2vw,25px)/1.25 var(--serif);padding:13px 0;border-bottom:1px solid #cfdde2}.sea{color:var(--red);font-weight:700;font-size:19px;margin-bottom:10px}
-@media(max-width:760px){.num .w{grid-template-columns:1fr}.cv img{max-width:290px}}
+@media(max-width:760px){.num .w{grid-template-columns:1fr}.cv img,.cv video{max-width:290px}}
 /* формати */
 .fmt{background:radial-gradient(circle at 80% 0,#0c6480,#04273a 60%,#021520);color:#fff}.fmt .lead{color:#ffe9ec}
 .fmt ul{list-style:none;padding:0;margin-top:34px}.fmt li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) auto;gap:10px 36px;align-items:center;padding:26px 0;border-top:1px solid rgba(255,255,255,.28)}
@@ -60,7 +60,7 @@ html{scroll-padding-top:130px}
 .hero h1 svg{width:min(660px,100%)}.hero .big{color:#fff}
 /* номер на чорному лаку */
 .num{background:radial-gradient(circle at 22% 45%,#0c5670,#04202e 55%,var(--night));color:#fff}.num .sea,.nx a{color:var(--gold)}.num li{border-color:var(--line)}
-.cv{position:relative}.cv img{box-shadow:0 44px 80px rgba(0,0,0,.75),0 0 90px rgba(233,201,135,.14);-webkit-box-reflect:below 10px linear-gradient(transparent 82%,rgba(0,0,0,.28))}
+.cv{position:relative}.cv img,.cv video{box-shadow:0 44px 80px rgba(0,0,0,.75),0 0 90px rgba(233,201,135,.14);-webkit-box-reflect:below 10px linear-gradient(transparent 82%,rgba(0,0,0,.28))}
 /* рубрики */
 .rub{position:relative;background:#5a0b19;color:#fff;overflow:hidden;padding:clamp(64px,9vw,120px) var(--pad)}
 .rub>img{position:absolute;left:0;top:0;width:46%;height:100%;object-fit:cover;object-position:50% 20%}.rub::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 22%,#04273a 47%)}
@@ -74,7 +74,7 @@ html{scroll-padding-top:130px}
 input:not([type=checkbox]),select,textarea{border-radius:3px;border-color:#8fabb6}.app h2{color:var(--wine)}.app .b{background:linear-gradient(100deg,#6f0d22,#b0223d 45%,#6f0d22)}label.c input{accent-color:#8c162c}.app .mail{color:#8c162c}footer{border-top:1px solid var(--line)}
 .row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px var(--pad) 20px;scroll-padding-left:var(--pad)}
 .lead{max-width:38em;margin-top:18px;font-size:18px}.au+.lead{margin-top:10px}.num .b{background:var(--au);background-size:160% 100%;color:#04202e}
-@media(max-width:760px){.cv{padding-bottom:26px}.cv img{-webkit-box-reflect:unset}}
+@media(max-width:760px){.cv{padding-bottom:26px}.cv img,.cv video{-webkit-box-reflect:unset}}
 
 /* «ГІППОКРАТ» */
 .hero>img{object-position:50% 6%}.top .logo svg{height:24px}.hero h1 svg{width:min(620px,100%)}
