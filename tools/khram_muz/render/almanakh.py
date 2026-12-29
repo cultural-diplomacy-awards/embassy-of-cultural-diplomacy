@@ -39,11 +39,19 @@ def build():
     al=np.clip((cv2.GaussianBlur(cv2.resize(k.astype('f4'),(W,H),interpolation=cv2.INTER_CUBIC),(0,0),1.6)-.5)/.4,0,1)
     g=(b-.5)*1.06+.5;b=np.clip(g*np.array([1.05,1.01,1.0]),0,1)
     o=Image.open(R+'order-nine-muses/order.webp').convert('RGBA');bb=o.getbbox();o=o.crop(bb)
-    base=put(b,o,405,503,OW,sh=(3,6,5,.95),gain=1.06)
+    # Орден: яскраве тепле золото; білі камені й срібні ключі лишаються білими
+    q=np.asarray(o).astype('f4')/255;c=q[...,:3];mx=c.max(-1);mn=c.min(-1);sat=(mx-mn)/(mx+1e-4);L=c@np.array([.35,.5,.15],'f4')
+    t=np.clip((L-.03)/.62,0,1)**.98;xs=[0,.25,.5,.75,1.];ramp=np.stack([np.interp(t,xs,v) for v in((.10,.55,.93,1.0,1.0),(.03,.29,.62,.84,.96),(.0,.03,.08,.26,.66))],-1)
+    w=np.clip((sat-.16)/.16,0,1)[...,None]*.9;q[...,:3]=np.clip(np.clip(c*1.12,0,1)*(1-w)+ramp*w,0,1);o=Image.fromarray((q*255).astype('u1'),'RGBA')
+    # медальйон під Орденом темніший, синій оксамит — щоб золото сяяло
+    Y,X=np.mgrid[0:H,0:W].astype('f4');d=np.sqrt(((X/S-405)/97)**2+((Y/S-503)/115)**2);sh=np.clip((1.02-d)/.10,0,1)[...,None];b=b*(1-sh)+(b.mean(-1,keepdims=True)*np.array([.16,.24,.62])+np.array([.004,.012,.05]))*sh
+    base=put(b,o,405,503,OW,sh=(3,6,5,.95),gain=1.05)
     for l in TX:
         c=base
         for i,(y,w) in enumerate(((781,1),(866,1))):
             t=Image.open(f'/tmp/w/al/{l}{i}.png');t=t.crop(t.getbbox());w=min(330 if i==0 else 322,(74 if i==0 else 34)*t.width/t.height);c=put(c,t,409,y,w,sh=(2,3,2.2,.9))
         x0,y0,x1,y1=[int(v*S) for v in(124,132,760,1060)];u=(np.clip(c,0,1)*255+.5).astype('u1');Image.fromarray(np.dstack([u,(al*255).astype('u1')])[y0:y1,x0:x1]).save(O+f'almanakh-{l}.webp',quality=86,method=6)
-OW=250
-if __name__=='__main__': letters();build()
+OW=272
+if __name__=='__main__':
+    if '-l' in sys.argv: letters()
+    build()
