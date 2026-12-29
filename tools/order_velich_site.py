@@ -103,6 +103,7 @@ html=f'''<!DOCTYPE html>
 <div class="lang" role="group" aria-label="Мова / Language"><button data-set="uk" aria-pressed="true">УКР</button><button data-set="en" aria-pressed="false">ENG</button></div></header>
 <div class="cover"><div class="jewel"><i class="halo" aria-hidden="true"></i><div class="order" data-jewel3d="{D3}" data-jewel3d-fit="1.02"><img src="{STAR}" width="851" height="772" alt="Орден Зірки «Велич Жінки України»: срібне сяйво, золота восьмипроменева зірка, синя емаль і постать жінки, злита з Тризубом"></div></div>
 <div class="ttl"><h1 data-lyti="small,.foil">{T('span','<small>Всесвітній Орден Зірки</small><span class="foil">Велич <span class="l2">Жінки</span> <span class="l2">України</span></span>','<small>World Order of the Star</small><span class="foil en">Greatness of the <span class="l2">Woman</span> <span class="l2">of Ukraine</span></span>','<small>Всемирный Орден Звезды</small><span class="foil en">Величие <span class="l2">Женщины</span> <span class="l2">Украины</span></span>')}</h1>
+<div data-snv-up></div>
 {T('p','Коштовна зірка для тієї, чиє життя саме стало світлом. Найвища шана красі, мудрості й незламній силі української жінки.','A jewelled star for the woman whose own life has become light. The highest tribute to the beauty, wisdom and unbreakable strength of the Ukrainian woman.','Драгоценная звезда для той, чья жизнь сама стала светом. Высшая почесть красоте, мудрости и несокрушимой силе украинской женщины.')}
 <div class="go"><a class="btn g" href="#symbol">{S('Роздивитися Орден','Explore the Order','Рассмотреть Орден')}</a><a class="btn" href="#apply">{S('Подати кандидатуру','Nominate a candidate','Предложить кандидатуру')}</a></div></div></div>
 <nav aria-label="Розділи">{nav}</nav>
@@ -160,13 +161,13 @@ html=f'''<!DOCTYPE html>
 <footer><p class="f">{S('Всесвітній Орден Зірки «Велич Жінки України»','World Order of the Star “Greatness of the Woman of Ukraine”','Всемирный Орден Звезды «Величие Женщины Украины»')}</p><p><a data-prize href="../velich-zhinky-ukrainy/">{S('Сайт Міжнародної премії','Website of the International Award','Сайт Международной премии')}</a></p><p><a data-emb href="../embassy/">{S('ГО «Посольство культурної дипломатії»','NGO “Embassy of Cultural Diplomacy”','ОО «Посольство культурной дипломатии»')}</a></p></footer>
 
 <script src="nominations.js"></script>
-<script src="../assets/star-tap.js?v=202612280330"></script>
+<script src="../assets/star-tap.js?v=202612290830"></script>
 <script>
 {js}
 </script>
 <script src="../assets/stone-sparkle.js?v=202612280205"></script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
-<script src="../assets/sites-nav.js?v=202612281745"></script>
+<script src="../assets/sites-nav.js?v=202612290830"></script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
 <script src="../assets/lyti/karta.js?v=202612281440"></script><script src="../assets/lyti/lyti.js?v=202612281440"></script>
 </body></html>
