@@ -49,6 +49,11 @@ n5:{f:[.6,.45],s:.3,b:.2,e:[[.17,.3,.07,.34]],l:[[.24,.88,.2,.14]]},n6:{f:[.5,.4
 n7:{f:[.42,.5],lamp:[.07,.36,.42,.55]},n9:{f:[.55,.42],b:.2},n10:{f:[.52,.66],w:[.8,1,1],g:1.7,s:.66,e:[[.33,.62,.12,.31],[.72,.86,.12,.07]],lamp:[.5,.6,.42,.26]},
 n12:{f:[.62,.42],w:[.35,1,.42],g:.5,s:.32,b:.1,l:[[.74,.8,.3,.24]]},n13:{f:[.55,.45],w:[.34,1,1],g:.7,e:[[.55,.45,.42,.13],[.02,.92,.09,.2]],b:.14},n14:{f:[.5,.4],b:.2},
 n15:{f:[.5,.45],b:.18,l:[[.45,.1,.3,.12]]},n16:{f:[.5,.5],b:.18},n17:{f:[.5,.4],b:.12},n18:{f:[.5,.62],b:.16,lamp:[.52,.42,.14,.3]},n19:{f:[.45,.42],b:.1,lamp:[.08,.32,.55,.32]}};
+/* живі картини: відео ../ім'я-live.mp4 замість мерехтіння; завжди по колу, без кнопки й звуку. Малюються на те саме полотно, тож гортаються разом із аркушем */
+const LV={moon:"moon",coast:"coast",stair:"stair",thea:"thea",harb:"harb",n9f:"n9f",n9:"n9f",n10:"harb"},LB=(document.currentScript?document.currentScript.src:location.href).replace(/[^\/]*$/,"")+"../",LVV="?v=202612291420",vids={};
+const lurl=(k,e)=>LB+LV[k]+"-live."+e+LVV,mkv=()=>{const v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("disablepictureinpicture","");return v;};
+const vid=k=>{const n=LV[k];if(!vids[n]){vids[n]=mkv();vids[n].preload="auto";vids[n].src=lurl(k,"mp4");}return vids[n];},vplay=v=>{if(v.paused&&!document.hidden) v.play().catch(()=>{});};
+["pointerdown","touchend"].forEach(e=>window.addEventListener(e,()=>on.forEach(o=>o.v&&vplay(o.v)),{passive:true}));
 const spec=k=>window.KART[k]||(NFX[k]&&{ar:4/3,fx:NFX[k]});
 let cv=null,gl=null,U={},dead=false,get=null,last=0,slow=0,skip=false;const on=new Map();
 function init(){
@@ -61,10 +66,20 @@ function init(){
   gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const a=gl.getAttribLocation(p,"p");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   ["t","g","s","b","m","ar","f","w","e","l","lamp"].forEach(n=>U[n]=gl.getUniformLocation(p,n));
-  cv.addEventListener("webglcontextlost",()=>{dead=true;on.forEach(o=>o.c.remove());on.clear();});
+  cv.addEventListener("webglcontextlost",()=>{dead=true;on.forEach((o,im)=>{if(!o.v){o.c.remove();on.delete(im);}});});
 }
 const pad=a=>{const r=[];for(let i=0;i<2;i++) r.push(...((a||[])[i]||[0,0,0,0]));return r;};
+function takeV(im){
+  const k=im.dataset.k,d=Math.min(2,window.devicePixelRatio||1),c=document.createElement("canvas"),v=vid(k);c.className="kvc kvl";c.setAttribute("aria-hidden","true");
+  c.width=Math.max(2,Math.min(1280,Math.round(im.clientWidth*d)));c.height=Math.max(2,Math.round(c.width*im.clientHeight/im.clientWidth));
+  const o={c,v,t:0,q:c.getContext("2d")};on.set(im,o);if(![...on.values()].some(x=>x!==o&&x.v===v)){try{v.currentTime=0;}catch(e){}}vplay(v);drawV(o);im.after(c);
+}
+function drawV(o){
+  const v=o.v,w=o.c.width,h=o.c.height;if(v.readyState<2||!v.videoWidth) return;
+  const m=Math.max(w/v.videoWidth,h/v.videoHeight),sw=w/m,sh=h/m;o.q.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,w,h);
+}
 function take(im){
+  if(LV[im.dataset.k]) return takeV(im); if(dead) return;
   const K=spec(im.dataset.k),d=Math.min(2,window.devicePixelRatio||1),c=document.createElement("canvas"),x=gl.createTexture();
   c.className="kvc";c.setAttribute("aria-hidden","true");
   c.width=Math.max(2,Math.min(im.naturalWidth,Math.round(im.clientWidth*d)));c.height=Math.round(c.width/K.ar);
@@ -73,8 +88,9 @@ function take(im){
   if(cv.width<c.width) cv.width=c.width;if(cv.height<c.height) cv.height=c.height;
   const o={c,x,K,t:0,q:c.getContext("2d",{alpha:false})};on.set(im,o);draw(o);im.after(c);
 }
-function drop(im){const o=on.get(im);o.c.remove();gl.deleteTexture(o.x);on.delete(im);}
+function drop(im){const o=on.get(im);o.c.remove();if(o.v){on.delete(im);if(![...on.values()].some(x=>x.v===o.v)) o.v.pause();return;}gl.deleteTexture(o.x);on.delete(im);}
 function draw(o){
+  if(o.v){vplay(o.v);return drawV(o);}
   const x=o.K.fx,w=o.c.width,h=o.c.height;gl.viewport(0,0,w,h);gl.bindTexture(gl.TEXTURE_2D,o.x);
   gl.uniform1f(U.t,o.t);gl.uniform1f(U.g,x.g||0);gl.uniform1f(U.s,x.s||0);gl.uniform1f(U.b,x.b||0);gl.uniform1f(U.m,x.m||0);gl.uniform1f(U.ar,o.K.ar);
   gl.uniform2fv(U.f,x.f);gl.uniform3fv(U.w,x.w||[0,0,0]);gl.uniform4fv(U.e,pad(x.e));gl.uniform4fv(U.l,pad(x.l));gl.uniform4fv(U.lamp,x.lamp||[0,0,0,0]);
@@ -82,7 +98,7 @@ function draw(o){
 }
 /* до 60 кадрів за секунду; якщо телефон не встигає, рівні 30 */
 function loop(now){
-  if(dead) return; requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
   const dt=now-last;if(slow>40){skip=!skip;if(skip) return;}
   last=now;if(document.hidden||isOn()) return;
   if(slow<=40) slow=dt>24&&dt<200?slow+1:Math.max(0,slow-1);
@@ -91,12 +107,12 @@ function loop(now){
   for(const im of ims){ if(!im.complete||!im.naturalWidth||!spec(im.dataset.k)) continue;
     const o=on.get(im); if(!o) take(im); else{o.t+=Math.min(dt,50)/1000;draw(o);} }
 }
-function run(fn){ const first=!get; get=fn; if(first){ try{init();}catch(e){dead=true;} if(!dead) requestAnimationFrame(loop); } }
+function run(fn){ const first=!get; get=fn; if(first){ try{init();}catch(e){dead=true;} requestAnimationFrame(loop); } }
 
 /* ---------- перегляд на весь екран: щипок, подвійний дотик, коліщатко, перетягування ---------- */
 let box=null,pic,S=1,X=0,Y=0,pts=new Map(),g0=null,mv=0,tapT=0,back=null;
 const en=()=>document.documentElement.lang==="en",ru=()=>document.documentElement.lang==="ru"&&window.KART_RU;
-const css=`.kvb{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:rgba(2,12,30,.97);touch-action:none;user-select:none;-webkit-user-select:none}.kvb.on{display:flex}.kvb .kvs{position:relative;flex:1;min-height:0;overflow:hidden;margin:58px 10px 6px;display:flex;align-items:center;justify-content:center}.kvb .kvs img{max-width:100%;max-height:100%;width:auto;height:auto;flex:none;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-drag:none;-webkit-touch-callout:none;box-shadow:0 0 0 3px #c9973f,0 20px 60px rgba(0,0,0,.6);will-change:transform}.kvb.z .kvs img{cursor:grab}.kvb .kvt{padding:8px 16px max(16px,env(safe-area-inset-bottom));text-align:center;font:600 19px/1.3 "Cormorant Garamond",Georgia,serif;color:#f8e3a6;text-wrap:balance;hyphens:none}.kvb .kvt small{display:block;margin-top:4px;font:500 13px/1.4 Montserrat,Arial,sans-serif;color:#c3dcea}.kvb .kvx{position:absolute;top:8px;right:10px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(240,211,138,.5);background:rgba(4,40,70,.8);color:#f8e3a6;font-size:20px;cursor:pointer;z-index:2}.kvb .kvx:focus-visible{outline:2px solid #f8e3a6;outline-offset:2px}.kvc{pointer-events:none}`;
+const css=`.kvb{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:rgba(2,12,30,.97);touch-action:none;user-select:none;-webkit-user-select:none}.kvb.on{display:flex}.kvb .kvs{position:relative;flex:1;min-height:0;overflow:hidden;margin:58px 10px 6px;display:flex;align-items:center;justify-content:center}.kvb .kvs img,.kvb .kvs video{max-width:100%;max-height:100%;width:auto;height:auto;flex:none;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-drag:none;-webkit-touch-callout:none;box-shadow:0 0 0 3px #c9973f,0 20px 60px rgba(0,0,0,.6);will-change:transform}.kvb.z .kvs img,.kvb.z .kvs video{cursor:grab}.kvb .kvt{padding:8px 16px max(16px,env(safe-area-inset-bottom));text-align:center;font:600 19px/1.3 "Cormorant Garamond",Georgia,serif;color:#f8e3a6;text-wrap:balance;hyphens:none}.kvb .kvt small{display:block;margin-top:4px;font:500 13px/1.4 Montserrat,Arial,sans-serif;color:#c3dcea}.kvb .kvx{position:absolute;top:8px;right:10px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(240,211,138,.5);background:rgba(4,40,70,.8);color:#f8e3a6;font-size:20px;cursor:pointer;z-index:2}.kvb .kvx:focus-visible{outline:2px solid #f8e3a6;outline-offset:2px}.kvc{pointer-events:none}`;
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:css}));
 function put(an){
   const st=pic.parentElement,mx=Math.max(0,(pic.offsetWidth*S-st.clientWidth)/2),my=Math.max(0,(pic.offsetHeight*S-st.clientHeight)/2);
@@ -131,12 +147,16 @@ function build(){
 }
 const isOn=()=>!!box&&box.classList.contains("on");
 function show(src,cap){
-  if(!box) build();back=document.activeElement;S=1;X=Y=0;pts.clear();pic.src=src;pic.alt=cap;pic.style.transform="";
+  if(!box) build();back=document.activeElement;S=1;X=Y=0;pts.clear();
+  const n=src.replace(/^.*\//,"").replace(/\.\w+(\?.*)?$/,""),st=box.querySelector(".kvs");st.querySelectorAll("video").forEach(v=>{v.pause();v.remove();});pic=st.querySelector("img");
+  if(LV[n]){pic.style.display="none";pic=mkv();pic.setAttribute("aria-label",cap);pic.poster=lurl(n,"jpg");pic.src=lurl(n,"mp4");pic.width=1280;pic.height=720;st.append(pic);vplay(pic);pic.oncanplay=e=>vplay(e.target);}
+  else{pic.style.display="";pic.src=src;pic.alt=cap;}
+  pic.style.transform="";
   box.querySelector(".kvt span").textContent=cap;box.querySelector("small").textContent=matchMedia("(pointer:coarse)").matches?(ru()?"Приближайте двумя пальцами или двойным касанием":en()?"Pinch or double-tap to zoom":"Наближайте двома пальцями або подвійним дотиком"):(ru()?"Нажмите или прокрутите колёсико, чтобы приблизить":en()?"Click or scroll to zoom":"Натисніть або прокрутіть коліщатко, щоб наблизити");
   box.querySelector(".kvx").setAttribute("aria-label",ru()?"Закрыть":en()?"Close":"Закрити");
   box.classList.remove("z");box.classList.add("on");box.querySelector(".kvx").focus({preventScroll:true});
 }
-function close(){if(!isOn()) return;box.classList.remove("on");if(back&&back.focus) back.focus({preventScroll:true});}
+function close(){if(!isOn()) return;box.classList.remove("on");if(pic.pause) pic.pause();if(back&&back.focus) back.focus({preventScroll:true});}
 const cap=k=>{const q=ru()&&KART_RU[k]||KART[k][en()?"en":"uk"];return `${q[0]}. ${q[1]}. ${q[2]}. ${q[3][0].toUpperCase()+q[3].slice(1)}`;};
-window.KV={run,show,close,isOn,cap,has:k=>!!spec(k),get live(){return on.size;},frame(t){on.forEach(o=>{o.t=t;draw(o);});return on.size;},get dead(){return dead;}};
+window.KV={run,show,close,isOn,cap,has:k=>!!spec(k),poster:k=>LV[k]&&lurl(k,"jpg"),get live(){return on.size;},frame(t){on.forEach(o=>{o.t=t;draw(o);});return on.size;},get dead(){return dead;}};
 })();
