@@ -148,11 +148,22 @@
       "zasluzhenyi/": ["Общественная награда", "«Заслуженный деятель искусства Украины»"], "cultural-diplomat/": ["Почётный знак", "«Культурный дипломат»"] };
     SITES.forEach(function (x) { if (RUN[x.p]) x.n.ru = RUN[x.p]; });
   }
+  /* грецька: на сторінках із <html data-snv-el> (Академія) */
+  if (document.documentElement.hasAttribute("data-snv-el")) {
+    TX.el = { btn: "Οι διακρίσεις μας", st: ["Διακρίσεις", "που απονέμει η Πρεσβεία Πολιτιστικής Διπλωματίας"], sw: "Σύρετε στο πλάι →", eb: "🌐 Οι ιστότοποί μας", h: ["Διακρίσεις της", "«Πρεσβείας Πολιτιστικής Διπλωματίας»"], here: "Είστε εδώ", go: "Άνοιγμα →" };
+    FBT.el = ["Είμαστε στο Facebook", "Ακολουθήστε →"];
+    var ELN = { "embassy/": ["Οργάνωση πολιτών", "«Πρεσβεία Πολιτιστικής Διπλωματίας»"], "akademiia/": ["Οργάνωση πολιτών", "«Ακαδημία Αρκαδία»"], "akademiia-arkadiia/": ["Τρισδιάστατο παιχνίδι", "«Ακαδημία Αρκαδία»"],
+      "": ["Διεθνές Βραβείο", "«Πολιτιστική Διπλωματία»"], "order-golden-star/": ["Παγκόσμιο Τάγμα του Χρυσού Αστέρα", "της Πολιτιστικής Διπλωματίας"], "order-credo/": ["Παγκόσμιο Τάγμα του Χρυσού Αστέρα", "«Credo»"],
+      "velich-zhinky-ukrainy/": ["Διεθνές Βραβείο", "«Το Μεγαλείο της Γυναίκας της Ουκρανίας»"], "order-velich/": ["Παγκόσμιο Τάγμα του Αστέρα", "«Το Μεγαλείο της Γυναίκας της Ουκρανίας»"], "order-hippocrates/": ["Παγκόσμιο Τάγμα του Ιπποκράτη", "«Μέγας Ιατρός»"],
+      "grandy-odesy/": ["Παγκόσμιο Τάγμα", "«Οι Μεγάλοι της Οδησσού»"], "order-ecoart/": ["Παγκόσμιο Τάγμα", "EcoArt"], "order-nine-muses/": ["Εραλδικό Τάγμα", "των Εννέα Μουσών"],
+      "zasluzhenyi/": ["Διάκριση της οργάνωσης", "«Διακεκριμένος Καλλιτέχνης της Ουκρανίας»"], "cultural-diplomat/": ["Τιμητικό Διάσημο", "«Πολιτιστικός Διπλωμάτης»"] };
+    SITES.forEach(function (x) { if (ELN[x.p]) x.n.el = ELN[x.p]; });
+  }
   document.head.appendChild(css);
   var slot = null, fbb = null;
 
   function lang() { var l = (document.documentElement.lang || "uk").slice(0, 2); return TX[l] ? l : (l === "ru" ? "uk" : "en"); }
-  function q(lg) { return lg === "uk" || lg === "ru" ? "" : "?lang=" + (document.documentElement.lang || lg); } /* сайт відкривається тією ж мовою */
+  function q(lg, s) { if (lg === "el") return "?lang=" + (/^(embassy|akademiia|order-nine-muses)\/$/.test(s.p) ? "el" : "en"); /* грецькою є лише ці сайти */ return lg === "uk" || lg === "ru" ? "" : "?lang=" + (document.documentElement.lang || lg); } /* сайт відкривається тією ж мовою */
   function names(s, lg) { var n = s.n[lg] || s.n.uk; return '<span class="snv-l">' + n[0] + '</span><span class="snv-l s">' + n[1] + "</span>"; }
   function fit(root) {
     root.querySelectorAll(".snv-l").forEach(function (el) {
@@ -188,7 +199,7 @@
   var strips = [];
   function stripHTML(lg, t) {
     return '<div class="w"><div class="hd" data-lyti="b,i" data-lyti-lead data-lyti-max="76" data-lyti-mob="60"><b>' + t.st[0] + "</b> " + (t.st[1] ? "<i>" + t.st[1] + "</i>" : "") + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + (lg === "ru" ? "Посольство культурной дипломатии" : lg === "uk" ? FBN[0] : FBN[1]) + '</span></span></a>' + SITES.map(function (s, i) {
-      return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) + "</span></a>";
+      return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg, s) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) + "</span></a>";
     }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
   }
   function fbNames() { return '<span class="snv-l">' + (lang() === "ru" ? "Посольство культурной дипломатии" : FBN[0]) + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
@@ -198,11 +209,11 @@
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>"; btn.setAttribute("aria-label", t.btn);
     if (slot) fbb.innerHTML = FBI + "<span>" + FBT[lg][0] + "</span>";
     pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
-      return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) +
+      return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg, s) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) +
         "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
     }).join("");
     sec.innerHTML = '<div class="w"><div class="eb">' + t.eb + '</div><h2><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + '</span></h2>' + '<a class="snv-fb" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="t1">📘 ' + FBT[lg][0] + "</span>" + fbNames() + '</span><span class="go">' + FBT[lg][1] + '</span></a><div class="snv-grid">' + SITES.map(function (s, i) {
-      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s) + '<span class="nm">' + names(s, lg) +
+      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg, s) + '">' + medal(s) + '<span class="nm">' + names(s, lg) +
         "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
     }).join("") + "</div></div>";
     strips.forEach(function (st) { st.innerHTML = stripHTML(lg, t); fit(st); });
