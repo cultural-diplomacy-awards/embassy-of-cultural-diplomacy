@@ -54,7 +54,8 @@ ROLE={ # коротко, за записами альманаху
 'iryna-holovatiuk-yuzefpolska':('Заслужена лікарка України, доцентка','Honoured Doctor of Ukraine, Associate Professor','Заслуженный врач Украины, доцент','Ирина Лионелиевна Головатюк-Юзефпольская'),
 'yevheniia-kharsiuk':('Mrs Worldwide Ukraine 2024, магістриня фінансів','Mrs Worldwide Ukraine 2024, Master of Finance','Mrs Worldwide Ukraine 2024, магистр финансов','Евгения Юрьевна Харсюк'),
 'iryna-balan':('Підприємиця, засновниця StDiamond Gallery','Entrepreneur, founder of StDiamond Gallery','Предпринимательница, основательница StDiamond Gallery','Ирина Георгиевна Балан'),
-'stefaniia-didenko':('Громадська діячка, волонтерка','Public figure, volunteer','Общественный деятель, волонтёр','Стефания Сергеевна Диденко')}
+'stefaniia-didenko':('Громадська діячка, волонтерка','Public figure, volunteer','Общественный деятель, волонтёр','Стефания Сергеевна Диденко'),
+'anna-hetsko':('Засновниця та директорка Агенції нерухомості «Монарх»','Founder and director of the “Monarch” Real Estate Agency','Основательница и директор Агентства недвижимости «Монарх»','Анна Дмитриевна Гецко')}
 RC={'Україна':'Украина','Україна – Канада':'Украина – Канада','Україна – США':'Украина – США'}
 nb=lambda s:re.sub(r'\S+-\S+',lambda m:f'<span class="nb">{m[0]}</span>',s)
 def holder(l):
