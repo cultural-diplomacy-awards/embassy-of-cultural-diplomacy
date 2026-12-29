@@ -45,6 +45,9 @@ static void mat(int m,V p,V*n,V*c,V*f0,float*ro,int*met){*met=0;*f0=v(.04,.04,.0
  else if(m==2||m==3){*met=1;float g=fb(mul(p,m==2?22:30));*f0=m==2?v(1.0,.70,.30):v(.62,.40,.20);*f0=mul(*f0,.72f+.5f*g);*ro=m==2?.20f:.32f;*c=v(0,0,0);V q=mul(p,90);*n=nrm(add(*n,mul(v(ns(q)-.5f,ns(add(q,v(9,3,1)))-.5f,ns(add(q,v(2,8,5)))-.5f),.10f)));}
  else if(m==4){float q=fb(mul(p,2.2f)),w=powf(1-fabsf(sinf(p.x*2.1f+p.z*1.3f+q*8)),10);int ck=((int)floorf(p.x/.6f+100)+(int)floorf(p.z/.6f+100))&1;V a=ck?v(.42,.33,.24):v(.13,.075,.045);*c=add(a,mul(v(.4,.3,.18),w*.35f));*ro=.12;*f0=v(.05,.05,.05);float gx=fabsf(fmodf(p.x/.6f+100,1)-.5f),gz=fabsf(fmodf(p.z/.6f+100,1)-.5f);if(gx>.488f||gz>.488f)*c=mul(*c,.3f);}
  else if(m==5){*c=v(.92,.80,.58);*ro=.5;}
+ else if(m==9){float g=ns(mul(p,3.1f)),h=ns(mul(p,31));*c=v(.17f+.10f*h,.22f+.09f*h,.12f+.07f*h);*c=mul(*c,.75f+.6f*g);*ro=.42;}
+ else if(m==10){float g=fb(v(p.x*14,p.y*3.5f,p.z*14)),w=fb(mul(p,30));*c=mul(v(.34,.27,.20),.35f+1.2f*g*w*1.9f);*ro=.85;V q=v(p.x*40,p.y*9,p.z*40);*n=nrm(add(*n,mul(v(ns(q)-.5f,(ns(add(q,v(9,3,1)))-.5f)*.4f,ns(add(q,v(2,8,5)))-.5f),1.1f)));}
+ else if(m==11){float g=fb(mul(p,1.7f)),h=ns(mul(p,17));*c=v(.13f+.10f*g,.16f+.09f*g,.06f+.04f*g);*c=mul(*c,.7f+.6f*h);*ro=.8;}
  else if(m==8){float g=fb(mul(p,40));*c=v(.80f,.47f,.15f);*c=mul(*c,.75f+.5f*g);*f0=v(.22,.13,.05);*ro=.42;}
  else if(m==7){*c=v(.22,.12,.06);*ro=.4;}
  else *c=v(.5,.5,.5);}

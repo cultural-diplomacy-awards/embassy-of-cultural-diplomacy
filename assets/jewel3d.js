@@ -5,6 +5,7 @@
    Дрібні знаки (до 200 px) беруть полегшені карти з 3d/s/. Поза екраном — пауза.
    Орден сам повертається з боку на бік; пальцем або мишею його можна повернути в межах лиця: зворот не показується ніде.
    data-jewel3d-stand — Орден стоїть лицем і не крутиться: лише мерехтять камені й ледь поблискує метал; пальцем повертається й сам стає рівно.
+   data-jewel3d-still (разом зі stand) — і світло по металу не ковзає: мерехтять самі камені.
    jewel3d.scan(root) — підхопити розмітку, додану пізніше. */
 (function () {
 "use strict";
@@ -129,7 +130,7 @@ function make(host) {
   loadSet(dir, small).then(function (set) {
     if (!host.isConnected) { host.__j3d = 0; return; }
     var cv = document.createElement("canvas"); cv.className = "j3d"; cv.setAttribute("aria-hidden", "true");
-    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, stand: host.hasAttribute("data-jewel3d-stand"), ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
+    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, stand: host.hasAttribute("data-jewel3d-stand"), still: host.hasAttribute("data-jewel3d-still"), ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
     it.sh = items.length * 1.7;
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
     var free = host.getAttribute("data-jewel3d-touch") === "off"; // знак у стрічці, яку гортають пальцем: лише крутиться сам
@@ -187,7 +188,7 @@ function draw(it, t) {
   if (it.pose) { a = it.pose[0]; b = it.pose[1]; }
   function rot(a, b) { var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b); return new Float32Array([ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca]); }
   // Q — поворот лише для блиску металу; у нерухомого Ордена він ледь дихає, сам Орден стоїть
-  var R = rot(a, b), Q = it.stand && !it.pose ? rot(a + .045 * Math.sin(T * .9 + it.sh), .035 * Math.sin(T * .67 + it.sh * 2)) : R;
+  var R = rot(a, b), Q = it.stand && !it.pose && !it.still ? rot(a + .045 * Math.sin(T * .9 + it.sh), .035 * Math.sin(T * .67 + it.sh * 2)) : R;
   var N = it.small ? 10 : 24, mesh = it.set.mesh, ar = cfg.size[1] / cfg.size[0], ed = cfg.metal || [.86, .58, .18], bk = cfg.back || [.8, .56, .2];
   g.viewport(0, 0, w, h); g.enable(g.SCISSOR_TEST); g.scissor(0, 0, w, h);
   g.enable(g.DEPTH_TEST); g.depthMask(true); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);

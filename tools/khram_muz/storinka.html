@@ -22,7 +22,7 @@ html{overflow-x:clip;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--night);color:var(--cream);font:500 20px/1.55 Alegreya,"Palatino Linotype",Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-family:"Arkadia Greek",Forum,Georgia,serif;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
 :root[data-lang=fr] :is(h1,h2,h3,.im){font-family:Forum,Georgia,serif}
-p{margin:0 0 1em;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit}
+p{margin:0 0 1em;text-wrap:pretty}a{color:inherit}.nw{white-space:nowrap}img{display:block;max-width:100%}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 :root[data-lang=uk] body [lang]:not([lang=uk]),:root[data-lang=en] body [lang]:not([lang=en]),:root[data-lang=fr] body [lang]:not([lang=fr]){display:none!important}
 .btn{font:400 21px/1.15 Forum,Georgia,serif;min-height:52px;padding:12px 28px;border:1px solid #ffe9b5;border-radius:3px;background:linear-gradient(#f9dc97,#c98f35);color:#241503;box-shadow:0 2px 0 #7c5314,0 10px 26px #0007,inset 0 1px 0 #fff8;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
@@ -34,7 +34,7 @@ nav{display:flex;gap:24px;margin-right:auto}nav a{font:400 20px/1.2 Forum,Georgi
 .lang{display:flex;border:1px solid #f0c878aa;border-radius:3px;overflow:hidden;flex:none}.lang button{font:400 16px/1 Forum,Georgia,serif;min-height:44px;padding:8px 12px;border:0;background:#2a170a;color:#fff;cursor:pointer}.lang [aria-pressed=true]{background:var(--gold);color:#241503}
 .nazva{position:relative;z-index:4;text-align:center;padding:clamp(12px,2vh,24px) 14px clamp(12px,2vh,20px);background:radial-gradient(ellipse at 50% 120%,#7a3d10,#0000 70%),#1f0f06;border-bottom:3px solid #a9772f}
 .nazva h1{font-size:clamp(36px,7vw,80px);color:var(--pale)}.nazva .lyt{width:100%;filter:drop-shadow(0 6px 14px #000a)}.nazva p{margin:4px auto 0;font:400 clamp(18px,1.8vw,23px)/1.3 Forum,Georgia,serif;color:var(--gold)}
-@media(max-width:560px){header{padding:4px 10px;gap:8px}nav{gap:13px}nav a{font-size:17px}nav a:last-child{display:none}.lang button{padding:8px 8px;font-size:15px}#zvuk{width:38px;padding:7px}}
+@media(max-width:560px){header{padding:4px 10px;gap:8px}nav{gap:13px}nav a{font-size:17px}nav a:last-child,nav .ne{display:none}.lang button{padding:8px 8px;font-size:15px}#zvuk{width:38px;padding:7px}}
 
 /* ---------- брама ---------- */
 .stage{--H:max(606px,calc(100svh - 236px));--W:min(100vw,calc(var(--H)/1.555));position:relative;height:var(--H);overflow:hidden;background:#0d0603;isolation:isolate}
@@ -110,9 +110,31 @@ nav{display:flex;gap:24px;margin-right:auto}nav a{font:400 20px/1.2 Forum,Georgi
 .vo{text-align:center;padding:0 16px clamp(48px,6vw,84px);background:#140904}.vo canvas{display:block;width:min(560px,100%);height:120px;margin:auto}.vo p{font:400 clamp(24px,2.4vw,31px)/1.3 Forum,Georgia,serif;color:var(--pale);margin:6px auto 26px;max-width:26em}
 .go{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 @media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}.lk{-webkit-mask:linear-gradient(#000 90%,#0000);mask:linear-gradient(#000 90%,#0000)}.lt{padding:0 0 30px;margin-top:-30px;position:relative}.go .btn{width:100%;max-width:350px}}
+/* ---------- історія, знак ---------- */
+.mur{background:linear-gradient(#1a0b04,#3a1a08c4 140px,#341707c4),url(../../akademiia/stina.webp) center top/620px;padding:clamp(48px,6vw,84px) 0}
+.dva,.zn2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1340px;margin:auto;padding:0 20px;align-items:start}.dva>.sv{margin:0 auto}.zn2{align-items:center;gap:40px}
+.pr{height:14px}.sv-p>p:last-child{margin-bottom:0}
+.dsh{position:relative;isolation:isolate;width:min(560px,100%);aspect-ratio:889/1231;margin:auto;padding:13% 13% 15%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.dsh::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../../akademiia/doshchechka.webp) center/100% 100%;filter:drop-shadow(0 18px 20px #000b)}
+.ork{width:106%;margin:0 -3%;aspect-ratio:1;flex:none}.ork img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 12px #000a)}
+.dv2{font-size:clamp(17px,1.6vw,21px);line-height:1.3;color:#f5e2bd}.dv2 b{display:block;font:400 clamp(21px,2.3vw,32px)/1.15 Forum,Georgia,serif;letter-spacing:.05em;color:#ffd98a;text-shadow:0 -1px 0 #000,0 1px 0 #fff3;margin-top:.35em;white-space:nowrap}
+.sl{list-style:none;margin:0 0 18px;padding:0}.sl li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;padding:9px 0;border-bottom:1px solid #8a5a2a66;font-size:20px;line-height:1.3;color:#4a2c10}.sl b{font:400 25px/1.2 Forum,Georgia,serif;color:var(--terra)}
+@media(max-width:900px){.dva,.zn2{grid-template-columns:minmax(0,1fr);padding:0;gap:34px}.dsh{width:min(560px,calc(100% - 20px))}}
+/* ---------- скарбниця ---------- */
+.ek{max-width:1100px;margin:0 auto 56px;padding:0 16px}.ek video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:3px solid #a9772f;box-shadow:0 0 0 10px #2b1408,0 0 0 12px #a9772f,0 24px 40px #000a}
+.dp{align-items:center}.dp+.dp{margin-top:56px}.dkol img{width:min(470px,calc(100% - 40px));height:auto;margin:auto;border:3px solid #a9772f;box-shadow:0 20px 36px #000a}
+.sv .zv{display:block;width:min(300px,100%);height:auto}.sv .avw{width:min(300px,100%);margin:20px auto 10px}.sv .zp{text-align:center;font-size:19px}.kbt{margin-top:20px}
+.kn{display:block;width:min(360px,74%);margin:10px auto 26px;text-decoration:none;perspective:1200px}.ko{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:3/4.1;padding:8%;text-align:center;border-radius:4px 10px 10px 4px;transform:rotateY(-16deg) rotateX(3deg);background:radial-gradient(ellipse 80% 60% at 50% 38%,#2a3daa,#17246a 50%,#0c1650);box-shadow:inset 14px 0 18px -10px #000a,inset 0 0 0 1px #e9cf8f99,6px 2px 0 -1px #f0dfb4,10px 4px 0 -1px #c9ae73,0 30px 44px #000b;color:#f1dca0;font:400 21px/1.2 Forum,Georgia,serif}.ko b{font-weight:400;font-size:34px;letter-spacing:.06em}.ko img{width:74%;height:auto}
+/* ---------- оливковий гай ---------- */
+#hai{position:relative;overflow:hidden;isolation:isolate;padding:clamp(56px,8vw,110px) 0 0;background:radial-gradient(ellipse 70% 40% at 62% 30%,#3b3a7a66,#0000 75%),linear-gradient(#0c1030,#141a48 45%,#27305e 68%,#2a3550)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#hai .hd{padding-bottom:0;text-shadow:0 2px 10px #0c1030}#hai .hd p{max-width:32em}#hai .hd .sv2{font:400 clamp(22px,2.2vw,28px)/1.3 Forum,Georgia,serif;color:var(--pale)}
+.gp{position:relative;aspect-ratio:80/49;margin-top:-17%}.gp img,.gp canvas{position:absolute;inset:0;width:100%;height:100%}.gp canvas{pointer-events:none}.gs{opacity:0;transition:opacity 5s}.svit .gs{opacity:1}
+.gp::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#0f070300,#0f0703)}
+#hai .go{position:absolute;left:16px;right:16px;bottom:26px;z-index:2}
+@media(max-width:700px){.gp{aspect-ratio:2/3;margin-top:-40%}#hai .go{position:static;padding:14px 16px 40px;background:#0f0703}.gp::after{inset:80% 0 0}}
 footer{background:#0f0703;text-align:center;padding:30px 20px 40px}footer p{margin:4px auto}footer .f{font:400 26px/1.2 Forum,Georgia,serif;color:var(--gold)}
 </style></head><body>
-<header><nav><a href="#muzy">{{nm}}</a><a href="#likhtar">{{nl}}</a><a data-l href="../../akademiia/">{{na}}</a></nav><button id="zvuk" aria-pressed="true" aria-label="Звук / Sound / Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><div class="lang"><button data-set="uk">УКР</button><button data-set="en">ENG</button><button data-set="fr">FRA</button></div></header>
+<header><nav><a href="#muzy">{{nm}}</a><a href="#likhtar">{{nl}}</a><a href="#znak" class="ne">{{nz}}</a><a data-l href="../../akademiia/">{{na}}</a></nav><button id="zvuk" aria-pressed="true" aria-label="Звук / Sound / Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><div class="lang"><button data-set="uk">УКР</button><button data-set="en">ENG</button><button data-set="fr">FRA</button></div></header>
 <div class="nazva"><h1 data-lyti="span" data-lyti-max="84" data-lyti-mob="46">{{title}}</h1><p>Ordo Pro Cultura · Vitae Musae</p></div>
 <section class="stage" id="brama">
 <div class="zala"><picture><source media="(max-aspect-ratio:1/1)" srcset="zala-m.webp"><img src="zala.webp" alt="Вечірня зала храму: колони, вогняні чаші й золотий Ліхтар посередині" id="zi"></picture><canvas id="zc"></canvas></div>
@@ -127,8 +149,25 @@ MUZY</div></section>
 <div class="meander"></div>
 <section id="likhtar"><div class="lg"><div class="lk"><img src="likhtar.webp" width="840" height="1050" loading="lazy" alt="Золотий Ліхтар Ордена: чаша, колони, свічка, білий камінь у полум’ї, купол і шишка"><canvas id="lc"></canvas></div>
 <div class="lt"><div class="sv" id="lsv"><b class="sv-t"></b><div class="sv-p"><h2>{{lh}}</h2><div style="height:14px"></div><p>{{l1}}</p><p>{{l2}}</p><p style="margin:0">{{l3}}</p></div><div class="sv-b"><b></b></div></div></div></div>
-<div class="vo"><canvas id="vc" aria-hidden="true"></canvas><p id="lich" aria-live="polite"></p><div class="go"><a class="btn" data-l href="../../akademiia/">{{back}}</a><a class="btn q" data-l href="../">{{site}}</a></div></div></section>
+<div class="vo"><canvas id="vc" aria-hidden="true"></canvas><p id="lich" aria-live="polite"></p></div></section>
 <div class="meander"></div>
+<section id="istoriia" class="mur"><div class="hd"><h2>{{ih}}</h2><p>{{ip}}</p></div>
+<div class="dva"><div class="sv io"><b class="sv-t"></b><div class="sv-p"><h3>{{a0}}</h3><div class="pr"></div><p>{{a1}}</p><p>{{a2}}</p><p>{{a3}}</p></div><div class="sv-b"><b></b></div></div>
+<div class="sv io"><b class="sv-t"></b><div class="sv-p"><h3>{{b0}}</h3><div class="pr"></div><p>{{b1}}</p><p>{{b2}}</p><p>{{b3}}</p></div><div class="sv-b"><b></b></div></div></div></section>
+<div class="meander"></div>
+<section id="znak" class="mur"><div class="zn2"><div class="dsh"><div class="ork" data-jewel3d-stand data-jewel3d-still data-jewel3d="../3d/" data-jewel3d-fit=".94"><img src="../order.webp" width="1360" height="1360" loading="lazy" alt="Орден Дев’яти Муз"></div><div class="dv2"><b>ORDO PRO CULTURA</b>{{d1}}<b>VITAE MUSAE</b>{{d2}}</div></div>
+<div class="sv io"><b class="sv-t"></b><div class="sv-p"><h2>{{ph}}</h2><div class="pr"></div><p>{{p0}}</p><ol class="sl">SLOVA</ol><p class="dar">{{p9}}</p></div><div class="sv-b"><b></b></div></div></div></section>
+<div class="meander"></div>
+<section id="skarbnytsia" class="mur"><div class="hd"><h2>{{sh}}</h2></div>
+<div class="ek"><video src="../film.mp4" poster="../film-poster.jpg" data-auto data-snd data-full muted loop playsinline preload="metadata"></video></div>
+<div class="dva dp"><div class="dkol"><img src="../diploma.jpg" width="1132" height="1599" loading="lazy" alt="Диплом DIPLOMA PRO INGENIO, PRAEMIUM PRO CULTURA"></div>
+<div class="sv io"><b class="sv-t"></b><div class="sv-p"><h3>{{fh}}</h3><div class="pr"></div><p>{{z1}}</p><p>{{z2}}</p><video class="zv" src="../diploma-muses.mp4" poster="../diploma-muses.jpg" data-auto data-snd muted loop playsinline preload="metadata"></video><p class="zp">{{zc}}</p></div><div class="sv-b"><b></b></div></div></div>
+<div class="dva dp al"><a class="kn" data-l href="../knyha/"><span class="ko"><img src="../order.webp" width="1360" height="1360" loading="lazy" alt=""><b>{{km}}</b><span>{{title}}</span></span></a>
+<div class="sv io"><b class="sv-t"></b><div class="sv-p"><h3>{{kh}}</h3><div class="pr"></div><p>{{k1}}</p><p class="dar">{{kn}}</p><div class="kbt"><a class="btn" data-l href="../knyha/">{{kb}}</a></div></div><div class="sv-b"><b></b></div></div></div></section>
+<div class="meander"></div>
+<section id="hai"><canvas id="sky"></canvas><div class="hd"><h2>{{gh}}</h2><p>{{g1}}</p><p class="sv2">{{g2}}</p></div>
+<div class="gp"><picture><source media="(max-width:700px)" srcset="hai-m.webp"><img src="hai.webp" loading="lazy" alt="Оливковий гай уночі: стежка з каменів і дев’ять світильників" id="gi"></picture><picture><source media="(max-width:700px)" srcset="hai-m-s.webp"><img class="gs" src="hai-s.webp" loading="lazy" alt=""></picture><canvas id="gc"></canvas></div>
+<div class="go"><a class="btn" data-l href="../../akademiia/">{{back}}</a><a class="btn q" data-l href="../">{{site}}</a></div><audio id="gm" src="../grove-soft.mp3" loop preload="none"></audio></section>
 <footer><p class="f">{{title}}</p><p>{{org}}</p></footer>
 <script>
 {const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement,TX=TEXTS,ZF=ZALAF,LF=LIKHF;
@@ -181,7 +220,18 @@ ms.forEach((m,i)=>{const b=m.querySelector('button'),sw=m.nextElementSibling,s=m
 /* ---------- Ліхтар ---------- */
 cv($('#lc'),(x,w,h,t)=>{const[fx,fy,sc]=LF,S=sc*h,k=1+lit*.035;flame(x,fx*w,fy*h+S*.045,S*.30*k,t,.3,.52,2.2+lit*.35);kamin(x,fx*w,fy*h-S*.115,S*.05*k,t)});
 cv($('#vc'),(x,w,h,t)=>{for(let i=0;i<9;i++){const X=w*(i+.5)/9,Y=h*.78-Math.sin((i+.5)/9*Math.PI)*h*.16,r=Math.min(20,w/24);const g=x.createLinearGradient(X-r,0,X+r,0);g.addColorStop(0,'#5a3410');g.addColorStop(.35,'#f0c878');g.addColorStop(.6,'#a8702a');g.addColorStop(1,'#3d210a');x.fillStyle=g;x.beginPath();x.moveTo(X-r,Y);x.quadraticCurveTo(X-r*.8,Y+r*.75,X-r*.18,Y+r*.8);x.lineTo(X-r*.55,Y+r*1.15);x.lineTo(X+r*.55,Y+r*1.15);x.lineTo(X+r*.18,Y+r*.8);x.quadraticCurveTo(X+r*.8,Y+r*.75,X+r,Y);x.closePath();x.fill();if(i<lit)flame(x,X,Y+2,r*2.1,t,i*.29,.85,.12)}});
-const lsv=$('#lsv');const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();lsv.style.setProperty('--sv','2.4s');lsv.classList.add('o');shelest(2.4)}},{rootMargin:'0px 0px -22% 0px'});io.observe(lsv);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.style.setProperty('--sv','2.4s');e.target.classList.add('o');shelest(2.4)}}),{rootMargin:'0px 0px -22% 0px'});[$('#lsv'),...$$('.sv.io')].forEach(q=>io.observe(q));
+/* ---------- гай: зорі, світляки, дев'ять світильників, тиха музика ---------- */
+const GF=HAIF,ST=Array.from({length:230},(_,i)=>{const r=n=>{const q=Math.sin(i*127.1+n*311.7)*43758.5453;return q-Math.floor(q)};return[r(1),r(2)*.82,.5+r(3)**4*1.5,r(4)*6.28,.6+r(5)*1.8,r(6)]});
+cv($('#sky'),(x,w,h,t)=>{for(const[a,b,r,p,v,c]of ST){x.globalAlpha=(.35+.6*Math.abs(Math.sin(t*v*.5+p)));x.fillStyle=c<.2?'#ffe2ae':c>.85?'#bcd0ff':'#fff';x.beginPath();x.arc(a*w,b*h,r,0,6.3);x.fill()}
+ /* вінець із дев'яти зір, по одній за кожну сестру */
+ for(let i=0;i<9;i++){const u=(i-4)/4,X=w*.5+u*Math.min(w*.44,560),Y=22+u*u*34,l=(i==4?11:8)*(.7+.3*Math.sin(t*1.7+i*1.3));x.globalAlpha=.95;x.fillStyle='#ffedc0';x.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,q=k%2?l*.17:l;x.lineTo(X+Math.sin(a)*q,Y-Math.cos(a)*q)}x.fill();x.globalAlpha=.35;x.drawImage(SP[0],X-l*1.5,Y-l*1.5,l*3,l*3)}
+ const m=t%11/1.1;if(m<1){const X=w*(.15+.5*m+(Math.floor(t/11)*37%30)/100),Y=h*(.05+.16*m),g=x.createLinearGradient(X,Y,X-120,Y-44);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');x.globalAlpha=Math.sin(m*Math.PI);x.strokeStyle=g;x.lineWidth=1.8;x.beginPath();x.moveTo(X,Y);x.lineTo(X-120,Y-44);x.stroke()}x.globalAlpha=1});
+let g0=0;const hc=cv($('#gc'),(x,w,h,t)=>{const F=GF[/hai-m/.test($('#gi').currentSrc)?1:0];for(let i=8;i>=0;i--){const a=Math.max(0,Math.min(1,(t-g0-.4-i*.45)/.7));if(g0&&a)flame(x,F[i][0]*w,F[i][1]*h,F[i][2]*h*.27*a,t,i*.31,.95,1.5)}
+ for(let i=0;i<22;i++){const X=w*(.5+.48*Math.sin(i*2.4+t*.05*(1+i%3))),Y=h*(.55+.33*Math.sin(i*1.7+t*.11+Math.sin(t*.3+i))),b=Math.max(0,Math.sin(t*(.7+i%5*.13)+i*2))**2;x.globalCompositeOperation='lighter';x.globalAlpha=b*.9;x.drawImage(SP[1],X-6,Y-6,12,12);x.globalAlpha=1;x.globalCompositeOperation='source-over'}});
+const gm=$('#gm');let gv=false,gt;const muz=()=>{const on=gv&&!mute&&AC&&!document.hidden;clearInterval(gt);if(on&&gm.paused){gm.volume=0;gm.play().catch(()=>{})}gt=setInterval(()=>{const v=gm.volume+(on?.02:-.04);gm.volume=Math.max(0,Math.min(.5,v));if(on?v>=.5:v<=0){clearInterval(gt);if(!on)gm.pause()}},60)};
+new IntersectionObserver(e=>{gv=e[0].isIntersecting;muz()},{rootMargin:'-25% 0px -25% 0px'}).observe($('#hai'));document.addEventListener('visibilitychange',muz);addEventListener('click',()=>{if(gv)muz()});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();g0=performance.now()/1000;$('.gp').classList.add('svit');vohon()}},{threshold:.35}).observe($('.gp'));
 /* ---------- мова ---------- */
 const setLang=l=>{R.lang=l;R.dataset.lang=l;document.title=TX.title[l];$$('[data-l]').forEach(a=>{const e=/akademiia/.test(a.getAttribute('href'))&&l=='fr'?'en':l;a.href=a.getAttribute('href').split('?')[0]+(l=='uk'?'':'?lang='+e)});$$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set==l));try{localStorage.setItem('ndm-lang',l)}catch{}lich()};
 $$('[data-set]').forEach(b=>b.onclick=()=>setLang(b.dataset.set));
@@ -189,5 +239,5 @@ let v;try{v=localStorage.getItem('ndm-lang')}catch{}v=new URLSearchParams(locati
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const q=$(a.getAttribute('href'));if(q){e.preventDefault();q.scrollIntoView({behavior:'smooth'})}}));
 }
 </script>
-<script src="../../assets/lyti/karta.js?v=202612281440"></script><script src="../../assets/lyti/lyti.js?v=202612281440"></script>
+<script defer src="../../assets/autovideo.js"></script><script defer src="../../assets/jewel3d.js?v=202612290600"></script><script src="../../assets/lyti/karta.js?v=202612281440"></script><script src="../../assets/lyti/lyti.js?v=202612281440"></script>
 </body></html>
