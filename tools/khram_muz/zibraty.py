@@ -24,6 +24,7 @@ h=h.replace('MUZY',o,1).replace('KOLONY',''.join(f'<div class="kol" style="--x:{
 h=h.replace('SLOVA',''.join(f'<li><b>{sp(a)}</b><span>{sp(b)}</span></li>' for a,b in S)).replace('HAIF',json.dumps(fx['hai']))
 h=h.replace('TEXTS',json.dumps({k:dict(zip(L,T[k])) for k in('title','c','all')},ensure_ascii=False)).replace('ZALAF',json.dumps(fx['zala'])).replace('LIKHF',json.dumps(fx['likh'])).replace('NX,NY',f"{fx['nx']},{fx['ny']}")
 import hashlib
+h=h.replace('HAIK','hai-k.webp?v='+hashlib.md5(open('order-nine-muses/khram/hai-k.webp','rb').read()).hexdigest()[:8])
 ver=lambda m:m.group(1)+m.group(2)+'?v='+hashlib.md5(open('order-nine-muses/khram/'+m.group(2),'rb').read()).hexdigest()[:8]
 h=re.sub(r'((?:src|srcset|href)="|url\()([\w-]+\.webp)',ver,h) # новий рисунок одразу видно, без старого кешу
 open('order-nine-muses/khram/index.html','w',encoding='utf8').write(h);print(len(h))
