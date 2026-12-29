@@ -215,7 +215,7 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:96vw}dialog::bac
 @media(max-width:800px){.rt{grid-template-columns:minmax(0,1fr);gap:26px}.rt::before{left:25px;right:auto;top:10px;bottom:30px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--gold2) 0 14px,transparent 14px 26px);-webkit-mask:none;mask:none;animation-name:dashv}@keyframes dashv{to{background-position:0 26px}}.rt li{text-align:left;padding-left:74px}.rt b{position:absolute;left:0;top:0}.rt .rship{display:none}}
 .cre{text-align:center;padding-bottom:clamp(90px,12vw,170px)}.cre blockquote{max-width:880px;margin:30px auto 0}.cre p{font:600 clamp(23px,2.900vw,34px)/1.38 "Cormorant Garamond",serif;margin-top:16px}.cre p:last-child{color:var(--gold2);font-size:clamp(28px,3.600vw,42px)}
 </style>
-<section id="route"><figure class="pic w"><img src="harb.jpg" loading="lazy" alt=""><figcaption data-t="p_route"></figcaption></figure><div class="w"><h2 data-t="roH"></h2><ol class="rt" id="rt"></ol></div></section>
+<section id="route"><figure class="pic w"><img src="harb.jpg" data-v="harb-live" loading="lazy" alt=""><figcaption data-t="p_route"></figcaption></figure><div class="w"><h2 data-t="roH"></h2><ol class="rt" id="rt"></ol></div></section>
 <section class="cre" id="credo"><h2 data-t="ceH"></h2><blockquote id="ce"></blockquote></section>
 </main>
 
@@ -343,10 +343,16 @@ ac.resume();g.gain.setTargetAtTime(on?.7:0,ac.currentTime,.8)};
 <!-- картини: м'яке оживлення відкритої картини й збільшення дотиком (спільний файл з альманахом) -->
 <style>.kvw{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}.kvw .kvc{position:absolute;left:0;top:0;width:100%;object-fit:cover;pointer-events:none}.pic .kvw .kvc{height:100%;object-position:50% 58%}.por .kvw .kvc{height:100%}.pic .kvw{height:auto}.kvn{height:auto}.kvn .kvc{height:100%}.kvw:focus-visible,.np:focus-visible{outline:2px solid #f8e3a6;outline-offset:4px}</style>
 <script src="knyha/kartyny.js?v=202612212300"></script>
-<script>{let c=[],n=0;const im=()=>[...document.querySelectorAll(".pic img,.por img,.np")].filter(i=>{const k=(i.getAttribute("src")||"").replace(/\.jpg.*/,"");if(!KV.has(k)&&!i.matches(".np"))return false;if(!i.dataset.k){i.dataset.k=k;const w=document.createElement("span");w.className="kvw"+(i.matches(".np")?" kvn":"");w.tabIndex=0;w.setAttribute("role","button");i.before(w);w.append(i)}return KV.has(k)});
+<script>{let c=[],n=0;const im=()=>[...document.querySelectorAll(".pic img,.por img,.np")].filter(i=>{const k=(i.getAttribute("src")||"").replace(/\.jpg.*/,"");if(!KV.has(k)&&!i.matches(".np"))return false;if(!i.dataset.k){i.dataset.k=k;const w=document.createElement("span");w.className="kvw"+(i.matches(".np")?" kvn":"");w.tabIndex=0;w.setAttribute("role","button");i.before(w);w.append(i)}return KV.has(k)&&!i.dataset.v});
 KV.run(()=>{const t=performance.now();if(t<n)return c;n=t+250;return c=im().filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight})});im();
 const go=e=>{const w=e.target.closest(".kvw");if(w){const i=w.querySelector("img"),k=i.dataset.k;KART[k]?KV.show(KART[k].src,KV.cap(k)):KV.show(i.getAttribute("src"),i.alt)}return w};
 document.addEventListener("click",go);document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".kvw")&&go(e))e.preventDefault()})}</script>
+<style>.kvw .lvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none}</style>
+<script>/* Живі картини: <img data-v="ім'я"> оживає відео ім'я.mp4, завжди по колу й без кнопки; дотик відкриває саму картину */
+{const L=[...document.querySelectorAll("img[data-v]")].map(i=>{const v=document.createElement("video"),n=i.dataset.v;v.className="lvv";v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="none";v.poster=n+".jpg?v=202612291330";v.src=n+".mp4?v=202612291330";v.tabIndex=-1;v.setAttribute("aria-hidden","true");i.after(v);return v}),
+go=()=>L.forEach(v=>v.dataset.on&&!document.hidden&&v.paused&&v.play().catch(()=>{}));
+const o=new IntersectionObserver(e=>{e.forEach(x=>{const v=x.target;if(x.isIntersecting)v.dataset.on=1;else{delete v.dataset.on;v.pause()}});go()},{rootMargin:"200px 0px"});L.forEach(v=>{o.observe(v);v.addEventListener("canplay",go)});
+["pointerdown","touchend","scroll"].forEach(e=>addEventListener(e,go,{passive:true}));document.addEventListener("visibilitychange",go)}</script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
 <script>/* Промені й салют навколо Ордена чергуються: угорі сторінки та у «Відзнаках лауреата». Працює, лише коли розділ на екрані */
 [["salut0","orden1","#hm"],["salut","awards",".om"]].forEach(([id,sid,om])=>{const cv=document.getElementById(id),sec=document.getElementById(sid);if(!cv||!window.IntersectionObserver)return;
