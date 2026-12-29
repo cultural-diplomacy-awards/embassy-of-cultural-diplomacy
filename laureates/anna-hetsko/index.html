@@ -157,6 +157,11 @@
   .portrait.doc img.gram{display:block;width:100%;height:auto;border-radius:0;clip-path:none;filter:none}
   @media(max-width:1100px){.portrait.doc{width:360px}}
   @media(max-width:860px){.portrait.doc{width:min(460px,92vw);height:auto}.hero{padding-top:36px}}
+  .ordsec{padding:56px 0 64px}.vord.top{margin-top:0;padding-top:0;border-top:0}
+  .vord.top .vord-h h2{font-size:clamp(1.8rem,4vw,2.8rem);color:#f1e9d6;margin-top:10px}
+  .vord.top .vord-g{align-items:center;gap:28px}
+  .vord.top .vord-g a{border-radius:6px}
+  @media(max-width:760px){.vord.top .vord-o{max-width:none;margin:0}}
 </style>
 </head>
 <body>
@@ -187,6 +192,21 @@
       <div class="latin">Anna Hetsko</div>
       <div class="flags"><span>🇺🇦</span><b data-t="countries">Україна</b></div>
       <p class="award-line" data-t="intro"></p>
+    </div>
+  </div>
+</section>
+
+<section class="decision ordsec" id="orden" data-snv-strip>
+  <div class="container">
+    <div class="vord top">
+      <div class="vord-h"><div class="eyebrow" data-t="ordEb"></div><h2 data-t="ordH"></h2><p data-t="ordP"></p></div>
+      <div class="vord-g">
+        <a href="order.jpg?v=202612291615" target="_blank" rel="noopener" class="vord-o"><img src="order.jpg?v=202612291615" width="688" height="892" loading="lazy" alt="Всесвітній Орден Зірки «Велич Жінки України» — Анна Гецко"></a>
+        <div class="vord-c">
+          <a href="order-certificate.jpg?v=202612291615" target="_blank" rel="noopener"><img src="order-certificate.jpg?v=202612291615" width="1636" height="1168" loading="lazy" alt="Всесвітній Орден Зірки «Велич Жінки України» — Анна Гецко"></a>
+          <div class="dip-meta"><div><span data-t="mCert"></span><b>№ 187</b></div><div><span data-t="mDate"></span><b>29.12.2026</b></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -229,16 +249,6 @@
       <a class="btn btn-gold" href="diploma.jpg?v=202612211130" download="Hramota-Anna-Hetsko-184.jpg" data-t="download">⬇️ Завантажити диплом</a>
     </div>
 
-    <div class="vord">
-      <div class="vord-h"><div class="eyebrow" data-t="ordEb"></div><h2 data-t="ordH"></h2><p data-t="ordP"></p></div>
-      <div class="vord-g">
-        <a href="order.jpg?v=202612291615" target="_blank" rel="noopener" class="vord-o"><img src="order.jpg?v=202612291615" width="688" height="892" loading="lazy" alt=""></a>
-        <div class="vord-c">
-          <a href="order-certificate.jpg?v=202612291615" target="_blank" rel="noopener"><img src="order-certificate.jpg?v=202612291615" width="1636" height="1168" loading="lazy" alt=""></a>
-          <div class="dip-meta"><div><span data-t="mCert"></span><b>№ 187</b></div><div><span data-t="mDate"></span><b>29.12.2026</b></div></div>
-        </div>
-      </div>
-    </div>
     <div class="tags"><span>#ВеличЖінкиУкраїни</span><span>#АннаГецко</span><span>#ОрденЗірки</span><span>#АгенціяМонарх</span><span>#ЖінкиУБізнесі</span><span>#ПосольствоКультурноїДипломатії</span><span>#GreatnessOfTheWomanOfUkraine</span><span>#AnnaHetsko</span></div>
     <div class="actions">
       <button class="btn btn-gold" id="share" data-t="share">🔗 Поділитися</button>
@@ -263,7 +273,7 @@ const T = {
     dipEb: "📜 Грамота лауреатки", dipH: "Грамота Міжнародної премії «Велич Жінки України»", zoom: "🔍 Збільшити", download: "⬇️ Завантажити грамоту",
     brand: "Велич Жінки України", brandSub: "Міжнародна премія", back: "← До премії",
     eyebrow: "🌟 Лауреатка Міжнародної премії · кавалерка Всесвітнього Ордена Зірки", countries: "Україна",
-    intro: "За рішенням громадської організації <b>«Посольство культурної дипломатії»</b> присвоюється Міжнародна премія <b>«Велич Жінки України»</b>",
+    intro: "За рішенням громадської організації <b>«Посольство культурної дипломатії»</b> присвоюється Міжнародна премія <b>«Велич Жінки України»</b> та <b>Всесвітній Орден Зірки «Велич Жінки України»</b>",
     profileEb: "💼 Професійний профіль", profileH: "Діяльність",
     reasonsEb: "🎯 Підстави присвоєння", reasonsH: "За що присвоюється премія",
     mNo: "Рішення", mDate: "Дата", mCity: "Місто", city: "Київ",
@@ -286,7 +296,7 @@ const T = {
     dipEb: "📜 Laureate certificate", dipH: "Certificate of the International Award “Greatness of the Woman of Ukraine”", zoom: "🔍 Enlarge", download: "⬇️ Download certificate",
     brand: "Greatness of the Woman of Ukraine", brandSub: "International Award", back: "← To the Award",
     eyebrow: "🌟 Laureate of the International Award · holder of the World Order of the Star", countries: "Ukraine",
-    intro: "By the decision of the public organization <b>“Embassy of Cultural Diplomacy”</b>, the International Award <b>“Greatness of the Woman of Ukraine”</b> is conferred",
+    intro: "By the decision of the public organization <b>“Embassy of Cultural Diplomacy”</b>, the International Award <b>“Greatness of the Woman of Ukraine”</b> and the <b>World Order of the Star “Greatness of the Woman of Ukraine”</b> are conferred",
     profileEb: "💼 Professional profile", profileH: "Activities",
     reasonsEb: "🎯 Grounds for the award", reasonsH: "Reasons for conferring the award",
     mNo: "Decision", mDate: "Date", mCity: "City", city: "Kyiv",
@@ -309,7 +319,7 @@ const T = {
     dipEb: "📜 Ehrenurkunde der Preisträgerin", dipH: "Ehrenurkunde des Internationalen Preises „Größe der Frau der Ukraine“", zoom: "🔍 Vergrößern", download: "⬇️ Urkunde herunterladen",
     brand: "Größe der Frau der Ukraine", brandSub: "Internationaler Preis", back: "← Zum Preis",
     eyebrow: "🌟 Preisträgerin des Internationalen Preises · Trägerin des Weltordens des Sterns", countries: "Ukraine",
-    intro: "Auf Beschluss der gemeinnützigen Organisation <b>„Botschaft der Kulturdiplomatie“</b> wird der Internationale Preis <b>„Größe der Frau der Ukraine“</b> verliehen",
+    intro: "Auf Beschluss der gemeinnützigen Organisation <b>„Botschaft der Kulturdiplomatie“</b> werden der Internationale Preis <b>„Größe der Frau der Ukraine“</b> und der <b>Weltorden des Sterns „Größe der Frau der Ukraine“</b> verliehen",
     profileEb: "💼 Berufliches Profil", profileH: "Tätigkeit",
     reasonsEb: "🎯 Begründung", reasonsH: "Wofür der Preis verliehen wird",
     mNo: "Beschluss", mDate: "Datum", mCity: "Ort", city: "Kyjiw",
@@ -329,26 +339,26 @@ const T = {
     mCert: "Urkunde"
   },
   fr: {
-    dipEb: "📜 Diplôme d’honneur de la lauréate", dipH: "Diplôme d’honneur du Prix international « Grandeur de la Femme d’Ukraine »", zoom: "🔍 Agrandir", download: "⬇️ Télécharger le diplôme",
+    dipEb: "📜 Diplôme d’honneur de la lauréate", dipH: "Diplôme d’honneur du Prix international « Grandeur de la Femme d’Ukraine »", zoom: "🔍 Agrandir", download: "⬇️ Télécharger le diplôme",
     brand: "Grandeur de la Femme d’Ukraine", brandSub: "Prix international", back: "← Vers le Prix",
     eyebrow: "🌟 Lauréate du Prix international · titulaire de l’Ordre mondial de l’Étoile", countries: "Ukraine",
-    intro: "Par décision de l’organisation publique <b>« Ambassade de la diplomatie culturelle »</b>, le Prix international <b>« Grandeur de la Femme d’Ukraine »</b> est décerné",
+    intro: "Par décision de l’organisation publique <b>« Ambassade de la diplomatie culturelle »</b>, le Prix international <b>« Grandeur de la Femme d’Ukraine »</b> et l’<b>Ordre mondial de l’Étoile « Grandeur de la Femme d’Ukraine »</b> sont décernés",
     profileEb: "💼 Profil professionnel", profileH: "Activités",
     reasonsEb: "🎯 Motifs de l’attribution", reasonsH: "Pourquoi le Prix est décerné",
     mNo: "Décision", mDate: "Date", mCity: "Ville", city: "Kyiv",
     share: "🔗 Partager", print: "🖨️ Imprimer", toAward: "🏛️ À propos du Prix", copied: "Lien copié",
-    foot: "Organisation publique « Ambassade de la diplomatie culturelle »", back2: "Prix international « Grandeur de la Femme d’Ukraine » →",
+    foot: "Organisation publique « Ambassade de la diplomatie culturelle »", back2: "Prix international « Grandeur de la Femme d’Ukraine » →",
     name: "<span class=\"ln\">Anna Dmytrivna</span><span class=\"ln\">Hetsko</span>",
     dipAlt: "Diplôme d’honneur de Anna Hetsko",
-    title: "Anna Hetsko — lauréate du Prix international « Grandeur de la Femme d’Ukraine » et titulaire de l’Ordre mondial de l’Étoile",
+    title: "Anna Hetsko — lauréate du Prix international « Grandeur de la Femme d’Ukraine » et titulaire de l’Ordre mondial de l’Étoile",
     date: "14 décembre 2026",
     role1: "Fondatrice de l’agence immobilière « Monarkh »",
     role2: "Directrice de l’agence immobilière « Monarkh » (marque « Monarkh »)",
     role3: "Plus de 10 ans dans l’immobilier",
     reasons: ["Pour une contribution personnelle importante à la construction et à l’affermissement du marché immobilier ukrainien ;", "Pour la fondation et la sage direction de l’agence immobilière « Monarkh », affirmée sous sa propre marque « Monarkh » ;", "Pour plus d’une décennie de service dévoué à sa profession, pour la confiance et la dignité, et pour l’affirmation de la grandeur de la femme ukrainienne dans le monde des affaires."],
     ordEb: "🌟 Seconde étape de la distinction",
-    ordH: "<span class=\"ln\">Ordre mondial de l’Étoile</span><span class=\"ln\">« Grandeur de la Femme d’Ukraine »</span>",
-    ordP: "Couronnement de la reconnaissance de ses mérites, l’Ordre mondial de l’Étoile « Grandeur de la Femme d’Ukraine » lui est décerné. Certificat n° 187 du 29.12.2026.",
+    ordH: "<span class=\"ln\">Ordre mondial de l’Étoile</span><span class=\"ln\">« Grandeur de la Femme d’Ukraine »</span>",
+    ordP: "Couronnement de la reconnaissance de ses mérites, l’Ordre mondial de l’Étoile « Grandeur de la Femme d’Ukraine » lui est décerné. Certificat n° 187 du 29.12.2026.",
     mCert: "Certificat"
   }
 };
