@@ -385,3 +385,8 @@ body.sides.slim .nav .arrow{top:max(calc(50% - 26px),264px)}
 .lau .medal.dpl{width:calc(var(--u)*11*(.4 + .6*var(--fs,1)))}
 .og .lau .medal.dpl{width:calc(var(--u)*24)}
 .bar .back img.hri{border-radius:0!important;clip-path:none!important;width:auto!important;aspect-ratio:120/170;object-fit:contain}
+/* шапка з кнопкою мелодії: до 860px підписи кнопок сховано, щоб усе вміщалося */
+@media(max-width:860px){.bar .ib .lbl,.bar a.back span{display:none}}
+@media(max-width:350px){.bar{gap:3px;padding-left:8px;padding-right:8px}.bar a.back{padding-right:2px}.bar .ib{min-width:40px;padding:0 9px}.bar .lng button{min-width:36px;padding:0 5px}}
+body.sides .bar #mus{grid-row:4}
+body.sides .bar #share{grid-row:5}
