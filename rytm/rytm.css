@@ -132,3 +132,6 @@ html[lang=fr] .wide .cv ul{font-size:calc(var(--u)*2.3);gap:calc(var(--u)*4)}.wi
 @keyframes flip{0%,100%{transform:translateX(18%)}50%{transform:translateX(-22%)}}
 html[lang=en] .flip,html[lang=fr] .flip{font-size:calc(var(--u)*3.1)}.wide .cv .ft{margin-top:calc(var(--u)*1.4)}.wide .flip{font-size:calc(var(--u)*2.5);padding:calc(var(--u)*1.1) calc(var(--u)*2.8)}.wide .flip svg{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
 html[lang=uk] body:not(.wide) .cv .ft .num{font-size:calc(var(--u)*3.7)}
+
+video.live{pointer-events:none;background:#12040a}video.live::-webkit-media-controls,video.live::-webkit-media-controls-start-playback-button{display:none!important}
+.cv video.wo.live,.cv canvas.live{transform-origin:50% 12%}
