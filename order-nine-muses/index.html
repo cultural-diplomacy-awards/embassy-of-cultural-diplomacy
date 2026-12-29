@@ -876,7 +876,7 @@ NB(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(NB
 /* мова сторінки: uk (основна), en і fr (перемикач УКР | ENG | FRA, словники вантажаться ліниво) */
 const XL=['en','fr'];let L='uk';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'||q==='uk')L=q;else{const st=localStorage.getItem('ndm-lang');if(st==='en'||st==='fr')L=st}}catch(e){}
 let on=L!=='uk';window.__LANG=L;
-const XD={en:null,fr:null},XP={},XV={en:'202612212250',fr:'202612212250'},XG={en:'NDM_EN',fr:'NDM_FR'};
+const XD={en:null,fr:null},XP={},XV={en:'202612290700',fr:'202612290700'},XG={en:'NDM_EN',fr:'NDM_FR'};
 const loadX=l=>XP[l]||(XP[l]=new Promise(r=>{if(window[XG[l]]){XD[l]=window[XG[l]];r();return}const sc=document.createElement('script');sc.src='i18n-'+l+'.js?v='+XV[l];sc.onload=()=>{XD[l]=window[XG[l]]||{};r()};sc.onerror=()=>{XD[l]={};r()};document.head.appendChild(sc)}));
 const DICT=()=>L==='sky'?D:XL.includes(L)?(XD[L]||{}):null;
 const ENP=()=>window[XG[L]+'_PROT']||[];

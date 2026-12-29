@@ -503,6 +503,8 @@ window.NDM_EN={
 "Сторінка": "Page",
 "Розворот": "Spread",
 "з": "of",
+"Вимкнути мелодію": "Turn off the melody",
+"Увімкнути мелодію": "Turn on the melody",
 "Вимкнути звук гортання": "Turn off the page-turn sound",
 "Увімкнути звук гортання": "Turn on the page-turn sound",
 "Пауза": "Pause",

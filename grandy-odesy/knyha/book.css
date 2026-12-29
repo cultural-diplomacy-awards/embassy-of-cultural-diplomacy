@@ -496,7 +496,7 @@ body.sides .bar #toc{grid-row:2}
 body.sides .bar #snd{grid-row:3}
 body.sides .bar #share{grid-row:4}
 body.sides .nav{top:0;padding:0;background:none!important;pointer-events:none;display:block}
-body.sides .nav .arrow{position:absolute;top:max(calc(50% - 26px),220px);height:52px;pointer-events:auto}
+body.sides .nav .arrow{position:absolute;top:max(calc(50% - 26px),272px);height:52px;pointer-events:auto}
 body.sides .nav #prev{left:calc(env(safe-area-inset-left) + var(--side)/2 - 26px)}
 body.sides .nav #next{right:calc(env(safe-area-inset-right) + var(--side)/2 - 26px)}
 body.sides .nav .pos{position:absolute;left:env(safe-area-inset-left);bottom:14px;width:var(--side);min-width:0;padding:0 8px;white-space:normal}
@@ -509,6 +509,11 @@ body.sides .nav .pos b i{font-style:inherit;white-space:nowrap}
 body.sides .bar a.back span{white-space:normal;line-height:1.15;max-width:150px}
 body.sides.slim .bar .lng{flex-direction:column;height:auto;border-radius:22px}
 body.sides.slim .bar .lng button{height:40px}
-body.sides.slim .nav .arrow{top:max(calc(50% - 26px),264px)}
+body.sides.slim .nav .arrow{top:max(calc(50% - 26px),316px)}
 body.sides .bar a.emb{grid-column:1;grid-row:2;margin:0}
 body.sides .bar .lng{margin:0}
+/* кнопка мелодії «нота» (#mus): місце в шапці на всіх екранах */
+@media(max-width:860px){.bar .ib .lbl,.bar a.back span{display:none}}
+@media(max-width:350px){.bar{gap:3px;padding-left:8px;padding-right:8px}.bar a.back{padding-right:2px}.bar .ib{min-width:40px;padding:0 9px}.bar .lng button{min-width:36px;padding:0 5px}}
+body.sides .bar #mus{grid-row:4}
+body.sides .bar #share{grid-row:5}

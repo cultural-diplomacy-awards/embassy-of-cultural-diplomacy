@@ -542,6 +542,8 @@ const fade=(to,ms,done)=>{clearInterval(fadeT);const from=a.volume,st=performanc
 const start=()=>{a.volume=0;const p=a.play();if(p&&p.then)p.then(()=>{b.classList.add('on');b.setAttribute('aria-pressed','true');fade(VOL,4000)}).catch(()=>{})};
 const stop=()=>{b.classList.remove('on');b.setAttribute('aria-pressed','false');fade(0,1200,()=>a.pause())};
 b.setAttribute('aria-pressed','false');
+/* поки лунає мелодія обкладинки, гай муз мовчить, а потім тихо повертається */
+window.__groveHush=on=>{if(on)a.muted=true;else if(a.muted){a.volume=0;a.muted=false;if(b.classList.contains('on'))fade(VOL,3000)}};
 b.addEventListener('click',e=>{e.stopPropagation();if(a.paused||!b.classList.contains('on')){want=true;start()}else{want=false;stop()}try{localStorage.setItem('grove',want?'on':'off')}catch(_){}});
 const first=e=>{if(e.target.closest&&e.target.closest('#lyre'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(want&&a.paused)start()};
 addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
@@ -784,6 +786,9 @@ body:not(.sides) .fnav{padding-top:5px;padding-bottom:calc(6px + env(safe-area-i
 :is(.compact,.sides.narrow) .fbar a.embl{width:44px;padding:0;justify-content:center}
 :is(.compact,.sides) .fbar b{display:none}
 @media(max-width:1200px){.fbar b{display:none}}
+@media(max-width:640px){body:not(.compact):not(.sides) .fbar select{flex-basis:96px;min-width:0}}
+@media(min-width:641px){body:not(.compact):not(.sides) .fbar :is(.fib,#lyre){flex:none}body:not(.compact):not(.sides) .fbar select{min-width:110px;flex:0 1 auto}}
+@media(min-width:641px) and (max-width:780px){body:not(.sides) .fbar a.embl>span,body:not(.sides) .fbar a.tosite>span{display:none!important}}
 .compact .fbar{flex-wrap:nowrap;gap:3px;justify-content:space-between}
 .compact .alang button{padding:0;width:33px;font-size:11.5px;letter-spacing:.02em}
 body.sides .fbar{bottom:0;display:grid;grid-template-columns:var(--side) 1fr var(--side);grid-auto-rows:min-content;align-content:start;justify-items:center;gap:8px 0;padding:10px env(safe-area-inset-right) 10px env(safe-area-inset-left);background:none;pointer-events:none}
@@ -796,8 +801,8 @@ body.sides.slim .fbar .alang{flex-direction:column;border-radius:22px}
 body.sides.slim .fbar .alang button{min-height:34px}
 body.sides:not(.narrow) .fbar select{max-width:calc(var(--side) - 14px)}
 body.sides .fnav{top:0;padding:0;background:none;pointer-events:none;display:block}
-body.sides .farrow{position:absolute;top:max(calc(50% - 26px),222px);height:52px;pointer-events:auto}
-body.sides.slim .farrow{top:max(calc(50% - 26px),276px)}
+body.sides .farrow{position:absolute;top:max(calc(50% - 26px),274px);height:52px;pointer-events:auto}
+body.sides.slim .farrow{top:max(calc(50% - 26px),328px)}
 body.sides .fnav .farrow:first-child{left:calc(env(safe-area-inset-left) + var(--side)/2 - 26px)}
 body.sides .fnav .farrow:last-child{right:calc(env(safe-area-inset-right) + var(--side)/2 - 26px)}
 body.sides .fpos{position:absolute;left:env(safe-area-inset-left);bottom:14px;width:var(--side);min-width:0;max-width:none;padding:0 8px;white-space:normal}
@@ -827,7 +832,7 @@ body.sides.narrow .fpos b{display:none}
 <script>
 /* Мова книги: ?lang → останній вибір (alm-lang) → українська. Підвантажується лише словник обраної мови (i18n-en.js або i18n-fr.js). */
 {let L='uk';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'||q==='uk')L=q;else{const st=localStorage.getItem('alm-lang');if(st==='en'||st==='fr'||st==='uk')L=st}}catch(e){}
-window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202612212250'+'"><\/script>')}
+window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202612290700'+'"><\/script>')}
 </script>
 <script>
 /* Одна книга, три мови: УКР | ENG | FRA. Переклад накладається на текст до складання розворотів; перемикач перезбирає книгу на тому ж місці. */
@@ -847,6 +852,28 @@ document.querySelectorAll('.alang button').forEach(b=>{b.classList.toggle('on',b
  b.addEventListener('click',()=>{const l=b.dataset.l;if(l===L)return;try{localStorage.setItem('alm-lang',l);if(window.__fb)if(window.__fbPage)sessionStorage.setItem('ndm-alm-page',window.__fbPage())}catch(e){}
   const u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u.toString())})});
 }
+</script>
+<script>
+/* ---------- записані звуки (assets/almanakh/zvuk/): шелест сторінок і мелодія обкладинки; спільні для обох мов ---------- */
+(function(){
+  const DIR=new URL("../../assets/almanakh/zvuk/",document.baseURI).href, V="?v=202612290640";
+  const raw={}, buf={}; let ac=null, cur=null, want=0, n=0;
+  const S=window.__almSnd={on:true,playing:()=>!!cur};
+  try{ S.on=localStorage.getItem("almanakh-music")!=="off"; }catch(e){}
+  const NAMES=["shelest-1","shelest-2","shelest-3","melodiia"];
+  function decode(x){ if(!ac||!raw[x]||buf[x]) return; const d=raw[x]; delete raw[x];
+    ac.decodeAudioData(d,b=>{ buf[x]=b; if(x==="melodiia"&&want&&performance.now()-want<3000) S.play(); },()=>{}); }
+  function load(){ NAMES.forEach(x=>fetch(DIR+x+".mp3"+V).then(r=>r.ok?r.arrayBuffer():null).then(d=>{ if(d){ raw[x]=d; decode(x); } }).catch(()=>{})); }
+  if(document.readyState==="complete") load(); else addEventListener("load",load,{once:true});
+  function src(b,g){ const s=ac.createBufferSource(), v=ac.createGain(); s.buffer=b; v.gain.value=g; s.connect(v); v.connect(ac.destination); return {s,v}; }
+  S.unlock=()=>{ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; } NAMES.forEach(decode); } if(ac.state!=="running") ac.resume(); };
+  S.page=()=>{ const b=buf["shelest-"+(n%3+1)]; if(!ac||!b) return false; n++; S.unlock(); src(b,.55).s.start(); return true; };
+  S.play=()=>{ if(!S.on||cur) return; S.unlock(); if(!buf.melodiia){ want=performance.now(); return; } want=0;
+    const c=cur=src(buf.melodiia,.6); c.s.onended=()=>{ if(cur===c){ cur=null; window.__groveHush&&__groveHush(false); } }; window.__groveHush&&__groveHush(true); c.s.start(ac.currentTime+.45); };
+  S.stop=f=>{ want=0; if(!cur) return; const c=cur, t=ac.currentTime; cur=null; c.v.gain.setValueAtTime(c.v.gain.value,t); c.v.gain.linearRampToValueAtTime(0,t+f); c.s.stop(t+f+.05); window.__groveHush&&__groveHush(false); };
+  S.set=v=>{ S.on=v; try{ localStorage.setItem("almanakh-music",v?"on":"off"); }catch(e){} if(!v) S.stop(.4); };
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) S.stop(.2); });
+})();
 </script>
 <script>
 {
@@ -1053,10 +1080,13 @@ const toState=p=>mode==='single'?Math.max(0,Math.min(M-1,p)):Math.ceil(p/2);
 function curPage(){return mode==='single'?s:(s===0?0:2*s-1)}
 
 /* ---------- звук: шелест сторінки й глухий удар твердої обкладинки ---------- */
-let ac=null,soundOn=true;
+let ac=null,soundOn=true;const SND=window.__almSnd;
 try{soundOn=localStorage.getItem('almanakh-muz-sound')!=='off'}catch(e){}
 function ctx(){ if(!ac){ try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(ac&&ac.state==="suspended") ac.resume(); return ac; }
 function noiseBuf(a,dur,shape){const sr=a.sampleRate,n=Math.floor(sr*dur),buf=a.createBuffer(1,n,sr),d=buf.getChannelData(0);let c=0;for(let i=0;i<n;i++){c=c*.6+(Math.random()*2-1)*.4;d[i]=((Math.random()*2-1)*.55+c*.6)*shape(i/n);}return buf;}
+/* мелодія: лише коли відкривається передня обкладинка; коли книгу закривають — згасає */
+function coverMusic(fromK,fwd){ if(!SND) return; if(fwd&&fromK===0){ if(soundOn) SND.play(); } else if(!fwd&&fromK===1) SND.stop(1.2); }
+addEventListener("pointerdown",()=>{if(soundOn&&SND)SND.unlock()},true);
 function flipSound(kind){
   if(!soundOn) return; const a=ctx(); if(!a) return; const t0=a.currentTime+.01;
   if(kind==="cover"){
@@ -1074,7 +1104,7 @@ function flipSound(kind){
     s2.connect(l2);l2.connect(g2);g2.connect(a.destination);s2.start(t0+.62);
     return;
   }
-  /* папір: шелест із дрібними потріскуваннями */
+  if(SND&&SND.page()) return;
   const dur=.5+Math.random()*.18, pos=[];for(let j=0;j<7+Math.floor(Math.random()*5);j++)pos.push(Math.random()*.85);
   const src=a.createBufferSource(); src.buffer=noiseBuf(a,dur,t=>{let e=t<.12?t/.12:Math.pow(1-(t-.12)/.88,1.5);e*=.5+.5*Math.sin(Math.PI*Math.min(1,t*1.1));let b=0;for(const p of pos){const q=(t-p)*55;if(q>0&&q<6)b+=Math.exp(-q)*.9;}return e*(.5+b);});
   const hp=a.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=520;
@@ -1140,7 +1170,7 @@ function prepTurn(fwd){
 function endTurn(tn,ns){s=ns;leaves[tn.i]._hide=false;apply();tn.T.remove();shL.style.opacity=shR.style.opacity=0;blocks()}
 async function step(fwd,fast){
   const ns=s+(fwd?1:-1);if(ns<0||ns>maxS())return false;
-  busy=true;const tn=prepTurn(fwd);camera(ns);flipSound(tn.hard?'cover':'page');
+  busy=true;const tn=prepTurn(fwd);camera(ns);flipSound(tn.hard?'cover':'page');coverMusic(s,fwd);
   if(!await run(tn,fwd?0:180,fwd?180:0,(tn.hard?1150:1000)*(fast?.62:1),fwd))return false;
   endTurn(tn,ns);busy=false;ui();mark();return true}
 async function pump(){
@@ -1177,7 +1207,19 @@ let hintOff=()=>{const h=fb.querySelector('.fhint');if(h)h.style.opacity=0};
 
 bPrev.addEventListener('click',()=>{prev();hintOff()});
 bNext.addEventListener('click',()=>{next();hintOff()});
-snd.addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('almanakh-muz-sound',soundOn?'on':'off')}catch(e){}if(soundOn)flipSound('page');ui()});
+snd.addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('almanakh-muz-sound',soundOn?'on':'off')}catch(e){}if(soundOn)flipSound('page');else if(SND)SND.stop(.25);ui()});
+/* кнопка «нота»: мелодія обкладинки окремо від шелесту сторінок */
+(function(){
+  const sb=snd; if(!sb||!SND) return;
+  const mb=document.createElement("button"); mb.className="fib"; mb.id="mus"; mb.type="button"; sb.after(mb);
+  const N='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/>';
+  const draw=()=>{ const on=SND.on&&soundOn; mb.innerHTML=N+(on?"":'<path d="M3 3l18 18"/>')+"</svg>"; mb.setAttribute("aria-label",on?T('Вимкнути мелодію'):T('Увімкнути мелодію')); mb.title=on?T('Вимкнути мелодію'):T('Увімкнути мелодію'); mb.setAttribute("aria-pressed",on?"true":"false"); };
+  mb.addEventListener("click",()=>{
+    if(SND.on&&soundOn){ SND.set(false); }
+    else { SND.set(true); if(!soundOn){ soundOn=true; try{localStorage.setItem("almanakh-muz-sound","on");}catch(e){} ui(); } SND.unlock(); SND.play(); }
+    draw(); });
+  sb.addEventListener("click",draw); draw();
+})();
 sel.addEventListener('change',()=>{const p=secStart[sel.value];if(p!=null)goPage(p);hintOff()});
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('select'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next();hintOff()}
@@ -1216,7 +1258,7 @@ async function endDrag(e,cancel){
   const now=performance.now(),h=now-o.hist[o.hist.length-1][1]>90?[[e.clientX,now-1],[e.clientX,now]]:[...o.hist,[e.clientX,now]];
   const v=(h[h.length-1][0]-h[0][0])/Math.max(1,h[h.length-1][1]-h[0][1]),pr=d.fwd?d.th/180:1-d.th/180,vin=d.fwd?-v:v;
   const done=!cancel&&(pr>.5||(vin>.35&&pr>.04)),to=done===d.fwd?180:0,ns=s+(done?(d.fwd?1:-1):0);
-  if(done)flipSound(d.tn.hard?'cover':'page');else camera(s);
+  if(done){flipSound(d.tn.hard?'cover':'page');coverMusic(s,d.fwd)}else camera(s);
   if(!await run(d.tn,d.th,to,Math.max(260,(d.tn.hard?1150:1000)*Math.abs(to-d.th)/180*(vin>.8?.6:.9)),done?d.fwd:!d.fwd,easeOut,Math.abs(d.b)*(done?1:-1)))return;
   endTurn(d.tn,ns);busy=false;ui();if(done)mark();if(target!=null)pump()}
 stage.addEventListener('pointerup',e=>endDrag(e,false));

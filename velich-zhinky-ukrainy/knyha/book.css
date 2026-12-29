@@ -357,7 +357,7 @@ body.sides .bar #toc{grid-row:2}
 body.sides .bar #snd{grid-row:3}
 body.sides .bar #share{grid-row:4}
 body.sides .nav{top:0;padding:0;background:none;pointer-events:none;display:block}
-body.sides .nav .arrow{position:absolute;top:max(calc(50% - 26px),220px);height:52px;pointer-events:auto}
+body.sides .nav .arrow{position:absolute;top:max(calc(50% - 26px),272px);height:52px;pointer-events:auto}
 body.sides .nav #prev{left:calc(env(safe-area-inset-left) + var(--side)/2 - 26px)}
 body.sides .nav #next{right:calc(env(safe-area-inset-right) + var(--side)/2 - 26px)}
 body.sides .nav .pos{position:absolute;left:env(safe-area-inset-left);bottom:14px;width:var(--side);min-width:0;padding:0 8px;white-space:normal}
@@ -370,7 +370,7 @@ body.sides .nav .pos b i{font-style:inherit;white-space:nowrap}
 body.sides .bar a.back span{white-space:normal;line-height:1.15;max-width:150px}
 body.sides.slim .bar .lng{flex-direction:column;height:auto;border-radius:22px}
 body.sides.slim .bar .lng button{height:40px}
-body.sides.slim .nav .arrow{top:max(calc(50% - 26px),264px)}
+body.sides.slim .nav .arrow{top:max(calc(50% - 26px),316px)}
 
 /* Грамота премії «Велич Жінки України» замість круглого знака (28.12.2026) */
 .medal.dpl{border-radius:0;overflow:hidden;aspect-ratio:760/1075;height:auto!important;box-shadow:0 0 0 calc(var(--u)*.25) rgba(168,119,38,.8),0 calc(var(--u)*1) calc(var(--u)*2.6) rgba(20,14,0,.4)!important}

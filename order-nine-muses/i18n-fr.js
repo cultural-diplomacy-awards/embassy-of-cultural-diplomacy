@@ -503,6 +503,8 @@ window.NDM_FR={
 "Сторінка": "Page",
 "Розворот": "Double page",
 "з": "sur",
+"Вимкнути мелодію": "Couper la mélodie",
+"Увімкнути мелодію": "Activer la mélodie",
 "Вимкнути звук гортання": "Couper le bruit des pages",
 "Увімкнути звук гортання": "Activer le bruit des pages",
 "Пауза": "Pause",
