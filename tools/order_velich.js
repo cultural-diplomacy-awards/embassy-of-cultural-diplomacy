@@ -18,7 +18,7 @@ function mag(u){mu=u;$('[data-mag]').href='../rytm/?lang='+u;if(!near)return;
 {const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();near=true;mf.src='../rytm/?lang='+mu}},{rootMargin:'900px 0px'});o.observe(mf)}
 // ---- мова: перемикається на місці
 function setLang(l){lang=l;const en=l==='en',u=en?'en':'uk';root.dataset.lang=l;mag(u);root.lang=u;document.title=OV_T[l].title;
-  $$('[data-alm]').forEach(a=>a.href='../velich-zhinky-ukrainy/orden-knyha/?lang='+u);$('[data-cv]').src='../embassy/biblioteka/covers/velich-order-'+u+'.webp?v=5';
+  $$('[data-alm]').forEach(a=>a.href='../velich-zhinky-ukrainy/orden-knyha/?lang='+u);$('[data-cv]').src='../embassy/biblioteka/covers/velich-order-'+u+'.webp?v=7';
   $$('[data-emb]').forEach(a=>a.href='../embassy/'+(en?'?lang=en':''));$$('[data-prize]').forEach(a=>a.href='../velich-zhinky-ukrainy/'+(en?'?lang=en':''));
   $$('[data-q]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+(en?'?lang=en':''));
   $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===u));$('#msg').textContent='';noms();lists();

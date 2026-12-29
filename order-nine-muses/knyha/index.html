@@ -576,7 +576,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
   /* сцена */
   .fstage{position:fixed;inset:0;display:grid;place-items:center}
   .fvp{position:relative}
-  .fbook{position:absolute;left:0;top:0;width:920px;height:650px;transform-origin:0 0;transition:transform .7s cubic-bezier(.4,.1,.2,1);perspective:2400px}
+  .fbook{position:absolute;left:0;top:0;width:920px;height:var(--PH,650px);transform-origin:0 0;transition:transform .7s cubic-bezier(.4,.1,.2,1);perspective:2400px}
   .fblock{position:absolute;top:0;height:100%;width:50%;transition:opacity .4s}
   .fblock.l{left:0}.fblock.r{left:50%}
   .fblock .gilt{position:absolute;inset:0;background:linear-gradient(180deg,#fff1bf,#d9a84a 18%,#9c6d22 50%,#e8bf63 78%,#7a5418)}
@@ -606,7 +606,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
   .fribbon{position:absolute;left:calc(50% + 30px);bottom:-46px;width:12px;height:46px;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 30%,transparent 70%,rgba(0,0,0,.3)),linear-gradient(90deg,#0057b7 0 50%,#ffd500 50% 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform:rotate(-4deg);transform-origin:top;z-index:-1;transition:opacity .4s}
 
   /* сторінка книги: фіксований логічний розмір 460×650 */
-  .fb .page,.fmeasure .page{position:absolute;inset:0;margin:0;width:460px;height:650px;min-height:0!important;border-radius:0;box-shadow:none;padding:40px 36px 46px;font-size:15px;line-height:1.5;overflow:hidden}
+  .fb .page,.fmeasure .page{position:absolute;inset:0;margin:0;width:460px;height:var(--PH,650px);min-height:0!important;border-radius:0;box-shadow:none;padding:40px 36px 46px;font-size:15px;line-height:1.5;overflow:hidden}
   .fmeasure .page{position:relative}
   .fb .page::before,.fmeasure .page::before{inset:10px}
   .pc{height:100%;overflow:hidden;display:flow-root}
@@ -877,9 +877,12 @@ document.querySelectorAll('.alang button').forEach(b=>{b.classList.toggle('on',b
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) S.stop(.2); });
 })();
 </script>
+<script src="../../assets/oblozhka/karta.js?v=202612291000"></script>
+<script src="../../assets/almanakh/oblozhka.js?v=202612291000"></script>
 <script>
 {
-const W=460,H=650;
+const W=460,H=innerWidth<innerHeight*.95?Math.round(460*OBK.ratio((innerWidth-8)/1.055,innerHeight-166)):650;   // телефон: сторінка вища, книга на весь екран
+document.documentElement.style.setProperty('--PH',H+'px');document.documentElement.style.cssText+=';'+OBK.style('muses');
 const root=document.documentElement, fb=document.getElementById('fb'), meas=document.querySelector('.fmeasure');
 const fbook=fb.querySelector('.fbook'), fvp=fb.querySelector('.fvp');
 const flat=document.getElementById('book');
@@ -997,6 +1000,8 @@ function build(){
     const cls=[...sec.classList].filter(c=>c!=='page').join(' ');
     if(sec.id==='cover'){
       const r=single(sec,'cover');r.kind='cover';secStart.cover=0;
+      {const L=window.__ALM_LANG||'uk',o=r.pc.querySelector('.orb')||r.pc.querySelector('.star'),c=document.createElement('div');c.className='obk art obkm';c.innerHTML=OBK.front('muses',L,'<span class="medal"></span>');
+       if(o){o.classList.remove('has-live');c.querySelector('.medal').appendChild(o)}r.pc.style.display='none';r.el.appendChild(c)}
       special('<div class="endp"><img src="../order.webp" alt=""></div>','endp');
       return}
     const chapter=sec.hasAttribute('data-toc')||sec.id==='slovo'||sec.id==='zmist'||sec.id==='epigraf';
@@ -1046,7 +1051,7 @@ function layout(){
   const fbar=document.querySelector('.fbar'),barH=()=>fbar?Math.max(56,Math.ceil(fbar.getBoundingClientRect().height)-4):56;
   let top=barH(),bot=58,sides=false;
   if(nm==='single'){
-    const kw=(vw-10)/(W+22);
+    const kw=(vw-8)/(W+27);
     if((vh-top-bot-4)/H<kw&&top>60){cl.add('compact');top=barH()}
     k=Math.min((vh-top-bot-4)/H,kw);
   }else{
@@ -1057,7 +1062,7 @@ function layout(){
   const side=(vw-2*W*k)/2,sw=Math.floor(Math.min(side-24*k,260));
   cl.toggle('sides',sides);cl.toggle('narrow',sides&&sw<196);cl.toggle('slim',sides&&sw<132);
   document.documentElement.style.setProperty('--side',sw+'px');
-  fvp.style.marginLeft=nm==='single'?-Math.round(11*k)+'px':'';
+  fvp.style.marginLeft=nm==='single'?-Math.round(13*k)+'px':'';
   if(nm!==mode){
     const page=mode?curPage():startPage;
     cancelTurns();
@@ -1067,7 +1072,7 @@ function layout(){
   fvp.style.setProperty('--u',(W*k/100)+'px');
   blocks();camera(s,true);ui()}
 function blocks(){
-  const tot=maxS(),T=18;
+  const tot=maxS(),T=24;
   fbook.style.setProperty('--tr',(T*(tot-s)/tot+1)+'px');fbook.style.setProperty('--tl',(T*s/tot+1)+'px');
   if(mode==='single'){blockL.style.opacity=boardL.style.opacity=0;boardR.style.opacity=1;blockR.style.opacity=s<M-1?1:0;rib.style.opacity=s<M-1?1:0}
   else{blockL.style.opacity=boardL.style.opacity=s>0?1:0;blockR.style.opacity=boardR.style.opacity=s<NL?1:0;rib.style.opacity=s<NL?1:0}}

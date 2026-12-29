@@ -124,7 +124,7 @@ footer{background:#1a0310;padding:44px 20px;text-align:center}footer p{margin:6p
 <div class="film"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="../laureates/iryna-balan/video-poster.jpg" width="540" height="960"><source src="../laureates/iryna-balan/ceremony.mp4" type="video/mp4"></video><p><span lang="uk">Урочисте нагородження Ірини Балан</span><span lang="en">The solemn award ceremony of Iryna Balan</span></p></div>
 <div class="film wide"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="../media/radio-ua-chicago.jpg" width="960" height="540"><source src="../media/radio-ua-chicago.mp4" type="video/mp4"></video><p><span lang="uk">Прямий ефір радіо «UA Chicago». Урочисте вручення диплома Міжнародної премії «Культурна дипломатія» Дмитру Галану</span><span lang="en">Live on Radio UA Chicago. Solemn presentation of the diploma of the International Award “Cultural Diplomacy” to Dmytro Halan</span></p></div></div></section>
 
-<section id="almanac"><div class="w"><div class="bk"><a data-alm href="../velich-zhinky-ukrainy/orden-knyha/" aria-label="Альманах кавалерок"><i></i><img src="../embassy/biblioteka/covers/velich-order-uk.webp?v=5" data-cv width="460" height="767" alt="" loading="lazy"></a></div>
+<section id="almanac"><div class="w"><div class="bk"><a data-alm href="../velich-zhinky-ukrainy/orden-knyha/" aria-label="Альманах кавалерок"><i></i><img src="../embassy/biblioteka/covers/velich-order-uk.webp?v=7" data-cv width="460" height="767" alt="" loading="lazy"></a></div>
 <div><h2><span lang="uk">Альманах кавалерок</span><span lang="en">Almanac of the Holders</span></h2><p lang="uk">Золота скрижаль честі, що оживає під пальцями. Сторінки гортаються з шелестом, і на кожному розвороті постає доля, гідна захоплення.</p><p lang="en">A golden tablet of honour that comes alive beneath the fingers. Its pages turn with a rustle, and every spread reveals a destiny worthy of admiration.</p>
 <a class="btn g" data-alm href="../velich-zhinky-ukrainy/orden-knyha/"><span lang="uk">Гортати альманах</span><span lang="en">Turn the pages</span></a></div></div><div data-snv-lib></div></section>
 
@@ -170,7 +170,7 @@ function mag(u){mu=u;$('[data-mag]').href='../rytm/?lang='+u;if(!near)return;
 {const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();near=true;mf.src='../rytm/?lang='+mu}},{rootMargin:'900px 0px'});o.observe(mf)}
 // ---- мова: перемикається на місці
 function setLang(l){lang=l;const en=l==='en',u=en?'en':'uk';root.dataset.lang=l;mag(u);root.lang=u;document.title=OV_T[l].title;
-  $$('[data-alm]').forEach(a=>a.href='../velich-zhinky-ukrainy/orden-knyha/?lang='+u);$('[data-cv]').src='../embassy/biblioteka/covers/velich-order-'+u+'.webp?v=5';
+  $$('[data-alm]').forEach(a=>a.href='../velich-zhinky-ukrainy/orden-knyha/?lang='+u);$('[data-cv]').src='../embassy/biblioteka/covers/velich-order-'+u+'.webp?v=7';
   $$('[data-emb]').forEach(a=>a.href='../embassy/'+(en?'?lang=en':''));$$('[data-prize]').forEach(a=>a.href='../velich-zhinky-ukrainy/'+(en?'?lang=en':''));
   $$('[data-q]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+(en?'?lang=en':''));
   $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===u));$('#msg').textContent='';noms();lists();

@@ -285,7 +285,7 @@ footer a{color:var(--gold2)}
     <div class="eyebrow" data-t="hoEb"></div>
     <h2 data-t="hoH"></h2>
     <div class="mag alm" id="almanakh">
-      <a class="mag-i" data-mag="knyha/" href="knyha/" tabindex="-1" aria-hidden="true"><img src="../embassy/biblioteka/covers/hippocrates-uk.webp?v=6" data-cv width="460" height="767" alt="" loading="lazy"></a>
+      <a class="mag-i" data-mag="knyha/" href="knyha/" tabindex="-1" aria-hidden="true"><img src="../embassy/biblioteka/covers/hippocrates-uk.webp?v=7" data-cv width="460" height="767" alt="" loading="lazy"></a>
       <div class="mag-t">
         <span class="alm-k" data-t="alEb"></span>
         <b data-t="alT"></b>
@@ -774,7 +774,7 @@ function setLang(code){
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-mag]").forEach(a => { const m = a.dataset.mag; a.href = m + "?lang=" + (m === "knyha/" ? (code === "uk" ? "uk" : "en") : code === "de" && m.includes("/hippokrat/") ? "en" : code); });
-  $("[data-cv]").src = "../embassy/biblioteka/covers/hippocrates-" + (code === "uk" ? "uk" : "en") + ".webp?v=6";
+  $("[data-cv]").src = "../embassy/biblioteka/covers/hippocrates-" + (code === "uk" ? "uk" : "en") + ".webp?v=7";
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
   $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card">${ic(i)}<h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#goalList").innerHTML = L.goals.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");

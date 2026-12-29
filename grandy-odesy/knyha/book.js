@@ -26,10 +26,7 @@ const lauLeft=i=>L[i].page;
 const mark=(slug,name,img)=>L.push({slug,name,img,page:P.length});
 const wave='<i class="wv"></i>';
 const paper=(cls,html,slug,t)=>{const n=P.length;P.push({cls:"paper "+(n%2?"back":"front"),slug,t,html:`<div class="pg ${cls}"><i class="frame"></i>${html}${cls.includes("plate")?"":wave}<div class="folio">${n}</div></div>`});};
-P.push({cls:"cover front",html:`<i class="spine"></i><div class="cf"></div><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
- <div class="cv"><div class="org">${ORG}</div><div class="nest">${medal}</div>
- <h1 class="goldt"><span class="big fit">${A("АЛЬМАНАХ","ALMANAC")}</span><span class="sub fit">${A("Гранди Одеси","Grandees of Odessa")}</span></h1>
- <div class="tom">${A("Том I · 2026","Volume I · 2026")}</div></div>`});
+P.push({cls:"cover front "+OBK.cls("grandees"),html:OBK.front("grandees",LANG,medal)});
 P.push({cls:"endp back",t:"Ex libris",html:`<div class="ex">${medal}<b>Ex libris</b><small>${ORG}</small></div>`});
 paper("title",`${medal}<div class="org">${ORG}</div><h2 class="serif"><span class="ln">${A("Альманах","Almanac")}</span><span class="ln">${A("Грандів","of the Grandees")}</span></h2><div class="aw">${ORDER}</div><div class="tm"><span class="ln">Urbi et Mari</span><span class="ln">${A("Місту і Морю","For the City and the Sea")}</span><span class="ln">2026</span></div>`,null,A("Титул","Title page"));
 paper("prose",A(`<h3>Слово до альманаху</h3><i class="orn"></i><p class="first">Ця книга є бортовим журналом вічності. На її сторінках зібрано світло людей, чиє життя стало окрасою Одеси, чия праця примножила її красу, силу й добре ім'я у світі.</p><p>Кожна сторінка тут мов хвиля: вона здіймається, осяяна сонцем, і лягає до ніг великого Міста. Гортайте її поволі. Прислухайтеся, і між рядками озветься море.</p><p>Ми прагнемо, щоб слово вдячності звучало за життя, доки воно ще може зігріти серце. Нехай імена Грандів сяють, як вогні маяка, і ведуть за собою нові покоління до краси, милосердя та великих звершень.</p><p>Цю книгу ще не дописано. Вона чекає на тих, чиї долі море ще тільки пише.</p>`,
@@ -102,7 +99,7 @@ paper("fin ode",`${medal}<h3><span class="ln">${A("Ода Грандам","Ode t
 mark("zaproshennia",A("Сторінка для нового Гранда","A page for a new Grandee"));
 paper("title you",`${medal}<h2 class="serif"><span class="ln">${A("Ця сторінка","This page")}</span><span class="ln">${A("чекає на Вас","awaits you")}</span></h2><div class="aw"><span class="ln">${A("Море ще пише","The sea is still writing")}</span><span class="ln">${A("нові імена","new names")}</span></div><p class="pt">${A("Подати кандидатуру:","To nominate a candidate:")}<br><span class="nw">Viber 068 755 94 35</span><br><span class="nw">grin_baron@ukr.net</span></p>`,"zaproshennia");
 P.push({cls:"endp front",t:"Urbi et Mari",html:`<div class="ex">${medal}<b>Urbi et Mari</b><small>${A("Місту і Морю","For the City and the Sea")}</small></div>`});
-P.push({cls:"cover back",html:`<i class="spine"></i><div class="cf"></div><div class="bcv">${medal}<b class="goldt">${ORDER}</b><small>${ORG}</small></div>`});
+P.push({cls:"cover back "+OBK.cls("grandees"),html:OBK.back("grandees",LANG,medal)});
 P[TOC]={cls:"paper front",t:A("Зміст","Contents"),html:`<div class="pg toc many"><i class="frame"></i><h3>${A("Зміст","Contents")}</h3><i class="orn"></i><ol>${L.map(l=>`<li><a href="#" data-go="${l.slug}"><span class="nm">${l.name}</span><span class="dots"></span><span class="n">${l.page}</span></a></li>`).join("")}</ol>${wave}<div class="folio">${TOC}</div></div>`};
 P.forEach((p,i)=>{if(/pg (kart|dip)/.test(p.html)&&!(i%2)) throw new Error("картина має стояти на лівій сторінці: "+i);});
 if(P.length%2) throw new Error("непарна кількість сторінок");
@@ -139,7 +136,7 @@ function build(){
   }else{
     for(let i=0;i<M;i++){
       const lf=document.createElement("div");lf.className="leaf";lf.dataset.i=i;
-      const f=P[i], cls=f.cls.replace(/\bback\b/,"front sgl"), bk=i===0?"cover back inner":"paper back blank";
+      const f=P[i], cls=f.cls.replace(/\bback\b/,"front sgl"), bk=i===0?"cover back inner obk":"paper back blank";
       lf.innerHTML=`<div class="face ${cls}">${f.html}</div><div class="face ${bk}"></div>`;
       book.appendChild(lf);sheets.push(lf);
     }
@@ -158,7 +155,7 @@ function visFor(kk,extra){
   sheets.forEach((lf,i)=>{lf.style.visibility=((i>=lo&&i<=hi)||(extra&&extra.has(i)))&&!lf._hide?"":"hidden";});
 }
 function blocks(){
-  const T=Math.max(4,pw*(single&&!document.body.classList.contains("og")?.025:.04)), last=maxK();
+  const T=Math.max(4,pw*(single&&!document.body.classList.contains("og")?.05:.045)), last=maxK();
   if(single){
     book.style.setProperty("--tr",(T*(last-k)/last+1)+"px");
     blockR.style.opacity=k<last?1:0; boardR.style.opacity=1; boardL.style.opacity=0; blockL.style.opacity=0; ribbon.style.opacity=1;
@@ -187,20 +184,22 @@ function layout(){
   const was=single, cp=pageOfK(k);
   single = W < H*0.95;
   document.body.classList.toggle("single",single);
+  let RT=1.414;
   if(!og&&single){
-    ph=Math.min(avH,(W-10)/1.035*1.414);
-    if(W<=640&&$(".bar a.embl")){ if(H-bot-102>=ph) top=102; else icon=true; }
+    /* телефон: книга на весь екран — сторінка вища, ніж у друкованої (OBK.ratio) */
+    const w1=(W-8)/1.055; if(W<=640&&$(".bar a.embl")){ if(H-bot-102>=w1*1.667) top=102; else icon=true; }
+    const hh=H-top-bot-4; RT=OBK.ratio(w1,hh); ph=Math.min(hh,w1*RT);
   }else if(!og){
     const a=Math.min(avH,(W-12)/2.08*1.414), b=Math.min(H-26,(W-2*SIDE)/2*1.414);
     sides=b>a; ph=sides?b:a; if(sides) top=bot=0;
   }else if(single){ph=Math.min(avH-26,(avW-28)*1.414);}
   else{ph=Math.min(avH*.94,(avW/2)*1.414*.96,1100);}
-  pw=ph/1.414; pw=Math.floor(pw);ph=Math.floor(pw*1.414);
-  document.documentElement.style.setProperty("--u",(pw/100)+"px");
+  pw=Math.floor(ph/RT);ph=Math.floor(pw*RT);
+  document.documentElement.style.setProperty("--u",(pw/100)+"px");document.documentElement.style.cssText+=";"+OBK.style("grandees");
   const side=(W-2*pw)/2;
   cl.toggle("sides",sides); cl.toggle("narrow",sides&&side<212); cl.toggle("slim",sides&&side-pw*.05<94); cl.toggle("emb-ico",icon);
   document.documentElement.style.setProperty("--side",Math.floor(Math.min(side-pw*.05,260))+"px");
-  vp.style.marginLeft=!og&&single?-Math.round(pw*.025)+"px":"";
+  vp.style.marginLeft=!og&&single?-Math.round(pw*.05)+"px":"";
   book.style.width=(single?pw:2*pw)+"px";book.style.height=ph+"px";
   vp.style.width=(single?pw:2*pw)+"px";vp.style.height=ph+"px";
   vp.style.marginTop=(top-bot)+"px";
