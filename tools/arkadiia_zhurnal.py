@@ -3,7 +3,7 @@
 import json,os,sys,re,shutil
 sys.path.insert(0,'tools')
 from arkadiia_lau import collect,AW
-S='zlatotvir/';D='akademiia/zhurnal/';V='9';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
+S='zlatotvir/';D='akademiia/zhurnal/';V='10';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,t): open(p,'w',encoding='utf8').write(t)
 def sub(t,x,y): assert x in t,x[:80]; return t.replace(x,y)
@@ -31,6 +31,7 @@ j=sub(j,'im=(p)=>`<img class="im" src="img/${p.img}" alt="" draggable="false" st
 j=sub(j,'const v=a.querySelector("video"),k=c.querySelector("video");if(!k)return;','const v=a.querySelector("video"),k=c.querySelector("video");if(!k)return;const st=k.style.cssText;')
 j=sub(j,'m.className=k.className;m.alt="";','m.className=k.className;m.style.cssText=st;m.alt="";')
 j=sub(j,'n.className=k.className;n.getContext','n.className=k.className;n.style.cssText=st;n.getContext')
+j=sub(j,'back:p=>["bk",rays+`${mast()}<div class="q"><span class="ln">${t(p.line)}</span></div><div class="ord">','back:p=>p.video?["bk vd",im(p)+`<div class="sh"></div>${mast()}<div class="q"><span class="ln">${t(p.line)}</span></div><div class="sm">${t(p.small)}</div>${ram}<div class="gl"></div>`]:["bk",rays+`${mast()}<div class="q"><span class="ln">${t(p.line)}</span></div><div class="ord">')
 wr(D+'zhurnal.js',j)
 wr(D+'zhurnal.css',rd(S+'zlatotvir.css').replace('img/velvet.jpg','../../zlatotvir/img/velvet.jpg').replace('img/promeni.jpg','../../zlatotvir/img/promeni.jpg')+'''
 /* ---- «АКАДЕМІЯ АРКАДІЯ» ---- */
@@ -51,6 +52,11 @@ wr(D+'zhurnal.css',rd(S+'zlatotvir.css').replace('img/velvet.jpg','../../zlatotv
 .toc .bd strong+*{font-size:.9em}
 /* живе відео на сторінці, підняте над підписом (up у content.js) */
 .pg:has(>.im.up){background:#060d2c}.im.up{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+
+/* задня обкладинка з живим Платоном на всю сторінку */
+.bk.vd{background:#060d2c}.bk.vd .sh{position:absolute;inset:0;background:linear-gradient(rgba(6,13,44,.92),rgba(6,13,44,.62) 17%,transparent 29%),linear-gradient(0deg,rgba(6,13,44,.96) 8%,rgba(6,13,44,.72) 24%,transparent 42%)}
+.bk.vd .mast{left:13%;width:74%;top:6.5%;z-index:2}.bk.vd .q{top:auto;bottom:calc(var(--u)*30);z-index:2;text-shadow:0 1px calc(var(--u)*2) rgba(4,9,32,.9)}.bk.vd .sm{z-index:2;text-wrap:balance}.bk.vd .ram{z-index:3}
+.wide .bk.vd .mast{left:27%;width:46%;top:5.5%}.wide .bk.vd .q{bottom:calc(var(--u)*20)}
 ''')
 wr(D+'index.html',f'''<!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>АКАДЕМІЯ АРКАДІЯ</title>

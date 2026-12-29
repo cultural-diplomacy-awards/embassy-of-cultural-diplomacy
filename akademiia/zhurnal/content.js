@@ -53,6 +53,6 @@ O("zasluzhenyi/3d/","zasluzhenyi/medal-2.webp",T("«Заслужений|мит�
  p:[T("Брама Академії Аркадія відчинена для митців і вчених, лікарів і педагогів, меценатів і творців добра.","The gate of Academy Arcadia stands open to artists and scholars, physicians and teachers, patrons and makers of good."),
  T("Розкажіть нам про справу, якій присвячено Ваше життя. Ми з радістю відкриємо для неї нову сторінку.","Tell us about the work to which your life is devoted. We shall gladly open a new page for it.")],
  pull:T("Увійдіть до храму.|Світильник уже горить.","Enter the temple.|The lamp is already lit."),link:["akademiia/",T("Сайт Академії","The Academy’s website"),"#vstup"]},
-{type:"back",line:T("Істина. Добро. Краса.","Truth. Goodness. Beauty."),small:T("Журнал громадської організації «Академія Аркадія». Зима–весна 2027","The magazine of the public organization “Academy Arcadia”. Winter–Spring 2027")}
+{type:"back",img:"hai.jpg?v=1",video:"hai.mp4?v=1",pos:"50% 12%",line:T("Істина. Добро. Краса.","Truth. Goodness. Beauty."),small:T("Журнал громадської організації «Академія Аркадія». Зима–весна 2027","The magazine of the public organization “Academy Arcadia”. Winter–Spring 2027")}
 ];
 if(PAGES.length%2)PAGES.splice(-2,0,{type:"art",img:"../../plato.webp",pos:"52% 50%",at:"bottom",dark:1,quote:T("Дякуємо, що були|з нами в Аркадії!","Thank you for being|with us in Arcadia!")});
