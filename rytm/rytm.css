@@ -142,3 +142,7 @@ html[lang=en] .rw.vd .lt img,html[lang=fr] .rw.vd .lt img{width:100%}
 .rw.vd::after{height:100%;background:linear-gradient(rgba(16,3,7,.88),rgba(16,3,7,.5) 17%,transparent 27%),linear-gradient(0deg,rgba(20,3,9,.95),rgba(20,3,9,.68) 17%,transparent 34%)}
 .rw.vd .rl{bottom:calc(var(--u)*11);font-size:calc(var(--u)*6.2)}
 .wide .rw.vd .big h2 img,.rw.vd.wide .lt img{width:52%}
+
+/* підпис угорі на темному живому відео */
+.cap.top.dark{background:linear-gradient(rgba(38,6,8,.9),rgba(38,6,8,.7) 55%,transparent);text-shadow:0 1px calc(var(--u)*1.5) rgba(20,2,4,.7)}
+.cap.top.dark~.fo{left:0;right:0;bottom:0;padding:calc(var(--u)*9) calc(var(--u)*7) calc(var(--u)*3);color:#fff;opacity:1;background:linear-gradient(0deg,rgba(38,6,8,.78),transparent)}
