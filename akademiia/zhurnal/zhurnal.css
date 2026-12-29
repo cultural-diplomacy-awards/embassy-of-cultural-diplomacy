@@ -171,3 +171,6 @@ img[src*="drahomaretska"],img[src*="yakimenko"]{object-position:50% 22%!importan
 .toc .bd strong+*{font-size:.9em}
 
 video.live{pointer-events:none;background:#12040a}video.live::-webkit-media-controls,video.live::-webkit-media-controls-start-playback-button{display:none!important}
+
+/* живе відео на сторінці, підняте над підписом (up у content.js) */
+.pg:has(>.im.up){background:#060d2c}.im.up{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}

@@ -3,7 +3,7 @@
 import json,os,sys,re,shutil
 sys.path.insert(0,'tools')
 from arkadiia_lau import collect,AW
-S='zlatotvir/';D='akademiia/zhurnal/';V='6';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
+S='zlatotvir/';D='akademiia/zhurnal/';V='9';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,t): open(p,'w',encoding='utf8').write(t)
 def sub(t,x,y): assert x in t,x[:80]; return t.replace(x,y)
@@ -27,6 +27,10 @@ j=sub(j,'(q.type==="art"||q.type==="star"||q.type==="laur"||q.type==="order")&&q
 j=sub(j,'${t(q.toc||q.h)}','${q.type==="one"?t(TOCL):t(q.toc||q.h)}')
 j=sub(j,'href="../${p.link[0]}','href="../../${p.link[0]}')
 j=sub(j,'(img\\/(?!medal|lytyi|cover)|\\.\\.\\/)','(img\\/(?!medal|lytyi|cover)|\\.\\.\\/)')
+j=sub(j,'im=(p)=>`<img class="im" src="img/${p.img}" alt="" draggable="false" style="object-position:${p.pos||"50% 50%"}">`;','im=(p)=>p.video?`<video class="im live${p.up?" up":""}" src="img/${p.video}" poster="img/${p.img}" muted loop playsinline disablepictureinpicture preload="auto" style="object-position:${p.pos||"50% 50%"};${p.up?`top:-${p.up}%`:""}"></video>`:`<img class="im" src="img/${p.img}" alt="" draggable="false" style="object-position:${p.pos||"50% 50%"}">`;')
+j=sub(j,'const v=a.querySelector("video"),k=c.querySelector("video");if(!k)return;','const v=a.querySelector("video"),k=c.querySelector("video");if(!k)return;const st=k.style.cssText;')
+j=sub(j,'m.className=k.className;m.alt="";','m.className=k.className;m.style.cssText=st;m.alt="";')
+j=sub(j,'n.className=k.className;n.getContext','n.className=k.className;n.style.cssText=st;n.getContext')
 wr(D+'zhurnal.js',j)
 wr(D+'zhurnal.css',rd(S+'zlatotvir.css').replace('img/velvet.jpg','../../zlatotvir/img/velvet.jpg').replace('img/promeni.jpg','../../zlatotvir/img/promeni.jpg')+'''
 /* ---- «АКАДЕМІЯ АРКАДІЯ» ---- */
@@ -45,6 +49,8 @@ wr(D+'zhurnal.css',rd(S+'zlatotvir.css').replace('img/velvet.jpg','../../zlatotv
 .on1 .bd{font-size:calc(var(--u)*4.2*var(--fs,1));line-height:1.42}.on1 .bd p+p{margin-top:.45em}.on1 .pull{font-size:1.12em;padding:.45em 0;margin-top:.5em}.on1 .lk{margin-top:.4em;padding:.5em 1.3em}
 .wide.single .on1 .ph{flex-basis:38%}
 .toc .bd strong+*{font-size:.9em}
+/* живе відео на сторінці, підняте над підписом (up у content.js) */
+.pg:has(>.im.up){background:#060d2c}.im.up{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
 ''')
 wr(D+'index.html',f'''<!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>АКАДЕМІЯ АРКАДІЯ</title>
