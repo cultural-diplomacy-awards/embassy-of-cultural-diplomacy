@@ -2,7 +2,7 @@
 import json,re,os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from teksty import M,T,S
-D=os.path.dirname(os.path.abspath(__file__))+'/';L=('uk','en','fr');fx=json.load(open(D+'vohni.json'))
+D=os.path.dirname(os.path.abspath(__file__))+'/';L=('uk','en','fr','el');fx=json.load(open(D+'vohni.json'))
 NB='\u00a0'
 def esc(s): # лапки, розділові знаки й слова з дефісом не розриваються
     s=s.replace('« ','«'+NB).replace(' »',NB+'»').replace('PRO CULTURA','PRO'+NB+'CULTURA')

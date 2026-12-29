@@ -3,7 +3,7 @@ import sys;sys.path.insert(0,'/tmp/w/r')
 import numpy as np,cv2
 from PIL import Image
 R='/home/claude/embassy-of-cultural-diplomacy/';O=R+'order-nine-muses/khram/'
-TX=dict(uk=('АЛЬМАНАХ','ОРДЕН ДЕВ’ЯТИ МУЗ'),en=('ALMANAC','ORDER OF THE NINE MUSES'),fr=('ALMANACH','ORDRE DES NEUF MUSES'))
+TX=dict(uk=('АЛЬМАНАХ','ОРДЕН ДЕВ’ЯТИ МУЗ'),en=('ALMANAC','ORDER OF THE NINE MUSES'),fr=('ALMANACH','ORDRE DES NEUF MUSES'),el=('ΑΛΜΑΝΑΚ','ΤΑΓΜΑ ΤΩΝ ΕΝΝΕΑ ΜΟΥΣΩΝ'))
 def letters():
     from playwright.sync_api import sync_playwright
     t=open('/tmp/w/lyt.html').read().replace('TXT',''.join(f'<div><h1 data-lyti data-lyti-max="120" data-lyti-mob="120" id="{l}{i}">{x}</h1></div>' for l,v in TX.items() for i,x in enumerate(v)))

@@ -9,6 +9,7 @@ CJ = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
 PUN = "«»“”„’'-–·().&"
 SETS = {"cyr": ("АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯЁЪЫЭ" + PUN, DJ, 1),
         "lat": ("ABCDEFGHIJKLMNOPQRSTUVWXYZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒẞ", DJ, 1),
+        "gre": ("ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩΪΫ", DJ, 1),
         "cjk": ("国際賞文化外交「」", CJ, .8)}
 TOP, DEPTH, H = 1.02, .125, 1.46            # базова лінія, глибина відливу, висота клітинки (в em)
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/lyti")
@@ -61,7 +62,11 @@ def glyph(c, font, k):
 
 def main():
     os.makedirs(OUT, exist_ok=True); M = {}
+    import sys
+    only = sys.argv[2:] if sys.argv[1:2] == ["only"] else None      # only gre — додати аркуш, не чіпаючи інших
+    if only: M = json.loads(open(f"{OUT}/karta.js", encoding="utf-8").read()[len("window.LYTI="):].rstrip().rstrip(";"))["g"]
     for name, (chars, font, k) in SETS.items():
+        if only and name not in only: continue
         G = [(c, *glyph(c, font, k)) for c in chars]; W = 1800; x = y = 0; hh = int(H * EM); pos = []
         for c, g, ox, adv in G:
             if x + g.shape[1] > W: x = 0; y += hh

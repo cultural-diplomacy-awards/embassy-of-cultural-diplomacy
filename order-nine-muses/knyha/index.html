@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="uk" href="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/order-nine-muses/knyha/">
 <link rel="alternate" hreflang="en" href="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/order-nine-muses/knyha/en/">
 <link rel="alternate" hreflang="fr" href="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/order-nine-muses/knyha/fr/">
+<link rel="alternate" hreflang="el" href="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/order-nine-muses/knyha/el/">
 <link rel="alternate" hreflang="x-default" href="https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/order-nine-muses/knyha/">
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="ГО «Посольство культурної дипломатії»">
@@ -722,7 +723,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paus
 .fb .bcover{flex-direction:column;gap:22px}
 .fb .bcover a.tosite{position:relative;z-index:2}
 @media(max-width:900px){.fbar a.embl>span{display:none}.fbar a.embl{padding:4px 8px}}
-@media(max-width:640px){.fbar{gap:6px;flex-wrap:wrap}.fbar .sp{display:none}.fbar a.tosite{font-size:13.5px;padding:3px 11px 3px 4px}.fbar a.tosite img{width:30px;height:30px}.fbar select{max-width:none;flex:1 1 140px;order:5}.fbar .fib,.fbar #lyre{order:4}.fbar a.embl{order:3}.fhint{top:112px}}
+@media(max-width:640px){.fbar{gap:6px;flex-wrap:wrap}.fbar .sp{display:none}.fbar a.tosite{font-size:13.5px;padding:3px 11px 3px 4px}.fbar a.tosite img{width:30px;height:30px}.fbar select{max-width:none;flex:1 1 140px;order:5}.fbar .fib,.fbar #lyre{order:4}.fbar a.embl{order:3}.fhint{top:112px;width:max-content}body:not(.compact) .alang button{padding:0 6px;letter-spacing:.03em}}
 </style>
 <style>
 /* 3D-ГОРТАННЯ, як в альманаху Ордена «Кредо» */
@@ -816,7 +817,7 @@ body.sides.narrow .fpos b{display:none}
     <select id="fb-jump"></select>
     <button class="fib" id="fb-snd" type="button"></button>
     <span id="fb-lyre"></span>
-    <div class="alang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" lang="uk">УКР</button><button type="button" data-l="en" lang="en">ENG</button><button type="button" data-l="fr" lang="fr">FRA</button></div>
+    <div class="alang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" lang="uk">УКР</button><button type="button" data-l="en" lang="en">ENG</button><button type="button" data-l="fr" lang="fr">FRA</button><button type="button" data-l="el" lang="el">ΕΛΛ</button></div>
     <a class="embl" href="../../embassy/" data-embl aria-label="Посольство культурної дипломатії"><img src="../../logo.png" alt=""><span><span>Посольство</span><span>культурної дипломатії</span></span></a>
   </header>
   <main class="fstage"><div class="fvp"><div class="fbook"></div></div></main>
@@ -830,23 +831,24 @@ body.sides.narrow .fpos b{display:none}
 </div>
 <div class="fmeasure" aria-hidden="true"></div>
 <script>
-/* Мова книги: ?lang → останній вибір (alm-lang) → українська. Підвантажується лише словник обраної мови (i18n-en.js або i18n-fr.js). */
-{let L='uk';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'||q==='uk')L=q;else{const st=localStorage.getItem('alm-lang');if(st==='en'||st==='fr'||st==='uk')L=st}}catch(e){}
-window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202612290700'+'"><\/script>')}
+/* Мова книги: ?lang → останній вибір (alm-lang) → українська. Підвантажується лише словник обраної мови (i18n-en.js, i18n-fr.js або i18n-el.js). */
+{let L='uk';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'||q==='el'||q==='uk')L=q;else{const st=localStorage.getItem('alm-lang');if(st==='en'||st==='fr'||st==='el'||st==='uk')L=st}}catch(e){}
+window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202612290800'+'"><\/script>')}
 </script>
 <script>
-/* Одна книга, три мови: УКР | ENG | FRA. Переклад накладається на текст до складання розворотів; перемикач перезбирає книгу на тому ж місці. */
+/* Одна книга, чотири мови: УКР | ENG | FRA | ΕΛΛ. Переклад накладається на текст до складання розворотів; перемикач перезбирає книгу на тому ж місці. */
 {
-const L=window.__ALM_LANG||'uk',XL=L==='en'||L==='fr';
-const E=(L==='fr'?window.NDM_FR:L==='en'?window.NDM_EN:null)||{},norm=v=>v.replace(/\u2011/g,'-').replace(/\u00a0/g,' ').trim();
+const L=window.__ALM_LANG||'uk',XL=L!=='uk';
+const E=(L==='fr'?window.NDM_FR:L==='en'?window.NDM_EN:L==='el'?window.NDM_EL:null)||{},norm=v=>v.replace(/\u2011/g,'-').replace(/\u00a0/g,' ').trim();
 window.T=k=>XL&&E[k]?E[k]:k;
-window.__SITE_HREF='../?lang='+L;
-const PROT=(L==='fr'?window.NDM_FR_PROT:window.NDM_EN_PROT)||[];
+/* сайт Ордена поки що без грецької: звідти книга веде на англійську */
+const SL=L==='el'?'en':L;window.__SITE_HREF='../?lang='+SL;
+const PROT=(L==='fr'?window.NDM_FR_PROT:L==='el'?window.NDM_EL_PROT:window.NDM_EN_PROT)||[];
 const fixEn=v=>{v=v.replace(/(\p{L})-(?=\p{L})/gu,'$1\u2011');for(const p of PROT){const q=p.replace(/-/g,'\u2011');if(v.includes(q))v=v.split(q).join(q.replace(/ /g,'\u00a0'))}return v};
-const tr=n=>{if(n.nodeType===3){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))return;const k=norm(n.nodeValue),v=E[k];if(v)n.nodeValue=n.nodeValue.match(/^\s*/)[0]+fixEn(v)+n.nodeValue.match(/\s*$/)[0];else if(XL&&/[«»]/.test(n.nodeValue))n.nodeValue=L==='en'?n.nodeValue.replace(/«/g,'\u201c').replace(/»/g,'\u201d'):n.nodeValue.replace(/«\s*/g,'«\u00a0').replace(/\s*»/g,'\u00a0»')}
+const tr=n=>{if(n.nodeType===3){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))return;const k=norm(n.nodeValue),v=E[k];if(v)n.nodeValue=n.nodeValue.match(/^\s*/)[0]+fixEn(v)+n.nodeValue.match(/\s*$/)[0];else if(XL&&/[«»]/.test(n.nodeValue))n.nodeValue=L==='en'?n.nodeValue.replace(/«/g,'\u201c').replace(/»/g,'\u201d'):L==='el'?n.nodeValue:n.nodeValue.replace(/«\s*/g,'«\u00a0').replace(/\s*»/g,'\u00a0»')}
  else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.tagName)){for(const a of ['alt','aria-label','title','data-toc']){const o=n.getAttribute(a);if(o){const v=E[norm(o)];if(v)n.setAttribute(a,v)}}n.childNodes.forEach(tr)}};
-if(XL){document.documentElement.lang=L;document.title=L==='fr'?'Almanach · L’Ordre des Neuf Muses':'Almanac · The Order of the Nine Muses';tr(document.body)}
-document.querySelectorAll('[data-site]').forEach(a=>a.href='../?lang='+L);
+if(XL){document.documentElement.lang=L;document.title=L==='fr'?'Almanach · L’Ordre des Neuf Muses':L==='el'?'Αλμανάκ · Το Τάγμα των Εννέα Μουσών':'Almanac · The Order of the Nine Muses';tr(document.body)}
+document.querySelectorAll('[data-site]').forEach(a=>a.href='../?lang='+SL);
 document.querySelectorAll('[data-embl]').forEach(a=>a.href='../../embassy/'+(XL?'?lang='+L:''));
 document.querySelectorAll('.alang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===L);b.setAttribute('aria-pressed',b.dataset.l===L);
  b.addEventListener('click',()=>{const l=b.dataset.l;if(l===L)return;try{localStorage.setItem('alm-lang',l);if(window.__fb)if(window.__fbPage)sessionStorage.setItem('ndm-alm-page',window.__fbPage())}catch(e){}

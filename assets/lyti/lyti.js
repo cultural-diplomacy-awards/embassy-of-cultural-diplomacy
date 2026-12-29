@@ -21,7 +21,7 @@ function one(h){
  var box=document.createElement("div"),last="",job=0,sel=h.getAttribute("data-lyti");box.className="lyt";box.setAttribute("aria-hidden","true");h.parentNode.insertBefore(box,h.nextSibling);
  function plain(){box.innerHTML="";last="";h.classList.remove("lyt-src")}
  function build(){
-  var L=(sel?[].filter.call(h.querySelectorAll(sel),function(e){return e.getClientRects().length}):[h]).map(function(e){return e.textContent.replace(/([«„“])[\s\u00a0\u202f]+/g,"$1").replace(/[\s\u00a0\u202f]+([»”])/g,"$1").replace(/'/g,"’").toUpperCase().trim().split(/[\s\u00a0]+/).filter(Boolean)}).filter(function(w){return w.length});
+  var L=(sel?[].filter.call(h.querySelectorAll(sel),function(e){return e.getClientRects().length}):[h]).map(function(e){return e.textContent.replace(/([«„“])[\s\u00a0\u202f]+/g,"$1").replace(/[\s\u00a0\u202f]+([»”])/g,"$1").replace(/'/g,"’").toUpperCase().replace(/[ΆΈΉΊΌΎΏ]/g,function(c){return"ΑΕΗΙΟΥΩ"["ΆΈΉΊΌΎΏ".indexOf(c)]}).trim().split(/[\s\u00a0]+/).filter(Boolean)}).filter(function(w){return w.length});
   if(h.hasAttribute("data-lyti-tail")&&L.length===1&&L[0].length>1)L=[L[0].slice(0,-1),L[0].slice(-1)];
   var id=++job,all=[].concat.apply([],L).join("");if(!all)return;
   if(![].every.call(all,function(c){return K.g[c]}))return plain();

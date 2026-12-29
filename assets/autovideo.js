@@ -12,7 +12,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 @media(max-width:640px){.avb{right:8px;bottom:8px}.avb button{width:38px;height:38px;padding:9px}}`;document.head.appendChild(st);
 const S=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const ON=S('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),OFF=S('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/>'),FULL=S('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
-const TX={uk:['Увімкнути звук відео','Вимкнути звук відео','На весь екран'],en:['Turn the video sound on','Turn the video sound off','Full screen'],fr:['Activer le son de la vidéo','Couper le son de la vidéo','Plein écran']};
+const TX={uk:['Увімкнути звук відео','Вимкнути звук відео','На весь екран'],en:['Turn the video sound on','Turn the video sound off','Full screen'],fr:['Activer le son de la vidéo','Couper le son de la vidéo','Plein écran'],el:['Άνοιγμα του ήχου του βίντεο','Κλείσιμο του ήχου του βίντεο','Πλήρης οθόνη']};
 const t=i=>(TX[(document.documentElement.lang||'uk').slice(0,2)]||TX.en)[i];
 const near=new Set(),go=v=>{if(near.has(v)&&!document.hidden&&v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}};
 const paint=[];

@@ -3,7 +3,7 @@ import os
 from PIL import Image
 from playwright.sync_api import sync_playwright
 R='/home/claude/embassy-of-cultural-diplomacy/';O=R+'order-nine-muses/khram/'
-T=dict(uk=('ОРДЕН В ІМ’Я КУЛЬТУРИ','МУЗИ ЖИТТЯ'),en=('ORDER IN THE NAME OF CULTURE','MUSES OF LIFE'),fr=('ORDRE AU NOM DE LA CULTURE','MUSES DE LA VIE'))
+T=dict(uk=('ОРДЕН В ІМ’Я КУЛЬТУРИ','МУЗИ ЖИТТЯ'),en=('ORDER IN THE NAME OF CULTURE','MUSES OF LIFE'),fr=('ORDRE AU NOM DE LA CULTURE','MUSES DE LA VIE'),el=('ΤΑΓΜΑ ΣΤΟ ΟΝΟΜΑ ΤΟΥ ΠΟΛΙΤΙΣΜΟΥ','ΜΟΥΣΕΣ ΤΗΣ ΖΩΗΣ'))
 L=dict(a='ORDO PRO CULTURA',b='VITAE MUSAE',**{l+str(i):v[i] for l,v in T.items() for i in(0,1)})
 h='<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:none;width:2600px">'+''.join(f'<div><h1 id="{k}" data-lyti data-lyti-max="110" style="margin:0;font-size:100px">{v}</h1></div>' for k,v in L.items())+'<script src="/assets/lyti/karta.js"></script><script src="/assets/lyti/lyti.js"></script>'
 open(R+'_n.html','w').write(h);G={}
