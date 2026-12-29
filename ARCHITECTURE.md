@@ -103,6 +103,12 @@
 
 - Альманах `akademiia/knyha/` (73 лауреати з усіх книг, УКР | ENG): `python3 tools/arkadiia_book.py`, тексти `tools/arkadiia_book_tx.js`. Журнал `akademiia/zhurnal/` (96 сторінок): `python3 tools/arkadiia_zhurnal.py`, статті `tools/arkadiia_zhurnal_tx.js`. Обидва беруть лауреатів через `tools/arkadiia_lau.py` з `data.js` усіх альманахів: після додавання лауреата запустити обидві команди й підняти `V`. Файли в `knyha/`, `zhurnal/content.js`, `zhurnal.js`, `zhurnal.css` вручну не правити.
 
+## Орден Дев’яти Муз: вечірня зала храму (проба, з 29.12.2026)
+
+- `order-nine-muses/khram/` — пробна сторінка (noindex, без посилань із сайтів): брама, що відчиняється, дев’ять мармурових Муз у нішах, Ліхтар; УКР | ENG | FRA. Нинішній сайт `order-nine-muses/index.html` не змінювати, доки Роман не схвалить перенесення. Далі за планом: сувої з історією «Дев’яти Сестер» і посланням знака, Орден на дощечці, оливкова роща під зорями.
+- `index.html` вручну не правити: тексти — `tools/khram_muz/teksty.py`, розмітка, стилі й скрипт — `tools/khram_muz/storinka.html`, збирання — `python3 tools/khram_muz/zibraty.py`. `vohni.json` — де на малюнках горять вогні.
+- Камінь, колони, фронтон, сувої й напис беруться з `akademiia/` без копій. Малюнки статуй (темна й освітлена), брами, зали й Ліхтаря створено власним трасувальником `tools/khram_muz/render/` (`pt.c`, `rt.py`, `muses.py`, `nine.py`, `hall.py`, `conv.py`; робоча папка `/tmp/w/r`) з фігур муз гри `akademiia-arkadiia/p-muse*.js`.
+
 ## Академія Аркадія (гра)
 
 - `akademiia-arkadiia/` — тривимірна гра-храм (WebGL2, без бібліотек), УКР | ENG, `?lang=uk|en`. `texts.js` — усі тексти (`TX`) і жіночі форми звертань (`FEM`); `engine.js` — рушій; `models.js` — мармурові статуї, крило, капітель; `people.js` — живі люди: скелет із 25 кісток, хода, подих, погляд, моргання, мова, волосся прядями; `p-<ім'я>.js` (тіло, одяг, волосся, стиснуто deflate) і `s-<ім'я>.webp` (шкіра обличчя й очі) для `hero`, `heroine`, `plato`, `hippo`, `hermes`, `museA`, `museB`, `museC` — тіла й обличчя з відкритої бібліотеки MakeHuman (CC0), одяг і волосся власні; `world.js` — світи (`W.man` ставить живу людину, `W.hero` — героя чи героїню); `game.js` — хід гри, вибір «Мандрівниця / Мандрівник» (`setSex`).
