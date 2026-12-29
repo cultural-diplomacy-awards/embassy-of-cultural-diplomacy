@@ -3,7 +3,7 @@
 .shelf{--n:5;--rows:2;--off:250px;--bw:215px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));row-gap:46px;max-width:1180px;margin:0 auto 40px;direction:ltr;text-align:center}
 .shelf .slot{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 10px}
 .shelf .slot::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:linear-gradient(180deg,#8a5a2b 0,#5f3a19 40%,#3b230e 100%);box-shadow:0 12px 22px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,160,.35)}
-.shelf .book{position:relative;z-index:1;display:block;width:min(100%,var(--bw));aspect-ratio:460/651;text-decoration:none;perspective:1100px;isolation:isolate;margin-bottom:2px}
+.shelf .book{position:relative;z-index:1;display:block;width:min(100%,var(--bw));aspect-ratio:460/767;text-decoration:none;perspective:1100px;isolation:isolate;margin-bottom:2px}
 .shelf .bk{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-9deg);transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .shelf .bk::before{content:"";position:absolute;top:1.6%;bottom:.6%;right:-3.2%;width:5%;z-index:-1;border-radius:0 4px 4px 0;background:linear-gradient(90deg,rgba(60,35,5,.55),transparent 40%),repeating-linear-gradient(90deg,#f6e7bd 0 1px,#c79b45 1px 2px);box-shadow:4px 6px 10px rgba(0,0,0,.45)}
 .shelf .bk::after{content:"";position:absolute;left:3%;right:-2.4%;bottom:-1.6%;height:2.2%;z-index:-2;border-radius:0 0 4px 3px;background:repeating-linear-gradient(180deg,#f3e2b0 0 1px,#b8903f 1px 2px)}

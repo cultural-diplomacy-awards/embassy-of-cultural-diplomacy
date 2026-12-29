@@ -166,9 +166,9 @@ footer a{color:var(--gold2)}
 
 /* журнал «ГІППОКРАТ» */
 .mag{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);margin-top:30px;overflow:hidden;border-radius:22px;color:#fff;background:radial-gradient(circle at 24% 42%,#0c6480,#04273a 58%,#021520);box-shadow:0 26px 60px rgba(2,30,45,.35),0 0 0 1px var(--gold2)}
-.mag-i{display:grid;place-items:center;padding:36px 20px 36px 36px}.mag-i img{display:block;width:min(270px,100%);height:auto;border-radius:3px;box-shadow:0 26px 50px rgba(0,0,0,.55)}
+.mag-i{display:grid;place-items:center;padding:36px 20px 36px 36px}.mag-i img{display:block;width:min(270px,100%);height:auto;border-radius:3px;box-shadow:0 26px 50px rgba(0,0,0,.55)}.mag-i img[data-cv]{width:min(282px,100%)}
 .mag-t{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}.mag-t b{font:600 clamp(2rem,4vw,3rem)/1.08 var(--serif);text-wrap:balance}.mag-t p{color:#dcebf0}.mag-t .cta{margin-top:8px}.mag-s{color:#fff;border-color:var(--gold2)}
-@media(max-width:760px){.mag{grid-template-columns:minmax(0,1fr)}.mag-i{padding:34px 20px 0}.mag-i img{width:220px}.mag .btn{width:100%}}
+@media(max-width:760px){.mag{grid-template-columns:minmax(0,1fr)}.mag-i{padding:34px 20px 0}.mag-i img{width:220px}.mag-i img[data-cv]{width:230px}.mag .btn{width:100%}}
 
 .alm{text-align:left;background:radial-gradient(circle at 24% 42%,#2b3fa6,#141f63 58%,#0a1038)}.alm-k{color:#f0d696;font-weight:600}
 
@@ -240,7 +240,7 @@ footer a{color:var(--gold2)}
     <div class="eyebrow" data-t="hoEb"></div>
     <h2 data-t="hoH"></h2>
     <div class="mag alm" id="almanakh">
-      <a class="mag-i" data-mag="knyha/" href="knyha/" tabindex="-1" aria-hidden="true"><img src="../embassy/biblioteka/covers/hippocrates-uk.webp" data-cv width="460" height="651" alt="" loading="lazy"></a>
+      <a class="mag-i" data-mag="knyha/" href="knyha/" tabindex="-1" aria-hidden="true"><img src="../embassy/biblioteka/covers/hippocrates-uk.webp?v=5" data-cv width="460" height="767" alt="" loading="lazy"></a>
       <div class="mag-t">
         <span class="alm-k" data-t="alEb"></span>
         <b data-t="alT"></b>
@@ -703,7 +703,7 @@ function setLang(code){
   document.title = L.title;
   document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-mag]").forEach(a => { const m = a.dataset.mag; a.href = m + "?lang=" + (m === "knyha/" ? (code === "uk" ? "uk" : "en") : code === "de" && m.includes("/hippokrat/") ? "en" : code); });
-  $("[data-cv]").src = "../embassy/biblioteka/covers/hippocrates-" + (code === "uk" ? "uk" : "en") + ".webp";
+  $("[data-cv]").src = "../embassy/biblioteka/covers/hippocrates-" + (code === "uk" ? "uk" : "en") + ".webp?v=5";
   document.querySelectorAll("[data-t-alt]").forEach(el => el.alt = L[el.dataset.tAlt] || "");
   $("#symGrid").innerHTML = L.sym.map(([i,h,p]) => `<div class="card"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
   $("#goalList").innerHTML = L.goals.map(([h,p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("");

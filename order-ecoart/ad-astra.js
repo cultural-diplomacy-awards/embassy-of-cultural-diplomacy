@@ -188,7 +188,7 @@ window.AD_ASTRA = (title, words) => {
 ],
 [
 46,
-"<img lang=\"sky\" src=\"../embassy/biblioteka/covers/ecoart-uk.webp\" alt=\"\" loading=\"lazy\">"
+"<img lang=\"sky\" src=\"../embassy/biblioteka/covers/ecoart-uk.webp?v=5\" alt=\"\" loading=\"lazy\">"
 ],
 [
 47,

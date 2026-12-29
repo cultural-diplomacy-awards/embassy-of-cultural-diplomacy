@@ -16,7 +16,7 @@
 <link rel="icon" href="../../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shelf.css?v=202612280055">
+<link rel="stylesheet" href="../shelf.css?v=202612290615">
 <style>
 :root{--gold:#d4af5f;--gold2:#f0d696;--ink:#e9e6dc;--mute:#a9b2c6;--line:rgba(212,175,95,.3);--serif:"Cormorant Garamond",Georgia,serif;--sans:Montserrat,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -138,7 +138,7 @@ function render(c){
   document.querySelectorAll(".lng a").forEach(a=>a.classList.toggle("on",a.dataset.l===c));
   const home="../?lang="+c; $("#home").href=home; $("#home2").href=home; $("#tabM").href="../zhurnaly/?lang="+c;
   $("#shelf").innerHTML=BOOKS.map(b=>{const t=b[c],u=b.url[c];
-    const inner=`<span class="bk"><img class="cv" src="covers/${b.cv}-${c}.webp${b.v||""}" width="460" height="651" alt="${t[0]} — ${t[1]} ${t[2]}"><i class="gl"></i><i class="rib"></i></span>`;
+    const inner=`<span class="bk"><img class="cv" src="covers/${b.cv}-${c}.webp?v=5" width="460" height="767" alt="${t[0]} — ${t[1]} ${t[2]}"><i class="gl"></i><i class="rib"></i></span>`;
     return `<div class="slot${u?"":" soon"}">`+(u?`<a class="book" href="${u}" aria-label="${t[0]} — ${t[1]} ${t[2]}">${inner}</a>`:`<span class="book">${inner}<span class="badge">${L.soon}</span></span>`)+`</div>`;}).join("")+`<div class="hint">${L.cap.split(" · ").map(x=>`<span>${x}</span>`).join("<i> · </i>")}</div>`;
   fit();
 }
