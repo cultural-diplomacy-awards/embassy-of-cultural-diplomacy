@@ -9,7 +9,7 @@ const AW = [
   {k:"hip", p:"../order-hippocrates/", d3:"../order-hippocrates/3d/", bg:"", img:"../order-hippocrates/order-square.jpg"},
   {k:"go", p:"../grandy-odesy/", d3:"../grandy-odesy/3d/", bg:"", img:"../grandy-odesy/order-square.jpg"},
   {k:"eco", p:"../order-ecoart/", d3:"../order-ecoart/3d/", bg:"e", img:"../order-ecoart/order-square.jpg"},
-  {k:"muses", p:"../order-nine-muses/", d3:"../order-nine-muses/3d/", bg:"s", img:"../order-nine-muses/order-square.jpg"},
+  {k:"muses", p:"../order-nine-muses/khram/", d3:"../order-nine-muses/3d/", bg:"s", img:"../order-nine-muses/order-square.jpg"},
   {k:"sign", p:"../cultural-diplomat/", d3:"../cultural-diplomat/3d/", bg:"n", img:"../media/cultural-diplomat-badge.png"}
 ];
 const ln = s => `<span class="ln">${s}</span>`, bl = s => `<span class="bl">${s}</span>`;

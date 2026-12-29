@@ -20,6 +20,10 @@ for k,gr,t in M:
     o+=f'''<article class="m"{FO(k)}><button aria-expanded="false" aria-controls="s-{k}"><span class="nk"><img src="{k}.webp" width="720" height="900" loading="lazy" alt="Мармурова статуя: {t['uk'][0]}"><img class="s" src="{k}-s.webp" width="720" height="900" loading="lazy" alt=""><canvas></canvas></span><span class="pl"><small>{gr}</small><span class="im">{g(0)}</span><em>{g(2)}</em></span></button></article>
 <div class="sw" id="s-{k}"><div><div class="sv"><b class="sv-t"></b><div class="sv-p"><h3>{g(0)}</h3><p class="zn">{g(1)}</p>{st}{da}</div><div class="sv-b"><b></b></div></div></div></div>
 '''
+# символіка, фонар і живий Орден із сайту Ордена (symvolika.py)
+import symvolika
+for k,v in symvolika.zibraty_html(sp).items(): h=h.replace('{%'+k+'%}',v)
+if symvolika.miss: print('НЕМАЄ ПЕРЕКЛАДУ:',symvolika.miss)
 h=h.replace('MUZY',o,1).replace('KOLONY',''.join(f'<div class="kol" style="--x:{x}"></div>' for x in(-2.0,-1.6,-1.2,-.8,-.40,.40,.8,1.2,1.6,2.0)))
 h=h.replace('SLOVA',''.join(f'<li><b>{sp(a)}</b><span>{sp(b)}</span></li>' for a,b in S)).replace('HAIF',json.dumps(fx['hai']))
 h=h.replace('TEXTS',json.dumps({k:dict(zip(L,T[k])) for k in('title','c','all')},ensure_ascii=False)).replace('ZALAF',json.dumps(fx['zala'])).replace('LIKHF',json.dumps(fx['likh'])).replace('NX,NY',f"{fx['nx']},{fx['ny']}")

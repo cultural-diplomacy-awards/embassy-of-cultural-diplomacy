@@ -41,7 +41,7 @@
     { p: "order-ecoart/", img: "assets/nav/eco.webp", d3: "order-ecoart/3d/", bg: "e", n: {
       uk: ["Всесвітній Орден", "EcoArt"], en: ["World Order", "of EcoArt"],
       de: ["Weltorden", "EcoArt"], fr: ["Ordre mondial", "EcoArt"], ja: ["世界勲章", "EcoArt"] } },
-    { p: "order-nine-muses/", img: "assets/nav/muses.webp", d3: "order-nine-muses/3d/", bg: "s", n: {
+    { p: "order-nine-muses/", go: "order-nine-muses/khram/", img: "assets/nav/muses.webp", d3: "order-nine-muses/3d/", bg: "s", n: {
       uk: ["Геральдичний Орден", "Дев'яти Муз"], en: ["Heraldic Order", "of the Nine Muses"],
       de: ["Heraldischer Orden", "der Neun Musen"], fr: ["Ordre héraldique", "des Neuf Muses"], ja: ["九人のミューズ", "紋章勲章"] } },
     { p: "zasluzhenyi/", img: "assets/nav/zasluzhenyi.webp", d3: "zasluzhenyi/3d-disk/", bg: "n", n: {
@@ -169,7 +169,7 @@
   var strips = [];
   function stripHTML(lg, t) {
     return '<div class="w"><div class="hd">🌐 ' + t.st + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + (lg === "uk" ? FBN[0] : FBN[1]) + '</span></span></a>' + SITES.map(function (s, i) {
-      return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) + "</span></a>";
+      return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) + "</span></a>";
     }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
   }
   function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
@@ -179,11 +179,11 @@
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>"; btn.setAttribute("aria-label", t.btn);
     if (slot) fbb.innerHTML = FBI + "<span>" + FBT[lg][0] + "</span>";
     pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
-      return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) +
+      return '<a class="snv-item' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) +
         "<small>" + (i === cur ? "✓ " + t.here : t.go) + "</small></span></a>";
     }).join("");
     sec.innerHTML = '<div class="w"><div class="eb">' + t.eb + '</div><h2><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + '</span></h2>' + '<a class="snv-fb" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="t1">📘 ' + FBT[lg][0] + "</span>" + fbNames() + '</span><span class="go">' + FBT[lg][1] + '</span></a><div class="snv-grid">' + SITES.map(function (s, i) {
-      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + s.p + q(lg) + '">' + medal(s) + '<span class="nm">' + names(s, lg) +
+      return '<a class="snv-card' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s) + '<span class="nm">' + names(s, lg) +
         "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
     }).join("") + "</div></div>";
     strips.forEach(function (st) { st.innerHTML = stripHTML(lg, t); fit(st); });
