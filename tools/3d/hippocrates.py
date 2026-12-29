@@ -1,9 +1,11 @@
 """Рельєф Ордена Гіппократа. З кореня: python3 tools/3d/hippocrates.py
-Знімок зроблено під кутом: за вістрями восьми променів його випрямлено анфас, диск повернуто в центр."""
+Знімок зроблено під кутом: за вістрями восьми променів його випрямлено анфас, диск повернуто в центр.
+Промені на такому знімку виходять різними, тому зірка складається строго симетрично: найчіткіша восьма частина
+цієї ж світлини (вісь філіграні — вісь піраміди) віддзеркалена на всі вісім. Портрет і напис — без змін."""
 import cv2,numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-src=cv2.imread('order-hippocrates/order.jpg')
+src=cv2.imread('tools/3d/hippocrates-foto.jpg')
 T=np.float32([(345,58),(638,110),(850,302),(854,573),(599,760),(216,702),(2,431),(78,175)])
 an=np.pi/4*np.arange(8);D=np.float32([(450+430*np.sin(a),450-430*np.cos(a)) for a in an])
 Mh,_=cv2.findHomography(T,D);h=w=900
@@ -31,7 +33,34 @@ n,l,st,_=cv2.connectedComponentsWithStats(1-A)
 for i in range(1,n):
     if st[i,4]<900:A[l==i]=1
 A=cv2.morphologyEx(A,cv2.MORPH_OPEN,np.ones((3,3),np.uint8));A=comps(A,5000)
-alpha=sm(.3,.7,bl(A,1.6));A8=(alpha*255).astype(np.uint8)
+alpha=sm(.3,.7,bl(A,1.6))
+# --- симетрія: звідки взято філігрань і піраміду (чверть, бік, зсув осі в пікселях)
+FIL,PIR=(2,1,4),(3,-1,0)
+STN=[(462,176),(714,419),(469,671),(218,420)]
+def back(x,y):                                                # точка випрямленого знімка -> після повернення диска
+    p=np.array([x,y],float)
+    for _ in range(30):
+        q=np.hypot(*(p-450));s_=1-float(sm(212,425,np.float64(q)));p=np.array([x-19*s_,y+28*s_])
+    return p
+raw=im.copy();th=np.arctan2(xx-450,450-yy);fold=np.abs((th+np.pi/4)%(np.pi/2)-np.pi/4)
+def okt(q,sg,dx,fil):
+    u=np.clip(fold/(np.pi/8),0,1) if fil else np.clip((np.pi/4-fold)/(np.pi/8),0,1)
+    t=q*np.pi/2+sg*fold+dx*sm(230,425,R)*(1-u)/np.maximum(R,1);mx=(450+R*np.sin(t)).astype(np.float32);my=(450-R*np.cos(t)).astype(np.float32)
+    return cv2.remap(raw,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32),cv2.remap(alpha.astype(np.float32),mx,my,cv2.INTER_LINEAR)
+f1,a1=okt(*FIL,True);f2,a2=okt(*PIR,False);wj=sm(np.pi/8-.02,np.pi/8+.02,fold)
+sy=f1*(1-wj[:,:,None])+f2*wj[:,:,None];al=a1*(1-wj)+a2*wj
+r_=sy[:,:,2];sy[:,:,1]=np.maximum(sy[:,:,1],.70*r_);sy[:,:,0]=np.minimum(np.maximum(sy[:,:,0],.18*r_),.56*r_)   # відсвіт оксамиту й неба на металі — знову золото
+hollow=sm(150,70,r_)*sm(330,400,R)*(fold<.2)*(al>.3);sy+=(np.float32([84,160,214])-sy)*(hollow*.85)[:,:,None]   # чорна тінь на вістрях філіграні
+big=cv2.morphologyEx((al>.5).astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)));big[R>330]=0
+add=bl(big,1.)*(big>0);fill=bleed(sy.clip(0,255).astype(np.uint8),al,1);sy=np.where(((al<.6)&(big>0))[:,:,None],fill*.8,sy);al=np.maximum(al,add)
+sx,s_y=back(*STN[0]);RS=float(450-s_y)                      # камінь — цілий, з верхнього променя, на осі
+STN=[(450+RS*np.sin(k*np.pi/2),450-RS*np.cos(k*np.pi/2)) for k in range(4)]
+for x,y in STN:
+    pt=cv2.remap(raw,(xx-np.float32(x-sx)).astype(np.float32),(yy-np.float32(y-s_y)).astype(np.float32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    k=(1-sm(13,18,np.hypot(xx-x,yy-y)))[:,:,None];sy=sy*(1-k)+pt*k
+k=(1-sm(204,207,R))[:,:,None];im=(raw*k+sy*(1-k)).clip(0,255).astype(np.uint8)
+alpha=np.where(R<207,1.,al);A=(alpha>.5).astype(np.uint8);A=comps(A,3000);alpha=alpha*cv2.dilate(A,np.ones((5,5),np.uint8))
+f=im.astype(np.float32);b,g,r=cv2.split(f);lum=f.mean(2)/255
 d=cv2.distanceTransform((alpha>.5).astype(np.uint8),cv2.DIST_L2,5)
 det=bl(lum,1.)-bl(lum,9)
 H=7*sm(0,9,d)+9*np.clip(1-R/430,0,1)+11*det
@@ -41,13 +70,6 @@ for i,a in enumerate(an):
     if i%2: H+=k*(3+.30*np.clip(e,0,70))                    # гранована піраміда
     else:                                                     # філігрань на віялі променів
         q=np.clip(1-abs(S)/np.clip((U-18)*.42,6,82),0,1)*(U>0)*(U<300);H+=sm(0,.3,q)*(8+13*det)
-STN=[(462,176),(714,419),(469,671),(218,420)]
-def back(x,y):                                                # точка випрямленого знімка -> після повернення диска
-    p=np.array([x,y],float)
-    for _ in range(30):
-        q=np.hypot(*(p-450));s_=1-float(sm(212,425,np.float64(q)));p=np.array([x-19*s_,y+28*s_])
-    return p
-STN=[back(*p) for p in STN]
 DR=203;ce=np.hypot(xx-450,yy-450);FR=150.;FX=(451,449);F=np.hypot(xx-FX[0],yy-FX[1])
 red=bl(((g<.40*r)&(R<DR-4)&(F>FR-1)).astype(np.float32),.8)
 ring=41-4.5*red+3*det;ring=np.maximum(ring,torus(R,DR-5,6,38,45));ring=np.maximum(ring,torus(F,FR+3,4.5,37,43))
@@ -63,6 +85,11 @@ H=bl(H,.8);dm=1-sm(DR-1.6,DR+.4,R);H=H*(1-dm)+dm*disc
 stone=np.zeros((h,w),np.float32)
 for x,y in STN:
     q=np.hypot(xx-x,yy-y);k=1-sm(13,16,q);H=H*(1-k)+k*(33+7*np.sqrt(np.clip(1-(q/15)**2,0,1))+6*det);stone=np.maximum(stone,1-sm(10,12,q))
+# м'яке світло зліва згори: грані пірамід знову різні за тоном, хоч зірка й симетрична
+G=bl(H,2.2);gx=cv2.Sobel(G,cv2.CV_32F,1,0,ksize=3)/8;gy=cv2.Sobel(G,cv2.CV_32F,0,1,ksize=3)/8
+lit=np.clip((gx*.55+gy*.83),-.45,.45);lit=bl(lit,.8)*sm(208,216,R)*(1-stone)
+im=(im.astype(np.float32)*(1+.62*lit)[:,:,None]).clip(0,255).astype(np.uint8)
 MAT=np.where(stone>.5,.5,np.maximum(red*(R<DR-6),fm*(1-gold)))
 save('order-hippocrates/3d',im,alpha,H,MAT,(8,8,892,892),C,[[*p,.09,2.7+i*.4,i*.27] for i,p in enumerate(STN)],depth=27,rings=[DR],metal=[.88,.60,.20],back=[.86,.61,.22])
 preview(im,alpha,H)
+cv2.imwrite('/tmp/hip-cut.png',np.dstack([bleed(im,alpha),(alpha*255).round().astype(np.uint8)])[8:892,8:892])  # вирізка для книги, планки й обкладинок

@@ -37,12 +37,8 @@ for l in LAU:
 
 os.makedirs(D+'img',exist_ok=True); os.makedirs(D+'fx',exist_ok=True)
 # знак Ордена без тла — з 3D-знімка анфас, контур із карти висот
-c=Image.open('order-hippocrates/3d/c.webp').convert('RGB'); a=Image.open('order-hippocrates/3d/h.webp').convert('RGB').split()[1]
-a=a.point(lambda v:max(0,min(255,int((v-70)*2.6)))); o=c.convert('RGBA'); o.putalpha(a); o=o.crop(a.getbbox())
-o.resize((760,round(760*o.height/o.width)),Image.LANCZOS).save(D+'img/order-star.webp',quality=90,method=6)
-i=o.copy(); i.thumbnail((128,128),Image.LANCZOS); i.save(D+'img/star-icon.png')
-W,H=o.size; bx=a.getbbox()
-gems=[[round((x*884-bx[0])/W*100,1),round((y*884-bx[1])/H*100,1)] for x,y in ((.4937,.2193),(.7786,.4944),(.5015,.7794),(.2178,.4951))]
+# (img/order-star.webp і star-icon.png кладе tools/3d/hippocrates_put.py)
+gems=[[50,21.9],[78.1,50],[50,78.1],[21.9,50]]
 
 wr(D+'data.js','window.BOOK='+json.dumps(dict(site=SITE,root=SITE+D,root_en=SITE+D+'en/',laureates=LAU),ensure_ascii=False)+';\n')
 

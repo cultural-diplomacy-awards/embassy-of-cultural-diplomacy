@@ -15,20 +15,7 @@ def run(name,subs):
         assert t.count(a)==1,(name,t.count(a),a);t=t.replace(a,b)
     exec(compile(t,name,'exec'),{'__name__':'x','__file__':os.path.abspath(f'tools/3d/{name}.py'),'kal':kal,'V':globals().get('V')})
 # ---------- «Гранд Доктор» ----------
-run('hippocrates',[
- ("d=cv2.distanceTransform((alpha>.5).astype(np.uint8),cv2.DIST_L2,5)\ndet","""pt=lambda k:(450+430*np.sin(np.pi/4*k),450-430*np.cos(np.pi/4*k))
-RG=kal(np.dstack([im.astype(np.float32),alpha*255]).astype(np.float32),pt(0),pt(-1),(450,450),430,430,900,450.)
-kd=1-sm(203,206,R);im0=im.copy();im=np.clip(RG[...,:3]*(1-kd[...,None])+im*kd[...,None],0,255).astype(np.uint8);alpha=np.maximum(np.clip(RG[...,3]/255,0,1),kd)
-f=im.astype(np.float32);b,g,r=cv2.split(f);lum=f.mean(2)/255
-d=cv2.distanceTransform((alpha>.5).astype(np.uint8),cv2.DIST_L2,5)
-det"""),
- ("STN=[back(*p) for p in STN]\n","""STN=[back(*p) for p in STN];sx,sy=STN[0];rs=450-sy;STN=[(450,450-rs),(450+rs,450),(450,450+rs),(450-rs,450)]
-for x,y in STN:                                               # камінь цілим, рівно на осі променя
-    pa=cv2.getRectSubPix(im0,(41,41),(float(sx),float(sy))).astype(np.float32);x0,y0=int(round(x))-20,int(round(y))-20
-    q=np.hypot(*np.mgrid[-20:21,-20:21]);kk=(1-sm(14,18,q))[...,None];im[y0:y0+41,x0:x0+41]=(im[y0:y0+41,x0:x0+41]*(1-kk)+pa*kk).astype(np.uint8)
-f=im.astype(np.float32);b,g,r=cv2.split(f);lum=f.mean(2)/255;det=bl(lum,1.)-bl(lum,9)
-"""),
- ("save('order-hippocrates/3d'","save('akademiia/ordeny/3d-hippocrates'")])
+import shutil;shutil.copytree('order-hippocrates/3d','akademiia/ordeny/3d-hippocrates',dirs_exist_ok=True)   # рівний уже з hippocrates.py
 # ---------- «Велич Жінки України» ----------
 o=cv2.imread('velich-zhinky-ukrainy/orden-knyha/img/order-star.webp',-1);N=900;c=450.
 of=o.astype(np.float32);col=of[...,:3]

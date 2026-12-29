@@ -5,7 +5,7 @@
 "use strict";
 if(/[?&]og\b/.test(location.search)) return;
 
-const STAR=[[49.1, 21.2], [78.3, 49.7], [49.9, 79.2], [20.8, 49.8]], PHOTO=STAR;
+const STAR=[[50, 21.9], [78.1, 50], [50, 78.1], [21.9, 50]], PHOTO=STAR;
 function spark(host,pts,k){
   pts.forEach((p,i)=>{
     const g=document.createElement("i");g.className="gem";g.style.cssText=`left:${p[0]}%;top:${p[1]}%;--k:${k};animation-delay:${(i*1.1).toFixed(2)}s`;host.appendChild(g);

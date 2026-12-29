@@ -11,7 +11,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const GH=/github\.io$/.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nw=t=>esc(t).replace(/«[^«»]{1,42}»|“[^“”]{1,42}”/g,m=>`<span class="nw">${m}</span>`).replace(/[\p{L}\d’'ʼ.]+(?:[-‑–][\p{L}\d’'ʼ.]+)+/gu,m=>`<span class="nw">${m}</span>`);
-const medal=`<span class="medal star"><img src="img/order-star.webp" alt=""></span>`;
+const medal=`<span class="medal star"><img src="img/order-star.webp?v=2" alt=""></span>`;
 const HU=`<span class="ln">Гіппократа «Гранд Доктор»</span>`, HE=`<span class="ln">of Hippocrates “Grand Doctor”</span>`;
 const TX={
 uk:{
