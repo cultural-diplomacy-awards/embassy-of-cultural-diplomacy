@@ -137,11 +137,22 @@
   /* сайт із місцем [data-snv-slot]: обидві кнопки стоять у ньому з підписами, а не плавають над текстом */
   css.textContent += "[data-snv-slot] .snv-btn,[data-snv-slot] .snv-fbbtn,html.snv-top [data-snv-slot] .snv-btn,html.snv-top [data-snv-slot] .snv-fbbtn{position:static;opacity:1;transform:none;pointer-events:auto;width:auto;height:50px;padding:0 18px 0 8px;display:flex;align-items:center;gap:9px;border-radius:999px;font:700 14px/1 Montserrat,'Segoe UI',Arial,sans-serif;white-space:nowrap}" +
     "[data-snv-slot] .snv-btn img{width:34px;height:34px}[data-snv-slot] .snv-btn span{display:inline}[data-snv-slot] .snv-fbbtn{color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35) inset}.snv-pop.slot{bottom:14px;max-height:calc(100vh - 28px)}";
+  /* прихована російська: лише на сторінках із <html data-snv-ru> (Академія); інші сайти лишаються як були, посилання ведуть на українські сторінки */
+  if (document.documentElement.hasAttribute("data-snv-ru")) {
+    TX.ru = { btn: "Наши награды", st: ["Награды", "которыми награждает Посольство культурной дипломатии"], sw: "Листайте в сторону →", eb: "🌐 Наши сайты", h: ["Награды", "«Посольства культурной дипломатии»"], here: "Вы здесь", go: "Перейти →" };
+    FBT.ru = ["Мы в Facebook", "Подписывайтесь →"];
+    var RUN = { "embassy/": ["Общественная организация", "«Посольство культурной дипломатии»"], "akademiia/": ["Общественная организация", "«Академия Аркадия»"], "akademiia-arkadiia/": ["Трёхмерная игра", "«Академия Аркадия»"],
+      "": ["Международная премия", "«Культурная дипломатия»"], "order-golden-star/": ["Всемирный Орден Золотой Звезды", "культурной дипломатии"], "order-credo/": ["Всемирный Орден Золотой Звезды", "«Кредо»"],
+      "velich-zhinky-ukrainy/": ["Международная премия", "«Величие Женщины Украины»"], "order-velich/": ["Всемирный Орден Звезды", "«Величие Женщины Украины»"], "order-hippocrates/": ["Всемирный Орден Гиппократа", "«Гранд Доктор»"],
+      "grandy-odesy/": ["Всемирный Орден", "«Гранды Одессы»"], "order-ecoart/": ["Всемирный Орден", "EcoArt"], "order-nine-muses/": ["Геральдический Орден", "Девяти Муз"],
+      "zasluzhenyi/": ["Общественная награда", "«Заслуженный деятель искусства Украины»"], "cultural-diplomat/": ["Почётный знак", "«Культурный дипломат»"] };
+    SITES.forEach(function (x) { if (RUN[x.p]) x.n.ru = RUN[x.p]; });
+  }
   document.head.appendChild(css);
   var slot = null, fbb = null;
 
   function lang() { var l = (document.documentElement.lang || "uk").slice(0, 2); return TX[l] ? l : (l === "ru" ? "uk" : "en"); }
-  function q(lg) { return lg === "uk" ? "" : "?lang=" + (document.documentElement.lang || lg); } /* сайт відкривається тією ж мовою */
+  function q(lg) { return lg === "uk" || lg === "ru" ? "" : "?lang=" + (document.documentElement.lang || lg); } /* сайт відкривається тією ж мовою */
   function names(s, lg) { var n = s.n[lg] || s.n.uk; return '<span class="snv-l">' + n[0] + '</span><span class="snv-l s">' + n[1] + "</span>"; }
   function fit(root) {
     root.querySelectorAll(".snv-l").forEach(function (el) {
@@ -176,11 +187,11 @@
   sec.className = "snv-sec"; sec.id = "our-sites";
   var strips = [];
   function stripHTML(lg, t) {
-    return '<div class="w"><div class="hd" data-lyti="b,i" data-lyti-lead data-lyti-max="76" data-lyti-mob="60"><b>' + t.st[0] + "</b> " + (t.st[1] ? "<i>" + t.st[1] + "</i>" : "") + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + (lg === "uk" ? FBN[0] : FBN[1]) + '</span></span></a>' + SITES.map(function (s, i) {
+    return '<div class="w"><div class="hd" data-lyti="b,i" data-lyti-lead data-lyti-max="76" data-lyti-mob="60"><b>' + t.st[0] + "</b> " + (t.st[1] ? "<i>" + t.st[1] + "</i>" : "") + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + (lg === "ru" ? "Посольство культурной дипломатии" : lg === "uk" ? FBN[0] : FBN[1]) + '</span></span></a>' + SITES.map(function (s, i) {
       return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) + "</span></a>";
     }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
   }
-  function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
+  function fbNames() { return '<span class="snv-l">' + (lang() === "ru" ? "Посольство культурной дипломатии" : FBN[0]) + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
   function render() {
     var lg = lang(), t = TX[lg], own = document.documentElement.getAttribute("data-snv-title-" + lg) || document.documentElement.getAttribute("data-snv-title-en"); /* своя назва стрічки й кнопки на окремому сайті */
     if (own) t = Object.assign({}, t, { btn: own, st: [own.split(" ")[0], own.split(" ").slice(1).join(" ")] });
