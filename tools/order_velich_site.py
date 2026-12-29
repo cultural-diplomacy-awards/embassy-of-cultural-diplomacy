@@ -96,7 +96,7 @@ html=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Yeseva+One&display=swap">
 <style>
 {css}
-</style><link rel="preload" as="image" href="../assets/lyti/cyr.webp?v=202612281440">
+</style><link rel="preload" as="image" href="../assets/lyti/cyr.webp?v=202612290858">
 </head><body>
 <section id="top"><canvas id="silk" aria-hidden="true"></canvas><i class="gloss" aria-hidden="true"></i><i class="rim" aria-hidden="true"></i>
 <header><a class="brand" data-emb href="../embassy/">{S('ГО «Посольство культурної дипломатії»','NGO “Embassy of Cultural Diplomacy”','ОО «Посольство культурной дипломатии»')}</a>
@@ -161,15 +161,15 @@ html=f'''<!DOCTYPE html>
 <footer><p class="f">{S('Всесвітній Орден Зірки «Велич Жінки України»','World Order of the Star “Greatness of the Woman of Ukraine”','Всемирный Орден Звезды «Величие Женщины Украины»')}</p><p><a data-prize href="../velich-zhinky-ukrainy/">{S('Сайт Міжнародної премії','Website of the International Award','Сайт Международной премии')}</a></p><p><a data-emb href="../embassy/">{S('ГО «Посольство культурної дипломатії»','NGO “Embassy of Cultural Diplomacy”','ОО «Посольство культурной дипломатии»')}</a></p></footer>
 
 <script src="nominations.js"></script>
-<script src="../assets/star-tap.js?v=202612290830"></script>
+<script src="../assets/star-tap.js?v=202612290858"></script>
 <script>
 {js}
 </script>
 <script src="../assets/stone-sparkle.js?v=202612280205"></script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
-<script src="../assets/sites-nav.js?v=202612290830"></script>
+<script src="../assets/sites-nav.js?v=202612290858"></script>
 <script src="../assets/autovideo.js?v=202612212350"></script>
-<script src="../assets/lyti/karta.js?v=202612281440"></script><script src="../assets/lyti/lyti.js?v=202612281440"></script>
+<script src="../assets/lyti/karta.js?v=202612290858"></script><script src="../assets/lyti/lyti.js?v=202612290858"></script>
 </body></html>
 '''
 order=[int(n) for n in re.findall(r' data-n="(\d+)"',html)]

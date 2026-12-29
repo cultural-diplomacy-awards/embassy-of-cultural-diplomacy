@@ -1,5 +1,6 @@
 /* Литі золоті назви на першому екрані (як «Велич Жінки України»). Один файл на всі сайти.
    <h1 data-lyti=".ln"> — селектор рядків усередині h1; без значення — увесь h1 одним рядком. Перший рядок дрібніший, якщо їх кілька (data-lyti-even — однакові).
+   data-lyti-lead — навпаки: перший рядок великий, решта дрібніша (min/max — data-lyti-max, data-lyti-mob). window.lyti() — підхопити назви, додані скриптом.
    data-lyti-max="92" — найбільший кегль. Текст бере з h1 кожною мовою; сам h1 лишається для читачів і пошуку. Немає літери — видно звичайний h1.
    Малюнки літер робить tools/lyti_litery.py. Слова завжди цілі: рядок ділиться лише між словами. */
 (function(){
@@ -18,6 +19,7 @@ function split(ws,n){var best=null;(function go(i,left,acc,mx){if(best&&mx>=best
  for(var j=i+1;j<=ws.length-left+1;j++){var q=ws.slice(i,j);go(j,left-1,acc.concat([q]),Math.max(mx,len(q)))}})(0,n,[],0);return best}
 function fit(ws,room,min,max){for(var n=1;;n++){var b=split(ws,n),em=Math.min(max,room/b.m);if(em>=min||n>=ws.length)return{r:b.r,m:b.m,em:em}}}
 function one(h){
+ if(h.__lyt)return;h.__lyt=1;
  var box=document.createElement("div"),last="",job=0,sel=h.getAttribute("data-lyti");box.className="lyt";box.setAttribute("aria-hidden","true");h.parentNode.insertBefore(box,h.nextSibling);
  function plain(){box.innerHTML="";last="";h.classList.remove("lyt-src")}
  function build(){
@@ -26,10 +28,11 @@ function one(h){
   var id=++job,all=[].concat.apply([],L).join("");if(!all)return;
   if(![].every.call(all,function(c){return K.g[c]}))return plain();
   var cs=getComputedStyle(box),room=Math.floor(box.clientWidth);if(room<120)return;
-  var mob=room<560,MX=mob?+(h.getAttribute("data-lyti-mob")||62):Math.min(+(h.getAttribute("data-lyti-max")||84),room/6),inn=room-4,rows=[],small=L.length>1&&!h.hasAttribute("data-lyti-even");
-  var big=L.slice(small?1:0).map(function(w){return fit(w,inn,mob?33:Math.min(54,MX),MX)}),B=Math.min.apply(0,big.map(function(b){return b.em}));
+  var mob=room<560,MX=mob?+(h.getAttribute("data-lyti-mob")||62):Math.min(+(h.getAttribute("data-lyti-max")||84),room/6),inn=room-4,rows=[],lead=L.length>1&&h.hasAttribute("data-lyti-lead"),small=!lead&&L.length>1&&!h.hasAttribute("data-lyti-even");
+  var big=(lead?L.slice(0,1):L.slice(small?1:0)).map(function(w){return fit(w,inn,mob?33:Math.min(54,MX),MX)}),B=Math.min.apply(0,big.map(function(b){return b.em}));
   if(small){var f=fit(L[0],inn,Math.min(mob?19:26,B*.6),B*.7);f.r.forEach(function(r){rows.push([r,f.em])})}
   big.forEach(function(b){b.r.forEach(function(r){rows.push([r,B])})});
+  if(lead)L.slice(1).forEach(function(w){var f=fit(w,inn,mob?17:24,B*.5);if(f.r.length>3){var s3=split(w,3);f={r:s3.r,em:Math.min(B*.5,inn/s3.m)}}f.r.forEach(function(r){rows.push([r,f.em])})});
   var key=JSON.stringify(rows)+devicePixelRatio+cs.textAlign;if(key===last)return;
   var set={};[].forEach.call(all,function(c){set[K.g[c][0]]=1});
   Promise.all(Object.keys(set).map(function(n){return pic(n).then(function(i){set[n]=i})})).then(function(){
@@ -46,5 +49,5 @@ function one(h){
  var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(build,120)});
  if(window.ResizeObserver)new ResizeObserver(function(){clearTimeout(t);t=setTimeout(build,60)}).observe(box);
 }
-[].forEach.call(document.querySelectorAll("[data-lyti]"),one);
+window.lyti=function(){[].forEach.call(document.querySelectorAll("[data-lyti]"),one)};window.lyti();
 })();

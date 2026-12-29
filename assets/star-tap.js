@@ -10,7 +10,7 @@
     var on = false, back = "uk", wait = null, busy = false;
     function save() { try { on ? localStorage.setItem(o.key, back) : localStorage.removeItem(o.key); } catch (e) {} }
     function load() {
-      return wait || (wait = js(me.replace("star-tap", "sky-words").replace(/\?.*/, "?v=202612290830")).then(function () { return o.file && js(o.file); }).then(function () {
+      return wait || (wait = js(me.replace("star-tap", "sky-words").replace(/\?.*/, "?v=202612290858")).then(function () { return o.file && js(o.file); }).then(function () {
         if (!window.Sky || (o.ready && o.ready() === false)) { wait = null; throw 0; }
       }));
     }

@@ -52,11 +52,11 @@
       de: ["Ehrenzeichen", "„Kulturdiplomat“"], fr: ["Insigne d’honneur", "« Diplomate culturel »"], ja: ["名誉章", "「文化外交官」"] } }
   ];
   var TX = {
-    uk: { btn: "Наші нагороди", st: "Нагороди, якими нагороджує Посольство культурної дипломатії", sw: "Гортайте вбік →", eb: "🌐 Наші сайти", h: ["Нагороди", "«Посольства культурної дипломатії»"], here: "Ви тут", go: "Перейти →" },
-    en: { btn: "Our awards", st: "Awards conferred by the Embassy of Cultural Diplomacy", sw: "Swipe sideways →", eb: "🌐 Our websites", h: ["Awards of the", "“Embassy of Cultural Diplomacy”"], here: "You are here", go: "Open →" },
-    de: { btn: "Unsere Auszeichnungen", st: "Auszeichnungen, verliehen von der Botschaft der kulturellen Diplomatie", sw: "Zur Seite wischen →", eb: "🌐 Unsere Websites", h: ["Auszeichnungen der", "„Botschaft der Kulturdiplomatie“"], here: "Sie sind hier", go: "Öffnen →" },
-    fr: { btn: "Nos distinctions", st: "Distinctions décernées par l’Ambassade de la diplomatie culturelle", sw: "Faites défiler →", eb: "🌐 Nos sites", h: ["Distinctions de l’", "« Ambassade de la diplomatie culturelle »"], here: "Vous êtes ici", go: "Ouvrir →" },
-    ja: { btn: "私たちの賞", st: "文化外交大使館が授与する賞", sw: "横にスワイプ →", eb: "🌐 公式サイト", h: ["「文化外交大使館」", "の賞"], here: "現在のページ", go: "開く →" }
+    uk: { btn: "Наші нагороди", st: ["Нагороди", "якими нагороджує Посольство культурної дипломатії"], sw: "Гортайте вбік →", eb: "🌐 Наші сайти", h: ["Нагороди", "«Посольства культурної дипломатії»"], here: "Ви тут", go: "Перейти →" },
+    en: { btn: "Our awards", st: ["Awards", "conferred by the Embassy of Cultural Diplomacy"], sw: "Swipe sideways →", eb: "🌐 Our websites", h: ["Awards of the", "“Embassy of Cultural Diplomacy”"], here: "You are here", go: "Open →" },
+    de: { btn: "Unsere Auszeichnungen", st: ["Auszeichnungen", "verliehen von der Botschaft der kulturellen Diplomatie"], sw: "Zur Seite wischen →", eb: "🌐 Unsere Websites", h: ["Auszeichnungen der", "„Botschaft der Kulturdiplomatie“"], here: "Sie sind hier", go: "Öffnen →" },
+    fr: { btn: "Nos distinctions", st: ["Distinctions", "décernées par l’Ambassade de la diplomatie culturelle"], sw: "Faites défiler →", eb: "🌐 Nos sites", h: ["Distinctions de l’", "« Ambassade de la diplomatie culturelle »"], here: "Vous êtes ici", go: "Ouvrir →" },
+    ja: { btn: "私たちの賞", st: ["文化外交大使館が授与する賞", ""], sw: "横にスワイプ →", eb: "🌐 公式サイト", h: ["「文化外交大使館」", "の賞"], here: "現在のページ", go: "開く →" }
   };
   var path = location.pathname;
   var cur = -1;
@@ -101,6 +101,7 @@
     ".snv-strip{position:relative;z-index:2;padding:22px 0;background:linear-gradient(90deg,rgba(7,11,26,.96),rgba(19,30,66,.96),rgba(7,11,26,.96));border-top:1px solid rgba(212,175,95,.45);border-bottom:1px solid rgba(212,175,95,.45);color:#fff}" +
     ".snv-strip .w{width:min(1180px,94%);margin:0 auto}" +
     ".snv-strip .hd{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;font:700 13px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af5f;text-align:center;line-height:1.4;text-wrap:balance;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}" +
+    ".snv-strip .hd{flex-direction:column;gap:4px}.snv-strip .hd b{font-size:26px}.snv-strip .hd i{font-style:normal}.snv-strip .lyt{text-align:center;margin:0 0 12px}" + /* назва литими літерами: assets/lyti */
     /* верхня стрічка на першому екрані, під назвою (місце [data-snv-up]) */
     "[data-snv-up]{display:block;width:100%;min-width:0;max-width:100%;contain:inline-size;margin:22px 0;text-align:left}.snv-strip.up{width:auto;margin:0;padding:18px 0;border:1px solid rgba(212,175,95,.45);border-radius:18px;overflow:hidden}.snv-strip.up>.w{display:block!important;width:94%!important;padding:0!important;text-align:left}.snv-strip.up .hd{display:flex!important}.snv-strip.up .hd,.snv-strip.up .snv-hint{text-align:center}" +
     ".snv-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:36px 2px 38px;margin:-32px 0 -28px;scrollbar-width:thin}" +
@@ -162,20 +163,27 @@
     if (document.querySelector('script[src*="assets/jewel3d.js"]')) return; // сторінка підключає його сама
     var sc = document.createElement("script"); sc.src = ROOT + "assets/jewel3d.js" + (me.src.match(/\?.*$/) || [""])[0]; document.body.appendChild(sc);
   }
+  /* литі літери назви стрічки; сторінка може вже підключати їх сама */
+  function cast() {
+    if (window.lyti) { window.lyti(); return; }
+    if (document.querySelector('script[src*="assets/lyti/lyti.js"],script[data-lyti-js]')) return;
+    var v = (me.src.match(/\?.*$/) || [""])[0];
+    ["karta", "lyti"].forEach(function (n) { var sc = document.createElement("script"); sc.async = false; sc.setAttribute("data-lyti-js", ""); sc.src = ROOT + "assets/lyti/" + n + ".js" + v; document.body.appendChild(sc); });
+  }
   var btn = document.createElement("button"), pop = document.createElement("div"), sec = document.createElement("section");
   btn.className = "snv-btn"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
   pop.className = "snv-pop"; pop.setAttribute("role", "dialog");
   sec.className = "snv-sec"; sec.id = "our-sites";
   var strips = [];
   function stripHTML(lg, t) {
-    return '<div class="w"><div class="hd">🌐 ' + t.st + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + (lg === "uk" ? FBN[0] : FBN[1]) + '</span></span></a>' + SITES.map(function (s, i) {
+    return '<div class="w"><div class="hd" data-lyti="b,i" data-lyti-lead data-lyti-max="76" data-lyti-mob="60"><b>' + t.st[0] + "</b> " + (t.st[1] ? "<i>" + t.st[1] + "</i>" : "") + '</div><div class="snv-row">' + '<a class="snv-chip fbc" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm"><span class="snv-l">📘 ' + FBT[lg][0] + '</span><span class="snv-l s">' + (lg === "uk" ? FBN[0] : FBN[1]) + '</span></span></a>' + SITES.map(function (s, i) {
       return '<a class="snv-chip' + (i === cur ? " cur" : "") + '" href="' + ROOT + (s.go || s.p) + q(lg) + '">' + medal(s, 1) + '<span class="nm">' + names(s, lg) + "</span></a>";
     }).join("") + '</div><div class="snv-hint">' + t.sw + "</div></div>";
   }
   function fbNames() { return '<span class="snv-l">' + FBN[0] + '</span><span class="snv-l s">' + FBN[1] + "</span>"; }
   function render() {
     var lg = lang(), t = TX[lg], own = document.documentElement.getAttribute("data-snv-title-" + lg) || document.documentElement.getAttribute("data-snv-title-en"); /* своя назва стрічки й кнопки на окремому сайті */
-    if (own) t = Object.assign({}, t, { btn: own, st: own });
+    if (own) t = Object.assign({}, t, { btn: own, st: [own.split(" ")[0], own.split(" ").slice(1).join(" ")] });
     btn.innerHTML = '<img src="' + ROOT + SITES[cur < 0 ? 0 : cur].img + '" alt=""><span>' + t.btn + "</span>"; btn.setAttribute("aria-label", t.btn);
     if (slot) fbb.innerHTML = FBI + "<span>" + FBT[lg][0] + "</span>";
     pop.innerHTML = '<div class="t"><span class="snv-l h">' + t.h[0] + '</span><span class="snv-l h">' + t.h[1] + "</span></div>" + '<a class="snv-item fbi" href="' + FB + '" target="_blank" rel="noopener"><span class="ic">' + FBI + '</span><span class="nm">' + fbNames() + "<small>📘 " + FBT[lg][0] + " · " + FBT[lg][1] + "</small></span></a>" + SITES.map(function (s, i) {
@@ -187,7 +195,7 @@
         "</span><em>" + (i === cur ? "✓ " + t.here : t.go) + "</em></a>";
     }).join("") + "</div></div>";
     strips.forEach(function (st) { st.innerHTML = stripHTML(lg, t); fit(st); });
-    live(); fit(sec); if (pop.classList.contains("open")) fit(pop);
+    cast(); live(); fit(sec); if (pop.classList.contains("open")) fit(pop);
   }
   btn.addEventListener("click", function (e) {
     e.stopPropagation(); var o = pop.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); if (o) fit(pop);
