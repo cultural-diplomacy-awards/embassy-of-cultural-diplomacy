@@ -135,3 +135,10 @@ html[lang=uk] body:not(.wide) .cv .ft .num{font-size:calc(var(--u)*3.7)}
 
 video.live{pointer-events:none;background:#12040a}video.live::-webkit-media-controls,video.live::-webkit-media-controls-start-playback-button{display:none!important}
 .cv video.wo.live,.cv canvas.live{transform-origin:50% 12%}
+
+/* «Подіум» з живим відео: лита назва вгорі, слова на дзеркальній підлозі */
+.rw.vd::before{z-index:4}.rw.vd .big{top:calc(var(--u)*7)}.rw.vd .big h2.lt{background:none;filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*2) rgba(12,0,4,.8));padding:0;margin-top:calc(var(--u)*.5);font-size:0}.lt img{width:84%;height:auto;display:inline-block}
+html[lang=en] .rw.vd .lt img,html[lang=fr] .rw.vd .lt img{width:100%}
+.rw.vd::after{height:100%;background:linear-gradient(rgba(16,3,7,.88),rgba(16,3,7,.5) 17%,transparent 27%),linear-gradient(0deg,rgba(20,3,9,.95),rgba(20,3,9,.68) 17%,transparent 34%)}
+.rw.vd .rl{bottom:calc(var(--u)*11);font-size:calc(var(--u)*6.2)}
+.wide .rw.vd .big h2 img,.rw.vd.wide .lt img{width:52%}
