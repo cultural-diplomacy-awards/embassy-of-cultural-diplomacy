@@ -3,7 +3,7 @@
 Підпис і печатка в репозиторії НЕ лежать: беруться з бланка навички vkladysh-zolota-zirka (assets/blank.pdf).
   python3 tools/velich_posvidchennia.py --blank <…/vkladysh-zolota-zirka/assets/blank.pdf> \\
     --name "Анна Дмитрівна|Гецко" --country "Україна" --text "Рядок 1|Рядок 2|Рядок 3" \\
-    --number 087 --date 29.12.2026 --out <тека поза репозиторієм>
+    --number 087 --date 22.12.2026 --out <тека поза репозиторієм>
 Дає: PDF з печаткою, PDF без печатки, order-certificate.jpg (1636×1168) для сайту.
 Знак «|» — новий рядок. Текст — до 5 рядків, щоб не зайти на підпис."""
 import argparse, glob, os, re, subprocess, tempfile
