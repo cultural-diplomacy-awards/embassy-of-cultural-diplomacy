@@ -137,10 +137,11 @@
   .lb-close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
   @media print{.dip-frame{box-shadow:none;max-width:100%}.zoom,.lightbox{display:none}}
   /* перший екран: власна грамота лауреата з печаткою й підписом, без кола */
-  .portrait.doc{width:300px;height:auto;aspect-ratio:auto;border-radius:12px;padding:7px;cursor:zoom-in}
-  .portrait.doc .portrait-inner{height:auto;border-radius:6px;background:#fff;display:block}
+  .portrait.doc{width:430px;height:auto;aspect-ratio:auto;border-radius:0;padding:0;background:none;cursor:zoom-in}
+  .portrait.doc .portrait-inner{height:auto;border-radius:0;background:none;display:block}
   .portrait.doc img.gram{display:block;width:100%;height:auto;border-radius:0;clip-path:none;filter:none}
-  @media(max-width:860px){.portrait.doc{width:min(280px,76vw);height:auto}}
+  @media(max-width:1100px){.portrait.doc{width:360px}}
+  @media(max-width:860px){.portrait.doc{width:min(460px,92vw);height:auto}.hero{padding-top:36px}}
 </style>
 </head>
 <body>
