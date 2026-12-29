@@ -126,6 +126,14 @@ body .dsh h3{font-size:25px;line-height:1.14;margin:0;color:#ffd98a;text-shadow:
 /* проба: увесь текст грецьким написом лише на сувої Платона; щоб поширити на всі, замінити #platon .sv на .sv */
 body #platon .sv blockquote p{font:400 21px/1.42 "Arkadia Greek",Alegreya,Georgia,serif;word-spacing:.06em;color:#191d33}
 body #platon .sv blockquote p:first-child{font-size:clamp(25px,2.4vw,32px);line-height:1.25;color:#7d210c}
+
+@media(min-width:901px){body .br dd:has(+.zasn){grid-column:1/-1;justify-self:center;width:min(560px,100%)}}
+/* засновники Академії: велика хмара на всю ширину, імена цілими рядками */
+body .br dd.zasn{grid-column:1/-1;justify-self:center;width:min(860px,100%);aspect-ratio:1170/620;margin:-10px 0 0;padding:2% 14% 5%;font-size:clamp(24px,2.9vw,36px);line-height:1.2;z-index:1}
+body .br dd.zasn b{font-size:clamp(28px,3vw,40px)}
+.zasn .im{display:block}.zasn .im+.im{margin-top:.55em}.zasn .im i{display:block;font-style:normal;white-space:nowrap}
+body .br dd.zasn.blyz{scale:1.08;z-index:5}
+@media(max-width:900px){body .br dd.zasn{justify-self:center;width:118vw;max-width:640px;margin:-18px 0 0;position:relative;left:50%;translate:-50% 0;justify-self:start;aspect-ratio:1170/860;padding:4% 14% 7%;font-size:clamp(21px,6vw,32px)}}
 </style></head><body>
 
 <style>
@@ -192,7 +200,7 @@ header{background:var(--deep);color:#fff}.hero{padding-top:clamp(32px,6vh,64px)}
 <dd><b><span lang="uk">Сьогодні</span><span lang="en">Today</span></b><span lang="uk">Аркадія, сонячний берег Одеси</span><span lang="en">Arcadia, the sunlit shore of Odesa</span></dd>
 <dt><span lang="uk">Засновники</span><span lang="en">The founders</span></dt>
 <dd><b><span lang="uk">Тоді</span><span lang="en">Then</span></b><span lang="uk">Платон, філософ із душею поета</span><span lang="en">Plato, a philosopher with the soul of a poet</span></dd>
-<dd><b><span lang="uk">Сьогодні</span><span lang="en">Today</span></b><span lang="uk">Митці Одеси, поети з душею філософів</span><span lang="en">The artists of Odesa, poets with the souls of philosophers</span></dd>
+<dd class="zasn"><b><span lang="uk">Сьогодні</span><span lang="en">Today</span></b><span lang="uk"><span class="im"><i>Роман Володимирович</i> <i>Каширін</i></span><span class="im"><i>Людмила Анатоліївна</i> <i>Драгомарецька</i></span></span><span lang="en"><span class="im"><i>Roman Volodymyrovych</i> <i>Kashyrin</i></span><span class="im"><i>Liudmyla Anatoliivna</i> <i>Drahomaretska</i></span></span></dd>
 <dt><span lang="uk">Мета</span><span lang="en">The purpose</span></dt>
 <dd class="one"><b><span lang="uk">Тоді й сьогодні</span><span lang="en">Then and today</span></b><span lang="uk">Істина, Добро і Краса</span><span lang="en">Truth, Goodness and Beauty</span></dd>
 </dl></div></div>
