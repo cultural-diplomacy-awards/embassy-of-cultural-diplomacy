@@ -46,8 +46,8 @@ nav{display:flex;gap:24px;margin-right:auto}nav a{font:400 20px/1.2 Forum,Georgi
 .open .zala{transform:none}
 .fas{--k:calc(var(--W)*.2);--dh:calc(var(--W)*.8525);--top:calc(var(--H) - var(--dh) - var(--W)*.04);position:absolute;inset:0;z-index:1;transform-origin:50% calc(100% - var(--W)*.48);transition:transform 2.7s cubic-bezier(.6,.02,.35,1) 1.2s,opacity .7s linear 3s,visibility 0s 3.8s}
 .open .fas{transform:scale(var(--z,3));opacity:0;visibility:hidden;pointer-events:none}
-.nebo{position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 2px);background:radial-gradient(ellipse 80% 90% at 50% 112%,#a4501c,#5b2a2a 38%,#0000 78%),linear-gradient(#0c1030,#261a3c 60%,#4a2433)}
-.nebo::before{content:"";position:absolute;inset:0;background:radial-gradient(1.2px 1.2px at 12% 22%,#fff,#0000),radial-gradient(1.6px 1.6px at 78% 14%,#ffe9c0,#0000),radial-gradient(1px 1px at 31% 48%,#fff,#0000),radial-gradient(1.4px 1.4px at 62% 30%,#fff,#0000),radial-gradient(1px 1px at 91% 52%,#fff,#0000),radial-gradient(1.3px 1.3px at 45% 12%,#fff,#0000),radial-gradient(1px 1px at 6% 60%,#fff,#0000);background-size:310px 210px}
+.nebo{position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 2px);background:#0c1030 url(nebo.webp) 50% 100%/cover}@media(min-width:701px){.nebo{background-position:50% 32%}}
+#nc{position:absolute;inset:0;width:100%;height:100%}
 .st{position:absolute;background:url(../../akademiia/stina.webp) center/420px auto}
 .kam{position:absolute;inset:0;filter:brightness(.64) sepia(.5) saturate(1.7) hue-rotate(-5deg)}
 .st.l{left:0;right:calc(50% + var(--W)*.31);top:var(--top);bottom:0}.st.r{right:0;left:calc(50% + var(--W)*.31);top:var(--top);bottom:0}
@@ -145,7 +145,7 @@ footer{background:#0f0703;text-align:center;padding:30px 20px 40px}footer p{marg
 <div class="nazva"><h1 data-lyti="span" data-lyti-max="84" data-lyti-mob="46">{{title}}</h1><p>Ordo Pro Cultura · Vitae Musae</p></div>
 <section class="stage" id="brama">
 <div class="zala"><picture><source media="(max-aspect-ratio:1/1)" srcset="zala-m.webp"><img src="zala.webp" alt="Вечірня зала храму: колони, вогняні чаші й золотий Ліхтар посередині" id="zi"></picture><canvas id="zc"></canvas></div>
-<div class="fas"><div class="nebo"></div><div class="kam"><div class="st l"></div><div class="st r"></div><div class="st u"></div>KOLONY<div class="dakh"></div><div class="st d"></div></div>
+<div class="fas"><div class="nebo"><canvas id="nc"></canvas></div><div class="kam"><div class="st l"></div><div class="st r"></div><div class="st u"></div>KOLONY<div class="dakh"></div><div class="st d"></div></div>
 <div class="dv"><i></i><i></i><div class="shch"></div></div><div class="zar"></div></div>
 <div class="vit"><p>{{wel}}</p><a class="btn" href="#muzy">{{go}}</a></div>
 <button id="vkhid"><span class="btn">{{enter}}</span></button>
@@ -209,6 +209,15 @@ let last=0;const loop=ms=>{requestAnimationFrame(loop);if(ms-last<30||document.h
 const zi=$('#zi'),st=$('.stage');let lit=0;
 const zo=cv($('#zc'),(x,w,h,t)=>{const por=/zala-m/.test(zi.currentSrc),A=por?2/3:4/3,F=ZF[por?1:0],iw=Math.max(w,h*A),ih=iw/A,ox=(w-iw)/2,oy=(h-ih)*(por?.5:.62);
  F.forEach(([fx,fy,sc,r],i)=>{const X=ox+fx*iw,Y=oy+fy*ih,S=sc*ih;if(X<-90||X>w+90)return;if(i==F.length-1){flame(x,X,Y+S*.05,S*.27,t,.3,.5,3+lit*.4);kamin(x,X,Y-S*.10,S*.045,t)}else if(r>.2)flame(x,X,Y+S*.02,S*.62,t,i*.37,1.05,1.1);else if(8-i<lit)flame(x,X,Y,S*.20,t,i*.21,.8,1)})});
+/* небо над храмом: зорі мерехтять, Ліра Орфея (він син Калліопи) сяє над фронтоном, часом падає зоря */
+const NZ=Array.from({length:120},(_,i)=>{const r=n=>{const q=Math.sin(i*91.7+n*47.3)*43758.5453;return q-Math.floor(q)};return[r(1),r(2)**1.25*.9,.45+r(3)**5*1.5,r(4)*6.28,.8+r(5)*2.2,r(6)]});
+const LY=[[0,-.62,1],[.24,-.44,.45],[.0,-.24,.42],[.20,.50,.55],[-.10,.62,.6],[-.27,-.13,.4]],LL=[[0,1],[0,2],[1,2],[2,3],[3,4],[4,5],[5,2]];
+cv($('#nc'),(x,w,h,t)=>{x.globalCompositeOperation='lighter';
+ for(const[a,b,r,p,v,c]of NZ){const k=.5+.5*Math.sin(t*v+p),q=c<.22?'#ffdcae':c>.72?'#c2d6ff':'#fff';x.globalAlpha=.25+.75*k*k;x.fillStyle=q;x.beginPath();x.arc(a*w,b*h,r,0,6.3);x.fill();if(r>1.15){x.globalAlpha=k*.55;x.drawImage(SP[0],a*w-r*4,b*h-r*4,r*8,r*8);x.strokeStyle=q;x.lineWidth=.6;x.globalAlpha=k*.8;const l=r*4.6*k;x.beginPath();x.moveTo(a*w-l,b*h);x.lineTo(a*w+l,b*h);x.moveTo(a*w,b*h-l);x.lineTo(a*w,b*h+l);x.stroke()}}
+ const por=w<700,S=por?Math.min(h*.23,60):Math.min(h*.36,90),ox=Math.max(w*.15,w/2-430),oy=h*(por?.31:.45),P=LY.map(([a,b,m])=>[ox+a*S,oy+b*S,m]);x.strokeStyle='#ffe3a8';x.lineWidth=.8;x.globalAlpha=.30+.10*Math.sin(t*.8);x.beginPath();for(const[a,b]of LL){x.moveTo(P[a][0],P[a][1]);x.lineTo(P[b][0],P[b][1])}x.stroke();
+ P.forEach(([X,Y,m],i)=>{const k=.78+.22*Math.sin(t*2.1+i*1.7),r=(2.2+7*m)*k;x.globalAlpha=.95;x.drawImage(SP[0],X-r,Y-r,r*2,r*2);x.fillStyle='#fff';x.beginPath();x.arc(X,Y,.9+m*1.1,0,6.3);x.fill();if(i==0){x.strokeStyle='#eaf1ff';x.globalAlpha=.75*k;x.beginPath();x.moveTo(X-r*1.5,Y);x.lineTo(X+r*1.5,Y);x.moveTo(X,Y-r*1.5);x.lineTo(X,Y+r*1.5);x.stroke()}});
+ const m=(t%9)/1.0;if(m<1){const z=Math.floor(t/9)*.37%1,X=w*(.95-.4*z)-m*w*.34,Y=h*(.05+.12*z)+m*h*.34,g=x.createLinearGradient(X,Y,X+w*.16,Y-h*.16);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');x.globalAlpha=Math.sin(m*Math.PI);x.strokeStyle=g;x.lineWidth=1.7;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w*.16,Y-h*.16);x.stroke();x.drawImage(SP[0],X-5,Y-5,10,10)}
+ x.globalAlpha=1;x.globalCompositeOperation='source-over'});
 const enter=()=>{if(st.classList.contains('open'))return;const W=Math.min(innerWidth,st.clientHeight/1.555);st.style.setProperty('--z',(Math.max(st.clientWidth/(W*.62),st.clientHeight/(W*.8525))*1.12).toFixed(2));st.classList.add('open');wake();setTimeout(()=>{hurkit();[0,2,4,5,7].forEach((n,i)=>struna(LAD[n],1.7+i*.32,.15))},60);setTimeout(()=>{$('#vkhid').hidden=true},600)};
 $('#vkhid').onclick=enter;
 /* хто гортає далі, теж проходить крізь відчинену браму */
