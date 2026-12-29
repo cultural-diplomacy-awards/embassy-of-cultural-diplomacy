@@ -61,7 +61,7 @@ main>section:nth-of-type(even){background:#0a2340}
 .tool button{min-height:42px;min-width:44px;padding:0 11px;border-radius:99px;font-weight:600;font-size:14px;color:var(--gold2);background:rgba(4,26,54,.55);box-shadow:inset 0 0 0 1px rgba(248,227,166,.4)}
 .lang{display:flex;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(248,227,166,.4);background:rgba(4,26,54,.55)}.lang button{background:none;box-shadow:none}.lang button[aria-pressed=true]{background:linear-gradient(180deg,#f8e3a6,#cf9f45);color:#13233a}
 #snd svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-@media(max-width:980px){.menu{display:none}.top>.tool{margin-left:auto!important}}@media(max-width:480px){.brand span{font-size:18px}.top{gap:8px}.tool{gap:6px}.tool button{padding:0 9px;min-width:40px}}
+@media(max-width:1180px){.menu{display:none}.top>.tool{margin-left:auto!important}}@media(max-width:480px){.brand span{font-size:18px}.top{gap:8px}.tool{gap:6px}.tool button{padding:0 9px;min-width:40px}}
 </style>
 <header class="top" id="top"><a class="brand" href="#harbour"><img src="order.webp" alt=""><span data-t="brand"></span></a>
 <nav class="menu" id="menu"></nav>
@@ -189,7 +189,7 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:1500px;pointer-e
 @media(max-width:760px){.awd,.who ul{grid-template-columns:minmax(0,1fr)}.awd .v,.awd img,.awd svg{height:180px}}
 </style>
 <section class="mis" id="mission"><figure class="pic w"><img src="thea.jpg" data-v="thea-live" loading="lazy" alt=""><figcaption data-t="p_mission"></figcaption></figure><div class="w two"><h2 data-t="miH"></h2><div><p class="big" data-t="miP"></p><b data-t="miW"></b><ul id="mil"></ul></div></div></section>
-<section id="virtues"><figure class="pic w"><img src="stair.jpg" loading="lazy" alt=""><figcaption data-t="p_virtues"></figcaption></figure><div class="w"><h2 data-t="viH"></h2><p class="big" style="max-width:820px;margin-top:14px" data-t="viP"></p><ul class="vir" id="vir"></ul></div></section>
+<section id="virtues"><figure class="pic w"><img src="stair.jpg" data-v="stair-live" loading="lazy" alt=""><figcaption data-t="p_virtues"></figcaption></figure><div class="w"><h2 data-t="viH"></h2><p class="big" style="max-width:820px;margin-top:14px" data-t="viP"></p><ul class="vir" id="vir"></ul></div></section>
 <section id="awards"><canvas class="slt" id="salut" aria-hidden="true"></canvas><div class="w"><h2 data-t="awH"></h2><p class="big" style="margin-top:14px" data-t="awP"></p><ul class="awd" id="awl"></ul><h3 class="mh" data-t="cmH"></h3><div class="cer"><img src="cer1.jpg" loading="lazy" alt=""><img src="cer2.jpg" loading="lazy" alt=""><img src="cer3.jpg" loading="lazy" alt=""><img src="cer5.jpg" loading="lazy" alt=""><img src="cer6.jpg" loading="lazy" alt=""></div><p class="src" data-t="cmC"></p></div></section>
 <section id="order"><div class="w"><h2 data-t="symH"></h2><p class="big" style="max-width:800px;margin-top:14px" data-t="symP"></p><div class="sy"><div class="medal map" id="map"><div class="ray"></div><div class="gl"></div><img src="order.webp" width="1100" height="1100" data-alt="alt"></div><ul class="sl" id="sl"></ul></div><p class="afin" data-t="syF"></p></div></section>
 <section class="who" id="who"><figure class="pic w"><img src="n9f.jpg" data-v="n9f-live" loading="lazy" alt=""><figcaption data-t="p_who"></figcaption></figure><div class="w"><h2 data-t="whH"></h2><p class="big" style="max-width:820px;margin-top:14px" data-t="whP"></p><ul id="whl"></ul></div></section>
@@ -300,7 +300,7 @@ $("#order").addEventListener("pointerover",e=>{const b=e.target.closest("[data-s
 /* риби */
 const F="M0 9q10-9 22-4l7-5v18l-7-5q-12 5-22-4z";
 $("#sea").insertAdjacentHTML("beforeend",[[14,58,0],[31,74,1],[47,66,0],[63,90,1],[80,80,0]].map(([t,d,r],i)=>`<div class="fish${r?" r":""}" style="top:${t}%;animation-duration:${d}s;animation-delay:${-i*17}s"><svg viewBox="0 0 200 90" style="display:block"><g transform="translate(30 0) scale(-1 1) translate(-170 0)">${[[0,20],[44,4],[40,38],[88,22],[92,56],[130,10],[128,42]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="${F}"/>`).join("")}</g></svg></div>`).join(""));
-$("#pgr").innerHTML='<img src="pous.jpg" alt="">';$("#pod").innerHTML='<img src="coast.jpg" alt="">';$("#pac").innerHTML='<img src="mos.jpg" alt="">';
+$("#pgr").innerHTML='<img src="pous.jpg" alt="">';$("#pod").innerHTML='<img src="coast.jpg" data-v="coast-live" alt="">';$("#pac").innerHTML='<img src="mos.jpg" alt="">';
 let L="uk";
 const lang=l=>{L=l;const t=T[l],n={uk:0,en:1,sky:2}[l];document.documentElement.lang=l==="sky"?GO_SKY.l:l;document.title=t.title;
 $$("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);$$("[data-alt]").forEach(e=>e.alt=t[e.dataset.alt]);$("#film").setAttribute("aria-label",t.phA);
@@ -358,7 +358,7 @@ ac.resume();g.gain.setTargetAtTime(on?.7:0,ac.currentTime,.8)};
 KV.run(()=>{const t=performance.now();if(t<n)return c;n=t+250;return c=im().filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight})});im();
 const go=e=>{const w=e.target.closest(".kvw");if(w){const i=w.querySelector("img"),k=i.dataset.k;KART[k]?KV.show(KART[k].src,KV.cap(k)):KV.show(i.getAttribute("src"),i.alt)}return w};
 document.addEventListener("click",go);document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".kvw")&&go(e))e.preventDefault()})}</script>
-<style>@media(min-width:761px){.pic img[data-v]{height:auto;aspect-ratio:16/9}}.kvw .lvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none}</style>
+<style>@media(min-width:761px){.pic img[data-v]{height:auto;aspect-ratio:16/9}}.por .kvw .lvv{object-position:46% 50%!important}.kvw .lvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none}</style>
 <script>/* Живі картини: <img data-v="ім'я"> оживає відео ім'я.mp4, завжди по колу й без кнопки; дотик відкриває саму картину */
 {const L=[...document.querySelectorAll("img[data-v]")].map(i=>{const v=document.createElement("video"),n=i.dataset.v;v.className="lvv";v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="none";v.poster=n+".jpg?v=202612291330";v.src=n+".mp4?v=202612291330";v.tabIndex=-1;v.setAttribute("aria-hidden","true");i.after(v);return v}),
 go=()=>L.forEach(v=>v.dataset.on&&!document.hidden&&v.paused&&v.play().catch(()=>{}));
