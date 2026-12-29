@@ -6,6 +6,7 @@
    Орден сам повертається з боку на бік; пальцем або мишею його можна повернути в межах лиця: зворот не показується ніде.
    data-jewel3d-stand — Орден стоїть лицем і не крутиться: лише мерехтять камені й ледь поблискує метал; пальцем повертається й сам стає рівно.
    data-jewel3d-still (разом зі stand) — і світло по металу не ковзає: мерехтять самі камені.
+   data-jewel3d-pose="-.3,.14" — Орден стоїть нерухомо під цим кутом (видно товщину й рельєф), мерехтять лише камені.
    jewel3d.scan(root) — підхопити розмітку, додану пізніше. */
 (function () {
 "use strict";
@@ -130,7 +131,7 @@ function make(host) {
   loadSet(dir, small).then(function (set) {
     if (!host.isConnected) { host.__j3d = 0; return; }
     var cv = document.createElement("canvas"); cv.className = "j3d"; cv.setAttribute("aria-hidden", "true");
-    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, stand: host.hasAttribute("data-jewel3d-stand"), still: host.hasAttribute("data-jewel3d-still"), ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
+    var it = { host: host, box: box, img: img, cv: cv, c: cv.getContext("2d"), set: set, small: small, vis: false, off: 0, vel: 0, mix: 1, moved: 0, stand: host.hasAttribute("data-jewel3d-stand"), still: host.hasAttribute("data-jewel3d-still"), pose: host.hasAttribute("data-jewel3d-pose") ? host.getAttribute("data-jewel3d-pose").split(",").map(Number) : null, ph: small ? items.length * 1.1 : 0, amp: +host.getAttribute("data-jewel3d-amp") || .85, fit: +host.getAttribute("data-jewel3d-fit") || 1, sp: +host.getAttribute("data-jewel3d-speed") || 1 };
     it.sh = items.length * 1.7;
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
     var free = host.getAttribute("data-jewel3d-touch") === "off"; // знак у стрічці, яку гортають пальцем: лише крутиться сам
