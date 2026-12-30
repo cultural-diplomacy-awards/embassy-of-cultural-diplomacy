@@ -543,3 +543,14 @@ body.sides .bar #mus{grid-row:4}
 body.sides .bar #share{grid-row:5}
 @media(max-width:430px){.bar{gap:3px;padding-left:6px;padding-right:6px}.bar a.back{padding-right:0}.bar .ib{min-width:40px;padding:0 9px}.bar .lng button{min-width:36px;padding:0 5px}}
 @media(max-width:350px){.bar{gap:2px}.bar .ib{min-width:36px;padding:0 7px}.bar .lng button{min-width:32px;padding:0 3px;font-size:11px}}
+
+/* картини якнайбільші: на всю ширину сторінки й усю вільну висоту (30.12.2026) */
+.kart.kmax{justify-content:center;gap:calc(var(--u)*2.6);padding:calc(var(--u)*5) 0 calc(var(--u)*11)!important}.kart.kmax .wv{display:none}.kart.kmax .frame{display:none}
+.kart.kmax .kt,.kart.kmax .kc{padding:0 calc(var(--u)*4);box-sizing:border-box;flex:none}
+.kart.kmax .kf{flex:1 1 0;min-height:0;width:calc(var(--u)*93.4);max-height:calc(var(--u)*122)}
+.kart.kmax .kf img[data-k],.kart.kmax .kf .kvc{object-fit:cover!important;object-position:var(--px) 50%}
+.kart.kmax .kc b,.kart.kmax .kc em{line-height:1.12}.kart.kmax .kc small{margin-top:calc(var(--u)*.5);line-height:1.3}
+.kart.kmax .kc .klt{width:calc(var(--u)*58);margin:calc(var(--u)*.6) auto calc(var(--u)*1)}
+.kart.ris{padding-left:calc(var(--u)*2)!important;padding-right:calc(var(--u)*2)!important}
+.kart.kmax .kf.whole{flex:none;aspect-ratio:var(--ar)}
+.kart.kmax .vw{flex:1 1 0;min-height:0;width:calc(var(--u)*93.4);margin:0;aspect-ratio:auto!important}.kart.kmax .vw .bv,.kart.kmax .vw canvas,.kart.kmax .vw img{object-fit:cover!important;object-position:58% 50%}

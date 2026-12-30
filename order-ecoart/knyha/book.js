@@ -31,8 +31,8 @@ const ps=(a,first=1)=>a.map((q,i)=>`<p${i||!first?"":' class="first"'}>${nw(q[N]
 const mx=o=>o.f?`<p class="mx">${o.f[N]}</p>`:"";
 const text=(o,slug)=>paper("prose",hd(o.h[N])+ps(o.p)+mx(o),slug);
 /* ліва сторінка: світлина деталі в золотій рамі або рисунок книги */
-const photo=(k,slug,top)=>{const q=KART[k],c=q[EN?"en":"uk"],w=Math.min(81,88*q.ar);
- paper("kart",`<div class="kt"><span class="ln">${top}</span></div><button type="button" class="kf" data-kart="${k}" style="width:calc(var(--u)*${w.toFixed(2)});aspect-ratio:${q.ar}" aria-label="${A("Збільшити світлину","Enlarge the photograph")}: ${esc(c[0])}"><img data-src="${q.src}" data-k="${k}" alt="${esc(c.join(". "))}"><span class="zoom">⤢</span></button><div class="kc"><b>${c[0]}</b><small>${nw(c[1])}</small></div>`,slug);};
+const photo=(k,slug,top)=>{const q=KART[k],c=q[EN?"en":"uk"];
+ paper("kart kmax",`<div class="kt"><span class="ln">${top}</span></div><button type="button" class="kf${q.ar>1.2?" whole":""}" data-kart="${k}" style="--px:50%;--ar:${q.ar}" aria-label="${A("Збільшити світлину","Enlarge the photograph")}: ${esc(c[0])}"><img data-src="${q.src}" data-k="${k}" alt="${esc(c.join(". "))}"><span class="zoom">⤢</span></button><div class="kc"><b>${c[0]}</b><small>${nw(c[1])}</small></div>`,slug);};
 const drawn=(slug,top,art,cap)=>paper("kart ris",`<div class="kt"><span class="ln">${top}</span></div>${art}<div class="kc"><small>${cap}</small></div>`,slug);
 const list=(o,first)=>`<dl>${o.d.map((q,i)=>`<dt>${first?`${i+1}. `:""}${q[N][0]}</dt><dd>${nw(q[N][1])}</dd>`).join("")}</dl>`;
 

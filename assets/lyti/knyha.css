@@ -13,4 +13,7 @@
 .pg.prose{font-size:calc(var(--u)*3.65*var(--fs,1))}
 .prose .orn{flex:none}
 /* грамота завжди вся в межах сторінки */
-.dip:not(.ph) .pic{container-type:size}.dip:not(.ph) .pic button{height:auto;width:min(100cqw,calc(100cqh * .7071));max-height:100%}
+.dip:not(.ph) .pic:not(.hz):not(.vt){container-type:size}.dip:not(.ph) .pic:not(.hz):not(.vt) button{height:auto;width:min(100cqw,calc(100cqh * .7071));max-height:100%}
+/* фото й грамоти якнайбільші: майже на всю ширину сторінки, без тонкої рамки навколо (30.12.2026). Горизонтальні (.hz) — на всю ширину, їхню висоту дає сам знімок */
+.pg.dip{padding-left:calc(var(--u)*3)!important;padding-right:calc(var(--u)*3)!important;padding-top:calc(var(--u)*5)!important}.pg.dip>.frame{display:none}
+.pg.dip .pic{margin-top:calc(var(--u)*2)}.dip .pic.hz{container-type:normal}

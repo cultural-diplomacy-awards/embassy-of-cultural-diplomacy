@@ -35,8 +35,10 @@ const TOC=P.length;P.push(null);
 /* картина в золотій рамі: завжди ліва сторінка розвороту, на телефоні — сторінка перед своїм текстом */
 /* назви картин великими литими літерами: ключ KART → [укр, англ] (малюнок із assets/lyti) */
 const KLT={ath:["ath-uk.webp?v=1","ath-en.webp?v=1"]};
-const KP=(k,slug,top)=>{const q=KART[k],c=q[EN?"en":"uk"],w=Math.min(81,90*q.ar);
- paper("kart",`<div class="kt"><span class="ln">${top}</span></div><button type="button" class="kf" data-kart="${k}" style="width:calc(var(--u)*${w.toFixed(2)});aspect-ratio:${q.ar.toFixed(4)}" aria-label="${A("Збільшити картину","Enlarge the picture")}: ${esc(c[1])}"><img data-src="${KV.poster(k)||q.src}" data-k="${k}" alt="${esc(c.join(". "))}"><span class="zoom">⤢</span></button><div class="kc"><b>${c[0]}</b>${KLT[k]?`<img class="klt" data-src="${KLT[k][N]}" alt="${esc(c[1])}">`:`<em>${c[1]}</em>`}<small>${nw(c[2])} · ${nw(c[3])}</small></div>`,slug);};
+/* картина на всю ширину сторінки й усю вільну висоту; KPX — яка частина картини лишається в кадрі (%, зліва направо), ціла картина — у переглядачі */
+const KPX={moon:30,pous:54,coast:66,thea:48,stair:46,lib:42,harb:20,doc:50,n9f:50};
+const KP=(k,slug,top)=>{const q=KART[k],c=q[EN?"en":"uk"];
+ paper("kart kmax",`<div class="kt"><span class="ln">${top}</span></div><button type="button" class="kf" data-kart="${k}" style="--px:${KPX[k]??50}%" aria-label="${A("Збільшити картину","Enlarge the picture")}: ${esc(c[1])}"><img data-src="${KV.poster(k)||q.src}" data-k="${k}" alt="${esc(c.join(". "))}"><span class="zoom">⤢</span></button><div class="kc"><b>${c[0]}</b>${KLT[k]?`<img class="klt" data-src="${KLT[k][N]}" alt="${esc(c[1])}">`:`<em>${c[1]}</em>`}<small>${nw(c[2])} · ${nw(c[3])}</small></div>`,slug);};
 const VB=(src,post,ar,cls,lb,snd)=>`<div class="vw ${cls}"${cls?"":` style="aspect-ratio:${ar.toFixed(4)}"`}><video class="bv" data-v="${src}" poster="${post}" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-label="${lb}"></video>${snd?`<button type="button" class="vsnd" aria-pressed="false" aria-label="${A("Звук відео","Video sound")}">${VSI(0)}</button>`:""}</div>`;
 const VSI=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="${on?"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13":"m16 9 6 6M22 9l-6 6"}"/></svg>`;
 const KTX=window.KNT, TP=(o,slug)=>paper("prose",pr(o.h[N],o.p.map(q=>q[N]),o.f?`<p class="mx">${o.f[N]}</p>`:""),slug);
@@ -65,7 +67,7 @@ paper("prose",pr(A("Одеська Академія «Аркадія»","The Ode
 mark("grand",A("Хто такий Гранд","Who is a Grandee"));
 paper("prose",pr(A("Хто такий Гранд","Who is a Grandee"),X.gr.map(q=>q[N])),"grand");
 mark("dzvin",KTX.dzvin.h[N]);
-paper("kart vid",`<div class="kt"><span class="ln">${KTX.dzvin.h[N]}</span></div>${VB("../assol.mp4","../assol.jpg",1280/720,"",KTX.dzvin.h[N],1)}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"dzvin");
+paper("kart vid kmax",`<div class="kt"><span class="ln">${KTX.dzvin.h[N]}</span></div>${VB("../assol.mp4","../assol.jpg",1280/720,"",KTX.dzvin.h[N],1)}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"dzvin");
 TP(KTX.dzvin,"dzvin");
 mark("misiia",X.mis.h[N]);KP("thea","misiia",A("Храм мистецтва","A temple of art"));
 paper("prose",pr(X.mis.h[N],[X.mis.p[N]],`<p>${X.mis.w[N]}</p>`+ul(X.mis.l)),"misiia");
