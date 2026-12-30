@@ -10,7 +10,7 @@ var K={
 hip:{art:1,c:["#2c050b","#8a1a2a"],w:[64,58,50],org:93},
 star:{art:1,c:["#061226","#1d4377"],w:[62,56,46]},
 velich:{art:1,c:["#35060e","#93202e"],w:[66,54,44]},
-vorder:{art:1,c:["#1c0719","#5b1a4e"],w:[55,40,44]},
+vorder:{art:1,v:"202612301",c:["#1c0719","#5b1a4e"],w:[55,40,44]},
 cd:{art:1,c:["#0a1a33","#1f4a80"],w:[54,54,46],km:37},
 credo:{art:1,c:["#07080c","#2b2d3a"],w:[64,56,46]},
 grandees:{art:1,c:["#02252b","#136a72"],w:[60,42,50]},
@@ -84,6 +84,10 @@ css+=css.split("}").filter(function(r){return /^\.(block|tilt \.board|board)/.te
  ".fb .bcover{background:var(--sk) center/100% 100% no-repeat!important}"+
  "@media screen{.fvp.tilt{transform:translateY(calc(var(--u)*-.6)) rotateX(12deg) rotateZ(-4deg) scale(.97)!important}.single .fvp.tilt{transform:rotateX(8deg) rotateZ(-2deg) scale(.95)!important}}"+
  ".fhint{top:auto!important;bottom:calc(56px + env(safe-area-inset-bottom))!important;width:max-content;max-width:calc(100vw - 8px)!important;white-space:normal;text-align:center;text-wrap:balance;line-height:1.25!important;font-size:clamp(9.5px,2.95vw,13px)!important;padding:6px 12px!important}";
+css+=".obk .artv>.obv{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;background:none}.obk .artv>.obv::-webkit-media-controls{display:none!important}";
+/* жива обкладинка (поле v у K → assets/oblozhka/art-<ключ>.mp4): сама запускається й іде по колу; без відео лишається малюнок */
+function hraj(){document.querySelectorAll("video.obv").forEach(function(v){v.muted=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}
+setInterval(hraj,700);["touchstart","click","visibilitychange"].forEach(function(e){document.addEventListener(e,hraj,{passive:true})});
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function u(n){return D+n+".webp"+V}
 function img(n,c,w,y){return '<img class="'+c+'" style="--w:'+w+';--y:'+y+'%" src="'+u(n)+'" alt="">'}
@@ -92,7 +96,7 @@ function art(k,l,m,bk){
  var q=K[k],o=window.OBKM[k],e=q.w||[62,56,46],B=function(b,n,w){return b?img(n,"lt",w,(b[2]+b[3])/2):""};
  var mw=o.m[2]*.934,med=o.kadr?'<div class="kadr">'+m+'<img class="kr" src="'+u("kadr-velich")+'" alt=""></div>':m;
  if(o.kadr)mw=q.km||43;
- return '<i class="spine"></i><div class="artv">'+
+ return '<i class="spine"></i><div class="artv">'+(q.v&&!bk?'<video class="obv" src="'+D+'art-'+k+'.mp4?v='+q.v+'" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>':'')+
   (o.zir||[]).map(function(z,i){return '<i class="zz'+(z[3]>.9?" b":"")+'" style="left:'+z[0]+'%;top:'+z[1]+'%;--z:'+ZIR[z[2]]+';--k:'+z[3]+';--t:'+(2.2+(i*37%29)/10).toFixed(1)+'s;animation-delay:-'+(i*53%47/10).toFixed(1)+'s"></i>'}).join("")+
   (bk?"":B(o.t1,k+"-"+l+"-1",e[0]))+'<div class="nest" style="--mw:'+mw.toFixed(1)+';--y:'+o.m[1]+'%">'+med+"</div>"+(bk?"":B(o.t2,k+"-"+l+"-2",e[1]))+
   (o.org||q.org?img("org-"+l,"lt",e[2],o.org?(o.org[2]+o.org[3])/2:q.org):"")+
