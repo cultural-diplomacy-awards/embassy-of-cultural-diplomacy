@@ -50,7 +50,7 @@ n7:{f:[.42,.5],lamp:[.07,.36,.42,.55]},n9:{f:[.55,.42],b:.2},n10:{f:[.52,.66],w:
 n12:{f:[.62,.42],w:[.35,1,.42],g:.5,s:.32,b:.1,l:[[.74,.8,.3,.24]]},n13:{f:[.55,.45],w:[.34,1,1],g:.7,e:[[.55,.45,.42,.13],[.02,.92,.09,.2]],b:.14},n14:{f:[.5,.4],b:.2},
 n15:{f:[.5,.45],b:.18,l:[[.45,.1,.3,.12]]},n16:{f:[.5,.5],b:.18},n17:{f:[.5,.4],b:.12},n18:{f:[.5,.62],b:.16,lamp:[.52,.42,.14,.3]},n19:{f:[.45,.42],b:.1,lamp:[.08,.32,.55,.32]}};
 /* живі картини: відео ../ім'я-live.mp4 замість мерехтіння; завжди по колу, без кнопки й звуку. Малюються на те саме полотно, тож гортаються разом із аркушем */
-const LV={moon:"moon",coast:"coast",stair:"stair",thea:"thea",harb:"harb",n9f:"n9f",n9:"n9f",n10:"harb"},LB=(document.currentScript?document.currentScript.src:location.href).replace(/[^\/]*$/,"")+"../",LVV="?v=202612291420",vids={};
+const LV={moon:"moon",coast:"coast",stair:"stair",thea:"thea",harb:"harb",n9f:"n9f",n9:"n9f",n10:"harb"},LB=(document.currentScript?document.currentScript.src:location.href).replace(/[^\/]*$/,"")+"../",LVV="?v=202612301520",vids={};
 const lurl=(k,e)=>LB+LV[k]+"-live."+e+LVV,mkv=()=>{const v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("disablepictureinpicture","");return v;};
 const vid=k=>{const n=LV[k];if(!vids[n]){vids[n]=mkv();vids[n].preload="auto";vids[n].src=lurl(k,"mp4");}return vids[n];},vplay=v=>{if(v.paused&&!document.hidden) v.play().catch(()=>{});};
 ["pointerdown","touchend"].forEach(e=>window.addEventListener(e,()=>on.forEach(o=>o.v&&vplay(o.v)),{passive:true}));
@@ -78,15 +78,17 @@ function drawV(o){
   const v=o.v,w=o.c.width,h=o.c.height;if(v.readyState<2||!v.videoWidth) return;
   const m=Math.max(w/v.videoWidth,h/v.videoHeight),sw=w/m,sh=h/m;o.q.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,w,h);
 }
+/* поки відео вантажиться (повільний інтернет) чи телефон його не пускає, картина вже рухається світлом і водою (WebGL), далі сама переходить на відео */
+const rdy=k=>{const v=vid(k);vplay(v);return !v.paused&&v.readyState>=3;};
 function take(im){
-  if(LV[im.dataset.k]) return takeV(im); if(dead) return;
+  const lv=LV[im.dataset.k];if(lv&&(dead||rdy(im.dataset.k))) return takeV(im); if(dead) return;
   const K=spec(im.dataset.k),d=Math.min(2,window.devicePixelRatio||1),c=document.createElement("canvas"),x=gl.createTexture();
   c.className="kvc";c.setAttribute("aria-hidden","true");
-  c.width=Math.max(2,Math.min(im.naturalWidth,Math.round(im.clientWidth*d)));c.height=Math.round(c.width/K.ar);
+  c.width=Math.max(2,Math.min(im.naturalWidth,Math.round(im.clientWidth*d)));c.height=Math.round(c.width/(lv?im.naturalWidth/im.naturalHeight:K.ar));if(lv) c.style.objectFit="cover";
   gl.bindTexture(gl.TEXTURE_2D,x);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,...q));
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
   if(cv.width<c.width) cv.width=c.width;if(cv.height<c.height) cv.height=c.height;
-  const o={c,x,K,t:0,q:c.getContext("2d",{alpha:false})};on.set(im,o);draw(o);im.after(c);
+  const o={c,x,K,lv,t:0,q:c.getContext("2d",{alpha:false})};on.set(im,o);draw(o);im.after(c);
 }
 function drop(im){const o=on.get(im);o.c.remove();if(o.v){on.delete(im);if(![...on.values()].some(x=>x.v===o.v)) o.v.pause();return;}gl.deleteTexture(o.x);on.delete(im);}
 function draw(o){
@@ -105,7 +107,7 @@ function loop(now){
   const ims=get(); if(ims===undefined) return;                 /* undefined — аркуш гортається */
   for(const im of [...on.keys()]) if(!ims.includes(im)||!on.get(im).c.isConnected) drop(im);
   for(const im of ims){ if(!im.complete||!im.naturalWidth||!spec(im.dataset.k)) continue;
-    const o=on.get(im); if(!o) take(im); else{o.t+=Math.min(dt,50)/1000;draw(o);} }
+    const o=on.get(im); if(!o) take(im); else if(o.lv&&rdy(im.dataset.k)){drop(im);takeV(im);} else{o.t+=Math.min(dt,50)/1000;draw(o);} }
 }
 function run(fn){ const first=!get; get=fn; if(first){ try{init();}catch(e){dead=true;} requestAnimationFrame(loop); } }
 
