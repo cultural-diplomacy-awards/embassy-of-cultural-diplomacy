@@ -350,7 +350,7 @@ const size=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight};size();addEve
 let q=0;const go=t=>{requestAnimationFrame(go);if(!on||t-q<30)return;const d=Math.min(.1,(t-q)/1000);q=t;x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*d;if(p.y<.18){p.y=1;p.x=Math.random()}const a=(.5+.5*Math.sin(t/600+p.p))*Math.min(1,(p.y-.18)*5),X=(p.x+Math.sin(t/2600+p.p)*.02)*W,Y=p.y*H;x.fillStyle=`rgba(255,205,110,${a*.22})`;x.beginPath();x.arc(X,Y,p.r*4,0,7);x.fill();x.fillStyle=`rgba(255,240,196,${a})`;x.beginPath();x.arc(X,Y,p.r,0,7);x.fill()}};requestAnimationFrame(go)}
 </script>
 <script src="../assets/jewel3d.js?v=202612290100"></script>
-<script src="../assets/sites-nav.js?v=202612291500"></script><script src="../assets/lyti/karta.js?v=202612290858"></script><script src="../assets/lyti/lyti.js?v=202612290858"></script>
+<script src="../assets/sites-nav.js?v=202612291500"></script><script src="../assets/lyti/karta.js?v=202612301705"></script><script data-auto src="../assets/lyti/lyti.js?v=202612301705"></script>
 <script src="../embassy/zhurnaly/live.js?v=1"></script><script>/* живий Платон при вході: лише на телефоні, сам запускається, завжди по колу */
 {const v=document.getElementById("vkhid"),m=matchMedia("(max-aspect-ratio:1/1)");let on=0;v.muted=true;const go=()=>{if(!on||!m.matches){v.pause();return}if(!v.src){v.src="platon-vkhid.mp4?v=1"}if(v.paused&&!document.hidden)v.play().catch(()=>{})};
 new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;go()},{rootMargin:"900px 0px"}).observe(document.getElementById("top"));v.addEventListener("canplay",go);m.addEventListener("change",go);["pointerdown","touchend","scroll"].forEach(e=>addEventListener(e,go,{passive:true}));document.addEventListener("visibilitychange",go)}</script>

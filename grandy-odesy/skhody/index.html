@@ -175,5 +175,5 @@ function setL(n){EN=n;L=LL[n];HOLD=HH[n];document.documentElement.lang=n?"en":"u
 $(".lg").onclick=e=>{const l=e.target.dataset.l;if(!l)return;try{localStorage.setItem("kd-lang",l)}catch(x){}setL(l==="en"?1:0)};
 Promise.race([document.fonts.load("700 60px CG","Аб"),new Promise(r=>setTimeout(r,2500))]).then(()=>{HH.forEach((H,k)=>{H.forEach((h,i)=>PLT[k].push(plate(i,h[0],h[1],1)));const m=plate(H.length,k?"Here will be":"Тут буде",k?"your name":"Ваше ім’я",0);PLT[k].push(m);free.push(m)});setL(EN);rd();cur=tar;frame();if(location.hash==="#go")setTimeout(()=>$("#enter")&&$("#enter").click(),700)});
 window.__t={set:p=>{scrollTo(0,p*max());rd();cur=tar},step,yaw:v=>{yawT=yaw=v},enter:()=>$("#enter").click(),vk:v=>vk=v};
-</script><script src="../../assets/lyti/karta.js?v=202612290858"></script><script src="../../assets/lyti/lyti.js?v=202612290858"></script>
+</script><script src="../../assets/lyti/karta.js?v=202612301705"></script><script src="../../assets/lyti/lyti.js?v=202612301705"></script>
 </body></html>

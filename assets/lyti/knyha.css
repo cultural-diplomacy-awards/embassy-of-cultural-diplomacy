@@ -1,0 +1,16 @@
+/* Литі золоті заголовки в книгах-альманахах і журналах (лише CSS, щоб гортались разом із аркушем). Підключати після book.css / стилю журналу */
+.title h2,.prose h3,.toc h3,.lau h2,.fin h3,.hp h3,.kt,.kc b,.kc em,.title .aw,.medp .aw,
+.cap h2,.tx h2,.pal h2,.toc h2,.br h2,.cover~.sheet h2,.ch-head h2,.card h3,.muse h3{
+ color:#d99a2b;background:linear-gradient(178deg,#ffe9a6 6%,#dfa133 34%,#a9640a 60%,#dca23a 88%) 0 0/100% 1lh;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-origin:content-box;padding-top:.12em;padding-bottom:.2em;text-shadow:none;
+ filter:drop-shadow(0 .035em 0 #6b3606) drop-shadow(0 .03em .05em rgba(50,20,0,.45))}
+.title h2 .goldt,.kt .goldt{background:none}
+/* великі рядки й дрібніші */
+.title h2{font-size:calc(var(--u)*10.4)}.title .aw{font-size:calc(var(--u)*5.8)}
+.prose h3{font-size:calc(var(--u)*7.7)}.toc h3{font-size:calc(var(--u)*8.2)}.fin h3{font-size:calc(var(--u)*8.8)}.hp h3{font-size:calc(var(--u)*7.6)}
+.lau h2{font-size:calc(var(--u)*8.6*(.55 + .45*var(--fs,1)))}
+.kt{font-size:calc(var(--u)*8.4)}.kc b{font-size:calc(var(--u)*5.8)}.kc em{font-size:calc(var(--u)*5.6)}
+.vfull .kt{font-size:calc(var(--u)*9.4)}
+.pg.prose{font-size:calc(var(--u)*3.65*var(--fs,1))}
+.prose .orn{flex:none}
+/* грамота завжди вся в межах сторінки */
+.dip:not(.ph) .pic{container-type:size}.dip:not(.ph) .pic button{height:auto;width:min(100cqw,calc(100cqh * .7071));max-height:100%}

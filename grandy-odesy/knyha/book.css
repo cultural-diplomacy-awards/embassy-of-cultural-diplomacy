@@ -471,7 +471,7 @@ html{background:linear-gradient(180deg,#0d5f80,#083f63 45%,#03142b)!important}bo
 .vw{cursor:inherit;width:calc(var(--u)*92);margin:0 calc(var(--u)*-6)}.vw .bv,.vw canvas,.vw img{object-fit:cover;pointer-events:none}
 .vw .vsnd{position:absolute;right:calc(var(--u)*2.4);bottom:calc(var(--u)*2.4);width:42px;height:42px;padding:10px;border-radius:50%;border:1px solid #d8b56a;background:rgba(4,30,56,.72);color:#f1dca0;cursor:pointer;z-index:4}.vw .vsnd svg{display:block;width:100%;height:100%}
 /* відео на всю сторінку, назва й підпис поверх нього */
-.vfull{padding:0!important;justify-content:space-between}.vfull .vw{position:absolute;inset:0;width:auto;margin:0}.vfull .frame,.vfull .wv{display:none}
+.vfull{padding:0!important;justify-content:space-between}.vfull .vw{z-index:0;position:absolute;inset:0;width:auto;margin:0}.vfull .frame,.vfull .wv{display:none}
 .vfull .vw::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(rgba(3,20,43,.62),rgba(3,20,43,0) 20%,rgba(3,20,43,0) 80%,rgba(3,20,43,.85))}
 .vfull .kt,.vfull .kc,.vfull .folio{z-index:2}.vfull .kt{position:relative;padding:calc(var(--u)*7) calc(var(--u)*6) 0}.vfull .kc{position:relative;padding:0 calc(var(--u)*6) calc(var(--u)*11)}
 .fl{display:block}.fl+.fl{margin-top:.25em}
