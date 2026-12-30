@@ -300,7 +300,7 @@ $("#order").addEventListener("pointerover",e=>{const b=e.target.closest("[data-s
 /* риби */
 const F="M0 9q10-9 22-4l7-5v18l-7-5q-12 5-22-4z";
 $("#sea").insertAdjacentHTML("beforeend",[[14,58,0],[31,74,1],[47,66,0],[63,90,1],[80,80,0]].map(([t,d,r],i)=>`<div class="fish${r?" r":""}" style="top:${t}%;animation-duration:${d}s;animation-delay:${-i*17}s"><svg viewBox="0 0 200 90" style="display:block"><g transform="translate(30 0) scale(-1 1) translate(-170 0)">${[[0,20],[44,4],[40,38],[88,22],[92,56],[130,10],[128,42]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="${F}"/>`).join("")}</g></svg></div>`).join(""));
-$("#pgr").innerHTML='<img src="pous.jpg" alt="">';$("#pod").innerHTML='<img src="coast.jpg" data-v="coast-live" alt="">';$("#pac").innerHTML='<img src="mos.jpg" alt="">';
+$("#pgr").innerHTML='<img src="pous.jpg" data-v="pous-live" alt="">';$("#pod").innerHTML='<img src="coast.jpg" data-v="coast-live" alt="">';$("#pac").innerHTML='<img src="mos.jpg" alt="">';
 let L="uk";
 const lang=l=>{L=l;const t=T[l],n={uk:0,en:1,sky:2}[l];document.documentElement.lang=l==="sky"?GO_SKY.l:l;document.title=t.title;
 $$("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);$$("[data-alt]").forEach(e=>e.alt=t[e.dataset.alt]);$("#film").setAttribute("aria-label",t.phA);
@@ -353,7 +353,7 @@ ac.resume();g.gain.setTargetAtTime(on?.7:0,ac.currentTime,.8)};
 <script src="../assets/sites-nav.js?v=202612290858"></script>
 <!-- картини: м'яке оживлення відкритої картини й збільшення дотиком (спільний файл з альманахом) -->
 <style>.kvw{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}.kvw .kvc{position:absolute;left:0;top:0;width:100%;object-fit:cover;pointer-events:none}.pic .kvw .kvc{height:100%;object-position:50% 58%}.por .kvw .kvc{height:100%}.pic .kvw{height:auto}.kvn{height:auto}.kvn .kvc{height:100%}.kvw:focus-visible,.np:focus-visible{outline:2px solid #f8e3a6;outline-offset:4px}</style>
-<script src="knyha/kartyny.js?v=202612302030"></script>
+<script src="knyha/kartyny.js?v=202612310125"></script>
 <script>{let c=[],n=0;const im=()=>[...document.querySelectorAll(".pic img,.por img,.np")].filter(i=>{const k=(i.getAttribute("src")||"").replace(/\.jpg.*/,"");if(!KV.has(k)&&!i.matches(".np"))return false;if(!i.dataset.k){i.dataset.k=k;const w=document.createElement("span");w.className="kvw"+(i.matches(".np")?" kvn":"");w.tabIndex=0;w.setAttribute("role","button");i.before(w);w.append(i)}return KV.has(k)&&!i.dataset.v});
 KV.run(()=>{const t=performance.now();if(t<n)return c;n=t+250;return c=im().filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight})});im();
 const go=e=>{const w=e.target.closest(".kvw");if(w){const i=w.querySelector("img"),k=i.dataset.k;KART[k]?KV.show(KART[k].src,KV.cap(k)):KV.show(i.getAttribute("src"),i.alt)}return w};
@@ -365,7 +365,7 @@ document.addEventListener("click",go);document.addEventListener("keydown",e=>{if
 .pic:has(img[src^="moon"]){--px:30%}.pic:has(img[src^="harb"]){--px:20%}.duo figure:has(img[src^="coast"]){--px:66%}.duo figure:has(img[src^="pous"]){--px:54%}.pic:has(img[src^="lib"]){--px:42%}.pic:has(img[src^="stair"]){--px:46%}}
 @media(min-width:761px){.pic img[src^="ath"]{aspect-ratio:1280/890!important}}</style>
 <script>/* Живі картини: <img data-v="ім'я"> оживає відео ім'я.mp4, завжди по колу й без кнопки; дотик відкриває саму картину */
-{const L=[...document.querySelectorAll("img[data-v]")].map(i=>{const v=document.createElement("video"),n=innerWidth<761&&i.dataset.m||i.dataset.v;v.className="lvv";v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="none";v.poster=n+".jpg?v=202612302030";v.src=n+".mp4?v=202612302030";v.tabIndex=-1;v.setAttribute("aria-hidden","true");i.after(v);return v}),
+{const L=[...document.querySelectorAll("img[data-v]")].map(i=>{const v=document.createElement("video"),n=innerWidth<761&&i.dataset.m||i.dataset.v;v.className="lvv";v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="none";v.poster=n+".jpg?v=202612310125";v.src=n+".mp4?v=202612310125";v.tabIndex=-1;v.setAttribute("aria-hidden","true");i.after(v);return v}),
 go=()=>L.forEach(v=>v.dataset.on&&!document.hidden&&v.paused&&v.play().catch(()=>{}));
 const o=new IntersectionObserver(e=>{e.forEach(x=>{const v=x.target;if(x.isIntersecting)v.dataset.on=1;else{delete v.dataset.on;v.pause()}});go()},{rootMargin:"200px 0px"});L.forEach(v=>{o.observe(v);v.addEventListener("canplay",go)});
 ["pointerdown","touchend","scroll"].forEach(e=>addEventListener(e,go,{passive:true}));document.addEventListener("visibilitychange",go)}</script>
