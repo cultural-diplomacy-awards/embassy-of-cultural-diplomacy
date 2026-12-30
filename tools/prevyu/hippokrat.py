@@ -14,7 +14,7 @@ CARD="""<!DOCTYPE html><meta charset="utf-8"><base href="%shippokrat/"><style>
 .c{position:absolute;left:50%%;top:12px;width:%dpx;height:%dpx;transform:translateX(-50%%);border-radius:3px;box-shadow:0 18px 50px rgba(0,6,12,.75),0 0 0 1px rgba(244,207,131,.35)}
 .b{position:absolute;left:50%%;bottom:16px;transform:translateX(-50%%);white-space:nowrap;padding:0 38px;font:700 29px/62px Montserrat;color:#04202e;border-radius:31px;background:linear-gradient(#fae3a6,#d9a441);box-shadow:0 8px 26px rgba(0,6,12,.6)}
 </style><img class="g l" src="img/neurons.jpg"><img class="g r" src="img/neurons.jpg">
-<img class="p" style="transform:rotate(-15deg)" src="img/neurons.jpg"><img class="p" style="transform:rotate(15deg)" src="img/heart.jpg">
+<img class="p" style="transform:rotate(-15deg)" src="img/neurons.jpg"><img class="p" style="transform:rotate(15deg)" src="img/temple.jpg">
 <img class="c" src="data:image/png;base64,%s"><div class="b">Гортайте онлайн</div>"""
 with sync_playwright() as p:
     b=p.chromium.launch(); g=b.new_page(viewport={"width":412,"height":780},device_scale_factor=3)
