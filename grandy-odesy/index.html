@@ -365,7 +365,7 @@ go=()=>L.forEach(v=>v.dataset.on&&!document.hidden&&v.paused&&v.play().catch(()=
 const o=new IntersectionObserver(e=>{e.forEach(x=>{const v=x.target;if(x.isIntersecting)v.dataset.on=1;else{delete v.dataset.on;v.pause()}});go()},{rootMargin:"200px 0px"});L.forEach(v=>{o.observe(v);v.addEventListener("canplay",go)});
 ["pointerdown","touchend","scroll"].forEach(e=>addEventListener(e,go,{passive:true}));document.addEventListener("visibilitychange",go)}</script>
 <script>{const v=document.getElementById("gstv");let on=0;const go=()=>{if(on&&v.paused&&!document.hidden)v.play().catch(()=>{})};v.muted=true;new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;on?go():v.pause()},{rootMargin:"150px 0px"}).observe(v);v.addEventListener("canplay",go);["pointerdown","touchend","scroll"].forEach(e=>addEventListener(e,go,{passive:true}));document.addEventListener("visibilitychange",go)}</script>
-<script src="../assets/autovideo.js?v=202612212350"></script>
+<script src="../assets/autovideo.js?v=202612301610"></script>
 <script>/* Промені й салют навколо Ордена чергуються: угорі сторінки та у «Відзнаках лауреата». Працює, лише коли розділ на екрані */
 [["salut0","orden1","#hm"],["salut","awards",".om"]].forEach(([id,sid,om])=>{const cv=document.getElementById(id),sec=document.getElementById(sid);if(!cv||!window.IntersectionObserver)return;
 const c=cv.getContext("2d"),PAL=[["#ffe9a8","#f6c65b"],["#ffffff","#8fe3ff"],["#ffd36b","#ff8f5a"],["#bfe6ff","#4f9dff"],["#fff3c4","#ff7fa8"],["#d9fff2","#4fd8c0"]];

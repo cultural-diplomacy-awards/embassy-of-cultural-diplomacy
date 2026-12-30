@@ -14,6 +14,21 @@ const S=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const ON=S('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),OFF=S('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/>'),FULL=S('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
 const TX={uk:['Увімкнути звук відео','Вимкнути звук відео','На весь екран'],en:['Turn the video sound on','Turn the video sound off','Full screen'],fr:['Activer le son de la vidéo','Couper le son de la vidéo','Plein écran'],el:['Άνοιγμα του ήχου του βίντεο','Κλείσιμο του ήχου του βίντεο','Πλήρης οθόνη']};
 const t=i=>(TX[(document.documentElement.lang||'uk').slice(0,2)]||TX.en)[i];
+/* відео якнайбільше: на телефоні від краю до краю екрана, на комп'ютері до 1280 px, високі — до висоти вікна. data-asis — лишити як є */
+const big=()=>V.forEach(v=>{const w=v.closest('.avw');if(!w||v.hasAttribute('data-asis')||document.fullscreenElement===v)return;
+  const r=v.videoWidth?v.videoWidth/v.videoHeight:+(v.dataset.ar||0);if(!r)return;
+  const f=w.parentElement,vw=document.documentElement.clientWidth,mob=vw<=760;
+  w.style.width=w.style.maxWidth='';w.style.marginLeft=w.style.marginRight='';const b=f.getBoundingClientRect(),cs=getComputedStyle(f);if(!b.width)return;
+  /* межа: найближчий предок, що обрізає вміст */
+  for(let e=f;e&&e!==document.body;e=e.parentElement)if(/auto|scroll/.test(getComputedStyle(e).overflowX)){w.style.width='100%';return}
+  let lo=0,hi=vw;for(let e=f;e&&e!==document.body;e=e.parentElement){const o=getComputedStyle(e);if(/hidden|clip|auto|scroll/.test(o.overflowX)||e.matches('figure,.fr,[class*=card],.vwide,.vbox,.screen,.ek,.dip')){const q=e.getBoundingClientRect();lo=Math.max(lo,q.left);hi=Math.min(hi,q.right);if(e!==f)break}}
+  const inn=b.left+parseFloat(cs.paddingLeft),iw=b.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const cap=Math.min(mob?vw:1280,(innerHeight*(mob?.94:.9))*r);let W=mob?Math.min(cap,hi-lo):Math.min(cap,Math.max(iw,Math.min(hi-lo,vw-64)));
+  if(!f.closest('figure,.fr,[class*=card]')||mob){}else W=Math.min(W,iw);
+  const free=!/flex|grid/.test(cs.display);if(!free)W=Math.min(W,iw);
+  if(r>1&&iw>W&&iw<=vw)W=iw;
+  w.style.maxWidth='none';w.style.width=W+'px';w.style.marginLeft=w.style.marginRight='0';const x=free?Math.max(lo,Math.min(hi-W,inn+(iw-W)/2))-inn:(iw-W)/2;w.style.marginLeft=x+'px';
+  v.style.width='100%';v.style.height='auto';v.style.maxHeight='none';v.style.aspectRatio=String(r)});
 const near=new Set(),go=v=>{if(near.has(v)&&!document.hidden&&v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}};
 const paint=[];
 V.forEach(v=>{
@@ -41,6 +56,7 @@ const yOn=new Set(),ySt=new WeakMap(),kick=(f,n)=>{if(!yOn.has(f)||ySt.get(f)===
 addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test(e.origin))return;const f=Y.find(x=>x.contentWindow===e.source);if(!f)return;try{const d=JSON.parse(e.data),st=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(typeof st==='number')ySt.set(f,st)}catch(_){}});
 const ytOn=f=>{yOn.add(f);if(!f.src){const i=f.dataset.yt;f.removeAttribute('loading');f.addEventListener('load',()=>kick(f,20));f.src='https://www.youtube-nocookie.com/embed/'+i+'?autoplay=1&mute=1&loop=1&playlist='+i+'&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)}else{ySt.delete(f);kick(f,20)}};
 if('IntersectionObserver' in window){const yo=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(e.isIntersecting)ytOn(f);else{yOn.delete(f);if(f.src)yt(f,'pauseVideo')}}),{threshold:.15});Y.forEach(f=>yo.observe(f))}else Y.forEach(ytOn);
+V.forEach(v=>v.addEventListener('loadedmetadata',big));let bt;addEventListener('resize',()=>{clearTimeout(bt);bt=setTimeout(big,150)});addEventListener('load',big);big();
 const all=()=>V.forEach(go);document.addEventListener('visibilitychange',all);addEventListener('pageshow',all);
 /* режим економії заряду забороняє автозапуск: тоді відео оживають від першого дотику чи гортання */
 ['touchend','click','keydown'].forEach(e=>addEventListener(e,all,{passive:true}));setInterval(all,1500);

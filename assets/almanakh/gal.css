@@ -30,3 +30,5 @@
 .fbcard small{font:500 14px/1.5 Montserrat,sans-serif;opacity:.9}
 @media(max-width:600px){.glb{padding:58px 8px 12px}.gnav{top:auto;bottom:14px;transform:none;width:44px;height:44px}.glb figcaption{margin-bottom:58px;padding:0 4px;font-size:15px}.fbcard b{font-size:17px}}
 .glb .nw{white-space:nowrap}
+
+.gth .gv{position:absolute;inset:calc(var(--u)*.55);width:calc(100% - var(--u)*1.1);height:calc(100% - var(--u)*1.1);object-fit:cover;border-radius:calc(var(--u)*.8);pointer-events:none}.turner .gv{display:none}

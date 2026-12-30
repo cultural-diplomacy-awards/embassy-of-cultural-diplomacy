@@ -17,7 +17,7 @@ def read(p): return open(p, encoding="utf8").read()
 STYLE_EMBL = re.search(r'<style>\.bar a\.embl.*?</style>', read(os.path.join(SRC, "index.html")), re.S).group(0)
 STYLE_HINT = '<style id="hint-low">@media(max-width:760px){.hint{top:112px!important}}</style>'
 CSS = ('<link rel="stylesheet" href="book.css?v=%s">\n'
-       '<link rel="stylesheet" href="../../assets/almanakh/gal.css?v=202612151300">\n'
+       '<link rel="stylesheet" href="../../assets/almanakh/gal.css?v=202612301610">\n'
        '<link rel="stylesheet" href="fx/fx.css?v=%s">\n%s\n%s\n') % (V, V, STYLE_EMBL, STYLE_HINT)
 
 def body_tpl(path):
@@ -32,7 +32,7 @@ def scripts(lang, slug):
     st = ('window.LANG="en";' if lang == "en" else "") + ("window.START=%s;" % ('"%s"' % slug if slug else "null"))
     return ("<script>%s</script>\n"
             '<script src="data.js?v=202612211315"></script>\n'
-            '<script src="../../assets/almanakh/gal.js?v=202612151300"></script>\n'
+            '<script src="../../assets/almanakh/gal.js?v=202612301610"></script>\n'
             '<script src="book.js?v=%s"></script>\n'
             '<script src="chrome.js?v=202612151300"></script>\n'
             '<script src="lang.js?v=%s"></script>\n'

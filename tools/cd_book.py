@@ -49,7 +49,7 @@ def page(lang, l=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v={V}">
-<link rel="stylesheet" href="../assets/almanakh/gal.css?v=202612151300">
+<link rel="stylesheet" href="../assets/almanakh/gal.css?v=202612301610">
 <link rel="stylesheet" href="fx/fx.css?v={V}">
 {STYLE}
 <style id="hint-low">@media(max-width:760px){{.hint{{top:112px!important}}}}</style>
@@ -68,7 +68,7 @@ def page(lang, l=None):
 <noscript><p style="padding:90px 20px;text-align:center">{x["ns"]}</p></noscript>
 <script>{st}</script>
 <script src="data.js?v={V}"></script>
-<script src="../assets/almanakh/gal.js?v=202612151300"></script>
+<script src="../assets/almanakh/gal.js?v=202612301610"></script>
 <script src="book.js?v={V}"></script>
 <script src="chrome.js?v={V}"></script>
 <script src="lang.js?v={V}"></script>

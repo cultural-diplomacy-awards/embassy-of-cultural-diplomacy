@@ -170,7 +170,7 @@ html=f'''<!DOCTYPE html>
 <script src="../assets/stone-sparkle.js?v=202612280205"></script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
 <script src="../assets/sites-nav.js?v=202612290858"></script>
-<script src="../assets/autovideo.js?v=202612212350"></script>
+<script src="../assets/autovideo.js?v=202612301610"></script>
 <script src="../assets/lyti/karta.js?v=202612290858"></script><script src="../assets/lyti/lyti.js?v=202612290858"></script>
 </body></html>
 '''

@@ -37,7 +37,8 @@ const TOC=P.length;P.push(null);
 const KLT={ath:["ath-uk.webp?v=1","ath-en.webp?v=1"]};
 const KP=(k,slug,top)=>{const q=KART[k],c=q[EN?"en":"uk"],w=Math.min(81,90*q.ar);
  paper("kart",`<div class="kt"><span class="ln">${top}</span></div><button type="button" class="kf" data-kart="${k}" style="width:calc(var(--u)*${w.toFixed(2)});aspect-ratio:${q.ar.toFixed(4)}" aria-label="${A("Збільшити картину","Enlarge the picture")}: ${esc(c[1])}"><img data-src="${KV.poster(k)||q.src}" data-k="${k}" alt="${esc(c.join(". "))}"><span class="zoom">⤢</span></button><div class="kc"><b>${c[0]}</b>${KLT[k]?`<img class="klt" data-src="${KLT[k][N]}" alt="${esc(c[1])}">`:`<em>${c[1]}</em>`}<small>${nw(c[2])} · ${nw(c[3])}</small></div>`,slug);};
-const VB=(src,post,ar,cls,lb)=>`<div class="vw ${cls}" data-vid="${src}" role="button" tabindex="0" aria-label="${A("Дивитися відео","Play the video")}: ${lb}" style="width:calc(var(--u)*${Math.min(81,86*ar).toFixed(2)});aspect-ratio:${ar.toFixed(4)}"><img data-src="${post}" alt=""><i class="vp"></i></div>`;
+const VB=(src,post,ar,cls,lb,snd)=>`<div class="vw ${cls}"${cls?"":` style="aspect-ratio:${ar.toFixed(4)}"`}><video class="bv" data-v="${src}" poster="${post}" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-label="${lb}"></video>${snd?`<button type="button" class="vsnd" aria-pressed="false" aria-label="${A("Звук відео","Video sound")}">${VSI(0)}</button>`:""}</div>`;
+const VSI=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="${on?"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13":"m16 9 6 6M22 9l-6 6"}"/></svg>`;
 const KTX=window.KNT, TP=(o,slug)=>paper("prose",pr(o.h[N],o.p.map(q=>q[N]),o.f?`<p class="mx">${o.f[N]}</p>`:""),slug);
 mark("odesa",A("Слово про Одесу","A word about Odesa"));
 const X=G.x,pr=(h,a,x="")=>`<h3>${h}</h3><i class="orn"></i>${a.map((q,i)=>`<p${i?"":' class="first"'}>${q}</p>`).join("")}${x}`,ul=a=>`<ul class="xl">${a.map(q=>`<li>${q[N]}</li>`).join("")}</ul>`;
@@ -48,7 +49,7 @@ mark("arkadiia",AR.h);
 KP("pous","arkadiia",AR.a);
 paper("prose",`<h3>${AR.h}</h3><i class="orn"></i>${AR.p.map((x,i)=>`<p${i?"":' class="first"'}>${x}</p>`).join("")}<p class="mx">${two(AR.fin)}</p>`,"arkadiia");
 mark("film",KTX.film.h[N]);
-paper("kart vid",`<div class="kt"><span class="ln">${KTX.film.h[N]}</span></div>${VB("../arkadiia-m.mp4","../film-m.jpg",480/864,"vm",KTX.film.h[N])}${VB("../arkadiia-w.mp4","../film-w.jpg",1440/864,"vd",KTX.film.h[N])}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"film");
+paper("kart vid vfull",`<div class="kt"><span class="ln">${KTX.film.h[N]}</span></div>${VB("../arkadiia-m.mp4","../film-m.jpg",480/864,"vf",KTX.film.h[N])}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"film");
 TP(KTX.film,"film");
 mark("ellada",A("Еллада і Одеса","Hellas and Odesa"));
 KP("coast","ellada",AR.b);
@@ -64,7 +65,7 @@ paper("prose",pr(A("Одеська Академія «Аркадія»","The Ode
 mark("grand",A("Хто такий Гранд","Who is a Grandee"));
 paper("prose",pr(A("Хто такий Гранд","Who is a Grandee"),X.gr.map(q=>q[N])),"grand");
 mark("dzvin",KTX.dzvin.h[N]);
-paper("kart vid",`<div class="kt"><span class="ln">${KTX.dzvin.h[N]}</span></div>${VB("../assol.mp4","../assol.jpg",1280/720,"",KTX.dzvin.h[N])}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"dzvin");
+paper("kart vid",`<div class="kt"><span class="ln">${KTX.dzvin.h[N]}</span></div>${VB("../assol.mp4","../assol.jpg",1280/720,"",KTX.dzvin.h[N],1)}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"dzvin");
 TP(KTX.dzvin,"dzvin");
 mark("misiia",X.mis.h[N]);KP("thea","misiia",A("Храм мистецтва","A temple of art"));
 paper("prose",pr(X.mis.h[N],[X.mis.p[N]],`<p>${X.mis.w[N]}</p>`+ul(X.mis.l)),"misiia");
@@ -278,15 +279,21 @@ function coverMusic(fromK,fwd){ if(!SND) return; if(fwd&&fromK===0){ if(soundOn)
 const unlock=()=>{ if(soundOn){ ctx(); SND&&SND.unlock(); } };
 addEventListener("pointerdown",unlock,true); addEventListener("keydown",unlock,true);
 
-/* ---------- відео: запуск дотиком, зупинка під час гортання ---------- */
-function stopVid(){ book.querySelectorAll(".vw.on").forEach(w=>{const v=w.querySelector("video");if(v){try{v.pause();}catch(e){}v.removeAttribute("src");v.load();v.remove();}w.classList.remove("on");}); }
-function playVid(w){
-  if(w.classList.contains("on")||busy) return; stopVid();
-  const v=document.createElement("video"); v.controls=true; v.playsInline=true; v.setAttribute("playsinline",""); v.preload="auto"; v.poster=w.querySelector("img").src; v.src=w.dataset.vid;
-  v.addEventListener("ended",()=>{ if(!document.fullscreenElement) stopVid(); });
-  w.appendChild(v); w.classList.add("on"); const p=v.play(); p&&p.catch(()=>{}); hideHint();
+/* ---------- відео: йдуть самі по колу, щойно сторінка відкрита; без кнопки «пуск» ---------- */
+const openFaces=()=>single?[sheets[k]&&sheets[k].children[0]]:[sheets[k-1]&&sheets[k-1].children[1],sheets[k]&&sheets[k].children[0]];
+function liveVid(){
+  const f=openFaces(), p0=pageOfK(k);
+  sheets.forEach((lf,i)=>{ const near=Math.abs((single?i:2*i)-p0)<=3; lf.querySelectorAll("video.bv").forEach(v=>{
+    if(near&&!v.src){v.muted=true;v.preload="auto";v.src=v.dataset.v;}
+    if(!document.hidden&&f.some(x=>x&&x.contains(v))){if(v.paused){const p=v.play();p&&p.catch(()=>{if(!v.muted) quiet(v);});}}
+    else if(!v.paused||!v.muted){v.pause();quiet(v);} }); });
 }
-book.addEventListener("keydown",e=>{const w=e.target.closest(".vw");if(w&&e.target===w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();playVid(w);}});
+function quiet(v){ v.muted=true; const b=v.parentNode.querySelector(".vsnd"); if(b){b.innerHTML=VSI(0);b.setAttribute("aria-pressed","false");} }
+function stopVid(){ book.querySelectorAll("video.bv").forEach(v=>{if(!v.muted) quiet(v);}); }
+book.addEventListener("click",e=>{const b=e.target.closest(".vsnd");if(!b) return;e.stopPropagation();const v=b.parentNode.querySelector("video"),on=v.muted;if(!on) return quiet(v);v.muted=false;b.innerHTML=VSI(1);b.setAttribute("aria-pressed","true");SND&&SND.stop(.4);liveVid();});
+{const t=setInterval(liveVid,400);__S.signal.addEventListener("abort",()=>clearInterval(t));["pointerdown","touchend"].forEach(e=>addEventListener(e,liveVid,{passive:true,signal:__S.signal}));}
+/* на аркуші, що гортається, — застиглий кадр відео */
+function stillVid(a,b){ const o=a.querySelectorAll("video.bv"); b.querySelectorAll("video.bv").forEach((q,n)=>{const v=o[n];let c;if(v.readyState>=2){c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);}else{c=new Image();c.src=v.poster;}q.replaceWith(c);}); }
 
 /* ---------- аркуш, що гортається: сегменти з копіями обох сторін ---------- */
 const isCover=i=> single? i===0 : (i===0||i===NL-1);
@@ -303,7 +310,7 @@ function makeTurner(i){
     sg.style.width=w+"px"; sg.style.left=(j===0?0:prevW)+"px";
     const cw=w+(last?0:1.5);
     const mk=(face,cls,off)=>{const c=document.createElement("div");c.className="sf "+cls;c.style.width=cw+"px";
-      const cl=face.cloneNode(true);const c0=face.querySelectorAll(".kvc");cl.querySelectorAll(".kvc").forEach((q,n)=>{try{q.getContext("2d").drawImage(c0[n],0,0);}catch(e){q.remove();}});cl.style.width=pw+"px";cl.style.left=off+"px";c.appendChild(cl);
+      const cl=face.cloneNode(true);stillVid(face,cl);const c0=face.querySelectorAll(".kvc");cl.querySelectorAll(".kvc").forEach((q,n)=>{try{q.getContext("2d").drawImage(c0[n],0,0);}catch(e){q.remove();}});cl.style.width=pw+"px";cl.style.left=off+"px";c.appendChild(cl);
       const sh=document.createElement("i");sh.className="sh";c.appendChild(sh);sg.appendChild(c);return sh;};
     const shF=mk(fF,"f",-a*pw), shB=mk(fB,"b",-(1-b)*pw-(cw-w));
     if(hard){const e=document.createElement("div");e.className="edge";sg.appendChild(e);const e2=document.createElement("div");e2.className="edge top";sg.appendChild(e2);const e3=document.createElement("div");e3.className="edge bot";sg.appendChild(e3);}
@@ -517,7 +524,7 @@ async function endDrag(e,cancel){
   if(!d){
     if(cancel) return;
     const dx=e.clientX-P0.x, dy=e.clientY-P0.y;
-    if(e.target.closest("a,button,[data-zoom],[data-vid]")) return;
+    if(e.target.closest("a,button,[data-zoom]")) return;
     if(Math.abs(dx)<8&&Math.abs(dy)<8&&performance.now()-P0.t<500){
       const r=vp.getBoundingClientRect(), x=e.clientX-r.left;
       if(!single&&k===0){ next(); return; }
@@ -546,7 +553,6 @@ stage.addEventListener("pointercancel",e=>endDrag(e,true));
 addEventListener("click",e=>{ if(suppressClick){e.stopPropagation();e.preventDefault();} },true);
 book.addEventListener("click",e=>{
   const a=e.target.closest("a[data-go]"); if(a){e.preventDefault();goSlug(a.dataset.go);return;}
-  const w=e.target.closest("[data-vid]"); if(w){playVid(w);return;}
   const c=e.target.closest("[data-kart]"); if(c){KV.show(KART[c.dataset.kart].src,KV.cap(c.dataset.kart));return;}
   const d=e.target.closest("[data-pic]"); if(d){KV.show(d.dataset.pic,d.dataset.cap);return;}
   const z=e.target.closest("[data-zoom]"); if(z){const l=L[+z.dataset.zoom];KV.show(l.img,TX.award(l));}
