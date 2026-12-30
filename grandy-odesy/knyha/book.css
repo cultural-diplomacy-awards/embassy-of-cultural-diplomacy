@@ -517,3 +517,5 @@ body.sides .bar .lng{margin:0}
 @media(max-width:350px){.bar{gap:3px;padding-left:8px;padding-right:8px}.bar a.back{padding-right:2px}.bar .ib{min-width:40px;padding:0 9px}.bar .lng button{min-width:36px;padding:0 5px}}
 body.sides .bar #mus{grid-row:4}
 body.sides .bar #share{grid-row:5}
+
+.kc .klt{display:block;width:min(100%,calc(var(--u)*76));height:auto;margin:calc(var(--u)*1.6) auto calc(var(--u)*2.4);filter:drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*1.6) rgba(2,14,34,.7))}
