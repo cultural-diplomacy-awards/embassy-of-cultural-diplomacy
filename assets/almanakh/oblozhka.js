@@ -16,7 +16,7 @@ credo:{art:1,c:["#07080c","#2b2d3a"],w:[64,56,46]},
 grandees:{art:1,v:"202612301530",c:["#02252b","#136a72"],w:[60,42,50]},
 ecoart:{art:1,c:["#0a2415","#1d5a35"],w:[60,42,50]},
 mytets:{r:"velich",o:["lavr",46],c:["#2a1606","#8a5524"],m:47},
-akademiia:{r:"hip",o:["lavr",46],c:["#330f04","#a34a27"],m:49},
+akademiia:{zh:"../../akademiia/platon-vkhid",v:"202612301605",y:[16.6,50,81.5],w:[54,48,50],r:"hip",o:["lavr",46],c:["#330f04","#a34a27"],m:49},
 muses:{art:1,v:"202612301540",c:["#0a0626","#33246e"],w:[64,40,46]}};
 var COR={hip:25.6,star:28.4,velich:24.2,vorder:38.5};
 /* справжні кольори зірок: блакитні (Ригель), білі (Вега), кремові (Процион), жовті (Сонце), помаранчеві (Арктур), червоні (Бетельгейзе) */
@@ -92,6 +92,7 @@ function hraj(){document.querySelectorAll("video.obv").forEach(function(v){v.mut
  if(!v.paused&&v.currentTime>.2){v.parentNode.classList.add("ide");var n=v.nextElementSibling;if(n&&n.tagName==="IMG")n.remove();return}
  if(v.paused&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&(e.name==="NotAllowedError"||e.name==="NotSupportedError"))zapas(v)})}})}
 setInterval(hraj,700);["touchstart","click","visibilitychange"].forEach(function(e){document.addEventListener(e,hraj,{passive:true})});
+css+=".cover.obk .zhy{background:linear-gradient(#35567d,#35567d) 0 0/100% 12% no-repeat,#5a4634;overflow:hidden}.cover.obk .zhy>.obv{top:5.5%;object-fit:cover;object-position:50% 0;background:var(--sk) 50% 0/cover no-repeat}.cover.obk .zhy::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(30,10,4,.62),rgba(30,10,4,.34) 20%,transparent 29%,transparent 66%,rgba(30,10,4,.62) 80%,rgba(30,10,4,.8))}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function u(n){return D+n+".webp"+V}
 function img(n,c,w,y){return '<img class="'+c+'" style="--w:'+w+';--y:'+y+'%" src="'+u(n)+'" alt="">'}
@@ -106,6 +107,9 @@ function art(k,l,m,bk){
   (o.org||q.org?img("org-"+l,"lt",e[2],o.org?(o.org[2]+o.org[3])/2:q.org):"")+
   (o.kam||[]).map(function(p,i){return k==="velich"?'<i class="kam" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(-i*.71).toFixed(2)+'s"></i>':'<i class="ikr" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(i*.83%5.6).toFixed(2)+'s"></i>'}).join("")+RAM.map(function(p,i){return '<i class="ikr sm" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(i*1.7%4.4).toFixed(2)+'s"></i>'}).join("")+"</div>";
 }
+/* zh — відео на всю обкладинку (без круглого вікна): золота рама поверх, назва на небі й фронтоні, обличчя відкрите */
+function zhy(k,l,q){var y=q.y,w=q.w,b=D+q.zh.replace("../../","../../");
+ return '<i class="spine"></i><div class="artv zhy ide" style="--sk:url('+D+'art-'+k+'.webp?v='+q.v+')"><video class="obv" data-z="'+D+'zhyva-'+k+'.webp?v='+q.v+'" src="'+b+'.mp4?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div><i class="ram"></i><div class="okv">'+img(k+"-"+l+"-1","lt",w[0],y[0])+img(k+"-"+l+"-2","lt",w[1],y[2])+"</div>"+ikr([[15,7.5],[92.5,7.5],[92.5,92.5],[15,92.5]])}
 function vars(k,q){if(q.art)return "--sk:url("+u("art-"+k)+");--c1:"+q.c[0]+";--c2:"+q.c[1];return "--sk:url("+u("shkira-"+k)+");--rm:url("+u("rama-"+q.r)+");--cs:"+Math.round(COR[q.r]*12.4)+";--cw:"+(COR[q.r]*.904).toFixed(2)+";--c1:"+q.c[0]+";--c2:"+q.c[1]+";--mw:"+q.m}
 function ikr(a){return a.map(function(p,i){return '<i class="ikr" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(i*1.3+.6)+'s"></i>'}).join("")}
 function mdl(q,m){return q.kadr?'<div class="kadr">'+m+'<img class="kr" src="'+u("kadr-velich")+'" alt=""></div>':m}
@@ -113,7 +117,7 @@ window.OBK={
  K:K,
  cls:function(k){return "obk"+(K[k].art?" art":"")},
  style:function(k){return vars(k,K[k])},
- front:function(k,l,m){if(K[k].art)return art(k,l,m);var q=K[k],y=q.y||[20,50,73.5,83.5,91],w=q.w||[62,48,50];return '<i class="spine"></i><i class="ram"></i>'+(q.st||[]).map(function(p,i){return '<i class="kam" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(-i*.71).toFixed(2)+'s"></i>'}).join("")+
+ front:function(k,l,m){if(K[k].art)return art(k,l,m);var q=K[k],y=q.y||[20,50,73.5,83.5,91],w=q.w||[62,48,50];if(q.zh)return zhy(k,l,q);return '<i class="spine"></i><i class="ram"></i>'+(q.st||[]).map(function(p,i){return '<i class="kam" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(-i*.71).toFixed(2)+'s"></i>'}).join("")+
   '<div class="okv">'+img(k+"-"+l+"-1","lt",w[0],y[0])+'<div class="nest" style="--y:'+y[1]+'%">'+mdl(q,m)+"</div>"+img(k+"-"+l+"-2","lt",w[1],y[2])+(q.o?img("orn-"+q.o[0],"orn2",q.o[1],y[3]):"")+(k==="akademiia"?"":img("org-"+l,"lt",w[2],y[4]))+"</div>"+ikr([[15,7.5],[92.5,7.5],[92.5,92.5],[15,92.5]].concat(q.kr?[[50,82],[57.5,81.500]]:[]))},
  back:function(k,l,m){if(K[k].art)return art(k,l,m,1);var q=K[k],a=k==="akademiia";return '<i class="spine"></i><i class="ram"></i><div class="okv">'+(q.o?img("orn-"+q.o[0],"orn2",q.o[1]*1.15,46):"")+(a?"":img("org-"+l,"lt",56,q.o?60:0))+"</div>"},
  /* пропорція сторінки: на вузькому екрані вища, щоб книга була якомога більшою */
