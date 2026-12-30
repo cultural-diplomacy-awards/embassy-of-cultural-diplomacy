@@ -36,7 +36,7 @@ const TOC=P.length;P.push(null);
 /* назви картин великими литими літерами: ключ KART → [укр, англ] (малюнок із assets/lyti) */
 const KLT={ath:["ath-uk.webp?v=1","ath-en.webp?v=1"]};
 /* картина на всю ширину сторінки й усю вільну висоту; KPX — яка частина картини лишається в кадрі (%, зліва направо), ціла картина — у переглядачі */
-const KPX={moon:30,pous:54,coast:66,thea:48,stair:46,lib:42,harb:20,doc:50,n9f:50};
+const KPX={moon:30,pous:54,coast:66,thea:48,stair:46,lib:10,harb:20,doc:50,n9f:50};
 const KP=(k,slug,top)=>{const q=KART[k],c=q[EN?"en":"uk"];
  paper("kart kmax",`<div class="kt"><span class="ln">${top}</span></div><button type="button" class="kf" data-kart="${k}" style="--px:${KPX[k]??50}%" aria-label="${A("Збільшити картину","Enlarge the picture")}: ${esc(c[1])}"><img data-src="${KV.poster(k)||q.src}" data-k="${k}" alt="${esc(c.join(". "))}"><span class="zoom">⤢</span></button><div class="kc"><b>${c[0]}</b>${KLT[k]?`<img class="klt" data-src="${KLT[k][N]}" alt="${esc(c[1])}">`:`<em>${c[1]}</em>`}<small>${nw(c[2])} · ${nw(c[3])}</small></div>`,slug);};
 const VB=(src,post,ar,cls,lb,snd)=>`<div class="vw ${cls}"${cls?"":` style="aspect-ratio:${ar.toFixed(4)}"`}><video class="bv" data-v="${src}" poster="${post}" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-label="${lb}"></video>${snd?`<button type="button" class="vsnd" aria-pressed="false" aria-label="${A("Звук відео","Video sound")}">${VSI(0)}</button>`:""}</div>`;
@@ -53,6 +53,9 @@ paper("prose",`<h3>${AR.h}</h3><i class="orn"></i>${AR.p.map((x,i)=>`<p${i?"":' 
 mark("film",KTX.film.h[N]);
 paper("kart vid vfull",`<div class="kt"><span class="ln">${KTX.film.h[N]}</span></div>${VB("../arkadiia-m.mp4","../film-m.jpg",480/864,"vf",KTX.film.h[N])}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"film");
 TP(KTX.film,"film");
+mark("retro",KTX.retro.h[N]);
+paper("kart vid kmax",`<div class="kt"><span class="ln">${KTX.retro.h[N]}</span></div>${VB("../retro.mp4","../retro.jpg",1080/776,"",KTX.retro.h[N])}<div class="kc"><small>${nw(KTX.retro.c[N])}</small></div>`,"retro");
+TP(KTX.retro,"retro");
 mark("ellada",A("Еллада і Одеса","Hellas and Odesa"));
 KP("coast","ellada",AR.b);
 paper("prose cmpb",`<h3>${A("Еллада і Одеса","Hellas and Odesa")}</h3><i class="orn"></i><dl><div class="hd"><span>${AR.a}</span><span>${AR.b}</span></div>${G.arc.row.map(w=>`<dt>${w[N][0]}</dt><dd><span>${w[N][1]}</span><span>${w[N][2]}</span></dd>`).join("")}</dl>`,"ellada");
