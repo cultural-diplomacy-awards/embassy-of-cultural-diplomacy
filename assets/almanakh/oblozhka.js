@@ -10,7 +10,7 @@ var K={
 hip:{art:1,c:["#2c050b","#8a1a2a"],w:[64,58,50],org:93},
 star:{art:1,c:["#061226","#1d4377"],w:[62,56,46]},
 velich:{art:1,c:["#35060e","#93202e"],w:[66,54,44]},
-vorder:{art:1,v:"202612301",c:["#1c0719","#5b1a4e"],w:[55,40,44]},
+vorder:{art:1,v:"202612302",c:["#1c0719","#5b1a4e"],w:[55,40,44]},
 cd:{art:1,c:["#0a1a33","#1f4a80"],w:[54,54,46],km:37},
 credo:{art:1,c:["#07080c","#2b2d3a"],w:[64,56,46]},
 grandees:{art:1,c:["#02252b","#136a72"],w:[60,42,50]},
@@ -84,9 +84,13 @@ css+=css.split("}").filter(function(r){return /^\.(block|tilt \.board|board)/.te
  ".fb .bcover{background:var(--sk) center/100% 100% no-repeat!important}"+
  "@media screen{.fvp.tilt{transform:translateY(calc(var(--u)*-.6)) rotateX(12deg) rotateZ(-4deg) scale(.97)!important}.single .fvp.tilt{transform:rotateX(8deg) rotateZ(-2deg) scale(.95)!important}}"+
  ".fhint{top:auto!important;bottom:calc(56px + env(safe-area-inset-bottom))!important;width:max-content;max-width:calc(100vw - 8px)!important;white-space:normal;text-align:center;text-wrap:balance;line-height:1.25!important;font-size:clamp(9.5px,2.95vw,13px)!important;padding:6px 12px!important}";
-css+=".obk .artv>.obv{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;background:none}.obk .artv>.obv::-webkit-media-controls{display:none!important}";
+css+=".obk .artv>.obv{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;background:none}.obk .artv>.obv::-webkit-media-controls{display:none!important}.obk .artv>.obs,.obk .artv>.obb{position:absolute;pointer-events:none;mix-blend-mode:screen;transition:opacity 1.2s}.obk .artv>.obs{left:0;right:0;height:46%;top:var(--sy);margin-top:-39%;background:radial-gradient(closest-side,rgba(255,190,90,.75),rgba(230,130,50,.35) 55%,transparent);animation:obkSia 4.5s ease-in-out infinite}.obk .artv>.obb{inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,220,140,.3) 50%,transparent 58%) no-repeat;background-size:300% 100%;animation:obkBl 5s linear infinite}.obk .artv.ide>.obs,.obk .artv.ide>.obb{opacity:0!important;animation:none}@keyframes obkSia{0%,100%{opacity:.1}50%{opacity:1}}@keyframes obkBl{from{background-position:110% 0}to{background-position:-10% 0}}";
 /* жива обкладинка (поле v у K → assets/oblozhka/art-<ключ>.mp4): сама запускається й іде по колу; без відео лишається малюнок */
-function hraj(){document.querySelectorAll("video.obv").forEach(function(v){v.muted=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}
+/* поки відео вантажиться, обкладинка вже живе: сяйво (.obs) і відблиск (.obb) без завантаження; якщо телефон забороняє відео — рухомий малюнок zhyva-<ключ>.webp, його заборонити не можна */
+function zapas(v){if(v._z)return;v._z=1;var i=new Image();i.className="obv";i.alt="";i.onload=function(){if(v.parentNode&&v.paused)v.parentNode.insertBefore(i,v.nextSibling).parentNode.classList.add("ide")};i.src=v.getAttribute("data-z")}
+function hraj(){document.querySelectorAll("video.obv").forEach(function(v){v.muted=true;
+ if(!v.paused&&v.currentTime>.2){v.parentNode.classList.add("ide");var n=v.nextElementSibling;if(n&&n.tagName==="IMG")n.remove();return}
+ if(v.paused&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&(e.name==="NotAllowedError"||e.name==="NotSupportedError"))zapas(v)})}})}
 setInterval(hraj,700);["touchstart","click","visibilitychange"].forEach(function(e){document.addEventListener(e,hraj,{passive:true})});
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function u(n){return D+n+".webp"+V}
@@ -96,7 +100,7 @@ function art(k,l,m,bk){
  var q=K[k],o=window.OBKM[k],e=q.w||[62,56,46],B=function(b,n,w){return b?img(n,"lt",w,(b[2]+b[3])/2):""};
  var mw=o.m[2]*.934,med=o.kadr?'<div class="kadr">'+m+'<img class="kr" src="'+u("kadr-velich")+'" alt=""></div>':m;
  if(o.kadr)mw=q.km||43;
- return '<i class="spine"></i><div class="artv">'+(q.v&&!bk?'<video class="obv" src="'+D+'art-'+k+'.mp4?v='+q.v+'" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>':'')+
+ return '<i class="spine"></i><div class="artv">'+(q.v&&!bk?'<video class="obv" data-z="'+D+'zhyva-'+k+'.webp?v='+q.v+'" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="'+D+'art-'+k+'.webm?v='+q.v+'" type="video/webm; codecs=av01.0.05M.08"><source src="'+D+'art-'+k+'.mp4?v='+q.v+'" type="video/mp4"></video><i class="obs" style="--sy:'+o.m[1]+'%"></i><i class="obb"></i>':'')+
   (o.zir||[]).map(function(z,i){return '<i class="zz'+(z[3]>.9?" b":"")+'" style="left:'+z[0]+'%;top:'+z[1]+'%;--z:'+ZIR[z[2]]+';--k:'+z[3]+';--t:'+(2.2+(i*37%29)/10).toFixed(1)+'s;animation-delay:-'+(i*53%47/10).toFixed(1)+'s"></i>'}).join("")+
   (bk?"":B(o.t1,k+"-"+l+"-1",e[0]))+'<div class="nest" style="--mw:'+mw.toFixed(1)+';--y:'+o.m[1]+'%">'+med+"</div>"+(bk?"":B(o.t2,k+"-"+l+"-2",e[1]))+
   (o.org||q.org?img("org-"+l,"lt",e[2],o.org?(o.org[2]+o.org[3])/2:q.org):"")+
