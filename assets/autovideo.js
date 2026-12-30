@@ -47,8 +47,8 @@ V.forEach(v=>{
   v.addEventListener('webkitendfullscreen',()=>setTimeout(()=>go(v),300));
 });
 new MutationObserver(()=>paint.forEach(p=>p())).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-/* старт за третину екрана до появи: коли відео видно, воно вже рухається */
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){near.add(v);go(v)}else{near.delete(v);v.pause();if(!v.muted)v.muted=true}}),{rootMargin:'35% 0px'});V.forEach(v=>io.observe(v))}else V.forEach(v=>{near.add(v);go(v)});
+/* старт за дві третини екрана до появи: коли відео видно, воно вже рухається */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){near.add(v);go(v)}else{near.delete(v);v.pause();if(!v.muted)v.muted=true}}),{rootMargin:'70% 0px'});V.forEach(v=>io.observe(v))}else V.forEach(v=>{near.add(v);go(v)});
 /* YouTube: завантажується, коли з'являється на екрані, й одразу рухається; поза екраном зупиняється */
 const yt=(f,c)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*')}catch(e){}};
 /* команда «грати» повторюється, доки програвач не відповість, що рухається (стан 1) */
@@ -61,3 +61,4 @@ const all=()=>V.forEach(go);document.addEventListener('visibilitychange',all);ad
 /* режим економії заряду забороняє автозапуск: тоді відео оживають від першого дотику чи гортання */
 ['touchend','click','keydown'].forEach(e=>addEventListener(e,all,{passive:true}));setInterval(all,1500);
 })();
+(function(){if(window.__ruh)return;var c=document.currentScript,s=document.createElement("script");s.src=new URL("ruh.js?v=1",c.src).href;document.head.appendChild(s)})();
