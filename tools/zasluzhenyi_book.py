@@ -1,4 +1,4 @@
-# Альманах «Заслужені митці України»: zasluzhenyi/knyha/
+# Альманах «Заслужений митець України»: zasluzhenyi/knyha/
 # Запуск з кореня: python3 tools/zasluzhenyi_book.py  → потім (сервер 8765)
 #   python3 tools/almanac_cards.py covers cards meta only=zasluzhenyi/knyha/
 # Механіка й стилі — з order-hippocrates/knyha/. Тексти — tools/zasluzhenyi_book_tx.js.
@@ -40,7 +40,7 @@ wr(D+'data.js','window.BOOK='+json.dumps(dict(site=SITE,root=SITE+D,root_en=SITE
 
 css=sub(rd(S+'book.css'),'aspect-ratio:887/878','aspect-ratio:1')
 css+='''
-/* «Заслужені митці України»: медаль на колодці, грамота й посвідчення, шлях до звання */
+/* «Заслужений митець України»: медаль на колодці, грамота й посвідчення, шлях до звання */
 .cover .cv .award{width:100%}.cover .cv .award .ln{font:700 calc(var(--u)*8.4)/1.15 "Cormorant Garamond","FreeSerif",serif;letter-spacing:0}
 .title .aw .ln{font:700 calc(var(--u)*6.4)/1.2 "Cormorant Garamond","FreeSerif",serif}
 .hp h3{text-wrap:balance}
@@ -61,10 +61,10 @@ css+='''
 wr(D+'book.css',css)
 shutil.copy(S+'fx/fx.css',D+'fx/fx.css'); shutil.copy(S+'fx/starsky.js',D+'fx/starsky.js')
 fx=re.sub(r'const STAR=.*?;','const STAR='+json.dumps(gems)+', PHOTO=STAR;',rd(S+'fx/fx.js'))
-wr(D+'fx/fx.js',fx.replace('Ордена Гіппократа «Гранд Доктор»','«Заслужені митці України»').replace('чотирьох каменів на кожному знаку','золотих відблисків на кожній медалі').replace('за Орденом','за медаллю'))
+wr(D+'fx/fx.js',fx.replace('Ордена Гіппократа «Гранд Доктор»','«Заслужений митець України»').replace('чотирьох каменів на кожному знаку','золотих відблисків на кожній медалі').replace('за Орденом','за медаллю'))
 
 b=rd(S+'book.js'); TX=rd('tools/zasluzhenyi_book_tx.js').strip()
-b=sub(b,'Книга-альманах кавалерів Ордена Гіппократа «Гранд Доктор»','Книга-альманах «Заслужені митці України»')
+b=sub(b,'Книга-альманах кавалерів Ордена Гіппократа «Гранд Доктор»','Книга-альманах «Заслужений митець України»')
 i0=b.index('const HU='); i1=b.index('}}[LANG];')+len('}}[LANG];'); b=b[:i0]+TX+b[i1:]
 b=sub(b,'const FIRST_L=9;','const FIRST_L=11;')
 b=sub(b,'<div class="tm">${TX.tm}</div></div>`});','<div class="tm">${TX.tm}</div><p class="civic">${nw(TX.civic)}</p></div>`});')
@@ -81,12 +81,12 @@ b=sub(b,'else if(s===4) label=Q.s4;','else if(s===4) label=Q.s4; else if(s===5) 
 wr(D+'book.js',b)
 
 def names(t):
-    for x,y in [('order-hippocrates/','zasluzhenyi/'),('Орден Гіппократа<','Сайт звання<'),('Order of Hippocrates<','Title website<'),('Альманах кавалерів"','Альманах «Заслужені митці України»"'),('Almanac of the Holders"','Almanac “Honoured Artists of Ukraine”"')]: t=t.replace(x,y)
+    for x,y in [('order-hippocrates/','zasluzhenyi/'),('Орден Гіппократа<','Сайт звання<'),('Order of Hippocrates<','Title website<'),('Альманах кавалерів"','Альманах «Заслужений митець України»"'),('Almanac of the Holders"','Almanac “Honoured Artist of Ukraine”"')]: t=t.replace(x,y)
     return t
 wr(D+'chrome.js',names(rd(S+'chrome.js')).replace('Альманах кавалерів\\"','Альманах\\"')); shutil.copy(S+'lang.js',D+'lang.js')
 def page(lang,slug=None):
     e=lang=='en'; t=names(rd(S+('en/' if e else '')+'index.html'))
-    title='Almanac “Honoured Artists of Ukraine”' if e else 'Альманах «Заслужені митці України»'
+    title='Almanac “Honoured Artist of Ukraine”' if e else 'Альманах «Заслужений митець України»'
     if slug:
         l=next(x for x in LAU if x['slug']==slug); title=(l['en']['name'] if e else l['name'])+' — '+title
     t=re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\n?','',t)

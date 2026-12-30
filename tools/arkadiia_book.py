@@ -26,7 +26,7 @@ shutil.copy(S+'fx/fx.css',D+'fx/fx.css') if os.path.isdir(D+'fx') else shutil.co
 wr(D+'fx/fx.js',re.sub(r'const STAR=.*?;','const STAR=[[50,3],[96,45],[82,88],[18,88],[4,45]], PHOTO=STAR;',rd(S+'fx/fx.js')))
 b=rd(S+'book.js')
 i0=b.index('const TX={');i1=b.index('}}[LANG];')+len('}}[LANG];');b=b[:i0]+rd('tools/arkadiia_book_tx.js').strip()+b[i1:]
-b=sub(b,'«Заслужені митці України»','Академії Аркадія')
+b=sub(b,'«Заслужений митець України»','Академії Аркадія')
 b=sub(b,'const metaLine=l=> l.no ? TX.meta(l) : "";','const metaLine=l=> l.aw.length===1&&l.aw[0].no ? TX.meta(l.aw[0]) : "";')
 b=sub(b,'const EB=TX.EB, ALT=TX.ALT;','''const EB=TX.EB, ALT=TX.ALT;
 const medL=l=>`<span class="medal star"><img data-src="${l.med}" alt=""></span>`, awName=l=>AWL(l.aw[0].k).map(x=>`<span class="ln">${x}</span>`).join("");''')
@@ -49,7 +49,7 @@ b=sub(b,'<span class="ln">${TX.eyeb(l)}</span>','${l.aw.map(a=>`<span class="ln"
 b=sub(b,'<div><a class="more" href="${TX.lauUrl(l)}" target="_blank" rel="noopener">${TX.more(l)}</a></div>','<div><a class="more" href="${l.page?`${SITE}laureates/${l.page}/?lang=${LANG}`:`${SITE}${l.url}?lang=${LANG}`}" target="_blank" rel="noopener">${TX.more(l)}</a></div>')
 wr(D+'book.js',b)
 def names(t):
-    for x,y in[('/zasluzhenyi/','/akademiia/'),('Сайт звання<','Сайт Академії<'),('Title website<','Academy website<'),('«Заслужені митці України»','Академії Аркадія'),('“Honoured Artists of Ukraine”','of Academy Arcadia')]: t=t.replace(x,y)
+    for x,y in[('/zasluzhenyi/','/akademiia/'),('Сайт звання<','Сайт Академії<'),('Title website<','Academy website<'),('«Заслужений митець України»','Академії Аркадія'),('“Honoured Artist of Ukraine”','of Academy Arcadia')]: t=t.replace(x,y)
     return t
 wr(D+'chrome.js',names(rd(S+'chrome.js')));shutil.copy(S+'lang.js',D+'lang.js')
 def page(lang,l=None):

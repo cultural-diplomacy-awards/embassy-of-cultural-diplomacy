@@ -433,7 +433,7 @@ body.sides .bar .lng{margin:0}
 .toc.short ol{flex:none;justify-content:flex-start;gap:calc(var(--u)*3.4);margin-top:calc(var(--u)*7)}.toc.short .medal{width:calc(var(--u)*42);height:calc(var(--u)*42);margin:auto}
 .toc.short li a{font-size:calc(var(--u)*4.6)}
 
-/* «Заслужені митці України»: медаль на колодці, грамота й посвідчення, шлях до звання */
+/* «Заслужений митець України»: медаль на колодці, грамота й посвідчення, шлях до звання */
 .cover .cv .award{width:100%}.cover .cv .award .ln{font:700 calc(var(--u)*8.4)/1.15 "Cormorant Garamond","FreeSerif",serif;letter-spacing:0}
 .title .aw .ln{font:700 calc(var(--u)*6.4)/1.2 "Cormorant Garamond","FreeSerif",serif}
 .hp h3{text-wrap:balance}
