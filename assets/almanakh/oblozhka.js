@@ -9,7 +9,7 @@ var S=document.currentScript.src,D=S.replace(/almanakh\/oblozhka\.js.*$/,"oblozh
 var K={
 hip:{art:1,c:["#2c050b","#8a1a2a"],w:[64,58,50],org:93},
 star:{art:1,c:["#061226","#1d4377"],w:[62,56,46]},
-velich:{art:1,c:["#35060e","#93202e"],w:[66,54,44]},
+velich:{art:1,v:"202612302045",c:["#35060e","#93202e"],w:[66,54,44]},
 vorder:{art:1,v:"202612302",c:["#1c0719","#5b1a4e"],w:[55,40,44]},
 cd:{art:1,c:["#0a1a33","#1f4a80"],w:[54,54,46],km:37},
 credo:{art:1,c:["#07080c","#2b2d3a"],w:[64,56,46]},
