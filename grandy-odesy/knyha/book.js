@@ -54,7 +54,7 @@ mark("film",KTX.film.h[N]);
 paper("kart vid vfull",`<div class="kt"><span class="ln">${KTX.film.h[N]}</span></div>${VB("../arkadiia-m.mp4","../film-m.jpg",480/864,"vf",KTX.film.h[N])}<div class="kc"><small>${nw(KTX.film.c[N])}</small></div>`,"film");
 TP(KTX.film,"film");
 mark("retro",KTX.retro.h[N]);
-paper("kart vid kmax",`<div class="kt"><span class="ln">${KTX.retro.h[N]}</span></div>${VB("../retro.mp4","../retro.jpg",1080/776,"",KTX.retro.h[N])}<div class="kc"><small>${nw(KTX.retro.c[N])}</small></div>`,"retro");
+paper("kart vid kmax",`<div class="kt"><span class="ln">${KTX.retro.h[N]}</span></div>${VB("../retro.mp4?v=2","../retro.jpg",1080/776,"",KTX.retro.h[N])}<div class="kc"><small>${nw(KTX.retro.c[N])}</small></div>`,"retro");
 TP(KTX.retro,"retro");
 mark("ellada",A("Еллада і Одеса","Hellas and Odesa"));
 KP("coast","ellada",AR.b);
