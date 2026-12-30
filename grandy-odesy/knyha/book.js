@@ -56,7 +56,7 @@ mark("muzy",KTX.muzy.h[N]);TP(KTX.muzy,"muzy");
 mark("hai",KTX.hai.h[N]);
 KP("mos","hai",AR.cap);TP(KTX.hai,"hai");
 mark("akademiia",A("Академія Платона й «Аркадія»","The Academy of Plato and “Arcadia”"));
-KP("ath","akademiia",A("Академія Платона","Plato’s Academy"));
+KP("ath","akademiia",A("Академія Платона Аркадія","Plato’s Academy Arcadia"));
 paper("prose",pr(AR.ah,AR.ap.slice(0,3)),"akademiia");
 paper("prose",pr(A("Одеська Академія «Аркадія»","The Odesa Academy “Arcadia”"),AR.ap.slice(3),`<p class="mx">${AR.af}</p>`),"akademiia");
 mark("grand",A("Хто такий Гранд","Who is a Grandee"));
