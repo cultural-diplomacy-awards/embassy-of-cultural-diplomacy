@@ -7,7 +7,7 @@
 var S=document.currentScript.src,D=S.replace(/almanakh\/oblozhka\.js.*$/,"oblozhka/"),V="?"+(S.split("?")[1]||"");
 /* s — шкіра, r — рама (кут, % ширини малюнка), o — прикраса внизу [ширина], c — корінець [темний, світлий], st — камені на шкірі [x%,y%,"r" рубін], kadr — портретна рамка */
 var K={
-hip:{art:1,c:["#2c050b","#8a1a2a"],w:[64,58,50],org:93},
+hip:{art:1,v:"202612302130",c:["#2c050b","#8a1a2a"],w:[64,58,50],org:93},
 star:{art:1,c:["#061226","#1d4377"],w:[62,56,46]},
 velich:{art:1,v:"202612302045",c:["#35060e","#93202e"],w:[66,54,44]},
 vorder:{art:1,v:"202612302",c:["#1c0719","#5b1a4e"],w:[55,40,44]},
@@ -93,6 +93,7 @@ function hraj(){document.querySelectorAll("video.obv").forEach(function(v){v.mut
  if(v.paused&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&(e.name==="NotAllowedError"||e.name==="NotSupportedError"))zapas(v)})}})}
 setInterval(hraj,700);["touchstart","click","visibilitychange"].forEach(function(e){document.addEventListener(e,hraj,{passive:true})});
 css+=".cover.obk .zhy{background:linear-gradient(#35567d,#35567d) 0 0/100% 12% no-repeat,#5a4634;overflow:hidden}.cover.obk .zhy>.obv{top:5.5%;object-fit:cover;object-position:50% 0;background:var(--sk) 50% 0/cover no-repeat}.cover.obk .zhy::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(30,10,4,.62),rgba(30,10,4,.34) 20%,transparent 29%,transparent 66%,rgba(30,10,4,.62) 80%,rgba(30,10,4,.8))}";
+css+=".obk .artv>.nest+.lt[src*='hip-']{padding:calc(var(--u)*3) calc(var(--u)*4);box-sizing:content-box;background:radial-gradient(closest-side,rgba(28,2,6,.92),rgba(28,2,6,.72) 60%,transparent)}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function u(n){return D+n+".webp"+V}
 function img(n,c,w,y){return '<img class="'+c+'" style="--w:'+w+';--y:'+y+'%" src="'+u(n)+'" alt="">'}
