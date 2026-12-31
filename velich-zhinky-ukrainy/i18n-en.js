@@ -53,7 +53,7 @@ window.VZU_EN={
 "Усі сторінки лауреаток зібрано в окремому альманасі — відкрийте його, щоб переглянути грамоти та підстави нагородження.": "All the laureates’ pages are gathered in a dedicated almanac — open it to see their certificates and the grounds for each award.",
 "📖 Альманах": "📖 Almanac",
 "Альманах лауреаток Міжнародної премії": "Almanac of the Laureates of the International Award",
-"29 лауреаток · грамоти, підстави нагородження": "29 laureates · certificates, grounds for the award",
+"30 лауреаток · грамоти, підстави нагородження": "30 laureates · certificates, grounds for the award",
 "Відкрити альманах →": "Open the almanac →",
 "Номінації відображають унікальні грані жіночої самореалізації — від практичної медицини до народних ремесел. Оберіть сферу або знайдіть номінацію за словом.": "The nominations reflect the many facets of women’s achievement — from practical medicine to folk crafts. Choose a sphere or find a nomination by keyword.",
 "Спеціальні міжнародні номінації": "Special international nominations",

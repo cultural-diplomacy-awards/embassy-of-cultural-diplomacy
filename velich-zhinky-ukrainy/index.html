@@ -331,11 +331,11 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
     <h2>Лауреатки премії</h2>
     <p class="lead">Усі сторінки лауреаток зібрано в окремому альманасі — відкрийте його, щоб переглянути грамоти та підстави нагородження.</p>
     <a class="alm" href="knyha/">
-      <div class="alm-coll"><span><img src="../laureates/olena-razumna/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/olha-viunyk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/vladyslava-melnykova/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/olena-ptashchenko/diploma-web.jpg?v=202612211135" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/liubov-hontaruk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/yevheniia-holovachova/velich-gramota.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/yevheniia-kharsiuk/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/iryna-holovatiuk-yuzefpolska/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/lidiia-yarych/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/liubov-dzhuryk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span></div>
+      <div class="alm-coll"><span><img src="../laureates/liudmyla-kasianenko/diploma-web.jpg?v=202612312200" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/olena-razumna/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/olha-viunyk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/vladyslava-melnykova/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/olena-ptashchenko/diploma-web.jpg?v=202612211135" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/liubov-hontaruk/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/yevheniia-holovachova/velich-gramota.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span><span><img src="../laureates/yevheniia-kharsiuk/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/iryna-holovatiuk-yuzefpolska/diploma-web.jpg?v=202612211130" alt="" loading="lazy"></span><span><img src="../laureates/lidiia-yarych/diploma-web.jpg?v=202612211130" alt="" loading="lazy" style="object-position:top"></span></div>
       <div class="alm-t">
         <div class="alm-k">📖 Альманах</div>
         <b>Альманах лауреаток Міжнародної премії «Велич Жінки України»</b>
-        <small>29 лауреаток · грамоти, підстави нагородження</small>
+        <small>30 лауреаток · грамоти, підстави нагородження</small>
         <span class="alm-btn">Відкрити альманах →</span>
       </div>
     </a>
@@ -711,7 +711,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
-const V='202612281430';let L='uk',DICT=null,loading=null;
+const V='202612312200';let L='uk',DICT=null,loading=null;
 try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
 const TITLE_UK=document.title;
 const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
@@ -735,7 +735,7 @@ if(L==='en')load().then(apply);
 const nz=document.getElementById('nazva'),H1=document.querySelector('.hero h1'),NH={1:433,2:599};
 const lit=()=>{const X=window.Sky&&Sky.live&&Sky.nazva,n=X?X[0]:L==='en'?2:1,f='nazva-'+n+'.webp';if(nz.getAttribute('src')!==f){nz.height=X?X[1]:NH[n];nz.src=f}};
 new MutationObserver(lit).observe(H1,{childList:true,subtree:true,characterData:true});new MutationObserver(lit).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lit();
-starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612281430',langs:'.slang',get:()=>L,set});
+starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612312200',langs:'.slang',get:()=>L,set});
 })();
 </script>
 <script src="../assets/autovideo.js?v=202612301730"></script>
