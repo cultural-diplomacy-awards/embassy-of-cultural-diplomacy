@@ -897,6 +897,82 @@ window.BOOK={
    ]
   },
   {
+   "slug": "natalia-holubenko",
+   "page": "natalia-holubenko",
+   "aw": "award",
+   "name": "Наталія Голубенко",
+   "lines": [
+    "Наталія",
+    "Голубенко"
+   ],
+   "g": "f",
+   "country": "Україна",
+   "no": "1043",
+   "date": "31 грудня 2026 року",
+   "city": "Київ",
+   "kind": "photo",
+   "praise": "Світоч педагогічної думки й берегиня слова, чия мудрість запалює зорі знань у серцях нових поколінь!",
+   "roles": [
+    "Докторка педагогічних наук",
+    "Кандидатка філологічних наук",
+    "Професорка Міжнародного університету"
+   ],
+   "reasons": [
+    "За видатний особистий внесок в українську педагогічну науку та вищу освіту;",
+    "За натхненну наукову працю, у якій мудрість педагогіки поєдналася з красою філології та величчю слова;",
+    "За віддане служіння високому покликанню професорки Міжнародного університету, за світло знань, яке вона щедро дарує молодим поколінням;",
+    "За зміцнення культурних зв’язків і гідне представлення української науки та культури у світі."
+   ],
+   "hon": [
+    "Разом із премією вручено: Всесвітній Орден Золотої Зірки культурної дипломатії (посвідчення № 504 від 31.12.2026)"
+   ],
+   "en": {
+    "name": "Natalia Holubenko",
+    "lines": [
+     "Natalia",
+     "Holubenko"
+    ],
+    "country": "Ukraine",
+    "date": "December 31, 2026",
+    "praise": "A luminary of pedagogical thought and a guardian of the word, whose wisdom kindles the stars of knowledge in the hearts of new generations!",
+    "roles": [
+     "Doctor of Pedagogical Sciences",
+     "Candidate of Philological Sciences",
+     "Professor at the International University"
+    ],
+    "reasons": [
+     "For an outstanding personal contribution to Ukrainian pedagogical science and higher education;",
+     "For inspired scholarly work in which the wisdom of pedagogy is united with the beauty of philology and the grandeur of the word;",
+     "For devoted service to the high calling of a professor at the International University and for the light of knowledge she so generously gives to young generations;",
+     "For strengthening cultural ties and worthily representing Ukrainian science and culture in the world."
+    ],
+    "hon": [
+     "Presented together with the Award: World Order of the Golden Star of Cultural Diplomacy (certificate No. 504 of 31.12.2026)"
+    ],
+    "cap": "Solemn presentation of the Award and the Order"
+   },
+   "img": "../laureates/natalia-holubenko/ceremony.jpg",
+   "w": 1080,
+   "h": 1620,
+   "cap": "Урочисте вручення премії та Ордена",
+   "photos": [
+    {
+     "src": "../laureates/natalia-holubenko/ceremony.jpg",
+     "w": 1080,
+     "h": 1620,
+     "cap": "Урочисте вручення премії та Ордена",
+     "cap_en": "Solemn presentation of the Award and the Order"
+    },
+    {
+     "src": "../laureates/natalia-holubenko/diploma-web.jpg",
+     "w": 1200,
+     "h": 1697,
+     "cap": "Диплом лауреатки № 1043",
+     "cap_en": "Laureate diploma No. 1043"
+    }
+   ]
+  },
+  {
    "slug": "nataliia-shelepnytska",
    "page": "nataliia-shelepnytska-cd",
    "aw": "award",
