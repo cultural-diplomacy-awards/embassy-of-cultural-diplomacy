@@ -218,3 +218,4 @@ html,body{background:#03141f}body{background:radial-gradient(ellipse at 50% 30%,
 .dali svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;animation:dalis 1.8s ease-in-out infinite}@keyframes dali{50%{box-shadow:0 0 calc(var(--u)*5) rgba(255,214,110,.75)}}@keyframes dalis{50%{transform:translateX(.25em)}}
 .ris .klav{animation:klv 1.5s ease-in-out infinite}@keyframes klv{50%{transform:translateY(9px)}}
 .single .kt1 .kw{flex-basis:55%}.single.wide .kt1 .kw{flex-basis:52%}.single .kc1{padding-top:calc(var(--u)*3.4);padding-bottom:calc(var(--u)*10)}.single .kc1 .tag{margin-bottom:calc(var(--u)*1.4*var(--k,1))}
+.rama{position:absolute;inset:calc(var(--u)*3);border:calc(var(--u)*1.1) solid;border-image:linear-gradient(135deg,#fff3c4,#e0982c 30%,#ffdc8a 50%,#b97a1e 72%,#fff3c4) 1;box-shadow:0 0 calc(var(--u)*3) rgba(0,10,18,.55),inset 0 0 calc(var(--u)*3) rgba(0,10,18,.45);pointer-events:none}
