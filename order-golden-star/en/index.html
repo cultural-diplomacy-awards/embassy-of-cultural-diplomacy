@@ -115,6 +115,14 @@ h2{font:600 clamp(28px,5.4vw,50px)/1.15 "Cormorant Garamond",serif;text-align:ce
 .syl p{font-size:15px;color:var(--mut)}
 @media (max-width:820px){.sym{grid-template-columns:minmax(0,1fr)}.sym .pic{max-width:440px;margin:0 auto}}
 
+/* Гермес, син Аркадії */
+.hsub,.hpull,.hfig figcaption{text-wrap:balance}
+.hsub{font:italic 500 clamp(18px,4.4vw,26px)/1.4 "Cormorant Garamond",serif;color:var(--gold2);text-align:center;max-width:820px;margin:0 auto 28px}
+.hfig{margin:0 auto 36px}
+.hfig video{display:block;width:100%;height:auto;border:1px solid rgba(228,183,90,.45);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hfig figcaption{text-align:center;font-size:clamp(14px,3.6vw,16px);line-height:1.5;color:var(--gold2);margin-top:14px;padding:0 10px}
+.hpull{font:italic 600 clamp(24px,6vw,40px)/1.3 "Cormorant Garamond",serif;text-align:center;max-width:900px;margin:38px auto 0;animation:none!important}
+
 /* шлях */
 .path{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:st}
 .path .card{padding:26px 22px 24px;position:relative;text-align:center}
@@ -185,6 +193,7 @@ footer a{color:var(--gold2)}
   <nav class="menu" id="menu">
     <a href="#about"><span class="uk">Про Орден</span><span class="en">The Order</span></a>
     <a href="#symbol"><span class="uk">Символіка</span><span class="en">Symbolism</span></a>
+    <a href="#hermes"><span class="uk">Гермес</span><span class="en">Hermes</span></a>
     <a href="#path"><span class="uk">Шлях до Ордена</span><span class="en">The Path</span></a>
     <a href="#cavaliers"><span class="uk">Кавалери</span><span class="en">Holders</span></a>
     <a href="#almanac"><span class="uk">Альманах</span><span class="en">Almanac</span></a>
@@ -243,6 +252,30 @@ footer a{color:var(--gold2)}
       <div class="card rv"><i>✦</i><div><b><span class="uk">Шістнадцять золотих променів</span><span class="en">Sixteen golden rays</span></b><p><span class="uk">Промені розходяться на всі сторони світу, наче троянда вітрів, що вказує шлях кораблям. Два діаманти на променях сяють, мов провідні зорі.</span><span class="en">The rays spread to every corner of the world like a compass rose guiding ships. Two diamonds on the rays shine like guiding stars.</span></p></div></div>
     </div>
   </div>
+</section>
+
+<section class="s" id="hermes">
+  <div class="eyeb"><span class="uk">Аркадська легенда</span><span class="en">The legend of Arcadia</span></div>
+  <h2 class="goldt"><span class="uk">Гермес, син Аркадії</span><span class="en">Hermes, son of Arcadia</span></h2>
+  <i class="orn"></i>
+  <p class="hsub rv"><span class="uk">Легенда про крилатого бога, який полюбив би Одесу</span><span class="en">The legend of a winged god who would have loved Odesa</span></p>
+  <figure class="hfig">
+    <video data-auto autoplay muted loop playsinline preload="metadata" poster="hermes.jpg" width="1120" height="630" src="hermes.mp4" aria-label="Нікола Пуссен. Аркадські пастухи. 1637–1638"></video>
+    <figcaption><span class="uk">Нікола Пуссен. Аркадські пастухи. 1637–1638</span><span class="en">Nicolas Poussin. The Arcadian Shepherds. 1637–1638</span></figcaption>
+  </figure>
+  <div class="lead rv">
+    <div class="uk">
+      <p class="first">На горі Кіллена, у високому серці Аркадії, народився Гермес, син Зевса й німфи Майї. Гомерівський гімн оповідає: на світанку він з’явився на світ, а опівдні вже грав на лірі.</p>
+      <p>Ту ліру юний бог створив сам із панцира черепахи й подарував Аполлонові. Так аркадська гора дала світові інструмент, під який заспівали музи.</p>
+      <p>Вісник богів, покровитель мандрівників і купців, Гермес єднав далекі береги крилатою ходою. Чи є образ, рідніший Одесі, місту гавані, доріг і відкритих сердець? Кожен, хто несе світові її добре ім’я, ступає його осяйним шляхом.</p>
+    </div>
+    <div class="en">
+      <p class="first">On Mount Kyllene, in the lofty heart of Arcadia, Hermes was born, son of Zeus and the nymph Maia. The Homeric Hymn tells that he came into the world at dawn, and by midday was already playing the lyre.</p>
+      <p>The young god fashioned that lyre himself from the shell of a tortoise and gave it to Apollo. So the mountain of Arcadia gave the world the instrument to which the muses sang.</p>
+      <p>Herald of the gods, patron of travellers and merchants, Hermes joined distant shores with his winged step. Is there any image closer to Odesa, the city of the harbour, of roads and of open hearts? Everyone who carries its good name into the world walks his radiant path.</p>
+    </div>
+  </div>
+  <p class="hpull goldt rv"><span class="uk">Гермес дарує крила. Одеса дарує обрій.</span><span class="en">Hermes gives wings. Odesa gives the horizon.</span></p>
 </section>
 
 <section class="s" id="path">
@@ -360,10 +393,11 @@ menu.addEventListener("click",function(e){if(e.target.closest("a"))menu.classLis
 var q=/[?&]lang=(en|uk)\b/.exec(location.search), saved=null;
 try{saved=localStorage.getItem("kd-lang")}catch(e){}
 setLang(q?q[1]:(window.DEF==="en"?"en":(saved==="en"?"en":"uk")));
-starTap({mark:"#hero .medal",key:"goldSky",file:"ad-astra.js?v=202612220900",langs:".lang",get:function(){return root.dataset.lang},set:setLang});
+starTap({mark:"#hero .medal",key:"goldSky",file:"ad-astra.js?v=202612311301",langs:".lang",get:function(){return root.dataset.lang},set:setLang});
 })();
 </script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
+<script src="../assets/autovideo.js?v=202612301730"></script>
 <script src="../assets/sites-nav.js?v=202612290858"></script>
 <script src="../../assets/lyti/karta.js?v=202612301705"></script><script data-auto src="../../assets/lyti/lyti.js?v=202612301705"></script>
 </body>
