@@ -3,7 +3,7 @@
 import json,os,sys,re,shutil
 sys.path.insert(0,'tools')
 from arkadiia_lau import collect,AW
-S='zlatotvir/';D='akademiia/zhurnal/';V='10';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
+S='zlatotvir/';D='akademiia/zhurnal/';V='11';U='https://cultural-diplomacy-awards.github.io/embassy-of-cultural-diplomacy/akademiia/zhurnal/'
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,t): open(p,'w',encoding='utf8').write(t)
 def sub(t,x,y): assert x in t,x[:80]; return t.replace(x,y)
