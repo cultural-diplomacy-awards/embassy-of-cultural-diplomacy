@@ -145,7 +145,7 @@ for(let i=0;i<n;i++){const u=i/n;if(i%Math.floor(f*.035)==0)t=.25+Math.random()*
 const q=AC.createBufferSource(),hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),v=AC.createGain();q.buffer=b;hp.type='highpass';hp.frequency.value=900;lp.type='lowpass';lp.frequency.value=4800;v.gain.value=.22;q.connect(hp).connect(lp).connect(v).connect(AC.destination);q.start()};
 if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const P=document.querySelector("#platon");P.classList.add("sv-on");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top>=0)return;const t=e.target,d=Math.min(2.4,1+t.offsetHeight/650);io.unobserve(t);t.style.setProperty("--sv",d+"s");t.classList.add("o");if(e.isIntersecting)shelest(d)}),{rootMargin:"0px 0px -15% 0px"});
-P.querySelectorAll(".sv").forEach(x=>io.observe(x))}}</script><style>.lsv{margin:40px auto 0;width:min(100%,calc(92svh*9/16));max-width:720px}.lsv video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;box-shadow:0 0 0 2px #e0b05c,0 0 46px #ffcf6b44}@media(max-width:760px){.lsv{width:100vw;margin-left:calc(50% - 50vw)}.lsv video{border-radius:0}}.lsv+.stp{margin-top:calc((var(--f) - 14px)*1.9 + 22px)}.lsv+.stp .fig{left:50%;translate:-50% 0}</style><div class="lsv" id="voskhod"><video data-ruh muted loop playsinline preload="none" poster="skhody/voskhod.jpg?v=1" src="skhody/voskhod.mp4?v=1" tabindex="-1" aria-hidden="true"></video></div><ol class="stp" id="stp"></ol><a class="btn" data-sk="imena" data-t="skB"></a></section>
+P.querySelectorAll(".sv").forEach(x=>io.observe(x))}}</script><style>.lsv{margin:40px auto 0;width:min(100%,calc(92svh*9/16));max-width:720px}.lsv video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;box-shadow:0 0 0 2px #e0b05c,0 0 46px #ffcf6b44}@media(max-width:760px){.lsv{width:100vw;margin-left:calc(50% - 50vw)}.lsv video{border-radius:0}}.lsv+.stp{margin-top:calc((var(--f) - 14px)*1.9 + 22px)}.lsv+.stp .fig{left:50%;translate:-50% 0}</style><div class="lsv" id="voskhod"><video data-ruh muted loop playsinline preload="none" poster="skhody/voskhod-uk.jpg?v=2" data-l="uk" src="skhody/voskhod-uk.mp4?v=2" tabindex="-1" aria-hidden="true"></video></div><ol class="stp" id="stp"></ol><a class="btn" data-sk="imena" data-t="skB"></a></section>
 <section class="hero" id="orden1"><canvas id="sky" aria-hidden="true"></canvas><canvas class="slt" id="salut0" aria-hidden="true"></canvas>
 <div class="w hg"><div><p class="org" data-t="org"></p><p class="lead" data-t="lead"></p><div class="cta"><a class="btn" href="#join" data-t="cta1"></a><a class="btn g" data-alm data-t="cta2"></a></div><div data-snv-lib="start" style="margin-top:22px"></div></div>
 <div class="medal" id="hm" data-jewel3d="3d/" data-jewel3d-fit=".91" data-jewel3d-speed="1.5"><span class="rs"><i class="gl"></i><i class="ray"></i><i class="ray b"></i><i class="bst"></i><i class="bst"></i><i class="bst"></i></span><img src="order.webp" width="1100" height="1100" data-alt="alt"></div></div>
@@ -296,7 +296,7 @@ footer{background:#052c4c;text-align:center;padding:34px 18px 44px;position:rela
 <dialog id="dlg"><button type="button" aria-label="Закрити / Close">✕</button><i class="dr"></i><canvas class="fw" data-fw="full" aria-hidden="true"></canvas><img src="gramota.jpg" alt=""></dialog>
 
 <script src="content.js?v=202612311520"></script>
-<script src="../assets/star-tap.js?v=202612290858"></script>
+<script src="../assets/star-tap.js?v=202612311540"></script>
 <script src="skhody/imena.js?v=202612311500"></script>
 <script src="../assets/oblozhka/karta.js?v=202612291000"></script><script src="../assets/almanakh/oblozhka.js?v=202612301530"></script>
 <script>
@@ -383,12 +383,14 @@ $("#ce").innerHTML=GO.credo.map(c=>`<p>${c[n]}</p>`).join("");
 $("#snd").title=t.snd;$("#snd").setAttribute("aria-label",t.snd);
 $$("[data-alm]").forEach(a=>a.href=ALMANAC);obk();
 $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===(l==="en"?"en":"uk")));pick(4);
+/* написи на живій ході йдуть за мовою сайту: uk, en, sky */
+{const v=$("#voskhod video");if(v.dataset.l!==l){const c=v.currentTime,r=!v.paused;v.dataset.l=l;v.poster=`skhody/voskhod-${l}.jpg?v=2`;v.src=`skhody/voskhod-${l}.mp4?v=2`;if(c>.1)v.addEventListener("loadedmetadata",()=>{v.currentTime=c},{once:true});if(r)v.play().catch(()=>{})}}
 if(l!=="sky")try{localStorage.setItem("kd-lang",l)}catch(e){}};
 $(".lang").addEventListener("click",e=>e.target.dataset.l&&lang(e.target.dataset.l));
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){$("#imena").classList.add("on");o.disconnect()}}),{rootMargin:"0px 0px -4% 0px"}).observe($("#stp"));
 let s0="uk";try{if(localStorage.getItem("kd-lang")==="en")s0="en"}catch(e){}
 if(/[?&]lang=en/.test(location.search))s0="en";lang(s0);
-starTap({mark:"#hm",key:"grandSky",base:"sky",file:"ad-astra.js?v=202612311520",langs:".lang",get:()=>L,set:lang,
+starTap({mark:"#hm",also:"#harbour",key:"grandSky",base:"sky",file:"ad-astra.js?v=202612311520",langs:".lang",get:()=>L,set:lang,
 ready:()=>{if(!window.GO_SKY)return false;T.sky=GO_SKY.t;NP.forEach((q,i)=>q.push(GO_SKY.np[i]));CH.forEach((q,i)=>q.push(GO_SKY.ch[i]))}});
 /* грамота */
 $("#zoom").onclick=()=>$("#dlg").showModal();$("#dlg").onclick=()=>$("#dlg").close();

@@ -1,7 +1,7 @@
 /* Дотик до знака на першому екрані. starTap({
      mark: селектор блоку зі знаком, key: ключ у localStorage, file: файл доповнень сайту,
      get: () => код мови, set: код => показати мову, base: стан сторінки під доповненням ("uk"),
-     langs: селектор перемикача мов, ready: після завантаження file, fit: після зміни тексту }) */
+     langs: селектор перемикача мов, also: ще один блок, дотик до якого робить те саме, ready: після завантаження file, fit: після зміни тексту }) */
 (function () {
   "use strict";
   var me = document.currentScript.src, root = document.documentElement;
@@ -17,9 +17,9 @@
     function after() { if (o.fit) o.fit(); setTimeout(function () { dispatchEvent(new Event("resize")); }, 60); }
     function show() { return load().then(function () { on = true; save(); Sky.live = true; o.set(o.base || "uk"); Sky.on(); after(); }); }
     function hide() { on = false; save(); Sky.off(); }
-    function go() {
+    function go(at) {
       if (busy) return; busy = true;
-      var m = document.querySelector(o.mark), y = m.getBoundingClientRect().top, p;
+      var m = at || document.querySelector(o.mark), y = m.getBoundingClientRect().top, p;
       if (on) { hide(); o.set(back); after(); p = Promise.resolve(); } else { back = o.get(); p = show(); }
       p.then(function () { scrollBy({ top: m.getBoundingClientRect().top - y, behavior: "instant" }); }, function () {}).then(function () { busy = false; });
     }
@@ -31,6 +31,7 @@
       var i = o.box ? this.querySelector(o.box) : this.querySelector("img") || this, r = i.getBoundingClientRect();
       if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) <= Math.max(r.width, r.height) * .53) go();
     });
+    if (o.also) document.querySelector(o.also).addEventListener("click", function (e) { if (!e.target.closest("button,a")) go(this); });
     if (o.langs) document.querySelectorAll(o.langs).forEach(function (l) {
       l.addEventListener(l.tagName === "SELECT" ? "change" : "click", function (e) { if (on && (l.tagName === "SELECT" || e.target.closest("button"))) hide(); }, true);
     });
