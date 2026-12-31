@@ -342,6 +342,7 @@ footer a{color:var(--gold2)}
 
 <script src="../assets/star-tap.js?v=202612290858"></script>
 <script src="knyha/data.js?v=202612311830"></script>
+<script src="kavalery-sait.js?v=202612312140"></script>
 <script src="knyha/fx/starsky.js" data-mode="page"></script>
 <script>
 (function(){
@@ -351,7 +352,7 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"
 var nw=function(t){return esc(t).replace(/«[^«»]{1,42}»|“[^“”]{1,42}”/g,function(m){return '<span class="nw">'+m+'</span>'})};
 var ODE={uk:[["Сія над світом Зірка золота,","Шістнадцять променів до всіх країн;","Гермес крилатий в синяві літа","Із вістю миру над вогнем руїн."],["В руці його не меч, а жезл священний,","Що відмикає брами і серця:","Так пісня, слово, мармур натхненний","Єднають світ від краю до кінця."],["Митці й учені, лицарі натхнення,","Посли добра в далеких сторонах,","Вам сяє Зірка, мов благословення,","І кличе далі в зоряних світах."],["Тож хай летить над світом, як молитва,","Ваш славний знак крізь далі і літа:","Культура є міст, а не стіна й не битва,","І в нім сія ця Зірка золота!"]],
 en:[["Above the world the Golden Star is burning,","Sixteen bright rays to every land and shore;","And Hermes, winged, from azure skies returning,","Brings word of peace above the flames of war."],["He bears no sword, but holds the herald’s wand","That opens gates and hearts in every nation;","So song and word and bronze, from land to land,","Unite the world in one bright constellation."],["You artists, scholars, knights of inspiration,","Envoys of good in lands both near and far,","For you it shines in solemn celebration","And calls you onward, higher than a star."],["So let it soar, a prayer above the ages,","Your noble sign through distance and through time:","Culture’s a bridge, not war that ever rages,","And over it the Golden Star will shine!"]]};
-var T={uk:{G:{m:"Кавалер",f:"Кавалерка",p:"Кавалери"},go:"Розворот в альманаху →",alm:"knyha/"},en:{G:{m:"Holder",f:"Holder",p:"Holders"},go:"Spread in the almanac →",alm:"knyha/en/"}};
+var T={uk:{G:{m:"Кавалер",f:"Кавалерка",p:"Кавалери"},go:"Розворот в альманаху →",own:"Сторінка кавалерки →",alm:"knyha/"},en:{G:{m:"Holder",f:"Holder",p:"Holders"},go:"Spread in the almanac →",own:"Holder’s page →",alm:"knyha/en/"}};
 var STAR=[[50.3,13.4],[50,85.7]], PHOTO=[[50,22.8],[49.9,75.7]];
 function spark(host,pts,k){pts.forEach(function(p,i){
   var g=document.createElement("i");g.className="gem";g.style.cssText="left:"+p[0]+"%;top:"+p[1]+"%;--k:"+k+";animation-delay:"+(i*1.1).toFixed(2)+"s";host.appendChild(g);
@@ -362,15 +363,16 @@ function gems(){
 }
 function render(L){
   var t=T[L], en=L==="en";
-  document.getElementById("grid").innerHTML=B.laureates.map(function(l){
+  document.getElementById("grid").innerHTML=(window.CAV_SITE||[]).concat(B.laureates).map(function(l){
+    var own=(window.CAV_SITE||[]).indexOf(l)>=0;
     var d=en&&l.en?l.en:l, star=l.kind==="star";
     var nm=(d.lines||[d.name]).map(function(x){return '<span class="ln">'+esc(x)+'</span>'}).join("");
     var c=String(d.country||l.country).split("|").map(function(x){return '<span class="ln">'+esc(x)+'</span>'}).join("");
     var r=(d.roles||[])[0]||"";
     var meta=l.no?(en?"No. ":"№ ")+esc(l.no):"";
-    return '<a class="cav card rv" href="'+t.alm+'#'+encodeURIComponent(l.slug)+'">'+
+    return '<a class="cav card rv" href="'+(own?"../laureates/"+l.page+"/"+(en?"?lang=en":""):t.alm+'#'+encodeURIComponent(l.slug))+'">'+
       '<div class="ph'+(star?' st':'')+'">'+(star?'<span class="medal star"><img loading="lazy" src="knyha/img/order-star.webp" alt=""></span>':'<img loading="lazy" src="knyha/'+esc(l.img)+'" alt="'+esc(d.name||l.name)+'">')+'</div>'+
-      '<div class="bd"><div class="t">'+t.G[l.g||"m"]+(meta?' · <span class="nw">'+meta+'</span>':'')+'</div><h3>'+nm+'</h3><div class="c">'+c+'</div><div class="r">'+nw(r)+'</div><div class="go">'+t.go+'</div></div></a>';
+      '<div class="bd"><div class="t">'+t.G[l.g||"m"]+(meta?' · <span class="nw">'+meta+'</span>':'')+'</div><h3>'+nm+'</h3><div class="c">'+c+'</div><div class="r">'+nw(r)+'</div><div class="go">'+(own?t.own:t.go)+'</div></div></a>';
   }).join("");
   document.getElementById("ode").innerHTML=ODE[L].map(function(s){return '<div class="st">'+s.map(function(x){return '<span class="lnw">'+esc(x)+'</span>'}).join("")+'</div>'}).join("");
   document.querySelectorAll(".alink").forEach(function(a){a.href=t.alm});
