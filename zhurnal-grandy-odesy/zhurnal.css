@@ -219,3 +219,20 @@ html,body{background:#03141f}body{background:radial-gradient(ellipse at 50% 30%,
 .ris .klav{animation:klv 1.5s ease-in-out infinite}@keyframes klv{50%{transform:translateY(9px)}}
 .single .kt1 .kw{flex-basis:55%}.single.wide .kt1 .kw{flex-basis:52%}.single .kc1{padding-top:calc(var(--u)*3.4);padding-bottom:calc(var(--u)*10)}.single .kc1 .tag{margin-bottom:calc(var(--u)*1.4*var(--k,1))}
 .rama{position:absolute;inset:calc(var(--u)*3);border:calc(var(--u)*1.1) solid;border-image:linear-gradient(135deg,#fff3c4,#e0982c 30%,#ffdc8a 50%,#b97a1e 72%,#fff3c4) 1;box-shadow:0 0 calc(var(--u)*3) rgba(0,10,18,.55),inset 0 0 calc(var(--u)*3) rgba(0,10,18,.45);pointer-events:none}
+/* обкладинка з салютами (31.12.2026): угорі Орден і небо відкриті, лита назва — внизу, на бруківці */
+.cv::after{height:calc(var(--u)*16)!important;background:linear-gradient(rgba(2,8,20,.75),transparent)!important}
+.cv .wo{object-position:50% 0!important;transform-origin:50% 14%!important}
+html[lang] .cv .cap .mast{position:static;display:block;width:86%;height:auto;margin:0 auto calc(var(--u)*2.4)}
+html[lang] body:not(.wide) .cv .cap{padding:calc(var(--u)*12) calc(var(--u)*5) calc(var(--u)*4.4);background:linear-gradient(0deg,rgba(2,8,16,.94),rgba(2,8,16,.72) 55%,rgba(2,8,16,.4) 82%,transparent)}
+html[lang] body:not(.wide) .cv h1{font-size:calc(var(--u)*6);text-align:center;white-space:nowrap}
+html[lang] body:not(.wide) .cv ul{font-size:calc(var(--u)*3.7);line-height:1.42;margin-top:calc(var(--u)*1.6)}
+html[lang] body:not(.wide) .cv .ft{margin-top:calc(var(--u)*2)}
+@media(max-height:680px){html[lang] body.single:not(.wide) .cv .cap .mast{width:76%}}
+/* широка сторінка (комп'ютер): кадр трохи менший, щоб уміщалися Орден, салюти й Дюк; краї м'яко тануть у ніч */
+.wide .cv{background:linear-gradient(#050914,#0a1226 45%,#120d0c 75%)}
+.wide .cv .wo{left:7%!important;width:86%!important;object-position:50% 0!important;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+html[lang] .wide .cv .cap{padding:calc(var(--u)*8) calc(var(--u)*5) calc(var(--u)*3);background:linear-gradient(0deg,rgba(2,8,16,.94),rgba(2,8,16,.7) 55%,transparent)}
+html[lang] .wide .cv .cap .mast{width:56%;margin-bottom:calc(var(--u)*1.2)}
+html[lang] .wide .cv h1{font-size:calc(var(--u)*4.8);max-width:none;text-align:center;white-space:nowrap}
+html[lang] .wide .cv ul{flex-direction:row;justify-content:space-between;gap:0;font-size:calc(var(--u)*1.88);margin-top:calc(var(--u)*1.2)}html[lang=fr] .wide .cv ul{font-size:calc(var(--u)*1.8)}
+html[lang] .wide .cv ul li+li::before{display:block;left:calc(var(--u)*-1.25);top:.62em;width:calc(var(--u)*.5);height:calc(var(--u)*.5);border-radius:50%}

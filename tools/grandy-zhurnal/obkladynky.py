@@ -5,7 +5,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright as PW
 J = "zhurnal-grandy-odesy/"; C = "embassy/zhurnaly/covers/"
 with PW() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     for l in ("uk", "en"):
         c = b.new_context(viewport={"width": 560, "height": 969}); c.route("**/fonts.g*", lambda r: r.abort()); g = c.new_page()
         g.goto(f"http://127.0.0.1:8123/{J}?lang={l}", wait_until="domcontentloaded"); g.wait_for_timeout(2500)
