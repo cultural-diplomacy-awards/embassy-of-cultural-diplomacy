@@ -20,7 +20,7 @@
   st.textContent =
     ".btn-plk,nav.menu a.nplk{position:relative;overflow:hidden;background:linear-gradient(180deg,#3a5fd0 0%,#1d3a9a 55%,#122667 100%);color:#fff4d2;border:1.5px solid #f0d696;" +
     "box-shadow:0 12px 30px rgba(40,80,200,.42),0 0 0 1px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3);text-shadow:0 1px 2px rgba(0,0,0,.35)}" +
-    ".btn-plk::after,nav.menu a.nplk::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:plkGloss 5s ease-in-out 2.5s infinite;pointer-events:none}" +
+    ".btn-plk::after,nav.menu a.nplk::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);display:none;pointer-events:none}" +
     "@keyframes plkGloss{0%,62%{left:-60%}100%{left:130%}}" +
     ".btn-plk:hover,nav.menu a.nplk:hover{filter:brightness(1.1);color:#fff}" +
     ".btn-plk svg{width:24px;height:24px;flex:none;color:#f0d696}" +

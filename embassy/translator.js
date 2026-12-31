@@ -58,7 +58,7 @@
   var st = document.createElement("style");
   st.textContent =
     ".btn-tr,nav.menu a.ntr{position:relative;overflow:hidden;background:linear-gradient(180deg,#8e4fc4 0%,#5b2590 55%,#3a1463 100%);color:#fff4d2;border:1.5px solid #f0d696;box-shadow:0 12px 30px rgba(120,60,190,.42),0 0 0 1px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3);text-shadow:0 1px 2px rgba(0,0,0,.35)}" +
-    ".btn-tr::after,nav.menu a.ntr::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:trGloss 5s ease-in-out 3.5s infinite;pointer-events:none}" +
+    ".btn-tr::after,nav.menu a.ntr::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);display:none;pointer-events:none}" +
     "@keyframes trGloss{0%,62%{left:-60%}100%{left:130%}}" +
     ".btn-tr:hover,nav.menu a.ntr:hover{filter:brightness(1.1);color:#fff}" +
     ".btn-tr svg{width:24px;height:24px;flex:none;color:#f0d696}.btn-tr span,nav.menu a.ntr span{white-space:nowrap}" +

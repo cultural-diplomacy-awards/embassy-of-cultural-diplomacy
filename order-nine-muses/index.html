@@ -135,7 +135,7 @@ em,i:not(.stairs i):not(.stairgo i){font-style:normal}
 @keyframes breathe{from{opacity:.45}to{opacity:1}}
 .disc{z-index:2}.ring9{z-index:3}
 .fx{position:absolute;inset:0;pointer-events:none;z-index:2}
-.sheen{position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 42%,rgba(255,250,230,.9) 50%,transparent 58%);mix-blend-mode:soft-light;animation:sheen 8s ease-in-out infinite}
+.sheen{position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 42%,rgba(255,250,230,.9) 50%,transparent 58%);mix-blend-mode:soft-light;display:none}
 @keyframes sheen{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
 .glint{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.2);opacity:0;background:radial-gradient(circle,#fff 0 5%,rgba(255,230,150,.95) 9%,transparent 30%),linear-gradient(0deg,transparent 48%,rgba(255,236,170,1) 50%,transparent 52%),linear-gradient(90deg,transparent 48%,rgba(255,236,170,1) 50%,transparent 52%);-webkit-mask:radial-gradient(circle,#000 12%,transparent 62%);mask:radial-gradient(circle,#000 12%,transparent 62%);filter:drop-shadow(0 0 3px rgba(255,170,40,.95));animation:glint 3.6s ease-in-out infinite}
 @keyframes glint{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}12%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(25deg)}26%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(45deg)}}
@@ -203,7 +203,7 @@ em,i:not(.stairs i):not(.stairgo i){font-style:normal}
 .almtx p{margin:20px 0 0;max-width:640px;font-size:clamp(18px,1.9vw,21px)}
 @media(max-width:820px){.almtx p{margin-left:auto;margin-right:auto}}
 .almgo{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:16px 34px 16px 22px;border-radius:999px;text-decoration:none;color:#1a1205;font:600 clamp(20px,2.2vw,25px)/1.1 "Cormorant Garamond",serif;letter-spacing:.02em;white-space:nowrap;background:linear-gradient(180deg,#fbeab8,#e2c07a 45%,#b8893a);border:1px solid #f6e3a8;box-shadow:0 0 0 4px rgba(216,181,106,.16),0 14px 40px -10px rgba(0,0,0,.8),0 0 40px rgba(241,220,160,.35);position:relative;overflow:hidden;animation:almglow 3.6s ease-in-out infinite}
-.almgo::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);animation:sheen 4.8s ease-in-out infinite;pointer-events:none}
+.almgo::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);display:none;pointer-events:none}
 .almgo svg{width:28px;height:28px;flex:none}
 .almgo:hover{filter:brightness(1.07)}.almgo:focus-visible{outline:2px solid #f1dca0;outline-offset:4px}
 .almtx .nt{display:block;margin-top:14px;color:var(--soft);font-size:17px}
@@ -950,7 +950,7 @@ addEventListener('pagehide',()=>ss.cancel())}}
 </script>
 
 <script src="../assets/autovideo.js?v=202612301730"></script>
-<script src="../assets/jewel.js?v=202612211900"></script>
+<script src="../assets/jewel.js?v=202612311000"></script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
 <script src="../assets/sites-nav.js?v=202612290858"></script>
 <script src="../assets/lyti/karta.js?v=202612301705"></script><script data-auto src="../assets/lyti/lyti.js?v=202612301705"></script>

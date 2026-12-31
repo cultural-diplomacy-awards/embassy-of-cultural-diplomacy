@@ -311,7 +311,7 @@
       ".snv-lib.snv-mag{background:linear-gradient(180deg,#b8324f 0%,#861a35 55%,#5c0e22 100%);color:#fff4d2;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1.5px #f0d696 inset}.snv-lib.snv-mag svg{color:#f0d696}" +
       ".snv-lib svg{flex:none;width:20px;height:20px}" +
       ".snv-lib span{white-space:nowrap;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:keep-all}" +
-      ".snv-lib::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:snvLibGloss 5s ease-in-out infinite;pointer-events:none}" +
+      ".snv-lib::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);display:none;pointer-events:none}" +
       "@keyframes snvLibGloss{0%,62%{left:-60%}100%{left:130%}}" +
       /* телефон: обидві кнопки однакові, поруч; назва у два рядки цілими словами */
       "@media(max-width:520px){.snv-libwrap{gap:8px}.snv-lib{flex:1 1 0;max-width:190px;justify-content:center;gap:7px;padding:8px 10px;font-size:12.5px;line-height:1.2;text-align:left}.snv-lib span{white-space:normal}}";

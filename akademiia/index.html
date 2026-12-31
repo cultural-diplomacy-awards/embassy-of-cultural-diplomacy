@@ -348,7 +348,7 @@ let q=0;const go=t=>{requestAnimationFrame(go);if(!on||t-q<30)return;const d=Mat
 </script>
 <script src="../assets/jewel3d.js?v=202612290100"></script>
 <script src="../assets/sites-nav.js?v=202612291500"></script><script src="../assets/lyti/karta.js?v=202612301705"></script><script data-auto src="../assets/lyti/lyti.js?v=202612301705"></script>
-<script src="../embassy/zhurnaly/live.js?v=202612301730"></script><script>/* живий Платон при вході: на телефоні високий, на комп’ютері широкий, сам запускається, завжди по колу */
+<script src="../embassy/zhurnaly/live.js?v=202612311000"></script><script>/* живий Платон при вході: на телефоні високий, на комп’ютері широкий, сам запускається, завжди по колу */
 {const v=document.getElementById("vkhid"),m=matchMedia("(max-aspect-ratio:1/1)");let on=0;v.muted=true;const go=()=>{if(!on){v.pause();return}const u=m.matches?"platon-vkhid.mp4?v=1":"platon-shyr.mp4?v=1";if(v.getAttribute("src")!==u)v.src=u;if(v.paused&&!document.hidden)v.play().catch(()=>{})};
 new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;go()},{rootMargin:"2600px 0px"}).observe(document.getElementById("top"));v.addEventListener("canplay",go);m.addEventListener("change",go);["pointerdown","touchend","scroll"].forEach(e=>addEventListener(e,go,{passive:true}));document.addEventListener("visibilitychange",go)}</script>
 </body></html>

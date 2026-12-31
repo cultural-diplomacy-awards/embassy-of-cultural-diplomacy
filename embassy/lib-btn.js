@@ -21,7 +21,7 @@
     /* спільний вигляд: смарагд, золота облямівка, кремово-золотий напис, відблиск */
     ".btn-lib,nav.menu a.nlib{position:relative;overflow:hidden;background:linear-gradient(180deg,#23a07b 0%,#0f6b52 55%,#0a4f3c 100%);color:#fff4d2;border:1.5px solid #f0d696;" +
     "box-shadow:0 12px 30px rgba(18,140,104,.42),0 0 0 1px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3);text-shadow:0 1px 2px rgba(0,0,0,.35)}" +
-    ".btn-lib::after,nav.menu a.nlib::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:libGloss 5s ease-in-out infinite;pointer-events:none}" +
+    ".btn-lib::after,nav.menu a.nlib::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);display:none;pointer-events:none}" +
     "@keyframes libGloss{0%,62%{left:-60%}100%{left:130%}}" +
     ".btn-lib:hover,nav.menu a.nlib:hover{filter:brightness(1.1);color:#fff}" +
     ".btn-lib svg{width:22px;height:22px;flex:none;color:#f0d696}" +

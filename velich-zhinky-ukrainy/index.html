@@ -59,7 +59,7 @@ p{margin:0 0 14px}a{color:inherit}
 .btn.ghost{color:var(--head);background:var(--foil);isolation:isolate}
 .btn.ghost::before{content:"";position:absolute;z-index:-1;inset:1.5px;background:var(--gb,#fbf4ff);clip-path:inherit}
 #top .btn.ghost{--gb:#3a0d70;color:#fff}
-.btn.gold::after,.alm-btn::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:26%;background:linear-gradient(90deg,#fff0,#ffffffd0,#fff0);transform:skewX(-20deg);animation:gl 5.5s ease-in-out infinite}
+.btn.gold::after,.alm-btn::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:26%;background:linear-gradient(90deg,#fff0,#ffffffd0,#fff0);transform:skewX(-20deg);display:none}
 @keyframes gl{0%,60%{left:-40%}100%{left:130%}}
 .btn:focus-visible{outline:0;box-shadow:inset 0 0 0 4px #7a22b8}
 .btn[disabled]{opacity:.65}
@@ -221,8 +221,8 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
 .hr-p img{display:block;width:100%;height:auto}
 .hr-g,.hr-l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .hr-g{-webkit-mask:url(hramota-gold.webp) 0 0/100% 100%;mask:url(hramota-gold.webp) 0 0/100% 100%}
-.hr-g::before{content:"";position:absolute;inset:-60% -150%;background:repeating-linear-gradient(115deg,#fff0 0 9%,#ffe08a70 13%,#fff6c8b0 15%,#ffe08a70 17%,#fff0 21% 25%);animation:hrGold 9s linear infinite}
-.hr-l::before{content:"";position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(90deg,#fff0,#fffffff0,#fff0);opacity:.36;transform:translateX(-160%) skewX(-18deg);animation:hrLight 7s ease-in-out infinite}
+.hr-g::before{content:"";position:absolute;inset:-60% -150%;background:repeating-linear-gradient(115deg,#fff0 0 9%,#ffe08a70 13%,#fff6c8b0 15%,#ffe08a70 17%,#fff0 21% 25%);display:none}
+.hr-l::before{content:"";position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(90deg,#fff0,#fffffff0,#fff0);opacity:.36;transform:translateX(-160%) skewX(-18deg);display:none}
 .hr .twk.s::before,.hr .twk.s::after,.hr .twk.s i{animation-duration:3.1s;animation-delay:var(--d)}
 .hr .twk{mix-blend-mode:normal}
 .hr figcaption{max-width:34em;margin:44px auto 0;font:500 clamp(23px,2.6vw,30px)/1.32 var(--serif);color:var(--gold);text-wrap:balance}
@@ -704,7 +704,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 </script>
 <script src="../assets/star-tap.js?v=202612290858"></script>
 <script src="../assets/hymn.js"></script>
-<script src="../assets/jewel.js?v=202612211900"></script>
+<script src="../assets/jewel.js?v=202612311000"></script>
 <script src="../assets/stone-sparkle.js?v=202612280205"></script>
 <script src="../assets/jewel3d.js?v=202612280235"></script>
 <script src="../assets/sites-nav.js?v=202612290858"></script>
@@ -739,6 +739,6 @@ starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612281430',langs
 })();
 </script>
 <script src="../assets/autovideo.js?v=202612301730"></script>
-<script src="../embassy/zhurnaly/live.js?v=202612301730"></script><script src="../assets/lyti/karta.js?v=202612301705"></script><script data-auto src="../assets/lyti/lyti.js?v=202612301705"></script>
+<script src="../embassy/zhurnaly/live.js?v=202612311000"></script><script src="../assets/lyti/karta.js?v=202612301705"></script><script data-auto src="../assets/lyti/lyti.js?v=202612301705"></script>
 </body>
 </html>

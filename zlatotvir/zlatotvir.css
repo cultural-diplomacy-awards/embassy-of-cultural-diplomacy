@@ -65,7 +65,7 @@ h1,h2{font-family:var(--serif);font-weight:800;line-height:1.02;text-wrap:balanc
 .cv .cap{padding:calc(var(--u)*30) calc(var(--u)*6) calc(var(--u)*6);background:linear-gradient(0deg,rgba(3,8,40,.95),rgba(3,8,40,.62) 50%,transparent)}
 .cv h1{font-size:calc(var(--u)*11.6)}.cv ul{list-style:none;padding:0;margin-top:calc(var(--u)*3.4);font-size:calc(var(--u)*4.5);font-weight:600;line-height:1.5}
 .cv ul li{padding-left:calc(var(--u)*5);position:relative}.cv ul li::before{content:"";position:absolute;left:0;top:.62em;width:calc(var(--u)*3);height:calc(var(--u)*.6);background:#ffd45e}
-.cv .gl,.bk .gl{background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.42) 49%,rgba(255,255,255,.08) 54%,transparent 55%);background-size:300% 100%;animation:gl 7s ease-in-out infinite}
+.cv .gl,.bk .gl{background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.42) 49%,rgba(255,255,255,.08) 54%,transparent 55%);background-size:300% 100%;display:none}
 @keyframes gl{0%,20%{background-position:100% 0}75%,100%{background-position:0 0}}
 .bk{background:#0a1a55;color:#fff}.bk .mast{position:absolute;left:14%;width:72%;top:12%;fill:#fff}.bk .q{position:absolute;left:8%;right:8%;top:calc(12% + var(--u)*24);text-align:center;font:500 italic calc(var(--u)*7.4)/1.2 var(--serif)}
 .bk .sm{position:absolute;left:8%;right:8%;bottom:calc(var(--u)*7);text-align:center;font-size:calc(var(--u)*3.4);line-height:1.5}

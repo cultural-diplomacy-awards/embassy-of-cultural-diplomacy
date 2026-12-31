@@ -54,7 +54,7 @@ html{scroll-padding-top:130px}
 .au{background:var(--au);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:au 9s ease-in-out infinite alternate;padding-bottom:.12em}
 @keyframes au{to{background-position:100% 0}}
 .b{position:relative;overflow:hidden;border-radius:3px;min-height:56px;padding:12px 32px}.b.g{background:var(--au);background-size:160% 100%}
-.b:not(.o)::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);transform:translateX(-110%);animation:sw 6s ease-in-out infinite}
+.b:not(.o)::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);transform:translateX(-110%);display:none}
 @keyframes sw{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
 .hero{min-height:calc(100svh - 120px)}.hero>img{animation:zo 24s ease-in-out infinite alternate;transform-origin:50% 40%}@keyframes zo{to{transform:scale(1.07)}}
 .hero h1 svg{width:min(660px,100%)}.hero .big{color:#fff}
