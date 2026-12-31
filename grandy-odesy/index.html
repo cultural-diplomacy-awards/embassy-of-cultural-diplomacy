@@ -112,6 +112,10 @@ main>section:nth-of-type(even){background:#0a2340}
 .stp a{display:block;text-decoration:none;color:#20304a}.stp a::before{content:"";display:block;height:20px;background:linear-gradient(#a9a498,#f1ebdd);clip-path:polygon(2.6% 0,97.4% 0,100% 100%,0 100%)}
 .stp a>span{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:7px 12px;background:linear-gradient(#b9b2a3,#8d8779);box-shadow:inset 0 -5px 9px #0004;font:700 clamp(19px,2.6vw,27px)/1.1 "Cormorant Garamond","FreeSerif",Georgia,serif}.stp b{color:#6d4508}
 .stp .g a>span{min-height:80px;color:#2f1a03;font-size:clamp(27px,4.4vw,44px);background:linear-gradient(#fff0bd,#e2ae4e 48%,#b27a26);animation:img 2.6s ease-in-out infinite}@keyframes img{50%{box-shadow:0 0 34px #ffcf6bcc,inset 0 0 18px #fff6}}
+.stp li{position:relative}.stp a>.gr{padding-left:var(--f);white-space:nowrap}@media(max-width:600px){.stp a>.gr{font-size:17px;gap:7px;padding-right:4px;padding-left:96px}}.stp{--f:clamp(112px,16vw,170px)}
+.stp .fig{position:absolute;z-index:3;left:14px;bottom:88px;width:calc(var(--f) - 14px);aspect-ratio:1/1.9;border-radius:999px 999px 6px 6px;padding:6px;background:linear-gradient(135deg,#fff3c4,#d99f3c 25%,#ffe9a8 50%,#b87a22 75%,#ffe39a);box-shadow:0 0 30px #ffcf6b88,0 14px 18px #0008;display:block}
+.stp .fig i{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;border-radius:inherit;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2f6cb8,#123064 55%,#061129);box-shadow:inset 0 0 0 2px #6b430f}
+.stp .fig img{width:94%;filter:drop-shadow(0 0 12px #ffcf6b);animation:fgo 4s ease-in-out infinite}.stp .fig .ph{width:100%;height:70%;object-fit:cover;object-position:50% 15%;filter:none;animation:none}.stp .fig .ph+img{width:62%;margin-top:-22%}@keyframes fgo{50%{transform:scale(1.06);filter:drop-shadow(0 0 22px #ffe08a)}}
 .stp .m{color:#ffd98c;font-size:26px;line-height:1.1;letter-spacing:.3em}</style>
 <section class="imn" id="imena"><h2 data-lyti data-lyti-max="84" data-t="skH"></h2><p class="zv" data-t="skZ"></p><p class="d" data-t="skD"></p><ol class="stp" id="stp"></ol><a class="btn" data-sk="imena" data-t="skB"></a></section>
 <section class="hero" id="orden1"><canvas id="sky" aria-hidden="true"></canvas><canvas class="slt" id="salut0" aria-hidden="true"></canvas>
@@ -226,7 +230,7 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:96vw}dialog::bac
 .bk .c{position:absolute;inset:0;border-radius:3px 9px 9px 3px;background:radial-gradient(circle at 45% 35%,#127394,#0a3f6b 60%,#062a4e);box-shadow:inset 12px 0 14px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.4),30px 34px 50px rgba(0,6,20,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;font:700 24px/1.1 "Cormorant Garamond",serif}.bk .c::before{content:"";position:absolute;inset:14px 14px 14px 26px;border:2px solid #d9ab54;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px rgba(217,171,84,.5)}.bk .c img{width:62%}.bk .c small{font-size:17px;font-weight:600}.bk .p{position:absolute;top:5px;bottom:5px;right:-1px;width:34px;background:repeating-linear-gradient(90deg,#f0d38a 0 1px,#b98a38 1px 3px);transform:rotateY(90deg);transform-origin:100% 50%}
 @media(max-width:760px){.alm{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="holders"><div class="w"><h2 data-t="hoH"></h2><div class="kav"><button type="button" id="zoom"><img src="gramota.jpg" width="1240" height="1754" loading="lazy" data-alt="grA"></button><div data-t="hoP"></div></div><div class="as" id="radio"><h2 data-t="raH"></h2><p class="big" data-t="raB"></p><div class="vwide"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="../media/radio-ua-chicago.jpg" src="../media/radio-ua-chicago.mp4"></video></div></div></div></section>
+<section id="holders"><div class="w"><h2 data-t="hoH"></h2><div class="kav"><button type="button" id="zoom"><img src="gramota.jpg" width="1240" height="1754" loading="lazy" data-alt="grA"></button><div><div data-t="hoP"></div><a class="btn" style="margin-top:20px" data-lau="valerii-kuznetsov" data-t="hoL"></a></div></div><div class="as" id="radio"><h2 data-t="raH"></h2><p class="big" data-t="raB"></p><div class="vwide"><video data-auto data-snd data-full muted loop playsinline preload="none" poster="../media/radio-ua-chicago.jpg" src="../media/radio-ua-chicago.mp4"></video></div></div></div></section>
 <section id="almanac"><div class="w alm"><div class="bk"><a data-alm><span class="p"></span><span class="c"><img src="order.webp" alt=""><span data-t="bkT"></span><small data-t="bkS"></small></span></a></div><div><h2 data-t="alH"></h2><p style="margin:18px 0 26px;font-size:18px" data-t="alP"></p><a class="btn" data-alm data-t="alB"></a></div></div></section>
 
 <style>
@@ -251,13 +255,13 @@ footer{background:#052c4c;text-align:center;padding:34px 18px 44px;position:rela
 
 <script src="content.js?v=202612211540"></script>
 <script src="../assets/star-tap.js?v=202612290858"></script>
-<script src="skhody/imena.js?v=202612311400"></script>
+<script src="skhody/imena.js?v=202612311500"></script>
 <script>
 {
 const ALMANAC="knyha/";
 const O="<span class='nw'>",C="</span>";
 const T={uk:{
-skG:"На кожну зі 192 сходинок стає лауреат Ордена, і його ім’я сяє на ній золотом.",skH:"Кожна сходинка має ім’я",skZ:"На кожну зі 192 сходинок стає лауреат Ордена «Гранди Одеси», і його ім’я заноситься на неї золотом.",skD:"Від морської хвилі до самого Дюка веде цей величний шлях. Кожен, хто піднімається ним, читає імена людей, чиї діла звеличили Місто, і шанобливо вклоняється їм. Торкніться сходинки, і Ви станете поруч із Грандом.",skB:"Подивитися імена лауреатів",skF:"Чекає на Гранда",skY:"Тут буде Ваше ім’я",skT:"Біля Дюка",
+skG:"На кожну зі 192 сходинок стає лауреат Ордена, і його ім’я сяє на ній золотом.",skH:"Кожна сходинка має ім’я",skZ:"На кожну зі 192 сходинок стає лауреат Ордена «Гранди Одеси», і його ім’я заноситься на неї золотом.",skD:"Від морської хвилі до самого Дюка веде цей величний шлях. Кожен, хто піднімається ним, читає імена людей, чиї діла звеличили Місто, і шанобливо вклоняється їм. Торкніться лауреата, і відкриється його особиста сторінка.",skB:"Подивитися імена лауреатів",hoL:"Особиста сторінка лауреата",skF:"Чекає на Гранда",skY:"Тут буде Ваше ім’я",skT:"Біля Дюка",
 title:"Всесвітній Орден «Гранди Одеси»",brand:"Гранди Одеси",menu:["Одеса","Аркадія","Орден","Номінації","Кавалери","Альманах","Участь"],
 org:"ГО «Посольство культурної дипломатії»",h1:"<span class=a>Всесвітній Орден</span><span>«Гранди Одеси»</span>",
 lead:"Найвища шана людям, чиє життя стало окрасою Міста, чия праця примножила його красу, силу й добре ім'я у світі.",cta1:"Стати Грандом",cta2:"Відкрити альманах",alt:"Знак Всесвітнього Ордена «Гранди Одеси»",
@@ -273,7 +277,7 @@ roH:"Шлях до титулу",ceH:"Кредо Гранда",
 joH:"Запрошення до сузір'я Грандів",joP:"<p>Вельмишановні творці, цілителі, наставники, зодчі, меценати! Ваше життя вже стало прекрасною сторінкою одеського літопису. Дозвольте нам вписати її золотом.</p><p>Щоб подати кандидатуру або дізнатися подробиці, напишіть нам у Viber чи на електронну пошту.</p><p class=fin>Одеса велична своїми людьми.<br>Одеса велична Вами!</p>",
 fo1:"Міжнародна Премія та Всесвітній Орден «Гранди Одеси»",fo2:"ГО «Посольство культурної дипломатії»",fo3:"Сайт Посольства",snd:"Шум моря",phA:"Узбережжя Одеси з висоти: море, пляж і причал",cred:"Узбережжя Одеси"
 },en:{
-skG:"On each of the 192 steps stands a laureate of the Order, whose name shines upon it in gold.",skH:"Every step has a name",skZ:"On each of the 192 steps stands a laureate of the Order “Grandees of Odessa”, and his or her name is inscribed upon it in gold.",skD:"This majestic path leads from the sea wave to the Duke himself. All who climb it read the names of people whose deeds have exalted the City, and bow to them in reverence. Touch a step, and you will stand beside a Grandee.",skB:"See the names of the laureates",skF:"Awaits a Grandee",skY:"Your name will be here",skT:"Beside the Duke",
+skG:"On each of the 192 steps stands a laureate of the Order, whose name shines upon it in gold.",skH:"Every step has a name",skZ:"On each of the 192 steps stands a laureate of the Order “Grandees of Odessa”, and his or her name is inscribed upon it in gold.",skD:"This majestic path leads from the sea wave to the Duke himself. All who climb it read the names of people whose deeds have exalted the City, and bow to them in reverence. Touch a laureate, and his or her personal page will open.",skB:"See the names of the laureates",hoL:"The laureate’s personal page",skF:"Awaits a Grandee",skY:"Your name will be here",skT:"Beside the Duke",
 title:"World Order “Grandees of Odessa”",brand:"Grandees of Odessa",menu:["Odesa","Arcadia","The Order","Nominations","Holders","Almanac","Take part"],
 org:"NGO “Embassy of Cultural Diplomacy”",h1:"<span class=a>World Order</span><span style='font-size:.86em'>“Grandees</span><span style='font-size:.86em'>of Odessa”</span>",
 lead:"The highest honour for people whose lives have adorned the City and whose labour has multiplied its beauty, its strength and its good name in the world.",cta1:"Become a Grandee",cta2:"Open the almanac",alt:"Insignia of the World Order “Grandees of Odessa”",
@@ -317,7 +321,7 @@ let L="uk";
 const lang=l=>{L=l;const t=T[l],n={uk:0,en:1,sky:2}[l];document.documentElement.lang=l==="sky"?GO_SKY.l:l;document.title=t.title;
 $$("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);$$("[data-alt]").forEach(e=>e.alt=t[e.dataset.alt]);$("#film").setAttribute("aria-label",t.phA);
 {const H=GRANDY[l==="en"?1:0],K=H.length,q=l==="en"?"en":"uk",a=[[192,t.skT],0,[K+3,t.skF],[K+2,t.skF],[K+1,t.skY]];for(let i=Math.min(K,5);i>0;i--)a.push([i,l==="sky"&&t.skN&&t.skN[i-1]||H[i-1][0]+" "+H[i-1][1],1]);
-$("#stp").innerHTML=a.map((x,i)=>`<li class="${x?x[2]?"g":"":"m"}" style="--w:${62+38*i/(a.length-1)}%;--i:${a.length-1-i}">${x?`<a href="skhody/?lang=${q}#s${x[0]}"><span><b>${x[0]}</b>${x[1]}</span></a>`:"• • •"}</li>`).join("");$$("[data-sk]").forEach(e=>e.href="skhody/?lang="+q+"#"+e.dataset.sk)}
+$("#stp").innerHTML=a.map((x,i)=>`<li class="${x?x[2]?"g":"":"m"}" style="--w:${62+38*i/(a.length-1)}%;--i:${a.length-1-i}">${x?`<a href="${x[2]?`../laureates/${H[x[0]-1][4]}/?lang=${q}`:`skhody/?lang=${q}#s${x[0]}`}">${x[2]?`<em class="fig"><i>${H[x[0]-1][5]?`<img class="ph" src="../laureates/${H[x[0]-1][4]}/${H[x[0]-1][5]}" alt="">`:""}<img src="order.webp" alt=""></i></em>`:""}<span class="${!x[2]&&x[0]<192?"gr":""}"><b>${x[0]}</b>${x[1]}</span></a>`:"• • •"}</li>`).join("");$$("[data-lau]").forEach(e=>e.href="../laureates/"+e.dataset.lau+"/?lang="+q);$$("[data-sk]").forEach(e=>e.href="skhody/?lang="+q+"#"+e.dataset.sk)}
 $("#menu").innerHTML=t.menu.map((m,i)=>`<a href="#${IDS[i]}">${m}</a>`).join("");
 $("#sl").innerHTML=GO.sym.map((s,i)=>`<li><button type="button" data-s="${i}"><h3>${s[2+n][0]}</h3><p>${s[2+n][1]}</p></button></li>`).join("");
 $$(".hs").forEach((b,i)=>b.setAttribute("aria-label",GO.sym[i][2+n][0]));
@@ -337,7 +341,7 @@ $(".lang").addEventListener("click",e=>e.target.dataset.l&&lang(e.target.dataset
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){$("#imena").classList.add("on");o.disconnect()}}),{rootMargin:"0px 0px -4% 0px"}).observe($("#stp"));
 let s0="uk";try{if(localStorage.getItem("kd-lang")==="en")s0="en"}catch(e){}
 if(/[?&]lang=en/.test(location.search))s0="en";lang(s0);
-starTap({mark:"#hm",key:"grandSky",base:"sky",file:"ad-astra.js?v=202612311400",langs:".lang",get:()=>L,set:lang,
+starTap({mark:"#hm",key:"grandSky",base:"sky",file:"ad-astra.js?v=202612311500",langs:".lang",get:()=>L,set:lang,
 ready:()=>{if(!window.GO_SKY)return false;T.sky=GO_SKY.t;NP.forEach((q,i)=>q.push(GO_SKY.np[i]));CH.forEach((q,i)=>q.push(GO_SKY.ch[i]))}});
 /* грамота */
 $("#zoom").onclick=()=>$("#dlg").showModal();$("#dlg").onclick=()=>$("#dlg").close();
