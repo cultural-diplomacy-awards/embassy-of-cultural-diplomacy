@@ -1,7 +1,7 @@
 /* Полиця «Журнали» на фасаді Посольства, одразу під альманахами (#mags). Обкладинки — zhurnaly/covers/<cv>-uk|en.webp.
    Новий журнал — додати рядок тут і в MAGS у zhurnaly/index.html. Назва литими літерами (assets/lyti) мовою сайту. */
 (function(){
-var M=[["arkadiia","../akademiia/zhurnal/","«Академія Аркадія»","Academy Arcadia"],["kulturna","../kulturna-dyplomatiia/","«Культурна дипломатія»","Cultural Diplomacy"],["zlatotvir","../zlatotvir/","«Златотвір»","Zlatotvir"],["rytm","../rytm/","«Ритм»","Rytm"],["hippokrat","../hippokrat/","«Гіппократ»","Hippocrates"]];
+var M=[["grandy","../zhurnal-grandy-odesy/","«Гранди Одеси»","Grandees of Odesa"],["arkadiia","../akademiia/zhurnal/","«Академія Аркадія»","Academy Arcadia"],["kulturna","../kulturna-dyplomatiia/","«Культурна дипломатія»","Cultural Diplomacy"],["zlatotvir","../zlatotvir/","«Златотвір»","Zlatotvir"],["rytm","../rytm/","«Ритм»","Rytm"],["hippokrat","../hippokrat/","«Гіппократ»","Hippocrates"]];
 var T={uk:"Журнали",crh:"Mecmualar",en:"Magazines",de:"Zeitschriften",fr:"Magazines",es:"Revistas",it:"Riviste",pt:"Revistas",pl:"Czasopisma",nl:"Tijdschriften",ro:"Reviste","ro-MD":"Reviste",cs:"Časopisy",tr:"Dergiler",ka:"ჟურნალები",hy:"Ամսագրեր",he:"מגזינים",ar:"المجلات",hi:"पत्रिकाएँ",zh:"杂志","zh-TW":"雜誌",ja:"雑誌",ko:"잡지",no:"Magasiner",fi:"Aikakauslehdet",sv:"Tidskrifter",bg:"Списания",hu:"Folyóiratok",az:"Jurnallar",lt:"Žurnalai",lv:"Žurnāli",et:"Ajakirjad",da:"Magasiner",sk:"Časopisy",el:"Περιοδικά",hr:"Časopisi",sl:"Revije",ga:"Irisí",mt:"Rivisti",lb:"Zäitschrëften",ca:"Revistes",is:"Tímarit",sq:"Revista",mk:"Списанија",bs:"Časopisi",cnr:"Časopisi"};
 var box=document.getElementById("mags"),h=document.getElementById("magsH");if(!box||!h)return;
 function upd(){

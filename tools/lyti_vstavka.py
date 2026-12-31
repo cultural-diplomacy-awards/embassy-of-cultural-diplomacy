@@ -2,7 +2,7 @@
 python3 tools/lyti_vstavka.py [версія]"""
 import subprocess, re, sys, os
 V = sys.argv[1] if len(sys.argv) > 1 else "202612301640"
-SKIP = re.compile(r"knyha|^tools/|^akademiia-arkadiia/|/skhody/|zrazok|premiia/video|^(rytm|hippokrat|kulturna-dyplomatiia|zlatotvir)/|akademiia/zhurnal|velich-zhinky-ukrainy/almanakh")
+SKIP = re.compile(r"knyha|^tools/|^akademiia-arkadiia/|/skhody/|zrazok|premiia/video|^(rytm|hippokrat|kulturna-dyplomatiia|zlatotvir|zhurnal-grandy-odesy)/|akademiia/zhurnal|velich-zhinky-ukrainy/almanakh")
 NOH1 = ("embassy/index.html", "velich-zhinky-ukrainy/index.html", "zhurnal/index.html", "zhurnal-hippokrat/index.html")
 n = 0
 for f in subprocess.run(["git", "ls-files", "*.html"], capture_output=True, text=True).stdout.split():
