@@ -189,3 +189,22 @@ html,body{background:#03141f}body{background:radial-gradient(ellipse at 50% 30%,
 .kc1 h2,.gc h2{color:#ffd98c;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-top:.08em;padding-bottom:.2em}
 .kc1 h2,.gc h2,.night h2,.sea h2,.rubin h2,.cap.dark h2{background-image:linear-gradient(178deg,#fff3c4 6%,#ffcf62 36%,#e0982c 62%,#ffdc8a 90%)!important;background-size:100% 1lh;filter:drop-shadow(0 .035em 0 #6b3606) drop-shadow(0 .03em .06em rgba(20,8,0,.6))}
 .bk .sm{font-size:calc(var(--u)*3.9);font-weight:600;color:#ffe9b5}
+/* живі малюнки рубрик (risunky.js) */
+.ris{display:block}.ris *{transform-box:view-box}.ris .zir circle{fill:#fff6dc}.ris .zir .z1{animation:zr 2.6s ease-in-out infinite}.ris .zir .z2{animation:zr 3.4s -1s ease-in-out infinite}@keyframes zr{50%{opacity:.15}}
+.ris .hv1{animation:hv 7s linear infinite}.ris .hv2{animation:hv 5s linear infinite reverse}@keyframes hv{to{transform:translateX(100px)}}
+.ris .prom{animation:ob 9s linear infinite}.ris .kr1{animation:ob 6s linear infinite}.ris .oberty{animation:ob 60s linear infinite}@keyframes ob{to{transform:rotate(360deg)}}.ris .prom,.ris .kr1{transform-box:fill-box;transform-origin:50% 50%}.ris .prom{transform-box:view-box;transform-origin:0 0}
+.ris .syai{animation:sy 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes sy{from{transform:scale(.85)}to{transform:scale(1.2)}}
+.ris .plyv{animation:pl 16s ease-in-out infinite alternate}@keyframes pl{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
+.ris .yid{animation:yi 24s ease-in-out infinite alternate}@keyframes yi{from{transform:translateX(230px)}to{transform:translateX(-230px)}}
+.cty .far{fill:#6d6391;opacity:.6}.cty .mid{fill:#152f5c}.cty .stp{fill:#8c9ec0}.cty .duk{fill:#f1c878}.cty .lit rect{fill:#ffdf8e}.cty .lit .w1,.cty .lit .w3{animation:zr 5s ease-in-out infinite}
+.ris .strich{animation:sr 9s linear infinite}@keyframes sr{to{transform:translateX(-280px)}}.ris .blym{animation:bl .5s steps(2) infinite}@keyframes bl{50%{opacity:.8}}
+.ris .par{animation:pr 3.2s ease-in-out infinite}.ris .p2{animation-delay:-1s}.ris .p3{animation-delay:-2s}@keyframes pr{0%{transform:translateY(26px);opacity:0}45%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.ris .kolyv{animation:ko 4s ease-in-out infinite alternate}@keyframes ko{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.ris .konf{animation:kf 6s linear infinite}.ris .k1{animation-duration:7.5s;animation-delay:-3s}.ris .k2{animation-duration:5.2s;animation-delay:-1.6s}.ris .k3{animation-duration:8s;animation-delay:-5s}@keyframes kf{to{transform:translate(30px,660px)}}
+.ris .duha{stroke-dasharray:100;animation:du 5s ease-in-out infinite}.ris .d1,.ris .d4{animation-delay:-.6s}.ris .d2,.ris .d5{animation-delay:-1.2s}@keyframes du{0%{stroke-dashoffset:100}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+/* вільні місця для інтерв’ю */
+.free{position:absolute;z-index:6;left:50%;bottom:calc(var(--u)*4);translate:-50% 0;white-space:nowrap;padding:calc(var(--u)*2) calc(var(--u)*5.4);border-radius:99px;background:linear-gradient(#fff0bd,#e0a63c);color:#2a1503;font-weight:700;font-size:calc(var(--u)*5);line-height:1.1;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*3) rgba(0,8,16,.6);animation:fre 1.8s ease-in-out infinite}.free.zan{background:#0b4a60;color:#ffe9b8;animation:none}
+@keyframes fre{50%{scale:1.07;box-shadow:0 0 calc(var(--u)*6) rgba(255,214,110,.9)}}.wide .free{font-size:calc(var(--u)*3.6);bottom:calc(var(--u)*2.4)}
+.plc .tag{align-self:flex-start}.plc .bd a:not(.lk){justify-content:space-between}.plc .bd a i{display:flex;gap:.25em;flex:none}.plc .bd svg{width:1.7em;fill:rgba(255,255,255,.2)}.plc .bd svg.on{fill:#ffcf62;animation:zg 2.4s ease-in-out infinite}.plc .bd svg.on:nth-child(2){animation-delay:-.8s}.plc .bd svg.on:nth-child(3){animation-delay:-1.6s}
+.plc .bd .note{font-size:.86em}.plc .bd a.lk{flex:none;border:0;color:#04202e;margin:0}.plb{display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin-top:.8em}.plc .bd .call{width:auto;font:700 1.1em var(--sans);color:#ffe09b;white-space:nowrap}
+@keyframes zg{50%{transform:scale(1.25);fill:#fff3c4}}

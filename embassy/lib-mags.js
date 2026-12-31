@@ -9,7 +9,7 @@ function upd(){
   if(window.Sky&&Sky.live)t=Sky.tr(t);
   if(h.textContent!==t)h.textContent=t;
   if(box.dataset.c===c)return;box.dataset.c=c;
-  box.innerHTML=M.map(function(m){var n=c==="uk"?m[2]:m[3];return '<div class="mg"><a href="'+m[1]+'?lang='+c+'" aria-label="'+n+'"><span class="pp"><video class="lv" src="zhurnaly/covers/'+m[0]+'-'+c+'.mp4?v=2" poster="zhurnaly/covers/'+m[0]+'-'+c+'.webp?v=2" width="552" height="920" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label="'+n+'"></video><i></i></span></a></div>'}).join("");
+  box.innerHTML=M.map(function(m){var n=c==="uk"?m[2]:m[3];return '<div class="mg"><a href="'+m[1]+'?lang='+c+'" aria-label="'+n+'"><span class="pp"><video class="lv" src="zhurnaly/covers/'+m[0]+'-'+c+'.mp4?v=3" poster="zhurnaly/covers/'+m[0]+'-'+c+'.webp?v=3" width="552" height="920" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label="'+n+'"></video><i></i></span></a></div>'}).join("");
 }
 upd();new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
