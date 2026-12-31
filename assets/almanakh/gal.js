@@ -56,7 +56,7 @@ function render(){
   const a=items(cur), x=a[idx], m=box.querySelector(".gm");
   const old=m.querySelector("video"); if(old){try{old.pause();}catch(e){}}
   if(x.t==="ph") m.innerHTML=`<img src="${esc(x.src)}" alt="${esc(cap(x))}">`;
-  else if(x.t==="vid") m.innerHTML=`<video autoplay muted loop controls playsinline preload="auto" poster="${esc(x.poster)}" style="aspect-ratio:${x.w}/${x.h}"><source src="${esc(x.src)}" type="video/mp4"></video>`,(v=>{v.muted=true;const p=v.play();p&&p.catch(()=>{});})(m.firstChild);
+  else if(x.t==="vid") m.innerHTML=`<video autoplay muted loop controls playsinline preload="auto" poster="${esc(x.poster)}" style="aspect-ratio:${x.w}/${x.h}"><source src="${esc(x.src)}" type="video/mp4"></video>`,(v=>{v.muted=!x.big;const p=v.play();p&&p.catch(()=>{if(!v.muted&&v.isConnected){v.muted=true;const q=v.play();q&&q.catch(()=>{});}});})(m.firstChild);
   else m.innerHTML=`<a class="fbcard" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="fbt">f</span><b>${T.fb}</b><small>${T.fbS}</small></a>`;
   box.querySelector(".gc").innerHTML=nwh(cap(x)||"");
   box.querySelector(".gn").textContent=a.length>1?`${idx+1} ${T.of} ${a.length}`:"";

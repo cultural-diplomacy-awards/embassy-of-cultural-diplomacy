@@ -390,3 +390,17 @@ body.sides.slim .nav .arrow{top:max(calc(50% - 26px),316px)}
 @media(max-width:350px){.bar{gap:3px;padding-left:8px;padding-right:8px}.bar a.back{padding-right:2px}.bar .ib{min-width:40px;padding:0 9px}.bar .lng button{min-width:36px;padding:0 5px}}
 body.sides .bar #mus{grid-row:4}
 body.sides .bar #share{grid-row:5}
+
+/* великий розворот із відео лауреатки (videos[].big) */
+.vyd{align-items:center;text-align:center}
+.vyd .eb{font:600 calc(var(--u)*2.5) Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold3);white-space:nowrap}
+.vyd h3{width:100%;margin-top:calc(var(--u)*2.4);font:700 calc(var(--u)*7.4)/1.08 "Cormorant Garamond","FreeSerif",serif;color:var(--blue)}
+.vyd h3 .ln{display:block;white-space:nowrap}
+.gth.bigv{width:calc(100% + var(--u)*8);height:auto;margin:calc(var(--u)*3) calc(var(--u)*-4) 0;padding:calc(var(--u)*1);border-radius:calc(var(--u)*1.4);z-index:2}
+.gth.bigv:hover,.gth.bigv:focus-visible{transform:none}
+.gth.bigv .gv{inset:calc(var(--u)*1);width:calc(100% - var(--u)*2);height:calc(100% - var(--u)*2)}
+.vyd .snd{margin-top:calc(var(--u)*2.4);font:600 calc(var(--u)*2.5) Montserrat,sans-serif;color:var(--gold3)}
+.vyd p{margin-top:calc(var(--u)*3.4);font:italic 600 calc(var(--u)*4.7)/1.36 "Cormorant Garamond","FreeSerif",serif;color:var(--ink,#2a2f45)}
+.vyd.por .pf{flex:1;min-height:0;width:100%;padding:calc(var(--u)*1.2);background:linear-gradient(135deg,#f7e3a3,#a87726 30%,#f0d38a 55%,#8a6220 80%,#e8c776);box-shadow:0 calc(var(--u)*1.5) calc(var(--u)*4) rgba(40,30,10,.35)}
+.vyd.por .pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.vyd.por h3{margin:calc(var(--u)*2.4) 0 calc(var(--u)*2);font-size:calc(var(--u)*6)}

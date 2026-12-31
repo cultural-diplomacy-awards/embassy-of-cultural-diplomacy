@@ -339,6 +339,9 @@ body .snv-chip,body .snv-card{background-color:#3a0d70d9}
         <span class="alm-btn">Відкрити альманах →</span>
       </div>
     </a>
+    <div id="pisnia" style="text-align:center;margin-top:48px"><h3 style="font-size:clamp(1.5rem,4vw,2.2rem);color:var(--blue)"><span class="ln" style="white-space:nowrap">Людмила Касьяненко</span></h3><p style="margin-top:6px"><span class="ln" style="white-space:nowrap">«Ти будеш щасливим зі мною»</span></p>
+    <video data-auto data-snd data-full muted loop playsinline preload="metadata" poster="../laureates/liudmyla-kasianenko/video-poster.jpg?v=202612312210" aria-label="Людмила Касьяненко, «Ти будеш щасливим зі мною»" style="display:block;width:100%;max-width:1000px;aspect-ratio:16/9;margin:24px auto 0;border-radius:18px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)"><source src="../laureates/liudmyla-kasianenko/pisnia.mp4?v=202612312210" type="video/mp4"></video>
+    <a class="alm-btn" style="margin-top:22px" href="../laureates/liudmyla-kasianenko/" onclick="this.href='../laureates/liudmyla-kasianenko/?lang='+(document.documentElement.lang==='en'?'en':'uk')">Сторінка лауреатки →</a></div>
   </div>
 </section>
 
@@ -711,7 +714,7 @@ if(document.fonts)document.fonts.ready.then(fitAll);
 <script>
 /* мова сторінки: УКР (основна) | ENG — словник i18n-en.js вантажиться лише після вибору англійської */
 (function(){
-const V='202612312200';let L='uk',DICT=null,loading=null;
+const V='202612312210';let L='uk',DICT=null,loading=null;
 try{const q=new URLSearchParams(location.search).get('lang');if(q)L=q==='uk'?'uk':'en';else if(localStorage.getItem('vzu-lang')==='en')L='en'}catch(e){}
 const TITLE_UK=document.title;
 const load=()=>loading||(loading=new Promise(r=>{if(window.VZU_EN){DICT=window.VZU_EN;r();return}const sc=document.createElement('script');sc.src='i18n-en.js?v='+V;sc.onload=()=>{DICT=window.VZU_EN||{};r()};sc.onerror=()=>{DICT={};r()};document.head.appendChild(sc)}));
@@ -735,7 +738,7 @@ if(L==='en')load().then(apply);
 const nz=document.getElementById('nazva'),H1=document.querySelector('.hero h1'),NH={1:433,2:599};
 const lit=()=>{const X=window.Sky&&Sky.live&&Sky.nazva,n=X?X[0]:L==='en'?2:1,f='nazva-'+n+'.webp';if(nz.getAttribute('src')!==f){nz.height=X?X[1]:NH[n];nz.src=f}};
 new MutationObserver(lit).observe(H1,{childList:true,subtree:true,characterData:true});new MutationObserver(lit).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lit();
-starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612312200',langs:'.slang',get:()=>L,set});
+starTap({mark:'#top .medal',key:'vzuSky',file:'ad-astra.js?v=202612312210',langs:'.slang',get:()=>L,set});
 })();
 </script>
 <script src="../assets/autovideo.js?v=202612301730"></script>

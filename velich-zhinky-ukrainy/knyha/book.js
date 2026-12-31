@@ -92,7 +92,9 @@ en:{
 }}[LANG];
 const AWARD=TX.AWARD;
 const FIRST_L=5; // перша ліва сторінка лауреатки
-const lauLeft=i=>FIRST_L+2*i;
+/* videos[].big у data.js — окремий розворот з великим відео одразу після розвороту лауреатки: ліворуч відео, праворуч світлина (portret) */
+const bigV=l=>(l.videos||[]).findIndex(v=>v.big);
+const lauLeft=i=>FIRST_L+2*i+2*L.slice(0,i).filter(l=>bigV(l)>=0).length;
 
 /* ---------- сторінки ---------- */
 const P=[];
@@ -106,7 +108,7 @@ P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i>${TX.p
 P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>${TX.toc}</h3><i class="orn"></i><ol style="${L.length>20?`--lh:1.06;--pd:0;--k:${Math.min(.95,24/L.length).toFixed(3)}`:""}">${L.map((l,i)=>
  `<li><a href="${PFX}${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});
 L.forEach((l,i)=>{
-  const n=lauLeft(i), gal=window.KGAL?KGAL.strip(l):"";
+  const n=lauLeft(i), bv=bigV(l), gal=window.KGAL&&bv<0?KGAL.strip(l):"";
   if(l.photo) P.push({cls:"paper back",slug:l.slug,html:`<div class="pg dip ph"><i class="frame"></i><div class="eb">${TX.ebPhoto(l)}</div>
    <div class="pic"><button type="button" data-zoom="${i}" data-kind="photo" aria-label="${TX.zoomPh}" style="aspect-ratio:${l.pw}/${l.ph};--ar:${(l.pw/l.ph).toFixed(4)}"><img data-src="${l.photo}" alt="${esc(TX.altPh(l))}"><span class="zoom">⤢</span></button></div>${gal}
    <div class="cap">${TX.cap(l)}<button type="button" class="gr" data-zoom="${i}">${TX.grBtn}</button></div><div class="folio">${n}</div></div>`});
@@ -121,6 +123,12 @@ L.forEach((l,i)=>{
    <div class="meta">${TX.meta(l)}</div>
    <div><a class="more" href="${TX.lauUrl(l)}" target="_blank" rel="noopener">${TX.more}</a></div></div>
    <div class="folio">${n+1}</div></div>`});
+  if(bv>=0){ const v=l.videos[bv], c=EN?v.cap_en:v.cap, t=EN?v.t_en:v.t_uk, e=EN?v.eb_en:v.eb, x=EN?v.txt_en:v.txt;
+    P.push({cls:"paper back",slug:l.slug,html:`<div class="pg vyd"><i class="frame"></i><div class="eb">${esc(e)}</div><h3>${t.map(s=>`<span class="ln fit">${esc(s)}</span>`).join("")}</h3><i class="orn"></i>
+     <button type="button" class="gth vid bigv" data-gal="${l.slug}" data-gi="${bv}" aria-label="${esc(c)}" style="aspect-ratio:${v.w}/${v.h}"><img data-src="${v.poster}" alt="${esc(c)}"><video class="gv" data-v="${v.src}" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></button>
+     <div class="snd">${EN?"Tap the video to hear the song":"Торкніться відео, щоб почути пісню"}</div><p>${esc(x)}</p><div class="folio">${n+2}</div></div>`});
+    P.push({cls:"paper front",slug:l.slug,html:`<div class="pg vyd por"><i class="frame"></i><div class="pf"><img data-src="${v.portret}" alt="${esc(l.given+" "+l.surname)}"></div>
+     <h3><span class="ln fit">${esc(l.given)}</span><span class="ln fit">${esc(l.surname)}</span></h3><div class="folio">${n+3}</div></div>`}); }
 });
 /* Гімн-Ода: окремий розворот перед фінальною сторінкою */
 const stz=(st,k)=>`<div class="st" data-n="${["I","II","III","IV"][k]}">${st.map(v=>`<span class="vl">${esc(v)}</span>`).join("")}</div>`;

@@ -151,6 +151,7 @@
   @media(max-width:1100px){.portrait.doc{width:360px}}
   @media(max-width:860px){.portrait.doc{width:min(460px,92vw);height:auto}.hero{padding-top:36px}}
 </style>
+<style>.video-sec{padding:64px 0 70px;background:#0d1b2e;color:#fff;text-align:center}.video-sec h2{color:#f1e9d6;font-size:clamp(1.8rem,4vw,2.8rem);margin-top:10px}.vcap{margin:18px auto 0;max-width:760px;font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.45;color:var(--gold-2)}</style>
 </head>
 <body>
 
@@ -181,6 +182,15 @@
       <div class="flags"><span>🇺🇦 🇺🇸</span><b data-t="countries">Україна – США</b></div>
       <p class="award-line" data-t="intro"></p>
     </div>
+  </div>
+</section>
+
+<section class="video-sec" id="video">
+  <div class="container">
+    <div class="eyebrow" data-t="vidEb"></div>
+    <h2 data-t="vidH"></h2>
+    <video data-auto data-snd data-full muted loop playsinline preload="metadata" poster="video-poster.jpg?v=202612312210" aria-label="Людмила Касьяненко, «Ти будеш щасливим зі мною»" style="display:block;width:100%;max-width:1000px;aspect-ratio:16/9;margin:24px auto 0;border-radius:18px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px rgba(201,164,92,.6)"><source src="pisnia.mp4?v=202612312210" type="video/mp4"></video>
+    <p class="vcap" data-t="vidP"></p>
   </div>
 </section>
 
@@ -243,6 +253,7 @@
 <script>
 const T = {
   uk: {
+    vidEb: "🎶 Час української пісні", vidH: "Ти будеш щасливим зі мною", vidP: "Людмила Касьяненко, заслужена артистка України, дарує світові чарівну українську пісню",
     dipEb: "📜 Грамота лауреатки", dipH: "Грамота Міжнародної премії «Велич Жінки України»", zoom: "🔍 Збільшити", download: "⬇️ Завантажити грамоту",
     brand: "Велич Жінки України", brandSub: "Міжнародна премія", back: "← До премії",
     eyebrow: "🌟 Лауреатка Міжнародної премії", countries: "Україна – США",
@@ -262,6 +273,7 @@ const T = {
     reasons: ["За неоціненний особистий внесок в українську поезію та музичне мистецтво, де натхненне слово і мелодія зливаються в єдину пісню душі;", "За осяйний талант поетеси й композиторки та високу сценічну майстерність, увінчану почесним званням «Заслужена артистка України»;", "За подвижницьке служіння Послом Української пісні в Америці, де її голос єднає серця по обидва береги океану;", "За утвердження величі української жінки у світовій культурі."]
   },
   en: {
+    vidEb: "🎶 The Hour of Ukrainian Song", vidH: "You Will Be Happy with Me", vidP: "Liudmyla Kasianenko, Honoured Artist of Ukraine, gives the world an enchanting Ukrainian song",
     dipEb: "📜 Laureate certificate", dipH: "Certificate of the International Award “Greatness of the Woman of Ukraine”", zoom: "🔍 Enlarge", download: "⬇️ Download certificate",
     brand: "Greatness of the Woman of Ukraine", brandSub: "International Award", back: "← To the Award",
     eyebrow: "🌟 Laureate of the International Award", countries: "Ukraine – USA",
@@ -281,6 +293,7 @@ const T = {
     reasons: ["For an invaluable personal contribution to Ukrainian poetry and the art of music, where the inspired word and melody merge into one song of the soul;", "For the radiant talent of a poet and composer and the high stage mastery crowned with the honorary title “Honoured Artist of Ukraine”;", "For devoted service as Ambassador of Ukrainian Song in America, where her voice unites hearts on both shores of the ocean;", "For upholding the greatness of the Ukrainian woman in world culture."]
   },
   de: {
+    vidEb: "🎶 Die Stunde des ukrainischen Liedes", vidH: "Du wirst mit mir glücklich sein", vidP: "Liudmyla Kasianenko, Verdiente Künstlerin der Ukraine, schenkt der Welt ein bezauberndes ukrainisches Lied",
     dipEb: "📜 Ehrenurkunde der Preisträgerin", dipH: "Ehrenurkunde des Internationalen Preises „Größe der Frau der Ukraine“", zoom: "🔍 Vergrößern", download: "⬇️ Urkunde herunterladen",
     brand: "Größe der Frau der Ukraine", brandSub: "Internationaler Preis", back: "← Zum Preis",
     eyebrow: "🌟 Preisträgerin des Internationalen Preises", countries: "Ukraine – USA",
@@ -300,6 +313,7 @@ const T = {
     reasons: ["Für den unschätzbaren persönlichen Beitrag zur ukrainischen Poesie und Musikkunst, in der das inspirierte Wort und die Melodie zu einem einzigen Lied der Seele verschmelzen;", "Für das strahlende Talent als Dichterin und Komponistin und die hohe Bühnenkunst, gekrönt mit dem Ehrentitel „Verdiente Künstlerin der Ukraine“;", "Für den hingebungsvollen Dienst als Botschafterin des ukrainischen Liedes in Amerika, wo ihre Stimme die Herzen an beiden Ufern des Ozeans vereint;", "Für die Behauptung der Größe der ukrainischen Frau in der Weltkultur."]
   },
   fr: {
+    vidEb: "🎶 L’Heure de la chanson ukrainienne", vidH: "Tu seras heureux avec moi", vidP: "Liudmyla Kasianenko, Artiste émérite d’Ukraine, offre au monde une chanson ukrainienne enchanteresse",
     dipEb: "📜 Diplôme d’honneur de la lauréate", dipH: "Diplôme d’honneur du Prix international « Grandeur de la Femme d’Ukraine »", zoom: "🔍 Agrandir", download: "⬇️ Télécharger le diplôme",
     brand: "Grandeur de la Femme d’Ukraine", brandSub: "Prix international", back: "← Vers le Prix",
     eyebrow: "🌟 Lauréate du Prix international", countries: "Ukraine – États-Unis",
@@ -354,6 +368,7 @@ setLang(T[start] ? start : "uk");
 <script src="../../assets/starsky.js?v=202612151800" data-mode="hero" data-target=".hero"></script>
 <script src="../../assets/jewel.js?v=202612311000"></script>
 <script src="../../assets/stone-sparkle.js?v=202612280205"></script>
+<script src="../../assets/autovideo.js?v=202612301730"></script>
 <script src="../../assets/sites-nav.js?v=202612290858"></script>
 <script src="../../assets/lyti/karta.js?v=202612301705"></script><script data-auto src="../../assets/lyti/lyti.js?v=202612301705"></script>
 </body>
