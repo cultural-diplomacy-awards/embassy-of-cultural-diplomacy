@@ -37,3 +37,5 @@ f-kapitan.jpg: Фото: Unsplash, CC0
 f-muzei.jpg: Одеський художній музей. Фото: Olga Kovalska, CC BY-SA 4.0
 f-arka1.jpg: Аркадія, вид на море. Фото: Юрій Квач, CC BY-SA 3.0
 f-arka2.jpg: Вечірня Аркадія. Фото: Vasyatka1, CC BY-SA 4.0
+f-muzy-raf.jpg: Рафаель. Парнас. 1511 (суспільне надбання)
+f-muzy-opera.jpg: Скульптура Одеської опери. Фото: Юлія Рядченко, CC BY 4.0 (creativecommons.org/licenses/by/4.0)

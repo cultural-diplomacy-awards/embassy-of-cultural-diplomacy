@@ -39,7 +39,7 @@ function near(c){for(let i=Math.max(0,c-3);i<Math.min(M,c+5);i++)els[i].querySel
 function fit(){for(const e of els){const home=e.parentNode;if(home!==meas)meas.append(e);
  for(const h of e.querySelectorAll("h1,h2")){h.style.fontSize="";let f=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&n++<30)h.style.fontSize=(f*=.96)+"px"}
  const b=e.querySelector(".bd");if(b){let lo=.4,hi=e.classList.contains("toc")?1.05:1.12;const ok=f=>{b.style.setProperty("--fs",f);return b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1};if(!ok(hi)){for(let i=0;i<8;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}ok(lo)}}
- const kc=e.querySelector(".kc1");if(kc){let f=1;kc.style.setProperty("--k",1);const tis=()=>{const s=getComputedStyle(kc),A=kc.firstElementChild,B=kc.lastElementChild;return kc.scrollHeight>kc.clientHeight+1||B.offsetTop+B.offsetHeight-A.offsetTop>kc.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)+1};while(tis()&&f>.55)kc.style.setProperty("--k",f-=.04)}
+ const kc=e.querySelector(".kc1");if(kc){let f=1;kc.style.setProperty("--k",1);const tis=()=>{const s=getComputedStyle(kc),A=kc.firstElementChild,B=[...kc.children].filter(x=>x.offsetHeight).pop();return kc.scrollHeight>kc.clientHeight+1||B.offsetTop+B.offsetHeight-A.offsetTop>kc.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)+1};while(tis()&&f>.55)kc.style.setProperty("--k",f-=.04)}
  if(home!==meas&&home)home.append(e)}}
 /* ---- розкладка ---- */
 const norm=c=>single?Math.max(0,Math.min(M-1,c)):Math.max(0,Math.min(M,c+(c%2)));
