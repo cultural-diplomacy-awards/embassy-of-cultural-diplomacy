@@ -900,9 +900,9 @@ window.BOOK={
    "slug": "natalia-holubenko",
    "page": "natalia-holubenko",
    "aw": "award",
-   "name": "Наталя Голубенко",
+   "name": "Наталя Юріївна Голубенко",
    "lines": [
-    "Наталя",
+    "Наталя Юріївна",
     "Голубенко"
    ],
    "g": "f",
