@@ -212,3 +212,5 @@ html,body{background:#03141f}body{background:radial-gradient(ellipse at 50% 30%,
 .ris .smych{animation:sm 2.8s ease-in-out infinite alternate}@keyframes sm{from{transform:translate(-46px,20px)}to{transform:translate(46px,-20px)}}
 .ris .meteor{animation:mt 4s ease-in infinite}@keyframes mt{0%,55%{transform:translate(120px,-70px);opacity:0}62%{opacity:1}100%{transform:translate(-330px,190px);opacity:0}}
 .ris .strybok{animation:sb 3.4s ease-in-out infinite alternate}.ris .s2{animation-delay:-1.7s}@keyframes sb{from{transform:translate(-26px,46px) rotate(-14deg)}to{transform:translate(26px,-14px) rotate(10deg)}}
+.zum{position:absolute;inset:0;transform-origin:50% 84%;animation:zum 9s ease-in-out infinite alternate}@keyframes zum{from{transform:scale(1)}to{transform:scale(1.14)}}.zum .spk{position:absolute;inset:0;width:100%;height:100%}
+.toc .bd a>b{width:1.9em;flex:none}
