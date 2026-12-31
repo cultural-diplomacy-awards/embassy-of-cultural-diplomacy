@@ -3,7 +3,7 @@
    «|» у заголовку, підписі чи цитаті — межа рядка за змістом (рядок не переноситься, дрібнішає сам).
    Новий лауреат: сторінка type:"laur" (фото в папці img) і поруч type:"text" з його історією. */
 const T=(uk,en)=>[uk,en];
-window.RUBRICS={title:T("Почесне звання","The honorary title"),genius:T("Геній","Genius"),paint:T("Живопис","Painting"),music:T("Музика","Music"),stage:T("Театр","Theatre"),word:T("Слово","The word"),sculpt:T("Скульптура","Sculpture"),today:T("Наш сучасник","Our contemporary"),laureates:T("Лауреати","Laureates"),legend:T("Жива легенда","Living legend"),world:T("Зірки світу","World stars"),stars:T("Зірки України","Stars of Ukraine"),patron:T("Творці культури","Makers of culture")};
+window.RUBRICS={kd:T("Культурна дипломатія","Cultural diplomacy"),dd:T("Діаспоральна дипломатія","Diaspora diplomacy"),title:T("Почесне звання","The honorary title"),genius:T("Геній","Genius"),paint:T("Живопис","Painting"),music:T("Музика","Music"),stage:T("Театр","Theatre"),word:T("Слово","The word"),sculpt:T("Скульптура","Sculpture"),today:T("Наш сучасник","Our contemporary"),laureates:T("Лауреати","Laureates"),legend:T("Жива легенда","Living legend"),world:T("Зірки світу","World stars"),stars:T("Зірки України","Stars of Ukraine"),patron:T("Творці культури","Makers of culture")};
 const Z=(img,sec,h,lead,tone,h2,p,pull,l)=>[{type:/^z-/.test(img)?"laur":"art",sec,img,at:"bottom",dark:1,star:1,h,lead},{type:"text",sec,tone,drop:1,h:h2,p,pull,link:l&&["laureates/"+l+"/",T("Сторінка лауреата","The laureate’s page")]}];
 window.PAGES=[
 {type:"cover",img:"cover-live.jpg?v=1",video:"cover.mp4?v=1",themes:[T("Живопис","Painting"),T("Музика","Music"),T("Театр","Theatre"),T("Слово","Word"),T("Скульптура","Sculpture")],issue:T("Зима–весна 2027","Winter–Spring 2027"),
@@ -95,6 +95,20 @@ window.PAGES=[
  [T("Міжнародна премія «Культурна дипломатія»","International Award “Cultural Diplomacy”"),T("Рішення № 03 від 12 травня 2022 року, у день народження майстра.","Decision No. 03 of 12 May 2022, on the master’s birthday.")],
  [T("Почесний хрест Австрії","The Austrian Cross of Honour"),T("«За науку та мистецтво», 2026 рік.","For Science and Art, 2026.")]]},
 /* ---- зірки-лауреати: Z(картинка, рубрика, ім’я, підпис, тон, заголовок, абзаци, девіз, сторінка лауреата). Фото — з вручень, із сайтів Посольства ---- */
+{type:"art",sec:"kd",img:"palats.jpg",pos:"50% 40%",at:"bottom",dark:1,h:T("Мистецтво|відчиняє палаци","Art|opens palaces"),lead:T("Перед пензлем і струною|розступаються всі кордони","Before the brush and the string|all borders give way")},
+{type:"text",sec:"kd",tone:"ivory",drop:1,h:T("Митець,|якого слухає світ","The artist|to whom the world listens"),
+ p:[T("5 жовтня 1922 року в нью-йоркському Карнегі-холі пролунав «Щедрик» Миколи Леонтовича у виконанні хору Олександра Кошиця. Відтоді українська мелодія дзвенить щозими в кожному куточку землі.","On 5 October 1922 Mykola Leontovych’s “Shchedryk” rang out at Carnegie Hall in New York, sung by Oleksandr Koshetz’s chorus. Ever since, a Ukrainian melody has chimed each winter in every corner of the earth."),
+ T("Така могутня сила мистецтва! Одна пісня зробила більше, ніж сотні промов.","Such is the mighty power of art! One song did more than hundreds of speeches."),
+ T("Наступне інтерв’ю цієї рубрики чекає на Вас, митцю: великий портрет і розповідь про Ваш дар.","The next interview in this section awaits you, artist: a large portrait and the story of your gift.")],
+ pull:T("Талант не питає візи.","Talent asks for no visa."),link:["zasluzhenyi/",T("Стати героєм рубрики","Become the hero of this section"),"#apply"]},
+{type:"art",sec:"dd",img:"diaspora.jpg",pos:"50% 40%",at:"bottom",dark:1,h:T("Одне небо,|тисячі домівок","One sky,|a thousand homes"),lead:T("Українські майстри,|чиє золото сяє на всіх континентах","Ukrainian masters|whose gold shines on every continent")},
+{type:"list",sec:"dd",tone:"night",h:T("Майстерня|за океаном","A studio|across the ocean"),
+ items:[[T("Перша сцена","The first stage"),T("Де на новій землі Вам уперше аплодували?","Where in the new land were you first applauded?")],
+ [T("Барва дому","The colour of home"),T("Який колір чи звук завжди повертає Вас додому?","Which colour or sound always brings you home?")],
+ [T("Дві культури","Two cultures"),T("Як вони зустрічаються у Вашій творчості?","How do they meet in your art?")],
+ [T("Учні","Pupils"),T("Кому Ви передаєте свою майстерність?","To whom do you pass on your mastery?")],
+ [T("Мрія","The dream"),T("Який твір Ви хотіли б подарувати рідному місту?","Which work would you like to give to your native city?")]],
+ note:T("Творите за кордоном? Надішліть портрет і відповіді, і ця сторінка засяє Вашим іменем.","Do you create abroad? Send your portrait and answers, and this page will shine with your name."),link:["zasluzhenyi/",T("Стати героєм рубрики","Become the hero of this section"),"#apply"]},
 ...Z("z-montserrat-caballe.jpg","world",T("Монсеррат|Кабальє","Montserrat|Caballé"),T("Оперна діва,|голос Барселони","The diva of opera,|the voice of Barcelona"),"ivory",
  T("Голос,|перед яким|стихав світ","The voice|that hushed|the world"),
  [T("Донька Барселони, вона народилася 12 квітня 1933 року. Одного квітневого вечора 1965-го співачка замінила колегу в «Лукреції Борджіа» в Карнегі-холі, і Нью-Йорк підвівся в нескінченній овації.","A daughter of Barcelona, she was born on 12 April 1933. One April evening in 1965 she stepped in for a colleague in Lucrezia Borgia at Carnegie Hall, and New York rose in an ovation without end."),
