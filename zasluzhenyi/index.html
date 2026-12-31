@@ -53,6 +53,7 @@ h1{color:var(--gold);font-size:clamp(33px,4.9vw,60px)}h1 .ln{display:block}h1 .a
 .pair figure{margin:0;text-align:center}.pair a{display:block}.pair img{display:block;width:100%;height:auto}.cert img{max-width:440px;margin:auto;border-radius:10px;box-shadow:0 26px 50px #000a}
 figcaption{margin-top:20px;font-size:18px}
 .gets{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.arts{margin-top:46px;row-gap:36px}.gets h3{margin-bottom:8px}.gets p{margin:0}
+#ex2 img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 18px 44px #101f4540}#ex2 .duo{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.24fr);gap:28px;align-items:start;margin-top:30px}#ex2 figure{margin:0}#ex2 h2{margin-bottom:18px}#ex2 .btn{margin-top:22px;color:var(--navy)}@media(max-width:760px){#ex2 .duo{grid-template-columns:minmax(0,1fr)}}
 #ex h2{margin-bottom:18px}#ex figure{margin:34px 0 0}#ex img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 18px 44px #101f4540}
 #ex figcaption{max-width:64ch}#ex .btn{margin-top:16px;color:var(--navy)}
 #sym{background:#f3e7c4}.sy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 60px;margin-top:38px}.sy h3{margin-bottom:8px;color:var(--bronze)}.sy p{margin:0}
@@ -121,6 +122,12 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 <figcaption><span lang="uk"><b class="nw">Ганна Валеріївна Андрющенко</b>, Україна — Велика Британія. Почесне звання «Заслужений митець України», рішення <span class="nw">№ 141</span> від 14.12.2026.</span><span lang="en"><b class="nw">Hanna Andriushchenko</b>, Ukraine — United Kingdom. Honorary title “Honoured Artist of Ukraine”, decision <span class="nw">No. 141</span> of 14 December 2026.</span></figcaption></figure>
 <a class="btn" data-lau href="../laureates/hanna-andriushchenko/"><span lang="uk">Сторінка лауреатки</span><span lang="en">The laureate’s page</span></a></div></section>
 
+<section id="ex2"><div class="w"><h2><span lang="uk">Увінчаний почесним званням</span><span lang="en">Crowned with the honorary title</span></h2>
+<p lang="uk"><b class="nw">Олександр Григорович Куріненко</b> — художник-живописець, педагог, член Спілки художників України. Майстер, чий пензель служить красі, а мудрість запалює нові таланти!</p><p lang="en"><b class="nw">Oleksandr Hryhorovych Kurinenko</b> is a painter, teacher and member of the Union of Artists of Ukraine: a master whose brush serves beauty and whose wisdom kindles new talents!</p>
+<div class="duo"><figure><a href="../laureates/oleksandr-kurinenko/hramota.jpg" target="_blank" rel="noopener"><img src="../laureates/oleksandr-kurinenko/hramota-web.jpg" width="1400" height="1980" loading="lazy" alt="Грамота Олександра Григоровича Куріненка"></a><figcaption><span lang="uk">Грамота, рішення <span class="nw">№ 121</span> від 14.01.2026</span><span lang="en">Diploma, decision <span class="nw">No. 121</span> of 14 January 2026</span></figcaption></figure>
+<figure><a href="../laureates/oleksandr-kurinenko/posvidchennia.jpg" target="_blank" rel="noopener"><img src="../laureates/oleksandr-kurinenko/posvidchennia.jpg" width="2860" height="2020" loading="lazy" alt="Посвідчення Олександра Григоровича Куріненка"></a><figcaption><span lang="uk">Посвідчення до почесного звання</span><span lang="en">Certificate of the honorary title</span></figcaption></figure></div>
+<a class="btn" data-lau="oleksandr-kurinenko" href="../laureates/oleksandr-kurinenko/"><span lang="uk">Сторінка лауреата</span><span lang="en">The laureate’s page</span></a></div></section>
+
 <section id="sym"><div class="w"><h2><span lang="uk">Що промовляє медаль</span><span lang="en">What the medal says</span></h2><div class="sy">
 <div><h3><span lang="uk">Золотий колос</span><span lang="en">The golden ear of wheat</span></h3><p lang="uk">Високий і стрункий, він здіймається крізь усе поле медалі. Це шана невтомній праці, що дає щедрі плоди для рідної землі.</p><p lang="en">Tall and graceful, it rises through the whole field of the medal in tribute to tireless labour that bears generous fruit for the native land.</p></div>
 <div><h3><span lang="uk">Прапор, що майорить</span><span lang="en">The flag in the wind</span></h3><p lang="uk">Синьо-жовта емаль ллється вільною хвилею: небо й пшеничний лан, незламність і гідність.</p><p lang="en">The blue and yellow enamel flows in a free wave: the sky and the wheat field, steadfastness and dignity.</p></div>
@@ -158,7 +165,7 @@ footer{background:var(--deep);color:#dfe6f6;padding:36px 0;text-align:center}foo
 {const $$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const title={uk:document.title,en:'Honorary Title “Honoured Artist of Ukraine”'};
 function setLang(l){root.lang=l;root.dataset.lang=l;document.title=title[l];const q=l==='en'?'?lang=en':'';
- $$('[data-emb]').forEach(a=>a.href='../embassy/'+q);$$('[data-alm]').forEach(a=>a.href='knyha/?lang='+l);$$('[data-mag]').forEach(a=>a.href='../zlatotvir/?lang='+l);$$('[data-lau]').forEach(a=>a.href='../laureates/hanna-andriushchenko/'+q);
+ $$('[data-emb]').forEach(a=>a.href='../embassy/'+q);$$('[data-alm]').forEach(a=>a.href='knyha/?lang='+l);$$('[data-mag]').forEach(a=>a.href='../zlatotvir/?lang='+l);$$('[data-lau]').forEach(a=>a.href='../laureates/'+(a.dataset.lau||'hanna-andriushchenko')+'/'+q);
  $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('kd-lang',l)}catch{}}
 $$('[data-set]').forEach(b=>b.onclick=()=>setLang(b.dataset.set));
 document.getElementById('copy').onclick=async()=>{const s=$$('#copy span'),o=s.map(e=>e.textContent);try{await navigator.clipboard.writeText('grin_baron@ukr.net');s[0].textContent='Адресу скопійовано';s[1].textContent='Address copied'}catch{s[0].textContent='Виділіть адресу вище';s[1].textContent='Select the address above'}setTimeout(()=>s.forEach((e,i)=>e.textContent=o[i]),2200)};

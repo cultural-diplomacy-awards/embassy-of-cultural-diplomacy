@@ -19,7 +19,7 @@ function fit(){document.querySelectorAll(".ln").forEach(e=>{e.style.fontSize="";
 function renderReg(){
   const q=($("#q").value||"").toLowerCase().trim();
   const list=REG.filter(r=>(filter==="all"||r.k===filter)&&(!q||(r.n+" "+r.l+" "+(r.nat||"")+(window.Sky&&Sky.live?" "+Sky.tr(r.n):"")).toLowerCase().includes(q)));
-  $("#reg").innerHTML=list.map(r=>`<a class="lc" href="${r.u||`../laureates/${r.s}/`}"><img src="${r.im||`../laureates/${r.s}/${r.img}`}" alt="" loading="lazy"><div><b>${r.n}</b><small>${r.l}${r.nat?` · ${r.nat}`:""} ${r.fl}</small><i class="${r.k}">${L.kinds[r.k]}</i></div></a>`).join("");
+  $("#reg").innerHTML=list.map(r=>`<a class="lc" href="${r.u||`../laureates/${r.s}/`}"><img src="${r.im||`../laureates/${r.s}/${r.img}`}" alt="" loading="lazy"><div><b>${r.n}</b><small>${r.l}${r.nat?` · ${r.nat}`:""} ${r.fl}</small><i class="${r.k}">${L.kinds[r.k]||(code==="uk"?"Заслужений митець України":"Honoured Artist of Ukraine")}</i></div></a>`).join("");
   $("#count").textContent=L.found.replace("{n}",list.length);
 }
 function renderLib(c){const L2=LIB_T[c];
@@ -40,7 +40,7 @@ function setLang(c){
   $("#dirs").innerHTML=L.dirs.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
   $("#powers").innerHTML=L.powers.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("");
   $("#awgrid").innerHTML=AW.map(a=>{const d=L.aw[a.k];return `<a class="aw" href="${a.p}"><span class="m3 ${a.bg||""}"${a.d3?` data-jewel3d="${a.d3}"`:""}><img src="${a.img}" alt="" loading="lazy"></span><span class="tag">${d[0]}</span><span class="nm">${ln(d[1])}${d[2]?`<span class="ln s">${d[2]}</span>`:""}</span><p>${d[3]}</p><em>${L.open}</em></a>`}).join(""); window.jewel3d&&jewel3d.scan($("#awgrid"));
-  $("#chips").innerHTML=[["all",L.all],["cd",L.kinds.cd],["credo",L.kinds.credo],["velich",L.kinds.velich],["hip",L.kinds.hip],["go",L.kinds.go]].map(([k,t])=>`<button class="chip${k===filter?" active":""}" data-k="${k}">${t} (${k==="all"?REG.length:REG.filter(r=>r.k===k).length})</button>`).join("");
+  $("#chips").innerHTML=[["all",L.all],["cd",L.kinds.cd],["credo",L.kinds.credo],["velich",L.kinds.velich],["hip",L.kinds.hip],["go",L.kinds.go],["mytets",code==="uk"?"Заслужений митець України":"Honoured Artist of Ukraine"]].map(([k,t])=>`<button class="chip${k===filter?" active":""}" data-k="${k}">${t} (${k==="all"?REG.length:REG.filter(r=>r.k===k).length})</button>`).join("");
   $("#nLib").textContent=c==="uk"?"Бібліотека альманахів":"Library of Almanacs"; renderLib(c==="uk"?"uk":"en");
   $("#q").placeholder=L.search;
   $("#f-award").innerHTML=L.awOpts.map(o=>`<option>${o}</option>`).join("");
