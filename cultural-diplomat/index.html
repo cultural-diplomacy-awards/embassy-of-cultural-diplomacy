@@ -64,6 +64,7 @@
     <a class="brand" href="#top"><img src="medal.png" alt=""><span><b data-t="brand"></b><small data-t="brandSub"></small></span></a>
     <nav class="nav">
       <a href="#general" data-t="n1"></a><a href="#grounds" data-t="n2"></a><a href="#sign" data-t="n3"></a><a href="#order" data-t="n4"></a>
+      <a href="#holders" data-t="hoEb"></a>
     </nav>
     <div class="langs" id="langs"><button data-l="uk">УКР</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="de">DE</button></div>
   </div>
@@ -228,6 +229,34 @@
 </section>
 
 <style>
+  .holder{background:radial-gradient(ellipse at 50% 0%,#234670,var(--navy) 65%);color:#e9e4d8}
+  .holder .head{max-width:none;text-align:center}
+  .holder h2{font-size:clamp(2rem,4.4vw,3.2rem);color:#fff;margin-top:10px}
+  .holder h3{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--gold-2);margin:0 0 8px}
+  .holder .hl{display:block;white-space:nowrap}
+  .holder .hg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+  .holder .hr{display:grid;gap:22px}
+  .holder .ht{text-align:center}
+  .holder .ht p{color:#d5dae2}
+  .holder .ht .actions{justify-content:center;margin-top:18px}
+  .holder .hc{max-width:380px;width:100%;margin-inline:auto}
+  @media(max-width:820px){.holder .hg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band holder" id="holders">
+  <div class="container">
+    <div class="head"><div class="eyebrow" data-t="hoEb"></div><h2 data-t="hoH"></h2></div>
+    <div class="hg">
+      <a class="shot" href="../laureates/viktor-kochanov/diploma.jpg" target="_blank" rel="noopener"><img src="../laureates/viktor-kochanov/diploma-web.jpg" width="1400" height="1980" loading="lazy" data-t-alt="hoD" alt=""><span data-t="hoD"></span></a>
+      <div class="hr">
+        <div class="ht"><h3 data-t="hoN"></h3><p data-t="hoP"></p><div class="actions"><a class="btn btn-gold" href="../laureates/viktor-kochanov/" data-t="hoB"></a></div></div>
+        <a class="shot" href="../laureates/viktor-kochanov/badge-cert.jpg" target="_blank" rel="noopener"><img src="../laureates/viktor-kochanov/badge-cert.jpg" width="2860" height="2044" loading="lazy" data-t-alt="hoC" alt=""><span data-t="hoC"></span></a>
+        <a class="shot hc" href="../laureates/viktor-kochanov/badge.jpg" target="_blank" rel="noopener"><img src="../laureates/viktor-kochanov/badge.jpg" width="1080" height="1440" loading="lazy" data-t-alt="hoZ" alt=""><span data-t="hoZ"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
   .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
   .step{background:#fff;border:1px solid #ece4d3;border-radius:16px;padding:26px 24px;position:relative}
   .step .n{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--gold-2);font-family:var(--serif);font-size:1.2rem;font-weight:700;margin-bottom:14px}
@@ -324,6 +353,7 @@
 {
 const T = {
 uk: {
+  hoEb:"🏅 Лауреати", hoH:"Відзначені<span class=\"hl\">Почесним знаком</span><span class=\"hl\">«Культурний дипломат»</span>", hoN:"<span class=\"hl\">Віктор В’ячеславович</span><span class=\"hl\">Кочанов</span>", hoP:"Україна, Одеса. Засновник радіостанції і студії <span style=\"white-space:nowrap\">«Пале-Рояль»</span>, звукорежисер та аранжувальник, автор музичного проєкту Dj Sapozhnik — митець, чиї хвилі несуть музику Одеси у світ!", hoB:"Сторінка лауреата →", hoD:"Диплом міжнародної премії «Культурна дипломатія»", hoC:"Посвідчення № 1011 від 05.04.2026", hoZ:"Почесний знак у футлярі",
     ytH: "🎬 Відео «Посольства культурної дипломатії»",
   fsBb: "🎬 Анонс The Grand Awarding Ceremony на білборді",
   fsAnn: "🎬 Вручення нагороди на ювілейному вечорі",
@@ -366,6 +396,7 @@ uk: {
   share:"🔗 Поділитися", copied:"Посилання скопійовано", foot:"ГО «Посольство культурної дипломатії»", footLink:"Міжнародна премія «Культурна дипломатія» →"
 },
 en: {
+  hoEb:"🏅 Laureates", hoH:"Bearers of the<span class=\"hl\">Badge of Honour</span><span class=\"hl\">“Cultural Diplomat”</span>", hoN:"<span class=\"hl\">Viktor Vyacheslavovich</span><span class=\"hl\">Kochanov</span>", hoP:"Ukraine, Odesa. Founder of the radio station and studio Palais Royal, sound engineer and arranger, author of the musical project Dj Sapozhnik — an artist whose airwaves carry the music of Odesa into the world!", hoB:"Laureate’s page →", hoD:"Diploma of the International Award “Cultural Diplomacy”", hoC:"Certificate No. 1011 of 05.04.2026", hoZ:"Badge of Honour in its case",
     ytH: "🎬 Video of the “Embassy of Cultural Diplomacy”",
   fsBb: "🎬 The Grand Awarding Ceremony on a city billboard",
   fsAnn: "🎬 Award presentation at an anniversary gala",
@@ -408,6 +439,7 @@ en: {
   share:"🔗 Share", copied:"Link copied", foot:"Public Organization “Embassy of Cultural Diplomacy”", footLink:"International Award “Cultural Diplomacy” →"
 },
 fr: {
+  hoEb:"🏅 Lauréats", hoH:"Titulaires de<span class=\"hl\">l’Insigne d’honneur</span><span class=\"hl\">« Diplomate culturel »</span>", hoN:"<span class=\"hl\">Viktor Vyacheslavovich</span><span class=\"hl\">Kochanov</span>", hoP:"Ukraine, Odessa. Fondateur de la station de radio et du studio Palais Royal, ingénieur du son et arrangeur, auteur du projet musical Dj Sapozhnik — un artiste dont les ondes portent la musique d’Odessa dans le monde !", hoB:"Page du lauréat →", hoD:"Diplôme du Prix international « Diplomatie culturelle »", hoC:"Certificat n° 1011 du 05.04.2026", hoZ:"Insigne d’honneur dans son écrin",
     ytH: "🎬 Vidéo de l’« Ambassade de la diplomatie culturelle »",
   fsBb: "🎬 The Grand Awarding Ceremony sur un panneau d’affichage",
   fsAnn: "🎬 Remise de distinction lors d’une soirée anniversaire",
@@ -450,6 +482,7 @@ fr: {
   share:"🔗 Partager", copied:"Lien copié", foot:"Organisation publique « Ambassade de la diplomatie culturelle »", footLink:"Prix international « Diplomatie culturelle » →"
 },
 de: {
+  hoEb:"🏅 Preisträger", hoH:"Träger des<span class=\"hl\">Ehrenzeichens</span><span class=\"hl\">„Kulturdiplomat“</span>", hoN:"<span class=\"hl\">Viktor Vyacheslavovich</span><span class=\"hl\">Kochanov</span>", hoP:"Ukraine, Odessa. Gründer des Radiosenders und Studios Palais Royal, Toningenieur und Arrangeur, Autor des Musikprojekts Dj Sapozhnik — ein Künstler, dessen Wellen die Musik Odessas in die Welt tragen!", hoB:"Seite des Preisträgers →", hoD:"Diplom des Internationalen Preises „Kulturdiplomatie“", hoC:"Urkunde Nr. 1011 vom 05.04.2026", hoZ:"Ehrenzeichen im Etui",
     ytH: "🎬 Video der „Botschaft der Kulturdiplomatie“",
   fsBb: "🎬 The Grand Awarding Ceremony auf einer Plakatwand",
   fsAnn: "🎬 Preisverleihung bei einer Jubiläumsgala",
