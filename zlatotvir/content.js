@@ -265,7 +265,7 @@ window.PAGES=[
  T("Вона керує танцювальними колективами «Balamuty & Zorya» в Редінгу, навчає дітей української мови й танцю, а її «Танці для душі» дарують емігрантам світло й надію.","She leads the dance groups Balamuty & Zorya in Reading, teaches children the Ukrainian language and dance, and her Dances for the Soul bring light and hope to emigrants."),
  T("Рішенням № 141 від 14 грудня 2026 року її увінчано почесним званням «Заслужений митець України».","By Decision No. 141 of 14 December 2026 she was crowned with the honorary title “Honoured Artist of Ukraine”.")],
  link:["laureates/hanna-andriushchenko/",T("Сторінка лауреатки","The laureate’s page")]},
-{type:"art",img:"maisternia.jpg",at:"bottom",dark:1,quote:T("Наступний золотий розворот|може стати Вашим.","The next golden spread|may be yours.")},
+{type:"art",img:"maisternia.jpg?v=2",at:"bottom",dark:1,quote:T("Наступний золотий розворот|може стати Вашим.","The next golden spread|may be yours.")},
 {type:"text",tone:"gild",name:T("Митцям","To artists"),h:T("Ця сторінка|чекає на Вас","This page|is waiting for you"),
  p:[T("Запрошуємо музикантів і співаків, акторів і режисерів, художників, скульпторів, танцівників, письменників і народних майстрів.","We invite musicians and singers, actors and directors, painters, sculptors, dancers, writers and folk masters."),
  T("Розкажіть про свій творчий шлях, надішліть портрет і найяскравіші здобутки. Для Вас ми відведемо розворот, гідний Вашого таланту, українською та англійською мовами.","Tell us of your creative path, send a portrait and your most brilliant achievements. We will give you a spread worthy of your talent, in Ukrainian and in English.")],

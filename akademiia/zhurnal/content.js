@@ -8,7 +8,7 @@ const O=(d,img,h,lead,skip)=>({type:"order",sec:"ord",skip,d3:"../../"+d,img:"..
 window.PAGES=[
 {type:"cover",img:"cover-live.jpg?v=1",video:"cover.mp4?v=1",themes:[T("Мудрість","Wisdom"),T("Мистецтво","Art"),T("Культура","Culture"),T("Медицина","Medicine")],issue:T("Зима–весна 2027","Winter–Spring 2027"),
  motto:T("Істина. Добро. Краса.","Truth. Goodness. Beauty."),main:T("Платон|відчиняє браму","Plato|opens the gate"),sub:T("Сузір’я лауреатів під склепінням храму","A constellation of laureates beneath the temple vault"),org:T("",""),},
-{type:"art",img:"../../hero-m.webp",pos:"50% 50%",at:"bottom",dark:1,quote:T("Храм, у який входять,|щоб стати величнішими.","A temple you enter|to become greater.")},
+{type:"art",img:"khram.jpg?v=1",video:"khram.mp4?v=1",pos:"50% 50%",at:"bottom",dark:1,quote:T("Храм, у який входять,|щоб стати величнішими.","A temple you enter|to become greater.")},
 {type:"text",tone:"ivory",name:T("Слово редакції","From the editors"),h:T("Радій,|мандрівнику!","Rejoice,|traveller!"),
  p:[T("Ви розгортаєте перший номер журналу «Академія Аркадія». Його сторінки ведуть мармуровими сходами до храму, де мудрість, мистецтво і людська шляхетність сяють єдиним світлом.","You are opening the first issue of the magazine Academy Arcadia. Its pages lead up marble steps to a temple where wisdom, art and human nobility shine as one light."),
  T("Біля входу Вас зустріне Платон. За його плечима постануть дев’ять напрямів Академії та Ордени, що палають, мов зорі.","At the entrance Plato will meet you. Behind him rise the nine disciplines of the Academy and the Orders that blaze like stars."),
