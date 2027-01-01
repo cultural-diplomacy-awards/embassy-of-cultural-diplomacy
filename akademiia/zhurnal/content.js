@@ -73,7 +73,7 @@ O("zasluzhenyi/3d/","zasluzhenyi/medal-2.webp",T("«Заслужений|мит�
  T("Культурна дипломатія виростає з того самого зерна. Народи розмовляють піснею, храмом, книгою, і кожна відповідь робить світ величнішим!","Cultural diplomacy grows from the same seed. Nations converse through song, temple and book, and every answer makes the world more majestic!"),
  T("Наступний діалог цієї рубрики чекає на Вас.","The next dialogue in this section awaits you.")],
  pull:T("Мудрість завжди|говорить удвох.","Wisdom always|speaks in two voices."),link:["akademiia/",T("Стати героєм рубрики","Become the hero of this section"),"#vstup"]},
-{type:"art",sec:"ddy",img:"diaspora.jpg",pos:"60% 50%",at:"bottom",dark:1,h:T("Вітрила,|що пам’ятають гавань","Sails|that remember the harbour"),lead:T("Іван Айвазовський.|Гавань Одеси. 1852","Ivan Aivazovsky.|The Harbour of Odessa. 1852")},
+{type:"art",sec:"ddy",img:"vitryla.jpg?v=1",video:"vitryla.mp4?v=1",pos:"50% 58%",at:"bottom",dark:1,h:T("Вітрила,|що пам’ятають гавань","Sails|that remember the harbour"),lead:T("Іван Айвазовський.|Гавань Одеси. 1852","Ivan Aivazovsky.|The Harbour of Odessa. 1852")},
 {type:"list",sec:"ddy",tone:"night",h:T("Бесіда|з мандрівником","A talk|with the wanderer"),
  items:[[T("Гавань","The harbour"),T("Звідки відпливло Ваше вітрило?","From which harbour did your sail set out?")],
  [T("Дороговказ","The guiding star"),T("Яка думка вела Вас далекими шляхами?","Which thought guided you along distant roads?")],
