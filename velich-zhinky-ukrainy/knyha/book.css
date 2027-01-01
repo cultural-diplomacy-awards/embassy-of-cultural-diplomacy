@@ -404,3 +404,6 @@ body.sides .bar #share{grid-row:5}
 .vyd.por .pf{flex:1;min-height:0;width:100%;padding:calc(var(--u)*1.2);background:linear-gradient(135deg,#f7e3a3,#a87726 30%,#f0d38a 55%,#8a6220 80%,#e8c776);box-shadow:0 calc(var(--u)*1.5) calc(var(--u)*4) rgba(40,30,10,.35)}
 .vyd.por .pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .vyd.por h3{margin:calc(var(--u)*2.4) 0 calc(var(--u)*2);font-size:calc(var(--u)*6)}
+/* головний редактор над іменем у слові до альманаху */
+.prose .sign small.gr{font:700 calc(var(--u)*3) Montserrat,sans-serif;color:var(--gold3,#8f5f0c);letter-spacing:.02em;margin-bottom:calc(var(--u)*.6)}
+.pg.prose:has(.sign){padding-top:calc(var(--u)*6)!important;padding-bottom:0!important}.pg.prose:has(.sign) .orn{margin-top:calc(var(--u)*1)!important;margin-bottom:0!important}.pg.prose:has(.sign) p{margin-top:calc(var(--u)*1.5)}.prose .sign{padding-top:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*7)}.prose .sign small:last-child{line-height:1.25}

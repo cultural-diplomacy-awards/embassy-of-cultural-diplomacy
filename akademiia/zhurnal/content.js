@@ -13,7 +13,7 @@ window.PAGES=[
  p:[T("Ви розгортаєте перший номер журналу «Академія Аркадія». Його сторінки ведуть мармуровими сходами до храму, де мудрість, мистецтво і людська шляхетність сяють єдиним світлом.","You are opening the first issue of the magazine Academy Arcadia. Its pages lead up marble steps to a temple where wisdom, art and human nobility shine as one light."),
  T("Біля входу Вас зустріне Платон. За його плечима постануть дев’ять напрямів Академії та Ордени, що палають, мов зорі.","At the entrance Plato will meet you. Behind him rise the nine disciplines of the Academy and the Orders that blaze like stars."),
  T("А далі відкриється найдорожче: імена лауреатів усіх наших премій та Орденів, зібрані разом під одним склепінням.","And then the greatest treasure will open: the names of the laureates of all our awards and Orders, gathered together beneath a single vault.")],
- sign:T("Редакція журналу","The editors")},
+ sign:T("Головний редактор\nРоман Володимирович Каширін","Editor-in-Chief\nRoman Volodymyrovych Kashyrin")},
 {type:"toc",name:T("Зміст","Contents")},
 {type:"text",tone:"night",name:T("Гімн Аркадії","A hymn to Arcadia"),h:T("Світильник|над віками","A lamp|above the ages"),
  p:[T("Запали свій вогонь, хто шукає і вірить! Крізь морок століть, крізь руїни і бурі ця іскра летіла від афінського гаю до наших днів, щоб спалахнути у Вашій долоні.","Light your flame, you who seek and believe! Through the darkness of centuries, through ruins and storms, this spark flew from an Athenian grove to our own day, to blaze up in the palm of your hand."),
@@ -86,6 +86,6 @@ O("zasluzhenyi/3d/","zasluzhenyi/medal-2.webp",T("«Заслужений|мит�
  p:[T("Брама Академії Аркадія відчинена для митців і вчених, лікарів і педагогів, меценатів і творців добра.","The gate of Academy Arcadia stands open to artists and scholars, physicians and teachers, patrons and makers of good."),
  T("Розкажіть нам про справу, якій присвячено Ваше життя. Ми з радістю відкриємо для неї нову сторінку.","Tell us about the work to which your life is devoted. We shall gladly open a new page for it.")],
  pull:T("Увійдіть до храму.|Світильник уже горить.","Enter the temple.|The lamp is already lit."),link:["akademiia/",T("Сайт Академії","The Academy’s website"),"#vstup"]},
-{type:"back",img:"hai.jpg?v=1",video:"hai.mp4?v=1",pos:"50% 12%",line:T("Істина. Добро. Краса.","Truth. Goodness. Beauty."),small:T("Журнал громадської організації «Академія Аркадія». Зима–весна 2027","The magazine of the public organization “Academy Arcadia”. Winter–Spring 2027")}
+{type:"back",img:"hai.jpg?v=1",video:"hai.mp4?v=1",pos:"50% 12%",line:T("Істина. Добро. Краса.","Truth. Goodness. Beauty."),small:T("Головний редактор\nРоман Володимирович Каширін\nЖурнал громадської організації «Академія Аркадія». Зима–весна 2027","Editor-in-Chief\nRoman Volodymyrovych Kashyrin\nThe magazine of the public organization “Academy Arcadia”. Winter–Spring 2027")}
 ];
 if(PAGES.length%2)PAGES.splice(-2,0,{type:"art",img:"../../plato.webp",pos:"52% 50%",at:"bottom",dark:1,quote:T("Дякуємо, що були|з нами в Аркадії!","Thank you for being|with us in Arcadia!")});

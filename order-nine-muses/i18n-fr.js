@@ -1,5 +1,7 @@
 /* Тексти сайту та Альманаху Ордена Дев'яти Муз французькою (ключ — український текст фрагмента, як у i18n-en.js). */
 window.NDM_FR={
+"Головний редактор": "Rédacteur en chef",
+"Роман Володимирович": "Roman Volodymyrovytch",
 "Міжнародна премія": "Prix international",
 "ГО «Посольство культурної дипломатії»": "ONG « Ambassade de la diplomatie culturelle »",
 "Портал": "Portail",

@@ -426,3 +426,6 @@ body.sides .bar .lng{margin:0}
 @media(max-width:350px){.bar{gap:3px;padding-left:8px;padding-right:8px}.bar a.back{padding-right:2px}.bar .ib{min-width:40px;padding:0 9px}.bar .lng button{min-width:36px;padding:0 5px}}
 body.sides .bar #mus{grid-row:4}
 body.sides .bar #share{grid-row:5}
+/* головний редактор над іменем у слові до альманаху */
+.prose .sign small.gr{font:700 calc(var(--u)*3) Montserrat,sans-serif;color:var(--gold3,#8f5f0c);letter-spacing:.02em;margin-bottom:calc(var(--u)*.6)}
+.pg.prose:has(.sign){padding-top:calc(var(--u)*6)!important;padding-bottom:0!important}.pg.prose:has(.sign) .orn{margin-top:calc(var(--u)*1)!important;margin-bottom:0!important}.pg.prose:has(.sign) p{margin-top:calc(var(--u)*1.5)}.prose .sign{padding-top:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*7)}.prose .sign small:last-child{line-height:1.25}

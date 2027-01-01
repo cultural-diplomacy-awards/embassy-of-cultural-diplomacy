@@ -14,7 +14,7 @@ window.PAGES=[
  T("Ми повертаємо цей чарівний звичай. Наш салон не має стін, зате має люстри, дзеркала, рояль і найкращих співрозмовників. Тут грає Ліст, пише листи Бальзак, сяє перлина королев.","We are bringing back this enchanting custom. Our salon has no walls, yet it has chandeliers, mirrors, a piano and the finest of company. Here Liszt plays, Balzac writes his letters and the pearl of queens glows."),
  T("Культура починається там, де одна людина уважно слухає іншу. Заходьте, обирайте крісло ближче до свічок. Вечір обіцяє бути незабутнім!","Culture begins where one person listens closely to another. Come in and choose an armchair near the candles. The evening promises to be unforgettable!")],
  cit:[T("Без друзів ніхто не обрав би життя, хоч би мав усі інші блага.","Without friends no one would choose to live, though he had all other goods."),T("Аристотель. Нікомахова етика","Aristotle. Nicomachean Ethics")],
- sign:T("Редакція журналу «СВІТСЬКИЙ САЛОН»","The editors of SOCIETY SALON")},
+ sign:T("Головний редактор\nРоман Володимирович Каширін","Editor-in-Chief\nRoman Volodymyrovych Kashyrin")},
 {type:"toc",half:0,name:T("Зміст","Contents")},
 {type:"toc",half:1,name:T("У номері також","Also in this issue")},
 
@@ -174,5 +174,5 @@ window.PAGES=[
  T("Можливо, поруч із Вами живе людина, чиє ім’я має прозвучати під цими люстрами. Представте її нам!","Perhaps someone lives close to you whose name deserves to be spoken beneath these chandeliers. Introduce them to us!")],
  cit:[T("Вдячність не лише найбільша з чеснот, а й мати всіх інших.","Gratitude is not only the greatest of virtues, but the mother of all the rest."),T("Марк Туллій Цицерон. На захист Планція","Marcus Tullius Cicero. Pro Plancio")],
  link:["embassy/",T("Відвідати Посольство","Visit the Embassy")]},
-{type:"back",line:T("Свічки ще горять. Ваше крісло чекає","The candles are still burning. Your armchair awaits"),small:T("Зима–весна 2027\nГО «Посольство культурної дипломатії»","Winter–Spring 2027\nNGO “Embassy of Cultural Diplomacy”")}
+{type:"back",line:T("Свічки ще горять. Ваше крісло чекає","The candles are still burning. Your armchair awaits"),small:T("Головний редактор\nРоман Володимирович Каширін\nЗима–весна 2027\nГО «Посольство культурної дипломатії»","Editor-in-Chief\nRoman Volodymyrovych Kashyrin\nWinter–Spring 2027\nNGO “Embassy of Cultural Diplomacy”")}
 ];

@@ -534,3 +534,5 @@ body.sides .bar #share{grid-row:5}
 .kart.ris{padding-left:calc(var(--u)*2)!important;padding-right:calc(var(--u)*2)!important}
 .kart.kmax .kf.whole{flex:none;aspect-ratio:var(--ar)}
 .kart.kmax .vw{flex:1 1 0;min-height:0;width:calc(var(--u)*93.4);margin:0;aspect-ratio:auto!important}.kart.kmax .vw .bv,.kart.kmax .vw canvas,.kart.kmax .vw img{object-fit:cover!important;object-position:58% 50%}
+/* головний редактор над іменем у слові до альманаху */
+.prose .sign small.gr{font:700 calc(var(--u)*3) Montserrat,sans-serif;color:var(--gold3,#8f5f0c);letter-spacing:.02em;margin-bottom:calc(var(--u)*.6)}

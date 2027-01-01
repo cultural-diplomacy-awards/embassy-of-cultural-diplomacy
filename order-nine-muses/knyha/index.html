@@ -285,12 +285,14 @@ h3{font-size:clamp(23px,3.4vw,28px);margin:26px 0 8px}
 .colo img{width:min(160px,40%);margin:0 auto 18px;border-radius:50%;background:#fbf6ea;padding:6px}
 .colo b{display:block;font:600 22px var(--disp);color:var(--gold2)}
 .colo .folio{display:none}
+.colo .redk{margin-top:16px;font:600 24px/1.2 var(--disp);color:var(--gold2)}.colo .redk small{display:block;font:600 15px/1.3 var(--disp);color:#f3e9da;margin-bottom:4px}.colo .redk span{white-space:nowrap}
 @media print{.colo{background:none!important;color:var(--soft);min-height:170mm}.colo b{color:var(--por2)}.colo p[style]{color:var(--gold)!important}}
 </style>
 <section class="page colo" id="kolofon">
   <img src="../order.webp" alt="">
   <b>Альманах <span class="nw">Ордена Дев'яти Муз</span></b>
   <p>Том перший · Книга знака</p>
+  <p class="redk"><small>Головний редактор</small><span>Роман Володимирович</span> <span>Каширін</span></p>
   <p><span class="nw">ГО «Посольство культурної дипломатії»</span><br>Україна · США</p>
   <p style="color:var(--gold2);font:500 19px var(--disp)">Ordo pro cultura · Vitae Musae</p>
   <p><a class="tosite" href="../" data-site><img src="../order-square.jpg" alt=""><span>На сайт Ордена</span></a></p>
@@ -837,7 +839,7 @@ body.sides.narrow .fpos b{display:none}
 <script>
 /* Мова книги: ?lang → останній вибір (alm-lang) → українська. Підвантажується лише словник обраної мови (i18n-en.js, i18n-fr.js або i18n-el.js). */
 {let L='uk';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'||q==='el'||q==='uk')L=q;else{const st=localStorage.getItem('alm-lang');if(st==='en'||st==='fr'||st==='el'||st==='uk')L=st}}catch(e){}
-window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202612290800'+'"><\/script>')}
+window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202701012115'+'"><\/script>')}
 </script>
 <script>
 /* Одна книга, чотири мови: УКР | ENG | FRA | ΕΛΛ. Переклад накладається на текст до складання розворотів; перемикач перезбирає книгу на тому ж місці. */

@@ -39,7 +39,7 @@ const list=(o,first)=>`<dl>${o.d.map((q,i)=>`<dt>${first?`${i+1}. `:""}${q[N][0]
 P.push({cls:"cover front "+OBK.cls("ecoart"),html:OBK.front("ecoart",LANG,medal)});
 P.push({cls:"endp back",t:"Ex libris",html:`<div class="ex">${medal}<b>Ex libris</b><small>${ORG}</small></div>`});
 paper("title",`${medal}<div class="org">${ORG}</div><h2 class="serif"><span class="ln">${A("Альманах","Almanac")}</span><span class="ln">EcoArt</span></h2><div class="aw">${ORDER}</div><div class="tm"><span class="ln">Ars et Natura</span><span class="ln">${A("Мистецтво і Природа","Art and Nature")}</span><span class="ln">2026</span></div>`,null,A("Титул","Title page"));
-paper("prose",hd(E.fore.h[N])+ps(E.fore.p)+`<p class="mx">${E.fore.s[N]}</p>`,null,E.fore.h[N]);
+paper("prose",hd(E.fore.h[N])+ps(E.fore.p)+`<p class="mx">${E.fore.s[N]}</p><div class="sign"><small class="gr">${A("Головний редактор","Editor-in-Chief")}</small>${A("Роман Володимирович Каширін","Roman Volodymyrovych Kashyrin")}<small>${A("Засновник ГО «Посольство культурної дипломатії»","Founder of the NGO “Embassy of Cultural Diplomacy”")}</small></div>`,null,E.fore.h[N]);
 const TOC=P.length;P.push(null);
 mark("manifest",E.man.h[N]);
 paper("plate ordp",`<div class="sea oo"><span><span class="ln">${A("Мистецтво в унісон","Art in unison")}</span><span class="ln">${A("із природою","with nature")}</span></span>${medal}<b>${ORDER}</b></div>`,"manifest");

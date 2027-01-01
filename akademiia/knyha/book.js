@@ -30,7 +30,7 @@ uk:{
  <p>Тут поруч стоять співаки й художники, вчені й лікарі, меценати, режисери, педагоги та величні жінки України. Різні шляхи, різні країни, єдиний вогонь: дар, відданий людям до останньої іскри.</p>
  <p>Їх увінчали премії, Ордени й відзнаки Посольства культурної дипломатії. Кожна нагорода є золотою печаткою вдячності, а кожна сторінка стає колоною в храмі пам’яті, непідвладному часові.</p>
  <p>Гортайте з любов’ю. Нехай сяйво цих імен запалить світильник і у Вашому серці!</p>
- <div class="sign">Роман Каширін<small>Засновник</small></div>`,
+ <div class="sign"><small class="gr">Головний редактор</small>Роман Володимирович Каширін<small>Засновник</small></div>`,
  toc:"Зміст", tocN:"Лауреати", secs:[["Дев’ять напрямів Академії",9],["Сузір’я Орденів",10]], odeT:"Гімн лауреатам",
  dirH:"Дев’ять напрямів Академії", dirs:[["Філософія","Любов до мудрості, що веде від тіней до сонця."],["Виховання","Вогонь, запалений у юних серцях."],["Держава і право","Справедливість, гідність, служіння громаді."],["Культура і дипломатія","Мости там, де безсилі мечі й мури."],["Мистецтва","Краса, що дарує безсмертя."],["Астрономія","Музика небесних сфер."],["Медицина","Мистецтво берегти життя."],["Природа","Мудрість усього живого."],["Математика і гармонія","Число, що сяє, мов поезія."]],
  ordH:"Сузір’я Орденів",
@@ -60,7 +60,7 @@ en:{
  <p>Here singers and painters, scholars and physicians, patrons, directors, teachers and the great women of Ukraine stand side by side. Different paths, different countries, one fire: a gift devoted to people to its very last spark.</p>
  <p>They have been crowned with the awards, Orders and distinctions of the Embassy of Cultural Diplomacy. Every award is a golden seal of gratitude, and every page becomes a column in the temple of memory over which time has no power.</p>
  <p>Turn these pages with love. May the radiance of these names kindle a lamp in your heart as well!</p>
- <div class="sign">Roman Kashyrin<small>Founder</small></div>`,
+ <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Volodymyrovych Kashyrin<small>Founder</small></div>`,
  toc:"Contents", tocN:"Laureates", secs:[["The nine disciplines of the Academy",9],["The constellation of Orders",10]], odeT:"Hymn to the Laureates",
  dirH:"The nine disciplines", dirs:[["Philosophy","The love of wisdom that leads from shadows to the sun."],["Education","A fire kindled in young hearts."],["State and law","Justice, dignity, service to the community."],["Culture and diplomacy","Bridges where swords and walls are powerless."],["The arts","Beauty that grants immortality."],["Astronomy","The music of the heavenly spheres."],["Medicine","The art of guarding life."],["Nature","The wisdom of all living things."],["Mathematics and harmony","Number that shines like poetry."]],
  ordH:"The constellation of Orders",

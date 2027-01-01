@@ -32,7 +32,7 @@ uk:{
  <p>Понад дві тисячі років минуло відтоді, як Гіппократ, батько медицини, заповів лікареві мудрість, совість і милосердя. Його заповідь живе в кожному безсонному чергуванні, у кожній руці, простягнутій до хворого, у кожному подиху, повернутому людині.</p>
  <p>Кавалери Ордена є гордістю лікарської справи. Їхні знання осяяні добротою, їхня майстерність зігріта любов’ю до людини, а їхня праця дарує надію там, де вона щойно згасала.</p>
  <p>Схилімо голову перед величчю їхнього покликання. Нехай Золота Зірка Гіппократа сяє над ними, а кожна нова сторінка цієї книги відкриває світові ще одне славетне ім’я!</p>
- <div class="sign">Роман Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>`,
+ <div class="sign"><small class="gr">Головний редактор</small>Роман Володимирович Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>`,
  toc:"Зміст", secs:[["Символіка Ордена",6],["Місія Ордена",7],["Девіз Ордена",8]], odeT:"Ода кавалерам",
  mh:`<span class="ln">Magnus Doctor</span>`, motto:`<span class="ln">«Великий лікар»</span>`,
  symH:"Символіка Ордена", sym:[
@@ -75,7 +75,7 @@ en:{
  <p>More than two thousand years have passed since Hippocrates, the father of medicine, bequeathed to the physician wisdom, conscience and mercy. His precept lives in every sleepless vigil, in every hand held out to the sick, in every breath given back to a human being.</p>
  <p>The holders of the Order are the pride of the healing art. Their knowledge is lit by kindness, their mastery is warmed by love for humankind, and their labour brings hope where it was fading a moment before.</p>
  <p>Let us bow our heads before the greatness of their calling. May the Golden Star of Hippocrates shine above them, and may every new page of this book reveal one more glorious name to the world!</p>
- <div class="sign">Roman Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
+ <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Volodymyrovych Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
  toc:"Contents", secs:[["Symbolism of the Order",6],["Mission of the Order",7],["Motto of the Order",8]], odeT:"Ode to the Holders",
  mh:`<span class="ln">Magnus Doctor</span>`, motto:`<span class="ln">“Great Physician”</span>`,
  symH:"Symbolism of the Order", sym:[

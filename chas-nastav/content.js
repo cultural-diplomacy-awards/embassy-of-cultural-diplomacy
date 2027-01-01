@@ -14,7 +14,7 @@ window.PAGES=[
  T("Наш журнал присвячено цій величній миті. На його сторінках зустрілися митці, що здійснили мрію у вісімдесят, і діти, які зачарували світ у дев’ять. Тут дзвонять дзвони, мандрує світло далеких зір і прокидаються механізми, старші за імперії.","Our magazine is dedicated to that majestic moment. On its pages artists who fulfilled a dream at eighty meet children who enchanted the world at nine. Here bells ring, the light of distant stars travels on, and machines older than empires awaken."),
  T("Ми звикли казати, що час минає. А може, це ми минаємо крізь нього, і від нас залишається тільки світло, яке ми встигли запалити. Гортайте неквапом: можливо, саме тут Ви почуєте, як б’є Ваша година!","We are used to saying that time passes. Perhaps it is we who pass through time, and all that remains of us is the light we managed to kindle. Turn the pages unhurriedly: it may be here that you will hear your own hour strike!")],
  cit:[T("Чи любиш ти життя? Тоді не марнуй часу, бо саме з нього зроблене життя.","Dost thou love life? Then do not squander time, for that is the stuff life is made of."),T("Бенджамін Франклін. Альманах бідного Річарда, 1746","Benjamin Franklin. Poor Richard’s Almanack, 1746")],
- sign:T("Редакція журналу «ЧАС НАСТАВ»","The editors of THE TIME HAS COME")},
+ sign:T("Головний редактор\nРоман Володимирович Каширін","Editor-in-Chief\nRoman Volodymyrovych Kashyrin")},
 {type:"toc",half:0,name:T("Зміст","Contents")},
 {type:"toc",half:1,name:T("У номері також","Also in this issue")},
 
@@ -153,5 +153,5 @@ window.PAGES=[
  T("Знаєте людину, чия година визнання настала? Назвіть нам її ім’я!","Do you know someone whose hour of recognition has come? Tell us their name!")],
  cit:[T("Час: ось єдиний борг, якого не поверне навіть вдячна людина.","Time is the one loan that even a grateful person cannot repay."),T("Сенека. Моральні листи до Луцілія, лист І","Seneca. Moral Letters to Lucilius, Letter I")],
  link:["embassy/",T("Відвідати Посольство","Visit the Embassy")]},
-{type:"back",line:T("Найкраща мить Вашого життя починається зараз","The finest moment of your life begins now"),small:T("Зима–весна 2027\nГО «Посольство культурної дипломатії»","Winter–Spring 2027\nNGO “Embassy of Cultural Diplomacy”")}
+{type:"back",line:T("Найкраща мить Вашого життя починається зараз","The finest moment of your life begins now"),small:T("Головний редактор\nРоман Володимирович Каширін\nЗима–весна 2027\nГО «Посольство культурної дипломатії»","Editor-in-Chief\nRoman Volodymyrovych Kashyrin\nWinter–Spring 2027\nNGO “Embassy of Cultural Diplomacy”")}
 ];

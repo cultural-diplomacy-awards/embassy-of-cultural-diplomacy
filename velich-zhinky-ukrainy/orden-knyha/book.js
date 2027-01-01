@@ -40,7 +40,7 @@ P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i><h3>С
  <p>Орденська зірка сяє на грудях тих, чиє життя стало служінням: у слові й пісні, у науці й лікарському покликанні, у мистецтві, праці та громадському подвижництві. Кожна з них несе у світ світло рідної землі та гідність українського імені.</p>
  <p>Гортаючи ці сторінки, схиляймо голову перед мудрістю, красою і незламною силою українських жінок — берегинь роду, творчинь майбутнього, посланниць нашої культури в усьому світі.</p>
  <p>Нехай їхні імена сяють, мов зорі над рідною землею, і надихають нові покоління на звитягу, творчість і любов до України.</p>
- <div class="sign">Роман Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>
+ <div class="sign"><small class="gr">Головний редактор</small>Роман Володимирович Каширін<small>Засновник ГО «Посольство культурної дипломатії»</small></div>
  </div>`});
 P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>Зміст</h3><i class="orn"></i><ol>${L.map((l,i)=>
  `<li><a href="${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});
@@ -101,7 +101,7 @@ P.push({cls:"paper back",html:`<div class="pg prose"><i class="frame"></i><h3>A 
  <p>The star of the Order shines upon the breast of those whose life has become a calling: in word and song, in science and in the healer’s vocation, in art, in labour and in selfless public service. Each of them carries into the world the light of her native land and the dignity of the Ukrainian name.</p>
  <p>As we turn these pages, let us bow our heads before the wisdom, beauty and unbreakable strength of Ukrainian women — guardians of the family line, creators of the future, envoys of our culture throughout the world.</p>
  <p>May their names shine like stars above their native land and inspire new generations to valour, creativity and love for Ukraine.</p>
- <div class="sign">Roman Kashyrin<small>Founder of the NGO “Embassy of Cultural Diplomacy”</small></div>
+ <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Volodymyrovych Kashyrin<small>Founder of the NGO “Embassy of Cultural Diplomacy”</small></div>
  </div>`});
 P.push({cls:"paper front",html:`<div class="pg toc"><i class="frame"></i><h3>Contents</h3><i class="orn"></i><ol>${L.map((l,i)=>
  `<li><a href="${l.slug}/" data-go="${l.slug}"><span class="nm fit">${esc(l.given)} ${esc(l.surname)}</span><span class="dots"></span><span class="n">${lauLeft(i)}</span></a></li>`).join("")}</ol><div class="folio">4</div></div>`});

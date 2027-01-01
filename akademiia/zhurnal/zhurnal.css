@@ -179,3 +179,5 @@ video.live{pointer-events:none;background:#12040a}video.live::-webkit-media-cont
 .bk.vd{background:#060d2c}.bk.vd .sh{position:absolute;inset:0;background:linear-gradient(rgba(6,13,44,.92),rgba(6,13,44,.62) 17%,transparent 29%),linear-gradient(0deg,rgba(6,13,44,.96) 8%,rgba(6,13,44,.72) 24%,transparent 42%)}
 .bk.vd .mast{left:13%;width:74%;top:6.5%;z-index:2}.bk.vd .q{top:auto;bottom:calc(var(--u)*30);z-index:2;text-shadow:0 1px calc(var(--u)*2) rgba(4,9,32,.9)}.bk.vd .sm{z-index:2;text-wrap:balance}.bk.vd .ram{z-index:3}
 .wide .bk.vd .mast{left:27%;width:46%;top:5.5%}.wide .bk.vd .q{bottom:calc(var(--u)*20)}
+/* головний редактор */
+.sign{font-size:min(1.3em,calc(var(--u)*5.6));line-height:1.25;white-space:nowrap}.sign small{display:block;font:700 .62em/1.3 var(--sans);color:var(--ink);letter-spacing:.02em;margin-bottom:.15em}
