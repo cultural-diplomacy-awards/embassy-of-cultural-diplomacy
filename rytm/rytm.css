@@ -170,3 +170,6 @@ html[lang=en] .rw.vd .lt img,html[lang=fr] .rw.vd .lt img{width:100%}
 .scn .wn{animation:wn 5.6s ease-in-out infinite backwards}
 @keyframes tw{from{transform:scale(.4);opacity:.45}to{transform:scale(1.15) rotate(30deg);opacity:1}}@keyframes ry{to{transform:rotate(360deg)}}@keyframes bl{from{transform:scale(.8) rotate(-7deg)}to{transform:scale(1.06) rotate(7deg)}}
 @keyframes wn{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+/* цитати мислителів (поле cit) і підпис під епіграфом (by) */
+.cit{margin-top:.7em;padding:.5em 0 .45em;border-block:2px solid var(--ac);color:var(--ac)}.cit blockquote{font:500 italic 1.24em/1.26 var(--serif);text-wrap:balance}.cit figcaption{margin-top:.35em;font-size:max(11px,.76em);font-weight:600;line-height:1.3;color:var(--ink);opacity:.9}
+.cap .by{font-size:calc(var(--u)*3.6);margin-top:calc(var(--u)*3)}.wide .cap .by{font-size:calc(var(--u)*2.9)}
