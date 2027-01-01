@@ -95,7 +95,7 @@ window.PAGES=[
  [T("Міжнародна премія «Культурна дипломатія»","International Award “Cultural Diplomacy”"),T("Рішення № 03 від 12 травня 2022 року, у день народження майстра.","Decision No. 03 of 12 May 2022, on the master’s birthday.")],
  [T("Почесний хрест Австрії","The Austrian Cross of Honour"),T("«За науку та мистецтво», 2026 рік.","For Science and Art, 2026.")]]},
 /* ---- зірки-лауреати: Z(картинка, рубрика, ім’я, підпис, тон, заголовок, абзаци, девіз, сторінка лауреата). Фото — з вручень, із сайтів Посольства ---- */
-{type:"art",sec:"kd",img:"palats.jpg",pos:"50% 40%",at:"bottom",dark:1,h:T("Мистецтво|відчиняє палаци","Art|opens palaces"),lead:T("Перед пензлем і струною|розступаються всі кордони","Before the brush and the string|all borders give way")},
+{type:"art",sec:"kd",img:"palats-live.jpg?v=1",video:"palats.mp4?v=1",pos:"50% 40%",at:"bottom",dark:1,h:T("Мистецтво|відчиняє палаци","Art|opens palaces"),lead:T("Перед пензлем і струною|розступаються всі кордони","Before the brush and the string|all borders give way")},
 {type:"text",sec:"kd",tone:"ivory",drop:1,h:T("Митець,|якого слухає світ","The artist|to whom the world listens"),
  p:[T("5 жовтня 1922 року в нью-йоркському Карнегі-холі пролунав «Щедрик» Миколи Леонтовича у виконанні хору Олександра Кошиця. Відтоді українська мелодія дзвенить щозими в кожному куточку землі.","On 5 October 1922 Mykola Leontovych’s “Shchedryk” rang out at Carnegie Hall in New York, sung by Oleksandr Koshetz’s chorus. Ever since, a Ukrainian melody has chimed each winter in every corner of the earth."),
  T("Така могутня сила мистецтва! Одна пісня зробила більше, ніж сотні промов.","Such is the mighty power of art! One song did more than hundreds of speeches."),
