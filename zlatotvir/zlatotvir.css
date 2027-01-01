@@ -154,3 +154,5 @@ html[lang] .cv .iss{font-size:calc(var(--u)*2.45);gap:calc(var(--u)*1.35);letter
 img[src*="drahomaretska"],img[src*="yakimenko"]{object-position:50% 22%!important}
 
 video.live{pointer-events:none;background:#12040a}video.live::-webkit-media-controls,video.live::-webkit-media-controls-start-playback-button{display:none!important}
+/* цитати Леонардо (поле cit) */
+.cit{margin-top:.7em;padding:.5em 0 .45em;border-block:2px solid var(--ac);color:var(--ac)}.cit blockquote{font:500 italic 1.24em/1.26 var(--serif);text-wrap:balance}.cit figcaption{margin-top:.35em;font-size:max(11px,.76em);font-weight:600;line-height:1.3;color:var(--ink);opacity:.9}
