@@ -238,3 +238,7 @@ html[lang] .wide .cv ul{flex-direction:row;justify-content:space-between;gap:0;f
 html[lang] .wide .cv ul li+li::before{display:block;left:calc(var(--u)*-1.25);top:.62em;width:calc(var(--u)*.5);height:calc(var(--u)*.5);border-radius:50%}
 /* головний редактор */
 .sign{font-size:min(1.3em,calc(var(--u)*5.6));line-height:1.25;white-space:nowrap}.sign small{display:block;font:700 .62em/1.3 var(--sans);color:var(--ink);letter-spacing:.02em;margin-bottom:.15em}
+
+/* ---- «Афіша Одеси» ---- */
+.af{display:flex;align-items:center;gap:.9em;flex:1;border-bottom:1px solid rgba(246,207,131,.5)}.afd{flex:none;width:5.4em;text-align:center;line-height:1.1}.afd b{display:block;font:800 2.3em/1 var(--serif);color:#f6cf83}.afd small{display:block;font-size:.82em;font-weight:600}
+.af strong{display:block;font:700 1.4em/1.12 var(--serif);color:#ffe9b8}.af span{display:block;line-height:1.3;margin-top:.15em}.af em{font-style:normal;font-weight:700;color:#f6cf83;white-space:nowrap}.afb{text-align:center;margin-top:.5em}.afb .lk{margin:0;font-size:1.1em}

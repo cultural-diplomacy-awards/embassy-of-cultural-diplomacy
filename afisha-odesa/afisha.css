@@ -1,0 +1,36 @@
+/* АФІША ОДЕСИ: морська глибина, золото, слонова кістка (барви журналу «Гранди Одеси») */
+*{box-sizing:border-box;margin:0;min-width:0}
+:root{--serif:"Playfair Display",Georgia,serif;--sans:Montserrat,"Segoe UI",Arial,sans-serif;--g:#f6cf83}
+html{background:#03141f;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.55 var(--sans);color:#eef8fa;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal;background:radial-gradient(ellipse 120% 900px at 50% 900px,#0d5d76,transparent),linear-gradient(#03141f,#052f43 40%,#03141f)}
+.nw,time{white-space:nowrap}a{color:inherit}:focus-visible{outline:2px solid #ffd45e;outline-offset:3px}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:linear-gradient(rgba(3,16,26,.85),transparent)}
+.back{display:flex;align-items:center;gap:4px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;color:#ffe9b8}.back svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+.lng button{font:600 13px var(--sans);color:#fff;background:none;border:0;min-width:42px;height:44px;opacity:.7;cursor:pointer}.lng [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{position:relative;height:min(100svh,1000px);min-height:560px;overflow:hidden;background:#060606}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ht{position:absolute;inset:auto 0 0;padding:120px 16px 26px;text-align:center;background:linear-gradient(transparent,rgba(3,18,28,.82) 50%,#03141f)}
+h1{font:800 clamp(38px,11vw,110px)/1 var(--serif);color:#ffe3a3}h1 .ln{display:block}h1 .ln:empty{display:none}
+.vg{font:500 italic clamp(23px,6vw,38px)/1.2 var(--serif);color:#ffe9b8;margin-top:6px}
+#body>section,footer{max-width:1120px;margin:0 auto;padding:34px 18px}
+.in{text-align:center}.lead{max-width:34em;margin:auto;font-size:19px;text-wrap:pretty}
+blockquote{max-width:42em;margin:30px auto 0;padding:22px 0;border-block:2px solid var(--g)}blockquote p{font:500 italic clamp(22px,5.6vw,31px)/1.34 var(--serif)!important;color:#ffe9b8;text-wrap:balance}cite{display:block;font-style:normal;font-size:15px;margin-top:14px;opacity:.9;text-wrap:balance}
+h2{font:800 clamp(32px,8vw,58px)/1.05 var(--serif);color:var(--g);margin-bottom:18px;text-wrap:balance}
+.s h2,.s .lyt{text-align:center}
+h3{font:700 clamp(25px,6vw,34px)/1.1 var(--serif);color:var(--g)}
+.e{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:24px 0;border-top:1px solid rgba(246,207,131,.5)}
+.dt{text-align:center;line-height:1.25;display:flex;flex-direction:column;align-items:center}.dt b{font:800 56px/1 var(--serif);color:var(--g)}.dt small{font-size:15px}.dt span{font-weight:700;font-size:16px}.dt i{font-style:normal;font-size:14px;opacity:.9}.dt time{font-weight:700;font-size:22px;margin-top:6px;color:#ffe9b8}.v .dt time{font-size:15px}
+.sb{font-weight:700;margin-top:4px}.pl{color:#bfe8f0;font-size:15.5px;margin-top:4px}.wy{font:500 italic 20px/1.4 var(--serif)!important;margin-top:10px;text-wrap:pretty}
+.pr{display:inline-block;font:700 14px var(--sans);color:#231703;background:linear-gradient(#ffe6a6,#d59d3c);padding:5px 12px;margin-bottom:8px}
+.bs,.ct{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:linear-gradient(#f8e4b0,#d3a550);color:#04202e;font-weight:700;font-size:16px;text-decoration:none}.b.l{background:none;color:#ffe9b8;box-shadow:inset 0 0 0 2px #d9a344}
+.gm figure{position:relative;border:5px solid;border-image:linear-gradient(135deg,#fff3c4,#e0982c 30%,#ffdc8a 50%,#b97a1e 72%,#fff3c4) 1}.gm img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}figcaption{position:absolute;right:0;bottom:0;font-size:14px;padding:5px 10px;background:rgba(3,16,26,.8)}
+.gm>div{padding-top:20px}.tg{font:700 20px var(--sans);color:#ffe9b8;margin-bottom:8px}.inv{font:700 22px/1.3 var(--serif);color:var(--g);margin-top:14px}
+footer{text-align:center}footer>p{max-width:34em;margin:auto}footer .ct{justify-content:center}.nt{margin-top:34px;padding-top:22px;border-top:2px solid var(--g);font-size:15px}.nt p{max-width:44em;margin:0 auto 12px;text-wrap:balance}
+.wait{padding-block:60px!important}
+@media(min-width:860px){
+ .hero{height:min(100svh,860px);background:radial-gradient(circle at 28% 50%,#0d5d76,#03141f 62%)}
+ .hero video{left:auto;right:5vw;width:auto;aspect-ratio:9/16;object-position:50%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+ .ht{inset:0 calc(5vw + min(56.25svh,484px)) 0 0;display:flex;flex-direction:column;justify-content:center;padding:60px 3vw;background:none}
+ #body>section,footer{padding:48px 32px}.e{grid-template-columns:170px 1fr;gap:34px;padding:32px 0}.dt b{font-size:88px}.dt time{font-size:28px}.v .dt time{font-size:18px}.wy{font-size:23px!important}
+ .gm{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.gm>div{padding:0}}
