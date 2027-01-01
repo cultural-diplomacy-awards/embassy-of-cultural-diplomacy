@@ -188,3 +188,9 @@ html[lang=en] .rw.vd .lt img,html[lang=fr] .rw.vd .lt img{width:100%}
 .wide .br .orb i{width:calc(var(--u)*33)}.wide .br .orb span{font-size:calc(var(--u)*4.6)}.wide .br p{font-size:calc(var(--u)*3.7)}.wide .br .note{font-size:calc(var(--u)*2.8)}
 .br.vb .orb i{box-shadow:0 0 calc(var(--u)*14) rgba(255,200,230,.75)}
 .br.vb::after{height:100%;background:linear-gradient(rgba(24,14,72,.9),rgba(24,14,72,.72) 20%,transparent 36%),linear-gradient(0deg,rgba(38,14,62,.95),rgba(38,14,62,.8) 29%,transparent 42%)}
+
+/* «Мій ритм»: жива шовкова хвиля */
+.bt.vb{background:#170207}.bt.vb>*{position:relative;z-index:3}.bt.vb>.im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.bt.vb>.fo{position:absolute}.bt.vb .wv>*{display:none}
+.bt.vb .nm b,.bt.vb p{text-shadow:0 1px calc(var(--u)*1.4) rgba(10,0,3,.9)}
+.wide .bt.vb>.im{top:-11%;height:125%}.wide .bt.vb h2{font-size:calc(var(--u)*12.5)}.wide .bt.vb .nm b{font-size:calc(var(--u)*3.8);white-space:nowrap}.wide .bt.vb p{font-size:calc(var(--u)*3.7);margin-top:calc(var(--u)*2.4);text-wrap:wrap}
+.wide .bt.vb>.im{top:-7.5%}.wide .bt.vb h2{font-size:calc(var(--u)*11);padding-bottom:.1em}.wide .bt.vb .tag{margin-bottom:0}.wide .bt.vb{padding-top:calc(var(--u)*5)}.wide .bt.vb .nm{grid-template-columns:1fr 1.7fr 1fr 1fr}.wide .bt.vb .nm b{font-size:calc(var(--u)*3.5)}
