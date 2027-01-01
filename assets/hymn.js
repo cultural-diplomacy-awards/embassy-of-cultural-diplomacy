@@ -4,7 +4,7 @@
     uk: ["🎼 Як фінальний акорд вшанування", "Гімн Жіночій Величі", "На честь кожної лауреатки звучать слова, що уособлюють їхню незламну внутрішню красу:", "Голова ГО «Посольство культурної дипломатії», автор і керівник проєкту «Культурна дипломатія», розробник нагороди — Роман Володимирович Каширін"],
     en: ["🎼 The final chord of the honour", "Hymn to Women’s Greatness", "Words dedicated to every laureate (in Ukrainian):", "Head of the NGO “Embassy of Cultural Diplomacy”, author and leader of the “Cultural Diplomacy” project, creator of the award — Roman Kashyrin"],
     de: ["🎼 Der Schlussakkord der Ehrung", "Hymne an die Größe der Frau", "Worte für jede Preisträgerin (auf Ukrainisch):", "Vorsitzender der NGO „Botschaft der Kulturdiplomatie“, Autor und Leiter des Projekts „Kulturdiplomatie“, Schöpfer der Auszeichnung — Roman Kaschyrin"],
-    fr: ["🎼 L’accord final de l’hommage", "Hymne à la grandeur des femmes", "Des mots dédiés à chaque lauréate (en ukrainien) :", "Président de l’ONG « Ambassade de la diplomatie culturelle », auteur et responsable du projet « Diplomatie culturelle », créateur de la distinction — Roman Kachyrine"]
+    fr: ["🎼 L’accord final de l’hommage", "Hymne à la grandeur des femmes", "Des mots dédiés à chaque lauréate (en ukrainien) :", "Président de l’ONG « Ambassade de la diplomatie culturelle », auteur et responsable du projet « Diplomatie culturelle », créateur de la distinction — Roman Kashyrin"]
   };
   var V = [
     "Ви — диво, що всесвіт наповнює змістом,<br>У Вашому серці — весна і тепло.<br>Ви світло несете зірковим намистом,<br>Де все навкруги в Вашу честь ожило.",

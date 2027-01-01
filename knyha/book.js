@@ -74,7 +74,7 @@ en:{
  <p>The Award is conferred for an outstanding contribution to the rise and affirmation of cultural diplomacy and to peace and understanding between nations. Its light falls upon artists and scholars, diplomats and public figures, educators and devoted servants of the good. It carries to the world the idea of culture as the language of peace.</p>
  <p>Nineteen radiant names are inscribed in gold upon these pages. The steppes of Ukraine and the lakes of Canada, the shores of Britain and America, ancient Armenia and the heart of Europe are joined here in one constellation. Every name is a source of pride, every destiny a solemn hymn to creativity, honour and humanity.</p>
  <p>Let us turn these pages with awe and gratitude. May the light of their heroes lead new generations to the summits of the spirit!</p>
- <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Volodymyrovych Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
+ <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
  odeH:ln("Solemn Ode","to the Laureates"),
  ode:[["Above a world where storms and thunder rolled","The sun of culture climbs its radiant height,","And turns our grief to joy, our dross to gold,","By virtue of its everlasting light."],
   ["Winged Hermes soars through ages and through space","And bears to earth the tidings of accord;","All nations, tongues and lands in one embrace","Extend their hands, and friendship is restored."],

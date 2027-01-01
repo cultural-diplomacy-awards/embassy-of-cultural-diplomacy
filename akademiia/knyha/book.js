@@ -60,7 +60,7 @@ en:{
  <p>Here singers and painters, scholars and physicians, patrons, directors, teachers and the great women of Ukraine stand side by side. Different paths, different countries, one fire: a gift devoted to people to its very last spark.</p>
  <p>They have been crowned with the awards, Orders and distinctions of the Embassy of Cultural Diplomacy. Every award is a golden seal of gratitude, and every page becomes a column in the temple of memory over which time has no power.</p>
  <p>Turn these pages with love. May the radiance of these names kindle a lamp in your heart as well!</p>
- <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Volodymyrovych Kashyrin<small>Founder</small></div>`,
+ <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Kashyrin<small>Founder</small></div>`,
  toc:"Contents", tocN:"Laureates", secs:[["The nine disciplines of the Academy",9],["The constellation of Orders",10]], odeT:"Hymn to the Laureates",
  dirH:"The nine disciplines", dirs:[["Philosophy","The love of wisdom that leads from shadows to the sun."],["Education","A fire kindled in young hearts."],["State and law","Justice, dignity, service to the community."],["Culture and diplomacy","Bridges where swords and walls are powerless."],["The arts","Beauty that grants immortality."],["Astronomy","The music of the heavenly spheres."],["Medicine","The art of guarding life."],["Nature","The wisdom of all living things."],["Mathematics and harmony","Number that shines like poetry."]],
  ordH:"The constellation of Orders",

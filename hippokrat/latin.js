@@ -9,7 +9,7 @@ window.LATIN={
 "You are opening the first issue of HIPPOCRATES, a stately magazine about people in white coats and about an art older than most empires.":"Primum fasciculum HIPPOCRATIS aperis, commentariorum magnificorum de hominibus alba veste indutis deque arte plerisque imperiis antiquiore.",
 "Here the feats of the pioneers come alive, the gold of the Order shines, and the wisdom of Kos sounds beside the advice of modern medicine.":"Hic praeclara inventorum facta reviviscunt, fulget aurum Ordinis, et sapientia Coa iuxta consilia medicinae hodiernae sonat.",
 "We dedicate this issue to everyone who has stayed awake through the night so that someone else might see the morning.":"Hunc fasciculum dedicamus omnibus qui noctes pervigilaverunt ut alius auroram videret.",
-"Editor-in-Chief\nRoman Volodymyrovych Kashyrin":"Redactor princeps\nRoman Volodymyrovych Kashyrin","Contents":"Index",
+"Editor-in-Chief\nRoman Kashyrin":"Redactor princeps\nRoman Kashyrin","Contents":"Index",
 "The physician’s golden star":"Stella aurea medici","Grand Doctor":"Magnus Doctor",
 "The World Order of the Golden Star of Hippocrates. Eight rays that illuminate the noblest of callings.":"Ordo Universalis Stellae Aureae Hippocratis. Octo radii qui nobilissimam vocationum illustrant.",
 "Yevhen Markin":"Yevhen Markin","Nazarii Melnyk":"Nazarii Melnyk","Yurii Voronyi":"Yurii Voronyi","Mykola Amosov":"Mykola Amosov","Ilya Mechnikov":"Ilya Mechnikov",
@@ -91,7 +91,7 @@ window.LATIN={
 "We will give you a full spread: a large portrait, an article in Ukrainian, English and Latin, and words worthy of your labour.":"Duas paginas iunctas tibi dabimus: magnam imaginem, commentationem Ucrainice, Anglice et Latine scriptam, verbaque labore tuo digna.",
 "Your name. Your service. Your spread.":"Nomen tuum. Ministerium tuum. Paginae tuae.",
 "Life is short, the art is long":"Vita brevis, ars longa",
-"Editor-in-Chief\nRoman Volodymyrovych Kashyrin\nHippocrates, Aphorisms. Winter–Spring 2027. The materials of this issue are educational and do not replace a doctor’s advice.":"Redactor princeps\nRoman Volodymyrovych Kashyrin\nHippocrates, Aphorismi. Hiems–Ver 2027. Quae hic scripta sunt ad docendum pertinent neque consilium medici supplent.",
+"Editor-in-Chief\nRoman Kashyrin\nHippocrates, Aphorisms. Winter–Spring 2027. The materials of this issue are educational and do not replace a doctor’s advice.":"Redactor princeps\nRoman Kashyrin\nHippocrates, Aphorismi. Hiems–Ver 2027. Quae hic scripta sunt ad docendum pertinent neque consilium medici supplent.",
 /* Культурна й Діаспоральна дипломатія */
 "Cultural diplomacy":"Legatio culturae",
 "Diaspora diplomacy":"Legatio peregre habitantium",

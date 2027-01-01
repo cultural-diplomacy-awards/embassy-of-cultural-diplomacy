@@ -88,7 +88,7 @@ nAbout="À propos",nAwards="Distinctions",nLaur="Lauréats",nDipl="Diplomates cu
 h1='<span class="ln">Ambassade de la</span><span class="ln">diplomatie culturelle</span>',sub="Organisation publique · Ukraine",motto="La culture est la langue dans laquelle l’Ukraine parle au monde",
 ctaAwards="Nos distinctions",ctaLaur="Registre des lauréats",sAwards="programmes de distinctions",sLaur="lauréats sur le site",sCountries="pays",sSince="langues du site",
 abEb="À propos",abH="Mission",abP="Nous honorons celles et ceux qui représentent dignement l’Ukraine dans le monde, renforcent les liens culturels entre les peuples et enrichissent la culture, l’art, la science, le sport, le journalisme et la diplomatie.",
-fStatus="Statut",fStatusV="Organisation publique",fReg="Enregistrement",fRegV="Décision n° 923 du 13.03.2025",fHead="Président",fHeadV="Roman Kachyrine",fCity="Ville",fCityV="Kyiv",
+fStatus="Statut",fStatusV="Organisation publique",fReg="Enregistrement",fRegV="Décision n° 923 du 13.03.2025",fHead="Président",fHeadV="Roman Kashyrin",fCity="Ville",fCityV="Kyiv",
 dirH="Domaines d’action",dirs=[["🎭","Culture et art"],["🔬","Science et médecine"],["🏅","Sport"],["📰","Journalisme"],["🤝","Diplomatie culturelle et échanges internationaux"],["🏆","Prix, ordres et nominations internationaux"]],
 awEb="Programmes de distinctions",awH="Nos distinctions",awP="Chaque programme possède son site avec règlement, lauréats et formulaire de candidature.",open="Ouvrir le site →",
 aw={"cd":["Prix et ordre","Prix international","« Diplomatie culturelle »","Le prix et l’Ordre mondial de l’Étoile d’or de la diplomatie culturelle."],
@@ -135,7 +135,7 @@ for c,d in T.items():
     if len(d['awOpts'])==5: d['awOpts'].insert(4, d['aw']['go'][1]+' '+d['aw']['go'][2])
 LAT=("Roman Volodymyrovych","Kashyrin")
 NM={"uk":("Роман Володимирович","Каширін"),"bg":("Роман Володимирович","Каширин"),"mk":("Роман Володимирович","Каширин"),
- "de":("Roman Wolodymyrowytsch","Kaschyrin"),"fr":("Roman Volodymyrovytch","Kachyrine"),"pl":("Roman Wołodymyrowycz","Kaszyrin"),
+ "de":("Roman Wolodymyrowytsch","Kaschyrin"),"fr":("Roman Volodymyrovytch","Kashyrin"),"pl":("Roman Wołodymyrowycz","Kaszyrin"),
  "cs":("Roman Volodymyrovyč","Kašyrin"),"sk":("Roman Volodymyrovyč","Kašyrin"),"hr":("Roman Volodimirovič","Kaširin"),"sl":("Roman Volodimirovič","Kaširin"),"bs":("Roman Volodimirovič","Kaširin"),"cnr":("Roman Volodimirovič","Kaširin"),
  "lt":("Romanas Volodymyrovyčius","Kaširinas"),"lv":("Romāns Volodimirovičs","Kaširins"),"tr":("Roman Volodımıroviç","Kaşırin"),"az":("Roman Volodımıroviç","Kaşırin"),"crh":("Roman Volodımıroviç","Kaşırin"),
  "ka":("რომან ვოლოდიმიროვიჩ","კაშირინი"),"hy":("Ռոման Վոլոդիմիրովիչ","Կաշիրին"),"el":("Ρομάν Βολοντιμίροβιτς","Κασίριν"),

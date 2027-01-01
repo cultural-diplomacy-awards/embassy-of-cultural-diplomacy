@@ -27,7 +27,7 @@ KD_T["fr"]={
  "fReg": "Enregistrement",
  "fRegV": "Décision n° 923 du 13.03.2025",
  "fHead": "Président",
- "fHeadV": "<span class=\"ln\">Roman Volodymyrovytch</span><span class=\"ln\">Kachyrine</span>",
+ "fHeadV": "<span class=\"ln\">Roman Volodymyrovytch</span><span class=\"ln\">Kashyrin</span>",
  "fCity": "Ville",
  "fCityV": "Kyiv",
  "dirH": "Domaines d’action",
@@ -175,5 +175,5 @@ KD_T["fr"]={
  "fOk": "Merci ! La candidature a été envoyée.",
  "awOpts": [ "Prix « Diplomatie culturelle »", "Ordre mondial de l’Étoile d’or de la diplomatie culturelle", "Ordre « Credo »", "Prix « Grandeur de la femme d’Ukraine »", "Ordre mondial de l’Étoile « Grandeur de la femme d’Ukraine »", "Ordre d’Hippocrate", "Ordre mondial « Grandees of Odessa »", "Ordre mondial EcoArt", "Ordre héraldique des Neuf Muses", "Insigne « Diplomate culturel »" ],
  "foot": "<span class=\"ln\">Organisation publique</span><span class=\"ln\">« Ambassade de la diplomatie culturelle »</span>",
- "foName": "<span class=\"ln\">Roman Volodymyrovytch</span><span class=\"ln\">Kachyrine</span>"
+ "foName": "<span class=\"ln\">Roman Volodymyrovytch</span><span class=\"ln\">Kashyrin</span>"
 };

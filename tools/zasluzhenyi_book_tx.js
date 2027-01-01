@@ -73,7 +73,7 @@ en:{
  <p>Here shine the names of the creators whom the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span> has deemed worthy of the honorary title <span class="nw">“Honoured Artist of Ukraine”</span>. Their song warms the soul, their dance gives it wings, their colours grant immortality to a moment, and their inspired word guards the memory of generations.</p>
  <p>Talent is a gift of heaven, while recognition is a gift of people. And so we speak these names aloud, with solemn delight and boundless gratitude for every moment of beauty given to Ukraine and to the world.</p>
  <p>May the golden ear of wheat upon the medal shine above them like a blessing of the native land, and may every new page reveal one more star in the firmament of Ukrainian art!</p>
- <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Volodymyrovych Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
+ <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
  toc:"Contents", secs:[["What the medal says",6],["Art that is the soul of Ukraine",7],["What the title is conferred for",8],["The diploma and the certificate",9],["The path to the title",10]], odeT:"Ode to the Artists of Ukraine",
  medT:"The medal",
  symH:"What the medal says", sym:[

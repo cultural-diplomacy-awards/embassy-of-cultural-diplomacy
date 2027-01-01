@@ -13,7 +13,7 @@ window.PAGES=[
  p:[T("Ви розгортаєте перший номер «ЗЛАТОТВОРУ», величного журналу про людей, чиї руки, голоси й серця творять красу.","You are opening the first issue of ZLATOTVIR, a stately magazine about people whose hands, voices and hearts create beauty."),
  T("Златотвір — це золоте творіння: полотно, пісня, роль, вірш чи статуя, у яких майстер залишив частку своєї душі. Час безсилий перед такими скарбами.","Zlatotvir means a golden creation: a canvas, a song, a role, a poem or a statue in which a master has left a part of the soul. Time is powerless before such treasures."),
  T("На цих сторінках великий Леонардо зустрічається з геніями України, а поруч із ними засяють імена наших славетних сучасників, увінчаних почесним званням «Заслужений митець України».","On these pages the great Leonardo meets the geniuses of Ukraine, and beside them shine the names of our illustrious contemporaries crowned with the honorary title “Honoured Artist of Ukraine”.")],
- sign:T("Головний редактор\nРоман Володимирович Каширін","Editor-in-Chief\nRoman Volodymyrovych Kashyrin"),
+ sign:T("Головний редактор\nРоман Володимирович Каширін","Editor-in-Chief\nRoman Kashyrin"),
  cit:[T("Де дух не водить рукою митця, там немає мистецтва.","Where the spirit does not work with the hand, there is no art."),T("Вислів, який приписують Леонардо да Вінчі","A saying attributed to Leonardo da Vinci")]},
 {type:"toc",name:T("Зміст","Contents")},
 {type:"toc",stars:1,name:T("Сузір’я зірок","A constellation of stars")},
@@ -285,5 +285,5 @@ window.PAGES=[
  p:[T("Запрошуємо музикантів і співаків, акторів і режисерів, художників, скульпторів, танцівників, письменників і народних майстрів.","We invite musicians and singers, actors and directors, painters, sculptors, dancers, writers and folk masters."),
  T("Розкажіть про свій творчий шлях, надішліть портрет і найяскравіші здобутки. Для Вас ми відведемо розворот, гідний Вашого таланту, українською та англійською мовами.","Tell us of your creative path, send a portrait and your most brilliant achievements. We will give you a spread worthy of your talent, in Ukrainian and in English.")],
  pull:T("Ваше ім’я. Ваш дар.|Ваш золотий розворот.","Your name. Your gift.|Your golden spread."),link:["zasluzhenyi/",T("Подати заявку","Apply"),"#apply"]},
-{type:"back",line:T("Мистецтво, що сяє крізь віки","Art that shines through the ages"),small:T("Головний редактор\nРоман Володимирович Каширін\nЖурнал почесного звання «Заслужений митець України». ГО «Посольство культурної дипломатії». Зима–весна 2027","Editor-in-Chief\nRoman Volodymyrovych Kashyrin\nThe magazine of the honorary title “Honoured Artist of Ukraine”. NGO “Embassy of Cultural Diplomacy”. Winter–Spring 2027")}
+{type:"back",line:T("Мистецтво, що сяє крізь віки","Art that shines through the ages"),small:T("Головний редактор\nРоман Володимирович Каширін\nЖурнал почесного звання «Заслужений митець України». ГО «Посольство культурної дипломатії». Зима–весна 2027","Editor-in-Chief\nRoman Kashyrin\nThe magazine of the honorary title “Honoured Artist of Ukraine”. NGO “Embassy of Cultural Diplomacy”. Winter–Spring 2027")}
 ];

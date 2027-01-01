@@ -62,7 +62,7 @@ en:{
  <p>Each of them carries the light of her native land into the world: in word and song, in science and the healing vocation, in art, in labour and in service to the community. Their talents are golden threads with which the majestic destiny of Ukraine is embroidered.</p>
  <p>As we turn these pages, let us bow our heads before the wisdom, beauty and unbreakable strength of Ukrainian women: guardians of the family line, creators of the future, envoys of our culture throughout the world.</p>
  <p>May their names shine like stars above their native land and inspire new generations to valour, creativity and love for Ukraine.</p>
- <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Volodymyrovych Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
+ <div class="sign"><small class="gr">Editor-in-Chief</small>Roman Kashyrin<small>Founder of the Public organization <span class="nw">“Embassy of Cultural Diplomacy”</span></small></div>`,
  toc:"Contents",
  ebPhoto:l=>`Laureate · Certificate No. ${esc(l.no)}`, ebCert:l=>`Laureate certificate · No. ${esc(l.no)}`,
  zoomPh:"Enlarge photo", zoomCert:"Enlarge certificate", grBtn:"Certificate ⤢",

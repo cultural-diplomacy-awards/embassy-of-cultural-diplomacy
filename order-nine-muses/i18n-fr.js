@@ -1,7 +1,7 @@
 /* Тексти сайту та Альманаху Ордена Дев'яти Муз французькою (ключ — український текст фрагмента, як у i18n-en.js). */
 window.NDM_FR={
 "Головний редактор": "Rédacteur en chef",
-"Роман Володимирович": "Roman Volodymyrovytch",
+"Роман Володимирович": "Roman",
 "Міжнародна премія": "Prix international",
 "ГО «Посольство культурної дипломатії»": "ONG « Ambassade de la diplomatie culturelle »",
 "Портал": "Portail",
@@ -47,7 +47,7 @@ window.NDM_FR={
 "Філософ Просвітництва, натхненник і ідейний засновник Ордена «Дев'ять Сестер». Саме він задумав співдружність, що обійме всі науки й мистецтва під покровом дев'яти муз.": "Philosophe des Lumières, inspirateur et fondateur spirituel de l’ordre « Les Neuf Sœurs ». C’est lui qui conçut une confrérie qui embrasserait toutes les sciences et tous les arts sous la protection des neuf muses.",
 "Наш час · Україна": "Notre temps · Ukraine",
 "Роман": "Roman",
-"Каширін": "Kachyrine",
+"Каширін": "Kashyrin",
 "Автор і засновник": "Auteur et fondateur",
 "Ордена Дев'яти Муз": "de l’Ordre des Neuf Muses",
 ", що відродив традицію «Дев'яти Сестер» і дав їй нове ім'я та новий знак.": ", qui a ranimé la tradition des « Neuf Sœurs » et lui a donné un nom nouveau et un signe nouveau.",
@@ -278,7 +278,7 @@ window.NDM_FR={
 "Статут братерства, схвалений 1777 року, проголошував, що до чеснот своїх членів воно долучає плекання наук, словесності й мистецтв, бо мистецтва мають безцінну здатність зближувати людей. Метою було служіння людству через мистецтво й науку, поширення освіти та захист несправедливо скривджених.": "Les statuts de la confrérie, approuvés en 1777, proclamaient qu’aux vertus de ses membres elle joignait la culture des sciences, des lettres et des arts, car les arts possèdent l’inestimable pouvoir de rapprocher les hommes. Son but était de servir l’humanité par l’art et la science, de répandre les lumières et de défendre ceux qui souffrent l’injustice.",
 "4 квітня 1778 року до «Дев'яти Сестер» було прийнято Вольтера, і супроводжував його в урочистому обряді сам Бенджамін Франклін, посланець молодих Сполучених Штатів. Невдовзі Франклін очолив братерство як Високоповажний Майстер і стояв на чолі «Дев'яти Сестер» у 1779–1781 роках. Братерство відіграло помітну роль у здобутті французької підтримки американської незалежності, а його член, скульптор Гудон, вирушив за океан, щоб утілити в мармурі образ Джорджа Вашингтона.": "Le 4 avril 1778, Voltaire fut reçu au sein des « Neuf Sœurs », accompagné lors de la cérémonie solennelle par Benjamin Franklin lui-même, envoyé des jeunes États-Unis. Bientôt Franklin dirigea la confrérie en qualité de Vénérable Maître et se tint à la tête des « Neuf Sœurs » de 1779 à 1781. La confrérie joua un rôle remarquable dans le soutien de la France à l’indépendance américaine, et l’un de ses membres, le sculpteur Houdon, traversa l’océan pour fixer dans le marbre les traits de George Washington.",
 "Минуло два з половиною століття. Автор і засновник": "Deux siècles et demi ont passé. L’auteur et fondateur",
-"Роман Каширін": "Roman Kachyrine",
+"Роман Каширін": "Roman Kashyrin",
 "вирішив відродити Орден «Дев'ять Сестер», дати йому нове ім'я,": "résolut de ranimer l’ordre « Les Neuf Sœurs » et de lui donner pour nom nouveau :",
 "Орден Дев'яти Муз": "L’Ordre des Neuf Muses",
 ", і продовжити славетну традицію.": ", afin de poursuivre sa glorieuse tradition.",
@@ -521,4 +521,4 @@ window.NDM_FR={
 "Альманах Ордена Дев'яти Муз": "Almanach de l’Ordre des Neuf Muses",
 "Посольство культурної дипломатії": "Ambassade de la diplomatie culturelle"
 };
-window.NDM_FR_PROT=["ONG « Ambassade de la diplomatie culturelle »", "« Ambassade de la diplomatie culturelle »", "Ambassade de la diplomatie culturelle", "L’Ordre des Neuf Muses", "l’Ordre des Neuf Muses", "Ordre des Neuf Muses", "des Neuf Muses", "Prix international « PRO CULTURA »", "« PRO CULTURA »", "« PRO INGENIO »", "« Les Neuf Sœurs »", "« Neuf Sœurs »", "Les Neuf Sœurs", "Claude-Adrien Helvétius", "Joseph-Jérôme Lalande", "Madame Helvétius", "Benjamin Franklin", "Roman Kachyrine", "George Washington", "René Descartes", "Franchino Gaffurio", "Thomas Jefferson", "Jean-Antoine Houdon", "Vénérable Maître", "Ordo Pro Cultura", "Vitae Musae", "ORDO PRO CULTURA", "VITAE MUSAE", "Diplôme « Pour le talent »", "« De l’esprit »"];
+window.NDM_FR_PROT=["ONG « Ambassade de la diplomatie culturelle »", "« Ambassade de la diplomatie culturelle »", "Ambassade de la diplomatie culturelle", "L’Ordre des Neuf Muses", "l’Ordre des Neuf Muses", "Ordre des Neuf Muses", "des Neuf Muses", "Prix international « PRO CULTURA »", "« PRO CULTURA »", "« PRO INGENIO »", "« Les Neuf Sœurs »", "« Neuf Sœurs »", "Les Neuf Sœurs", "Claude-Adrien Helvétius", "Joseph-Jérôme Lalande", "Madame Helvétius", "Benjamin Franklin", "Roman Kashyrin", "George Washington", "René Descartes", "Franchino Gaffurio", "Thomas Jefferson", "Jean-Antoine Houdon", "Vénérable Maître", "Ordo Pro Cultura", "Vitae Musae", "ORDO PRO CULTURA", "VITAE MUSAE", "Diplôme « Pour le talent »", "« De l’esprit »"];

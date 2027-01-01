@@ -839,7 +839,7 @@ body.sides.narrow .fpos b{display:none}
 <script>
 /* Мова книги: ?lang → останній вибір (alm-lang) → українська. Підвантажується лише словник обраної мови (i18n-en.js, i18n-fr.js або i18n-el.js). */
 {let L='uk';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'||q==='el'||q==='uk')L=q;else{const st=localStorage.getItem('alm-lang');if(st==='en'||st==='fr'||st==='el'||st==='uk')L=st}}catch(e){}
-window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202701012115'+'"><\/script>')}
+window.__ALM_LANG=L;if(L!=='uk')document.write('<script src="../i18n-'+L+'.js?v='+'202701012145'+'"><\/script>')}
 </script>
 <script>
 /* Одна книга, чотири мови: УКР | ENG | FRA | ΕΛΛ. Переклад накладається на текст до складання розворотів; перемикач перезбирає книгу на тому ж місці. */
