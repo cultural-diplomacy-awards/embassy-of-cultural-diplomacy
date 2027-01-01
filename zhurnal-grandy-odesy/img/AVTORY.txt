@@ -2,7 +2,6 @@
 Ліцензії: creativecommons.org/licenses/by-sa/2.0 | /3.0 | /4.0 ; creativecommons.org/publicdomain/zero/1.0
 
 f-maiak.jpg: Воронцовський маяк. Фото: George Chernilevsky
-f-hilels.jpg: Фото: Unsplash, CC0
 f-skrypka.jpg: Фото: Unsplash, CC0
 f-artyst.jpg: Фото: Unsplash, CC0
 f-kukhar.jpg: Фото: Unsplash, CC0
@@ -10,7 +9,6 @@ f-pero.jpg: Фото: Unsplash, CC0
 f-pal.jpg: Фото: Unsplash, CC0
 f-vchytel.jpg: Фото: Unsplash, CC0
 f-sport.jpg: Фото: Unsplash, CC0
-f-kholodna.jpg: Фото: Unsplash, CC0
 f-vikt.jpg: Фото: Unsplash, CC0
 f-zori.jpg: Фото: Unsplash, CC0
 f-filarm.jpg: Одеська філармонія. Фото: Tomasz Leśniowski, CC BY-SA 3.0
