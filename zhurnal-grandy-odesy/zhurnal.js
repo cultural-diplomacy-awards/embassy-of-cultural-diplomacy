@@ -56,7 +56,7 @@ let sl,sr;
 function put(s,i){if(i>=0&&i<M){if(els[i].parentNode!==s){back(s);s.append(els[i])}}else back(s)}
 function back(s){while(s.firstChild)meas.append(s.firstChild)}
 function show(){near(cur);if(!sl){sl=document.createElement("div");sl.className="slot l";sr=document.createElement("div");sr.className="slot r";book.append(sl,sr)}
- put(sl,single?-1:cur-1);put(sr,cur);window.jewel3d&&[sl,sr].forEach(s=>jewel3d.scan(s));cam(cur);ui();alive();for(let i=cur-3;i<cur+5;i++)els[i]&&els[i].querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}))}
+ put(sl,single?-1:cur-1);put(sr,cur);window.jewel3d&&[sl,sr].forEach(s=>jewel3d.scan(s));cam(cur);ui();alive();grai();for(let i=cur-3;i<cur+5;i++)els[i]&&els[i].querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}))}
 const cam=c=>book.style.transform=`translateX(${single?0:c===0?-pw/2:c>=M?pw/2:0}px)`;
 /* ---- шелест: той самий, що в альманахах ---- */
 let ac=null,sound=true;try{sound=localStorage.getItem("almanakh-sound")!=="off"}catch(e){}
@@ -67,7 +67,14 @@ function rustle(){if(!sound)return;const a=ctx();if(!a)return;const t0=a.current
  const hp=a.createBiquadFilter();hp.type="highpass";hp.frequency.value=520;const lp=a.createBiquadFilter();lp.type="lowpass";lp.Q.value=.7;lp.frequency.setValueAtTime(5600+Math.random()*1500,t0);lp.frequency.exponentialRampToValueAtTime(1800,t0+dur);
  const g=a.createGain();g.gain.value=.17;src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(a.destination);src.start(t0);
  const th=a.createOscillator(),tg=a.createGain();th.type="sine";th.frequency.setValueAtTime(150,t0+dur*.8);th.frequency.exponentialRampToValueAtTime(60,t0+dur);tg.gain.setValueAtTime(0,t0);tg.gain.setValueAtTime(0,t0+dur*.8);tg.gain.linearRampToValueAtTime(.05,t0+dur*.82);tg.gain.exponentialRampToValueAtTime(.001,t0+dur+.12);th.connect(tg);tg.connect(a.destination);th.start(t0);th.stop(t0+dur+.15)}
-for(const e of["pointerdown","keydown"])addEventListener(e,()=>sound&&ctx(),true);
+for(const e of["pointerdown","pointerup","keydown"])addEventListener(e,()=>sound&&ctx(),true);
+/* ---- музика сторінки: поле zvuk:[файл, довжина кола]; звучить на сторінці та її статті, слухається кнопки звуку ---- */
+let gra=null;const zv={};
+function grai(){const q=[single?-1:cur-1,cur].map(i=>P[i]).filter(p=>p&&p.sec).map(p=>P.find(x=>x.zvuk&&x.sec===p.sec)).find(Boolean),k=sound&&!document.hidden&&q?q.zvuk[0]:"";if((gra?gra.k:"")===k)return;
+ if(gra){const g=gra;gra=null;if(g.s){const n=ac.currentTime;g.g.gain.cancelScheduledValues(n);g.g.gain.setValueAtTime(g.g.gain.value,n);g.g.gain.linearRampToValueAtTime(0,n+.9);g.s.stop(n+1)}}
+ if(!k)return;const a=ctx();if(!a)return;const me=gra={k};
+ (zv[k]=zv[k]||fetch("img/"+k).then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n)))).then(b=>{if(gra!==me)return;const s=me.s=a.createBufferSource(),g=me.g=a.createGain(),n=a.currentTime;s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+q.zvuk[1];g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.55,n+1.2);s.connect(g);g.connect(a.destination);s.start(n,.22)}).catch(()=>{delete zv[k];if(gra===me)gra=null})}
+document.addEventListener("visibilitychange",grai);
 /* ---- аркуш із трьох сегментів, що вигинається ---- */
 const inc=()=>single?1:2,can=f=>f?cur+inc()<=(single?M-1:M):cur-inc()>=0;
 /* жива обкладинка: грає сама; на аркуші, що гортається, стоїть її поточний кадр */
@@ -112,7 +119,7 @@ function ui(){const w=(...a)=>a[L];$("#toc").innerHTML='<svg viewBox="0 0 24 24"
  try{history.replaceState(null,"",cur?"#p"+(Math.min(cur,M-1)+1):location.pathname+location.search)}catch(e){}}
 function hide(){if(!hinted){hinted=true;ui()}}
 $("#toc").onclick=()=>jump(P.findIndex(p=>p.type==="toc"));$("#prev").onclick=()=>go(false);$("#next").onclick=()=>go(true);
-$("#snd").onclick=()=>{sound=!sound;try{localStorage.setItem("almanakh-sound",sound?"on":"off")}catch(e){}rustle();ui()};
+$("#snd").onclick=()=>{sound=!sound;try{localStorage.setItem("almanakh-sound",sound?"on":"off")}catch(e){}rustle();ui();grai()};
 $(".lng").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;const n=LG.indexOf(b.dataset.l);if(n===L)return;L=n;try{localStorage.setItem("grandy-zhurnal-lang",LG[n])}catch(e){}back(sl);back(sr);make();show()};
 addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")go(true);else if(e.key==="ArrowLeft"||e.key==="PageUp")go(false);else if(e.key==="Home")jump(0);else if(e.key==="End")jump(M)});
 /* ---- палець ---- */
