@@ -1,9 +1,9 @@
-"""Жива «Афінська школа» для с. 2 журналу «Культурна дипломатія»: рухомі Платон і Арістотель (grandy-odesy/ath-live.mp4)
+"""Жива «Афінська школа» для с. 2 журналу «Культурна дипломатія»: рухомі Платон і Арістотель (джерело tools/kulturna/ath-src.mp4)
 вписані у велику картину img/athens.jpg. Беруться кадри 16–116: раніше рука прозора (стара склейка), далі в Платона проступає друга рука.
 python3 tools/kulturna/afiny.py (з кореня сховища)"""
 import subprocess, cv2, numpy as np
 D = "kulturna-dyplomatiia/img/"; X, Y, S, W, H = 145, 240, 1.583, 1076, 1820
-c = cv2.VideoCapture("grandy-odesy/ath-live.mp4"); F = []
+c = cv2.VideoCapture("tools/kulturna/ath-src.mp4"); F = []
 while len(F) < 118:
     ok, f = c.read()
     if not ok: break
