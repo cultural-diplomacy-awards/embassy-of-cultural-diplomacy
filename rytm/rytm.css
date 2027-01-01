@@ -180,3 +180,11 @@ html[lang=en] .rw.vd .lt img,html[lang=fr] .rw.vd .lt img{width:100%}
 .bk.vb{background:#1c0409}.bk.vb .mast{z-index:3;top:5%;fill:url(#bkg);filter:drop-shadow(0 calc(var(--u)*.5) 0 #7a4408) drop-shadow(0 calc(var(--u)*1.2) calc(var(--u)*2) rgba(0,0,0,.6))}
 .bk.vb .q{z-index:3;font-size:calc(var(--u)*6.3);text-wrap:balance;top:calc(5% + var(--u)*23);text-shadow:0 1px calc(var(--u)*2) rgba(20,0,8,.8)}.bk.vb .sm{z-index:3;text-wrap:balance;text-shadow:0 1px calc(var(--u)*1.2) rgba(0,0,0,.9)}
 .bk.vb::after{content:"";position:absolute;inset:auto 0 0;height:30%;z-index:2;background:linear-gradient(0deg,rgba(18,3,7,.94),rgba(18,3,7,.72) 50%,transparent)}
+
+/* подих над живим морем */
+.br.vb{background:#1b1452}.br.vb>*{position:relative;z-index:3}.br.vb>.im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.br.vb>.fo{position:absolute}
+.br.vb::after{content:"";position:absolute;inset:auto 0 0;height:42%;z-index:1;background:linear-gradient(0deg,rgba(38,14,62,.95),rgba(38,14,62,.8) 70%,transparent)}
+.br.vb p,.br.vb .note{text-shadow:0 1px calc(var(--u)*1.2) rgba(20,4,40,.8)}
+.wide .br .orb i{width:calc(var(--u)*33)}.wide .br .orb span{font-size:calc(var(--u)*4.6)}.wide .br p{font-size:calc(var(--u)*3.7)}.wide .br .note{font-size:calc(var(--u)*2.8)}
+.br.vb .orb i{box-shadow:0 0 calc(var(--u)*14) rgba(255,200,230,.75)}
+.br.vb::after{height:100%;background:linear-gradient(rgba(24,14,72,.9),rgba(24,14,72,.72) 20%,transparent 36%),linear-gradient(0deg,rgba(38,14,62,.95),rgba(38,14,62,.8) 29%,transparent 42%)}
