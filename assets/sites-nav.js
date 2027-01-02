@@ -278,6 +278,7 @@
     var up = document.querySelector("[data-snv-up]"); /* ще одна стрічка вище, на першому екрані */
     if (up) { var us = document.createElement("section"); us.className = "snv-strip up"; up.appendChild(us); strips.push(us); }
     if (up && document.documentElement.hasAttribute("data-snv-one")) at = []; /* сайт лише з однією стрічкою — тією, що в [data-snv-up] */
+    if (document.documentElement.hasAttribute("data-snv-none")) at = []; /* без стрічок: блок нагород лише один, унизу сторінки */
     at.forEach(function (x) {
       var st = document.createElement("section"); st.className = "snv-strip"; x.parentNode.insertBefore(st, x.nextSibling); strips.push(st);
     });
