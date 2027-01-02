@@ -110,14 +110,18 @@ TXT={
 'vorder':dict(uk=(up('ВСЕСВІТНІЙ ОРДЕН','«ВЕЛИЧ ЖІНКИ','УКРАЇНИ»'),dn('КАВАЛЕРОК',A)),en=(up('WORLD ORDER','“GREATNESS OF THE','WOMAN OF UKRAINE”'),dn('OF THE HOLDERS',B))),
 'grandees':dict(uk=(up('ВСЕСВІТНІЙ ОРДЕН','«ГРАНДИ','ОДЕСИ»'),dn('',A)),en=(up('WORLD ORDER','“GRANDEES','OF ODESSA”'),dn('',B))),
 'ecoart':dict(uk=(up('ВСЕСВІТНІЙ ОРДЕН','ECOART'),dn('',A)),en=(up('WORLD ORDER OF','ECOART'),dn('',B))),
-'mytets':dict(uk=(up('ПОЧЕСНЕ ЗВАННЯ','«ЗАСЛУЖЕНИЙ','МИТЕЦЬ УКРАЇНИ»'),dn('ЛАУРЕАТІВ',A)),en=(up('HONORARY TITLE','“HONOURED ARTIST','OF UKRAINE”'),dn('OF THE LAUREATES',B))),
+'mytets':dict(uk=(up('ПОЧЕСНЕ ЗВАННЯ','«ЗАСЛУЖЕНИЙ','МИТЕЦЬ УКРАЇНИ»'),[('ЗОЛОТИЙ',150,1),(A,150,1),('ЛАУРЕАТІВ',86,.6)]),en=(up('HONORARY TITLE','“HONOURED ARTIST','OF UKRAINE”'),[('GOLDEN',150,1),(B,150,1),('OF THE LAUREATES',86,.7)])),
 'akademiia':dict(uk=(up('ГРОМАДСЬКА ОРГАНІЗАЦІЯ','АКАДЕМІЯ','АРКАДІЯ'),dn('СУЗІР’Я ЛАУРЕАТІВ',A)),en=(up('PUBLIC ORGANIZATION','ACADEMY','ARCADIA'),dn('OF THE LAUREATES',B))),
 'muses':dict(uk=(up('ГЕРАЛЬДИЧНИЙ ОРДЕН','ДЕВ’ЯТИ МУЗ'),dn('',A)),en=(up('HERALDIC ORDER OF THE','NINE MUSES'),dn('',B)),fr=(up('ORDRE HÉRALDIQUE DES','NEUF MUSES'),dn('','ALMANACH')),el=(up('ΕΡΑΛΔΙΚΟ ΤΑΓΜΑ ΤΩΝ','ΕΝΝΕΑ ΜΟΥΣΩΝ'),dn('','ΑΛΜΑΝΑΚ')))}
 ORG={'uk':'ГО «ПОСОЛЬСТВО КУЛЬТУРНОЇ ДИПЛОМАТІЇ»','en':'NGO “EMBASSY OF CULTURAL DIPLOMACY”','fr':'ONG «AMBASSADE DE LA DIPLOMATIE CULTURELLE»','el':'ΜΚΟ «ΠΡΕΣΒΕΙΑ ΠΟΛΙΤΙΣΤΙΚΗΣ ΔΙΠΛΩΜΑΤΙΑΣ»'}
+# назва організації у два рядки — більша (поле og у K в oblozhka.js)
+ORG2={'mytets':{'uk':('ГО «ПОСОЛЬСТВО','КУЛЬТУРНОЇ ДИПЛОМАТІЇ»'),'en':('NGO “EMBASSY OF','CULTURAL DIPLOMACY”')}}
 def litery():
     for k,v in TXT.items():
         for l,(u,d) in v.items():
             web(f'{k}-{l}-1',block(u),90);web(f'{k}-{l}-2',block(d),90)
+    for k,v in ORG2.items():
+        for l,(a,b) in v.items(): web(f'{k}-org-{l}',block([(a,72,1),(b,88,1)]),92)
     for l,t in ORG.items(): web('org-'+l,block([(t,60,1)]),90)
 # ---------- малюнки Романа цілком: ART[ключ], усі координати — пікселі знімка ----------
 # q — кути рами; t1, t2, org — де стоять написи (стираються, замість них литі літери); band — рядки без оздоб: їх можна розтягнути, щоб книга була вищою;

@@ -108,7 +108,7 @@ const BOOKS = [
    en:["Almanac of the Grandees","World Order","“Grandees of Odessa”"]},
   {cv:"ecoart", img:"../../assets/icons/star-eco.png", url:{uk:"../../order-ecoart/knyha/?lang=uk", en:"../../order-ecoart/knyha/?lang=en"},
    uk:["Альманах Ордена","Всесвітній Орден","EcoArt"],en:["Almanac of the Order","World Order","of EcoArt"]},
-  {cv:"mytets", img:"../../zasluzhenyi/knyha/img/star-icon.png", url:{uk:"../../zasluzhenyi/knyha/?lang=uk",en:"../../zasluzhenyi/knyha/?lang=en"},uk:["Альманах лауреатів","Почесне звання","«Заслужений митець України»"],en:["Almanac of the Laureates","Honorary Title","“Honoured Artist of Ukraine”"]},
+  {cv:"mytets", img:"../../zasluzhenyi/knyha/img/star-icon.png", url:{uk:"../../zasluzhenyi/knyha/?lang=uk",en:"../../zasluzhenyi/knyha/?lang=en"},uk:["Золотий Альманах лауреатів","Почесне звання","«Заслужений митець України»"],en:["Golden Almanac of the Laureates","Honorary Title","“Honoured Artist of Ukraine”"]},
   {cv:"akademiia", img:"../../akademiia/knyha/img/star-icon.png", url:{uk:"../../akademiia/knyha/?lang=uk",en:"../../akademiia/knyha/?lang=en"},uk:["Альманах лауреатів","Сузір’я лауреатів","«Академія Аркадія»"],en:["Almanac of the Laureates","A constellation of laureates","“Academy Arcadia”"]},
   {cv:"arkadiia", img:"../../assets/nav/arkadiia.webp", url:{uk:"../../akademiia-arkadiia/?lang=uk", en:"../../akademiia-arkadiia/?lang=en"},
    uk:["Академія Аркадія","Храм, у який входять,","щоб стати величнішими"],
@@ -138,7 +138,7 @@ function render(c){
   document.querySelectorAll(".lng a").forEach(a=>a.classList.toggle("on",a.dataset.l===c));
   const home="../?lang="+c; $("#home").href=home; $("#home2").href=home; $("#tabM").href="../zhurnaly/?lang="+c;
   $("#shelf").innerHTML=BOOKS.map(b=>{const t=b[c],u=b.url[c];
-    const inner=`<span class="bk"><img class="cv" src="covers/${b.cv}-${c}.webp?v=8" width="460" height="767" alt="${t[0]} — ${t[1]} ${t[2]}"><i class="gl"></i><i class="rib"></i></span>`;
+    const inner=`<span class="bk"><img class="cv" src="covers/${b.cv}-${c}.webp?v=9" width="460" height="767" alt="${t[0]} — ${t[1]} ${t[2]}"><i class="gl"></i><i class="rib"></i></span>`;
     return `<div class="slot${u?"":" soon"}">`+(u?`<a class="book" href="${u}" aria-label="${t[0]} — ${t[1]} ${t[2]}">${inner}</a>`:`<span class="book">${inner}<span class="badge">${L.soon}</span></span>`)+`</div>`;}).join("")+`<div class="hint">${L.cap.split(" · ").map(x=>`<span>${x}</span>`).join("<i> · </i>")}</div>`;
   fit();
 }

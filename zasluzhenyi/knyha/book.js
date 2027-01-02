@@ -25,7 +25,7 @@ uk:{
  cover:`<div class="org"><span class="fit">ГО «Посольство культурної дипломатії»</span></div>`, big:"АЛЬМАНАХ", sub:"лауреатів почесного звання", tom:"Том I · 2026",
  exl:`<span class="ln">Посольство</span><span class="ln">культурної дипломатії</span>`,
  title:`<div class="org"><span class="ln">Громадська організація</span><span class="ln">«Посольство культурної дипломатії»</span></div>
- <h2 class="serif"><span class="ln">Альманах</span><span class="ln">лауреатів</span></h2>`, tm:`<span class="ln">Том перший</span><span class="ln">Київ · 2026</span>`,
+ <h2 class="serif"><span class="ln">Золотий</span><span class="ln">Альманах</span><span class="ln">лауреатів</span></h2>`, tm:`<span class="ln">Том перший</span><span class="ln">Київ · 2026</span>`,
  civic:"Громадське почесне звання ГО «Посольство культурної дипломатії». Державною нагородою воно не є.",
  prose:`<h3>Слово до альманаху</h3><i class="orn"></i>
  <p class="first">Кожен народ промовляє до вічності голосом своїх митців. Ця книга розгортає перед Вами золоті сторінки шани тим, хто віддав мистецтву своє серце і чий осяйний талант є гордістю українського народу.</p>
@@ -80,7 +80,7 @@ en:{
  cover:`<div class="org"><span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span></div>`, big:"ALMANAC", sub:"of the laureates of the honorary title", tom:"Volume I · 2026",
  exl:`<span class="ln">Embassy of Cultural Diplomacy</span>`,
  title:`<div class="org"><span class="ln">Public organization</span><span class="ln">“Embassy of Cultural Diplomacy”</span></div>
- <h2 class="serif"><span class="ln">Almanac</span><span class="ln">of the Laureates</span></h2>`, tm:`<span class="ln">Volume One</span><span class="ln">Kyiv · 2026</span>`,
+ <h2 class="serif"><span class="ln">Golden Almanac</span><span class="ln">of the Laureates</span></h2>`, tm:`<span class="ln">Volume One</span><span class="ln">Kyiv · 2026</span>`,
  civic:"A civic honorary title of the Public organization “Embassy of Cultural Diplomacy”. It is not a state award.",
  prose:`<h3>Foreword</h3><i class="orn"></i>
  <p class="first">Every people speaks to eternity through the voices of its artists. This book opens before you the golden pages of honour to those who have given their hearts to art and whose radiant talent is the pride of the Ukrainian people.</p>

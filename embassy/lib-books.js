@@ -10,7 +10,7 @@ const LIB_BOOKS=[
   {cv:"muses",url:{uk:"../order-nine-muses/knyha/?lang=uk",en:"../order-nine-muses/knyha/en/"},uk:["Альманах Ордена","Геральдичний Орден","Дев'яти Муз"],en:["Almanac of the Order","Heraldic Order","of the Nine Muses"]},
   {cv:"grandees",url:{uk:"../grandy-odesy/knyha/?lang=uk",en:"../grandy-odesy/knyha/?lang=en"},uk:["Альманах Грандів","Всесвітній Орден","«Гранди Одеси»"],en:["Almanac of the Grandees","World Order","“Grandees of Odessa”"]},
   {cv:"ecoart",url:{uk:"../order-ecoart/knyha/?lang=uk",en:"../order-ecoart/knyha/?lang=en"},uk:["Альманах Ордена","Всесвітній Орден","EcoArt"],en:["Almanac of the Order","World Order","of EcoArt"]},
-  {cv:"mytets", url:{uk:"../zasluzhenyi/knyha/?lang=uk",en:"../zasluzhenyi/knyha/?lang=en"},uk:["Альманах лауреатів","Почесне звання","«Заслужений митець України»"],en:["Almanac of the Laureates","Honorary Title","“Honoured Artist of Ukraine”"]},
+  {cv:"mytets", url:{uk:"../zasluzhenyi/knyha/?lang=uk",en:"../zasluzhenyi/knyha/?lang=en"},uk:["Золотий Альманах лауреатів","Почесне звання","«Заслужений митець України»"],en:["Golden Almanac of the Laureates","Honorary Title","“Honoured Artist of Ukraine”"]},
   {cv:"akademiia",url:{uk:"../akademiia/knyha/?lang=uk",en:"../akademiia/knyha/?lang=en"},uk:["Альманах лауреатів","Сузір’я лауреатів","«Академія Аркадія»"],en:["Almanac of the Laureates","A constellation of laureates","“Academy Arcadia”"]},
   {cv:"arkadiia",url:{uk:"../akademiia-arkadiia/?lang=uk",en:"../akademiia-arkadiia/?lang=en"},uk:["Академія Аркадія","Храм, у який входять,","щоб стати величнішими"],en:["Academy Arcadia","A temple you enter","to become greater"]}
 ];

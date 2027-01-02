@@ -24,7 +24,7 @@ function renderReg(){
 }
 function renderLib(c){const L2=LIB_T[c];
   $("#library").innerHTML=LIB_BOOKS.map(b=>{const t=b[c],u=b.url[c],nm=`${t[0]} — ${t[1]} ${t[2]}`;
-    const inner=`<span class="bk"><img class="cv" src="biblioteka/covers/${b.cv}-${c}.webp?v=8" width="460" height="767" alt="${nm}"><i class="gl"></i><i class="rib"></i></span>`;
+    const inner=`<span class="bk"><img class="cv" src="biblioteka/covers/${b.cv}-${c}.webp?v=9" width="460" height="767" alt="${nm}"><i class="gl"></i><i class="rib"></i></span>`;
     return `<div class="slot${u?"":" soon"}">`+(u?`<a class="book" href="${u}" aria-label="${nm}">${inner}</a>`:`<span class="book">${inner}<span class="badge">${L2.soon}</span></span>`)+`</div>`;}).join("")
     +`<div class="hint">${L2.cap.split(" · ").map(x=>`<span>${x}</span>`).join("<i> · </i>")}</div>`;}
 let want="uk";

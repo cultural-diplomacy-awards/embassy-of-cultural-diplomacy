@@ -15,7 +15,7 @@ cd:{art:1,v:"202612302235",c:["#0a1a33","#1f4a80"],w:[54,54,46],km:37},
 credo:{art:1,v:"202612302225",c:["#07080c","#2b2d3a"],w:[64,56,46]},
 grandees:{art:1,v:"202612301530",c:["#02252b","#136a72"],w:[60,42,50]},
 ecoart:{art:1,v:"202612302205",c:["#0a2415","#1d5a35"],w:[60,42,50]},
-mytets:{art:1,v:"202612310020",c:["#2a1606","#8a5524"],w:[64,46,46],org:91.6},
+mytets:{art:1,v:"202612310020",c:["#2a1606","#8a5524"],w:[64,50,52],org:89.6,og:1,y2:68.5},
 akademiia:{zh:"../../akademiia/platon-vkhid",v:"202612301605",y:[16.6,50,81.5],w:[54,48,50],r:"hip",o:["lavr",46],c:["#330f04","#a34a27"],m:49},
 muses:{art:1,v:"202612301540",c:["#0a0626","#33246e"],w:[64,40,46]}};
 var COR={hip:25.6,star:28.4,velich:24.2,vorder:38.5};
@@ -99,13 +99,13 @@ function u(n){return D+n+".webp"+V}
 function img(n,c,w,y){return '<img class="'+c+'" style="--w:'+w+';--y:'+y+'%" src="'+u(n)+'" alt="">'}
 var RAM=[[5,31],[95,24],[33,3.6],[95.4,52],[4.6,58],[66,3.4],[5,78],[95,73],[37,96.6],[68,96.4]];
 function art(k,l,m,bk){
- var q=K[k],o=window.OBKM[k],e=q.w||[62,56,46],B=function(b,n,w){return b?img(n,"lt",w,(b[2]+b[3])/2):""};
+ var q=K[k],o=window.OBKM[k],e=q.w||[62,56,46],B=function(b,n,w,y){return b?img(n,"lt",w,y||(b[2]+b[3])/2):""};
  var mw=o.m[2]*.934,med=o.kadr?'<div class="kadr">'+m+'<img class="kr" src="'+u("kadr-velich")+'" alt=""></div>':m;
  if(o.kadr)mw=q.km||43;
  return '<i class="spine"></i><div class="artv">'+(q.v&&!bk?'<video class="obv" data-z="'+D+'zhyva-'+k+'.webp?v='+q.v+'" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="'+D+'art-'+k+'.webm?v='+q.v+'" type="video/webm; codecs=av01.0.05M.08"><source src="'+D+'art-'+k+'.mp4?v='+q.v+'" type="video/mp4"></video><i class="obs" style="--sy:'+o.m[1]+'%"></i><i class="obb"></i>':'')+
   (o.zir||[]).map(function(z,i){return '<i class="zz'+(z[3]>.9?" b":"")+'" style="left:'+z[0]+'%;top:'+z[1]+'%;--z:'+ZIR[z[2]]+';--k:'+z[3]+';--t:'+(2.2+(i*37%29)/10).toFixed(1)+'s;animation-delay:-'+(i*53%47/10).toFixed(1)+'s"></i>'}).join("")+
-  (bk?"":B(o.t1,k+"-"+l+"-1",e[0]))+'<div class="nest" style="--mw:'+mw.toFixed(1)+';--y:'+o.m[1]+'%">'+med+"</div>"+(bk?"":B(o.t2,k+"-"+l+"-2",e[1]))+
-  (o.org||q.org?img("org-"+l,"lt",e[2],o.org?(o.org[2]+o.org[3])/2:q.org):"")+
+  (bk?"":B(o.t1,k+"-"+l+"-1",e[0]))+'<div class="nest" style="--mw:'+mw.toFixed(1)+';--y:'+o.m[1]+'%">'+med+"</div>"+(bk?"":B(o.t2,k+"-"+l+"-2",e[1],q.y2))+
+  (o.org||q.org?img((q.og?k+"-":"")+"org-"+l,"lt",e[2],o.org?(o.org[2]+o.org[3])/2:q.org):"")+
   (o.kam||[]).map(function(p,i){return k==="velich"?'<i class="kam" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(-i*.71).toFixed(2)+'s"></i>':'<i class="ikr" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(i*.83%5.6).toFixed(2)+'s"></i>'}).join("")+RAM.map(function(p,i){return '<i class="ikr sm" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(i*1.7%4.4).toFixed(2)+'s"></i>'}).join("")+"</div>";
 }
 /* zh — відео на всю обкладинку (без круглого вікна): золота рама поверх, назва на небі й фронтоні, обличчя відкрите */
