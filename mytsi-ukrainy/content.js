@@ -72,7 +72,7 @@ window.PAGES=[
  T("Вистава живе один вечір. Потім гасне світло, і вона лишається тільки в тих, хто її бачив. Може, тому театр так схожий на саме життя?","A performance lives for a single evening. Then the lights go down, and it remains only in those who saw it. Perhaps that is why theatre is so much like life itself?")],
  cit:[T("Весь світ — театр, а люди в нім — актори.","All the world’s a stage, and all the men and women merely players."),T("Вільям Шекспір. Як вам це сподобається","William Shakespeare. As You Like It")]},
 
-{type:"art",sec:"vich",img:"sand.jpg",video:"sand.mp4",pos:"50% 30%",at:"bottom",dark:1,h:T("Розмова про вічне","A talk about eternity"),lead:T("П’ять мислителів відповідають на запитання: навіщо людині мистецтво?","Five thinkers answer one question: why do people need art?")},
+{type:"art",sec:"vich",img:"pisok.jpg",video:"pisok.mp4",pos:"50% 0%",at:"bottom",dark:1,h:T("Розмова про вічне","A talk about eternity"),lead:T("П’ять мислителів відповідають на запитання: навіщо людині мистецтво?","Five thinkers answer one question: why do people need art?")},
 {type:"list",sec:"vich",tone:"ivory",h:T("П’ять відповідей","Five answers"),
  items:[[T("Платон: щоб пригадати красу","Plato: to recall beauty"),T("Душа вже бачила досконале. Зустрівши прекрасне, вона впізнає його і прагне злетіти.","The soul has already seen perfection. When it meets beauty it recognises it and longs to take wing.")],
  [T("Плотін: щоб побачити себе","Plotinus: to see oneself"),T("Не переставай ліпити власну статую, радив він. Найважливіший твір митця: він сам.","Never cease sculpting your own statue, he advised. An artist’s most important work is the artist.")],
