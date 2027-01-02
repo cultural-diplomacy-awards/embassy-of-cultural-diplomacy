@@ -70,7 +70,7 @@ function rustle(){if(!sound)return;const a=ctx();if(!a)return;const t0=a.current
 for(const e of["pointerdown","pointerup","keydown"])addEventListener(e,()=>sound&&ctx(),true);
 /* ---- музика сторінки: поле zvuk:[файл, довжина кола]; звучить на сторінці та її статті, слухається кнопки звуку ---- */
 let gra=null;const zv={};
-function grai(){const q=[single?-1:cur-1,cur].map(i=>P[i]).filter(p=>p&&p.sec).map(p=>P.find(x=>x.zvuk&&x.sec===p.sec)).find(Boolean),k=sound&&!document.hidden&&q?q.zvuk[0]:"";if((gra?gra.k:"")===k)return;
+function grai(){const q=[single?-1:cur-1,cur].map(i=>P[i]).filter(p=>p&&p.sec).map(p=>P.find((x,n)=>x.zvuk&&x.sec===p.sec&&Math.abs(n-P.indexOf(p))<3)).find(Boolean),k=sound&&!document.hidden&&q?q.zvuk[0]:"";if((gra?gra.k:"")===k)return;
  if(gra){const g=gra;gra=null;if(g.s){const n=ac.currentTime;g.g.gain.cancelScheduledValues(n);g.g.gain.setValueAtTime(g.g.gain.value,n);g.g.gain.linearRampToValueAtTime(0,n+.9);g.s.stop(n+1)}}
  if(!k)return;const a=ctx();if(!a)return;const me=gra={k};
  (zv[k]=zv[k]||fetch("img/"+k).then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n)))).then(b=>{if(gra!==me)return;const s=me.s=a.createBufferSource(),g=me.g=a.createGain(),n=a.currentTime;s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+q.zvuk[1];g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.55,n+1.2);s.connect(g);g.connect(a.destination);s.start(n,.22)}).catch(()=>{delete zv[k];if(gra===me)gra=null})}

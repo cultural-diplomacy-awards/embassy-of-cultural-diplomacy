@@ -31,7 +31,6 @@ f-heroi.jpg: Фото: Tim Napier, CC0
 f-mosty.jpg: Чорне море на старовинній мапі. Фото: Unsplash, CC0
 f-usmishka.jpg: Фото: Katie Treadway, CC0
 f-kino.jpg: Фото: Unsplash, CC0
-f-kapitan.jpg: Фото: Unsplash, CC0
 f-muzei.jpg: Одеський художній музей. Фото: Olga Kovalska, CC BY-SA 4.0
 f-arka1.jpg: Аркадія, вид на море. Фото: Юрій Квач, CC BY-SA 3.0
 f-arka2.jpg: Вечірня Аркадія. Фото: Vasyatka1, CC BY-SA 4.0
